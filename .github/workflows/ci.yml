@@ -35,7 +35,7 @@ jobs:
           unzip -q "$RUNNER_TEMP/android-tools.zip" -d "$RUNNER_TEMP/android-tools"
           mkdir -p "$ANDROID_HOME/cmdline-tools"
           mv "$RUNNER_TEMP/android-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/snapper-ci"
-          "$ANDROID_HOME/cmdline-tools/snapper-ci/bin/sdkmanager" --sdk_root="$ANDROID_HOME" 'platforms;android-37.0' 'build-tools;36.0.0'
+          "$ANDROID_HOME/cmdline-tools/snapper-ci/bin/sdkmanager" --sdk_root="$ANDROID_HOME" 'platforms;android-37.1' 'build-tools;36.0.0'
       - name: Build, test and lint
         run: ./gradlew --no-daemon :app:assembleDebug :app:testDebugUnitTest :app:lintDebug :app:assembleDebugAndroidTest
       - name: Verify packaged translation catalogs
@@ -74,7 +74,7 @@ jobs:
       - name: Require combined coverage report
         run: test -s app/build/reports/jacoco/combinedDebugCoverageReport/combinedDebugCoverageReport.xml
       - name: SonarQube scan
-        uses: SonarSource/sonarqube-scan-action@59202af334b4ba7b5db01b701b8e79f8b3bef0f4 # v8.5.0
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 # v8.5.1
         with:
           args: -Dproject.settings=app/build/sonar/sonar-project.properties
         env:

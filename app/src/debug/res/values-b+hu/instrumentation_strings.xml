@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">Leállítva</string>
+    <string name="venue_accounts_status_unverified" formatted="false">Nem ellenőrzött</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">Nem elérhető</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Egyeztetve</string>
+</resources>

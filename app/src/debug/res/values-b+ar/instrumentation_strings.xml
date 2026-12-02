@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">متوقف</string>
+    <string name="venue_accounts_status_unverified" formatted="false">غير مؤكد</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">غير متوفر</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">تمت المطابقة</string>
+</resources>

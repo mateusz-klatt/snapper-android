@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">Stoppet</string>
+    <string name="venue_accounts_status_unverified" formatted="false">Ubekræftet</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">Utilgængelig</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Afstemt</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">Zastaveno</string>
+    <string name="venue_accounts_status_unverified" formatted="false">Neověřeno</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">Nedostupné</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Odsouhlaseno</string>
+</resources>

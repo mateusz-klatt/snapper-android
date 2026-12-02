@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">Apturēts</string>
+    <string name="venue_accounts_status_unverified" formatted="false">Nepārbaudīts</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">Nav pieejams</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Saskaņots</string>
+</resources>

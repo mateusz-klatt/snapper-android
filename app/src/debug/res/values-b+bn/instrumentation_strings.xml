@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">বন্ধ</string>
+    <string name="venue_accounts_status_unverified" formatted="false">যাচাইহীন</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">অনুপলব্ধ</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">সমন্বয় করা হয়েছে</string>
+</resources>

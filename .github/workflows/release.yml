@@ -128,7 +128,7 @@ jobs:
           mkdir -p "$ANDROID_HOME/cmdline-tools"
           mv "$RUNNER_TEMP/android-tools/cmdline-tools" "$ANDROID_HOME/cmdline-tools/snapper-release"
           "$ANDROID_HOME/cmdline-tools/snapper-release/bin/sdkmanager" --sdk_root="$ANDROID_HOME" --licenses < <(yes)
-          "$ANDROID_HOME/cmdline-tools/snapper-release/bin/sdkmanager" --sdk_root="$ANDROID_HOME" 'platforms;android-37.0' 'build-tools;36.0.0'
+          "$ANDROID_HOME/cmdline-tools/snapper-release/bin/sdkmanager" --sdk_root="$ANDROID_HOME" 'platforms;android-37.1' 'build-tools;36.0.0'
       - name: Compile, test, lint and bundle release
         env:
           SIGNED_BUILD: ${{ steps.config.outputs.signed }}
