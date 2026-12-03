@@ -144,7 +144,7 @@ subsequent Play upload fails.
 
 ## Local release build
 
-The local default version is code `2`, name `0.2.0`. Override using `SNAPPER_VERSION_CODE`
+The local default version is code `1008`, name `4.0.0`. Override using `SNAPPER_VERSION_CODE`
 and `SNAPPER_VERSION_NAME`; validation applies to every Gradle invocation.
 
 ```bash
