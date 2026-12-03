@@ -7,9 +7,9 @@ import android.os.LocaleList
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.test.runner.lifecycle.ActivityLifecycleMonitorRegistry
 import androidx.test.runner.lifecycle.Stage
@@ -50,7 +50,9 @@ class ApplicationLanguageOverrideTest {
             assertEquals("French must be packaged rather than falling back to English", french, packagedFrench)
             compose.waitUntil(10_000) { compose.onAllNodesWithText(french).fetchSemanticsNodes().isNotEmpty() }
             assertEquals("fr", AccountLanguageResolver.resolve("", applicationLanguages(context)))
-            compose.onNodeWithText("Polski").performScrollTo().performClick()
+            compose.onNodeWithTag("language.menu").performScrollTo().performClick()
+            compose.onNodeWithTag("language.search").performTextInput("pl")
+            compose.onNodeWithTag("language.option.pl").performScrollTo().performClick()
             compose.waitUntil(10_000) { runBlocking { settings.preferences.first().language == "pl" } }
             val polish = "Nazwa użytkownika"
             val packagedPolish = context.createConfigurationContext(Configuration(context.resources.configuration).apply {

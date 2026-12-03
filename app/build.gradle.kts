@@ -95,10 +95,50 @@ android {
 
     androidResources {
         generateLocaleConfig = true
-        localeFilters += file("src/main/res").listFiles().orEmpty()
+        val resDir = file("src/main/res")
+        val supportedLanguagesFile = layout.projectDirectory.file("src/main/java/ch/snapper/android/data/SupportedLanguages.kt")
+        val supportedLanguageBlock = Regex("""options:\s*List<SupportedLanguage>\s*=\s*listOf\((.*?)\)""", RegexOption.DOT_MATCHES_ALL)
+            .find(providers.fileContents(supportedLanguagesFile).asText.get())
+            ?.groupValues?.get(1)
+            ?: error("Could not locate SupportedLanguages.options in ${supportedLanguagesFile.asFile}")
+        val supportedLocaleTags = Regex(""""([^"]+)"""")
+            .findAll(supportedLanguageBlock)
+            .map { it.groupValues[1] }
+            .toList()
+        require(supportedLocaleTags.isNotEmpty() && supportedLocaleTags.distinct().size == supportedLocaleTags.size) {
+            "Expected unique non-empty BCP-47 tags from SupportedLanguages.options"
+        }
+        val expectedFoldersByTag = supportedLocaleTags.associateWith { tag ->
+            when (tag) {
+                "en" -> listOf("values")
+                "id" -> listOf("values-in", "values-b+id")
+                "he" -> listOf("values-iw", "values-b+he")
+                else -> listOf("values-$tag", "values-b+${tag.replace('-', '+')}")
+            }
+        }
+        expectedFoldersByTag.forEach { (tag, candidates) ->
+            require(candidates.any { resDir.resolve("$it/strings.xml").isFile }) {
+                "Missing strings.xml resource folder for supported language '$tag' (checked ${candidates.joinToString()})"
+            }
+        }
+        val expectedDirNames = expectedFoldersByTag.values.flatten().toSet()
+        resDir.listFiles().orEmpty()
             .filter { it.isDirectory && it.name.startsWith("values-") && it.resolve("strings.xml").isFile }
-            .map { it.name.removePrefix("values-") }
-            .plus("en")
+            .forEach { dir ->
+                require(dir.name in expectedDirNames) {
+                    "Resource folder '${dir.name}' is not listed in SupportedLanguages.options"
+                }
+            }
+        // AGP passes localeFilters verbatim to `aapt2 link -c`, which rejects hyphenated BCP-47 tags
+        // (e.g. `pt-BR`, `zh-Hans`, `sr-Latn`) and strips `values-in`/`values-iw` if filtered as `id`/`he`.
+        localeFilters += supportedLocaleTags.map { tag ->
+            when {
+                tag == "id" -> "in"
+                tag == "he" -> "iw"
+                '-' in tag -> "b+${tag.replace('-', '+')}"
+                else -> tag
+            }
+        }
     }
 
     bundle {

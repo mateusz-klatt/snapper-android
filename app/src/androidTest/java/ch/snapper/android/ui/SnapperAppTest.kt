@@ -9,8 +9,10 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
@@ -18,6 +20,7 @@ import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
 import ch.snapper.android.UiError
 import ch.snapper.android.data.DashboardSnapshot
+import ch.snapper.android.data.SupportedLanguages
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.data.WalletDto
 import org.junit.Assert.assertEquals
@@ -32,8 +35,9 @@ class SnapperAppTest {
         login: (String, String) -> Unit = { _, _ -> },
         refresh: () -> Unit = {},
         selectWallet: (String?) -> Unit = {},
+        selectLanguage: (String) -> Unit = {},
         clearError: () -> Unit = {},
-    ) = AppActions(login, refresh, selectWallet, {}, {}, {}, clearError, { _, _, _ -> })
+    ) = AppActions(login, refresh, selectWallet, {}, {}, selectLanguage, clearError, { _, _, _ -> })
 
     @Test
     fun loginMasksPasswordAndSubmitsOnlyAfterBothFieldsAreEntered() {
@@ -135,5 +139,33 @@ class SnapperAppTest {
         compose.runOnIdle {
             assertEquals(List(2) { "https://snapper.ch/android-privacy-policy.html" }, opened)
         }
+    }
+
+    @Test
+    fun settingsLanguagePickerOffersAllSupportedLanguagesWithoutChipShortcuts() {
+        val state = mutableStateOf(AppUiState(user = UserDto("reader", "viewer"), isRestoring = false))
+        val selected = mutableListOf<String>()
+        compose.setContent {
+            SnapperTheme {
+                SnapperApp(state.value, actions(selectLanguage = {
+                    selected += it
+                    state.value = state.value.copy(language = it)
+                }))
+            }
+        }
+        compose.onNodeWithTag("nav.settings").performScrollTo().performClick()
+        compose.onNodeWithText("English").assertDoesNotExist()
+        compose.onNodeWithText("Polski").assertDoesNotExist()
+        compose.onNodeWithTag("language.menu").performScrollTo().performClick()
+        compose.onNodeWithTag("language.option.default").assertExists()
+        SupportedLanguages.options.forEach { option ->
+            compose.onNodeWithTag("language.option.${option.tag}").assertExists()
+        }
+        compose.onNodeWithTag("language.search").performTextInput("de")
+        compose.onNodeWithTag("language.option.de").performScrollTo().performClick()
+        compose.onNodeWithTag("language.menu").assertTextContains(requireNotNull(SupportedLanguages.find("de")).nativeName, substring = true)
+        compose.onNodeWithTag("language.menu").performScrollTo().performClick()
+        compose.onNodeWithTag("language.option.default").performScrollTo().performClick()
+        compose.runOnIdle { assertEquals(listOf("de", ""), selected) }
     }
 }
