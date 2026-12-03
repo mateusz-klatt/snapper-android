@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">約定履歴: %1$s</string>
     <string name="process_title" formatted="false">プロセス</string>
     <string name="process_running" formatted="false">実行中</string>
-    <string name="process_stopped" formatted="false">停止</string>
     <string name="process_feeds" formatted="false">フィード</string>
     <string name="process_strategies" formatted="false">戦略</string>
     <string name="process_executors" formatted="false">エグゼキューター</string>
@@ -427,11 +426,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">シミュレーション</string>
     <string name="venue_accounts_status_stale" formatted="false">期限切れ</string>
     <string name="venue_accounts_status_clock_error" formatted="false">時刻エラー</string>
-    <string name="venue_accounts_status_unverified" formatted="false">未確認</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">利用不可</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">該当なし</string>
     <string name="venue_accounts_status_unknown" formatted="false">不明</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">照合済み</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">照合エラー</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">未対応</string>
     <string name="system_status_healthy" formatted="false">正常</string>

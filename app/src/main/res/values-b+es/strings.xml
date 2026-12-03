@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Historial de ejecución: %1$s</string>
     <string name="process_title" formatted="false">Procesos</string>
     <string name="process_running" formatted="false">En ejecución</string>
-    <string name="process_stopped" formatted="false">Detenido</string>
     <string name="process_feeds" formatted="false">Fuentes de datos</string>
     <string name="process_strategies" formatted="false">Estrategias</string>
     <string name="process_executors" formatted="false">Ejecutores</string>
@@ -429,11 +428,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Simulado</string>
     <string name="venue_accounts_status_stale" formatted="false">Obsoleto</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Error de reloj</string>
-    <string name="venue_accounts_status_unverified" formatted="false">No verificado</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">No disponible</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">No aplicable</string>
     <string name="venue_accounts_status_unknown" formatted="false">Desconocido</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Conciliado</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Error de conciliación</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">No admitido</string>
     <string name="system_status_healthy" formatted="false">Saludable</string>

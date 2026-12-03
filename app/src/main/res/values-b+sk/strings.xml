@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">História vykonaní: %1$s</string>
     <string name="process_title" formatted="false">Procesy</string>
     <string name="process_running" formatted="false">Prebieha</string>
-    <string name="process_stopped" formatted="false">Zastavené</string>
     <string name="process_feeds" formatted="false">Kanály</string>
     <string name="process_strategies" formatted="false">Stratégie</string>
     <string name="process_executors" formatted="false">Vykonávatelia</string>
@@ -430,11 +429,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Simulované</string>
     <string name="venue_accounts_status_stale" formatted="false">Zastarané</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Chyba času</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Neoverené</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Nedostupné</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Nenastaviteľné</string>
     <string name="venue_accounts_status_unknown" formatted="false">Neznáme</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Odsúhlasené</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Chyba odsúhlasenia</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Nepodporované</string>
     <string name="system_status_healthy" formatted="false">V poriadku</string>

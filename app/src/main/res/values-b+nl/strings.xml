@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Uitvoeringsgeschiedenis: %1$s</string>
     <string name="process_title" formatted="false">Processen</string>
     <string name="process_running" formatted="false">In uitvoering</string>
-    <string name="process_stopped" formatted="false">Gestopt</string>
     <string name="process_feeds" formatted="false">Feeds</string>
     <string name="process_strategies" formatted="false">Strategieën</string>
     <string name="process_executors" formatted="false">Uitvoerders</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Gesimuleerd</string>
     <string name="venue_accounts_status_stale" formatted="false">Verouderd</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Klokfout</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Ongeverifieerd</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Niet beschikbaar</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Niet van toepassing</string>
     <string name="venue_accounts_status_unknown" formatted="false">Onbekend</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Afgestemd</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Afstemmingsfout</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Niet ondersteund</string>
     <string name="system_status_healthy" formatted="false">Gezond</string>

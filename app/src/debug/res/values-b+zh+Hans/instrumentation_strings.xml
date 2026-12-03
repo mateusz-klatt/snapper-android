@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">已停止</string>
+    <string name="venue_accounts_status_unverified" formatted="false">未验证</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">不可用</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">已对账</string>
+</resources>

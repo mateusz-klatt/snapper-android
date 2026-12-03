@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">কার্যকরের ইতিহাস: %1$s</string>
     <string name="process_title" formatted="false">প্রসেস</string>
     <string name="process_running" formatted="false">চলছে</string>
-    <string name="process_stopped" formatted="false">বন্ধ</string>
     <string name="process_feeds" formatted="false">ফিড</string>
     <string name="process_strategies" formatted="false">কৌশল</string>
     <string name="process_executors" formatted="false">এক্সিকিউটর</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">সিমুলেটেড</string>
     <string name="venue_accounts_status_stale" formatted="false">মেয়াদোত্তীর্ণ</string>
     <string name="venue_accounts_status_clock_error" formatted="false">সময়ের ত্রুটি</string>
-    <string name="venue_accounts_status_unverified" formatted="false">যাচাইহীন</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">অনুপলব্ধ</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">প্রযোজ্য নয়</string>
     <string name="venue_accounts_status_unknown" formatted="false">অজানা</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">সমন্বয় করা হয়েছে</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">সমন্বয়ে ত্রুটি</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">সমর্থিত নয়</string>
     <string name="system_status_healthy" formatted="false">স্বাস্থ্যকর</string>

@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Կատարման պատմություն՝ %1$s</string>
     <string name="process_title" formatted="false">Գործընթացներ</string>
     <string name="process_running" formatted="false">Ընթացքի մեջ</string>
-    <string name="process_stopped" formatted="false">Կանգնեցված</string>
     <string name="process_feeds" formatted="false">Հոսքեր</string>
     <string name="process_strategies" formatted="false">Ռազմավարություններ</string>
     <string name="process_executors" formatted="false">Կատարիչներ</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Սիմուլյացված</string>
     <string name="venue_accounts_status_stale" formatted="false">Հնացած</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Ժամացույցի սխալ</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Չստուգված</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Անհասանելի</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Կիրառելի չէ</string>
     <string name="venue_accounts_status_unknown" formatted="false">Անհայտ</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Համաձայնեցված է</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Համաձայնեցման սխալ</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Չի աջակցվում</string>
     <string name="system_status_healthy" formatted="false">Առողջ</string>

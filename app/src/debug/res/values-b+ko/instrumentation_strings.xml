@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">중지됨</string>
+    <string name="venue_accounts_status_unverified" formatted="false">미확인</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">사용 불가</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">대조 완료</string>
+</resources>

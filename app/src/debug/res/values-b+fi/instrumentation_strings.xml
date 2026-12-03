@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">Pysäytetty</string>
+    <string name="venue_accounts_status_unverified" formatted="false">Vahvistamaton</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">Ei saatavilla</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Täsmäytetty</string>
+</resources>

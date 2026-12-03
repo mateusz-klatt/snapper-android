@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Istoricul executărilor: %1$s</string>
     <string name="process_title" formatted="false">Procese</string>
     <string name="process_running" formatted="false">În curs</string>
-    <string name="process_stopped" formatted="false">Oprit</string>
     <string name="process_feeds" formatted="false">Fluxuri</string>
     <string name="process_strategies" formatted="false">Strategii</string>
     <string name="process_executors" formatted="false">Executori</string>
@@ -429,11 +428,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Simulat</string>
     <string name="venue_accounts_status_stale" formatted="false">Învechit</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Eroare de ceas</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Neverificat</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Indisponibil</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Nu se aplică</string>
     <string name="venue_accounts_status_unknown" formatted="false">Necunoscut</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Reconciliat</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Eroare de reconciliere</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Neacceptat</string>
     <string name="system_status_healthy" formatted="false">Sănătos</string>

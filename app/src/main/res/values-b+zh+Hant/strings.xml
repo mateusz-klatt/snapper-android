@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">成交歷史：%1$s</string>
     <string name="process_title" formatted="false">處理程序</string>
     <string name="process_running" formatted="false">執行中</string>
-    <string name="process_stopped" formatted="false">已停止</string>
     <string name="process_feeds" formatted="false">資料來源</string>
     <string name="process_strategies" formatted="false">策略</string>
     <string name="process_executors" formatted="false">執行器</string>
@@ -427,11 +426,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">模擬</string>
     <string name="venue_accounts_status_stale" formatted="false">已過期</string>
     <string name="venue_accounts_status_clock_error" formatted="false">時鐘錯誤</string>
-    <string name="venue_accounts_status_unverified" formatted="false">未驗證</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">不可用</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">不適用</string>
     <string name="venue_accounts_status_unknown" formatted="false">未知</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">已對帳</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">對帳錯誤</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">不支援</string>
     <string name="system_status_healthy" formatted="false">健康</string>

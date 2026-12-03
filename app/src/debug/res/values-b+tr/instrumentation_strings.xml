@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">Durduruldu</string>
+    <string name="venue_accounts_status_unverified" formatted="false">Doğrulanmamış</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">Kullanılamıyor</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Mutabakat Sağlandı</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">Зупинено</string>
+    <string name="venue_accounts_status_unverified" formatted="false">Не перевірено</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">Недоступно</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Звірено</string>
+</resources>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">Đã dừng</string>
+    <string name="venue_accounts_status_unverified" formatted="false">Chưa xác minh</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">Không có sẵn</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Đã đối soát</string>
+</resources>

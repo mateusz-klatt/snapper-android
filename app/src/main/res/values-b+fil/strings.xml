@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Kasaysayan ng execution: %1$s</string>
     <string name="process_title" formatted="false">Mga Proseso</string>
     <string name="process_running" formatted="false">Tumatakbo</string>
-    <string name="process_stopped" formatted="false">Nakahinto</string>
     <string name="process_feeds" formatted="false">Mga Feed</string>
     <string name="process_strategies" formatted="false">Mga Strategy</string>
     <string name="process_executors" formatted="false">Mga Tagapagpatupad</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Ginaya</string>
     <string name="venue_accounts_status_stale" formatted="false">Hindi napapanahon</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Error sa oras</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Hindi napatunayan</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Hindi magagamit</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Hindi naaangkop</string>
     <string name="venue_accounts_status_unknown" formatted="false">Hindi alam</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Nareconcile na</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Error sa reconciliation</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Hindi suportado</string>
     <string name="system_status_healthy" formatted="false">Malusog</string>

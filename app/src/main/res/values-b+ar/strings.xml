@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">سجل التنفيذ: %1$s</string>
     <string name="process_title" formatted="false">العمليات</string>
     <string name="process_running" formatted="false">قيد التشغيل</string>
-    <string name="process_stopped" formatted="false">متوقف</string>
     <string name="process_feeds" formatted="false">موجزات</string>
     <string name="process_strategies" formatted="false">الاستراتيجيات</string>
     <string name="process_executors" formatted="false">المنفّذات</string>
@@ -432,11 +431,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">محاكاة</string>
     <string name="venue_accounts_status_stale" formatted="false">غير محدّث</string>
     <string name="venue_accounts_status_clock_error" formatted="false">خطأ زمني</string>
-    <string name="venue_accounts_status_unverified" formatted="false">غير مؤكد</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">غير متوفر</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">غير منطبق</string>
     <string name="venue_accounts_status_unknown" formatted="false">مجهول</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">تمت المطابقة</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">خطأ في المطابقة</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">غير مدعوم</string>
     <string name="system_status_healthy" formatted="false">سليم</string>

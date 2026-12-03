@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Utførelseshistorikk: %1$s</string>
     <string name="process_title" formatted="false">Prosesser</string>
     <string name="process_running" formatted="false">Kjører</string>
-    <string name="process_stopped" formatted="false">Stoppet</string>
     <string name="process_feeds" formatted="false">Feeder</string>
     <string name="process_strategies" formatted="false">Strategier</string>
     <string name="process_executors" formatted="false">Utførere</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Simulert</string>
     <string name="venue_accounts_status_stale" formatted="false">Foreldet</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Klokkefeil</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Ubekreftet</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Utilgjengelig</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Ikke relevant</string>
     <string name="venue_accounts_status_unknown" formatted="false">Ukjent</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Avstemt</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Avstemmingsfeil</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Ikke støttet</string>
     <string name="system_status_healthy" formatted="false">Frisk</string>

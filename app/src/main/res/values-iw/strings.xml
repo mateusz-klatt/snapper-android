@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">היסטוריית ביצועים: %1$s</string>
     <string name="process_title" formatted="false">תהליכים</string>
     <string name="process_running" formatted="false">פועל</string>
-    <string name="process_stopped" formatted="false">מופסק</string>
     <string name="process_feeds" formatted="false">הזנות</string>
     <string name="process_strategies" formatted="false">אסטרטגיות</string>
     <string name="process_executors" formatted="false">מבצעים</string>
@@ -429,11 +428,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">מדומה</string>
     <string name="venue_accounts_status_stale" formatted="false">לא מעודכן</string>
     <string name="venue_accounts_status_clock_error" formatted="false">שגיאת שעון</string>
-    <string name="venue_accounts_status_unverified" formatted="false">לא מאומת</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">לא זמין</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">לא רלוונטי</string>
     <string name="venue_accounts_status_unknown" formatted="false">לא ידוע</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">הותאם</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">שגיאת התאמה</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">לא נתמך</string>
     <string name="system_status_healthy" formatted="false">בריא</string>

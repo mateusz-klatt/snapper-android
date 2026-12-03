@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Історія виконань: %1$s</string>
     <string name="process_title" formatted="false">Процеси</string>
     <string name="process_running" formatted="false">Виконується</string>
-    <string name="process_stopped" formatted="false">Зупинено</string>
     <string name="process_feeds" formatted="false">Потоки</string>
     <string name="process_strategies" formatted="false">Стратегії</string>
     <string name="process_executors" formatted="false">Виконавці</string>
@@ -430,11 +429,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Симуляція</string>
     <string name="venue_accounts_status_stale" formatted="false">Застаріло</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Помилка годинника</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Не перевірено</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Недоступно</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Не застосовується</string>
     <string name="venue_accounts_status_unknown" formatted="false">Невідомо</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Звірено</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Помилка звірки</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Не підтримується</string>
     <string name="system_status_healthy" formatted="false">Справний</string>

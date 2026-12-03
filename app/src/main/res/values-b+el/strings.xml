@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Ιστορικό εκτελέσεων: %1$s</string>
     <string name="process_title" formatted="false">Διεργασίες</string>
     <string name="process_running" formatted="false">Σε εξέλιξη</string>
-    <string name="process_stopped" formatted="false">Διακόπηκε</string>
     <string name="process_feeds" formatted="false">Ροές</string>
     <string name="process_strategies" formatted="false">Στρατηγικές</string>
     <string name="process_executors" formatted="false">Εκτελεστές</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Προσομοιωμένο</string>
     <string name="venue_accounts_status_stale" formatted="false">Μη ενημερωμένο</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Σφάλμα ρολογιού</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Μη επαληθευμένο</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Μη διαθέσιμο</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Μη εφαρμόσιμο</string>
     <string name="venue_accounts_status_unknown" formatted="false">Άγνωστο</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Συμφωνημένο</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Σφάλμα συμφωνίας</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Δεν υποστηρίζεται</string>
     <string name="system_status_healthy" formatted="false">Υγιές</string>

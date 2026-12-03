@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Riwayat eksekusi: %1$s</string>
     <string name="process_title" formatted="false">Proses</string>
     <string name="process_running" formatted="false">Berjalan</string>
-    <string name="process_stopped" formatted="false">Dihentikan</string>
     <string name="process_feeds" formatted="false">Umpan</string>
     <string name="process_strategies" formatted="false">Strategi</string>
     <string name="process_executors" formatted="false">Pelaksana</string>
@@ -427,11 +426,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Simulasi</string>
     <string name="venue_accounts_status_stale" formatted="false">Usang</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Kesalahan waktu</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Belum diverifikasi</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Tidak tersedia</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Tidak berlaku</string>
     <string name="venue_accounts_status_unknown" formatted="false">Tidak diketahui</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Direkonsiliasi</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Kesalahan rekonsiliasi</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Tidak didukung</string>
     <string name="system_status_healthy" formatted="false">Sehat</string>

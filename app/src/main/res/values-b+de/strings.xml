@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Ausführungsverlauf: %1$s</string>
     <string name="process_title" formatted="false">Prozesse</string>
     <string name="process_running" formatted="false">Läuft</string>
-    <string name="process_stopped" formatted="false">Gestoppt</string>
     <string name="process_feeds" formatted="false">Feeds</string>
     <string name="process_strategies" formatted="false">Strategien</string>
     <string name="process_executors" formatted="false">Ausführer</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Simuliert</string>
     <string name="venue_accounts_status_stale" formatted="false">Veraltet</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Uhrfehler</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Unbestätigt</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Nicht verfügbar</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Nicht anwendbar</string>
     <string name="venue_accounts_status_unknown" formatted="false">Unbekannt</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Abgeglichen</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Abgleichfehler</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Nicht unterstützt</string>
     <string name="system_status_healthy" formatted="false">Gesund</string>

@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Framkvæmdasaga: %1$s</string>
     <string name="process_title" formatted="false">Ferli</string>
     <string name="process_running" formatted="false">Í gangi</string>
-    <string name="process_stopped" formatted="false">Stöðvað</string>
     <string name="process_feeds" formatted="false">Streymi</string>
     <string name="process_strategies" formatted="false">Stefnur</string>
     <string name="process_executors" formatted="false">Framkvæmendur</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Hermt</string>
     <string name="venue_accounts_status_stale" formatted="false">Úrelt</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Klukkuskekkja</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Óstaðfest</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Ófáanlegt</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Á ekki við</string>
     <string name="venue_accounts_status_unknown" formatted="false">Óþekkt</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Afstemt</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Afstemmingarvilla</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Ekki stutt</string>
     <string name="system_status_healthy" formatted="false">Heilbrigt</string>

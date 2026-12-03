@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Historija izvršenja: %1$s</string>
     <string name="process_title" formatted="false">Procesi</string>
     <string name="process_running" formatted="false">U toku</string>
-    <string name="process_stopped" formatted="false">Zaustavljeno</string>
     <string name="process_feeds" formatted="false">Tokovi</string>
     <string name="process_strategies" formatted="false">Strategije</string>
     <string name="process_executors" formatted="false">Izvršioci</string>
@@ -429,11 +428,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Simulirano</string>
     <string name="venue_accounts_status_stale" formatted="false">Zastarjelo</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Greška sata</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Neprovjereno</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Nedostupno</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Nije primjenjivo</string>
     <string name="venue_accounts_status_unknown" formatted="false">Nepoznato</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Usklađeno</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Greška pri usklađivanju</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Nije podržano</string>
     <string name="system_status_healthy" formatted="false">Zdravo</string>

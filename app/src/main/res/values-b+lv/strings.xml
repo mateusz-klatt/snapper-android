@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Izpildes vēsture: %1$s</string>
     <string name="process_title" formatted="false">Procesi</string>
     <string name="process_running" formatted="false">Notiek</string>
-    <string name="process_stopped" formatted="false">Apturēts</string>
     <string name="process_feeds" formatted="false">Plūsmas</string>
     <string name="process_strategies" formatted="false">Stratēģijas</string>
     <string name="process_executors" formatted="false">Izpildītāji</string>
@@ -429,11 +428,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Simulēts</string>
     <string name="venue_accounts_status_stale" formatted="false">Novecojis</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Pulksteņa kļūda</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Nepārbaudīts</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Nav pieejams</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Nav piemērojams</string>
     <string name="venue_accounts_status_unknown" formatted="false">Nezināms</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Saskaņots</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Saskaņošanas kļūda</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Netiek atbalstīts</string>
     <string name="system_status_healthy" formatted="false">Vesels</string>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped">Zatrzymany</string>
+    <string name="venue_accounts_status_unverified" formatted="false">Niezweryfikowane</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">Niedostępne</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Uzgodniono</string>
+</resources>

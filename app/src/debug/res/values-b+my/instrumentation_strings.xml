@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">ရပ်တန့်ထားသည်</string>
+    <string name="venue_accounts_status_unverified" formatted="false">အတည်မပြုရသေး</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">မရရှိနိုင်</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">စာရင်းရှင်းလင်းပြီး</string>
+</resources>

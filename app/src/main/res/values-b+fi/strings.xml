@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Toteutushistoria: %1$s</string>
     <string name="process_title" formatted="false">Prosessit</string>
     <string name="process_running" formatted="false">Käynnissä</string>
-    <string name="process_stopped" formatted="false">Pysäytetty</string>
     <string name="process_feeds" formatted="false">Syötteet</string>
     <string name="process_strategies" formatted="false">Strategiat</string>
     <string name="process_executors" formatted="false">Suorittajat</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Simuloitu</string>
     <string name="venue_accounts_status_stale" formatted="false">Vanhentunut</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Kellovirhe</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Vahvistamaton</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Ei saatavilla</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Ei sovelleta</string>
     <string name="venue_accounts_status_unknown" formatted="false">Tuntematon</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Täsmäytetty</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Täsmäytysvirhe</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Ei tuettu</string>
     <string name="system_status_healthy" formatted="false">Kunnossa</string>

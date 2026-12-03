@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">ประวัติการดำเนินการ: %1$s</string>
     <string name="process_title" formatted="false">โปรเซส</string>
     <string name="process_running" formatted="false">กำลังทำงาน</string>
-    <string name="process_stopped" formatted="false">หยุดทำงาน</string>
     <string name="process_feeds" formatted="false">ฟีด</string>
     <string name="process_strategies" formatted="false">กลยุทธ์</string>
     <string name="process_executors" formatted="false">ตัวดำเนินการ</string>
@@ -427,11 +426,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">จำลอง</string>
     <string name="venue_accounts_status_stale" formatted="false">ล้าสมัย</string>
     <string name="venue_accounts_status_clock_error" formatted="false">ข้อผิดพลาดของเวลา</string>
-    <string name="venue_accounts_status_unverified" formatted="false">ยังไม่ได้ยืนยัน</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">ไม่พร้อมใช้งาน</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">ไม่สามารถใช้ได้</string>
     <string name="venue_accounts_status_unknown" formatted="false">ไม่ทราบ</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">กระทบยอดแล้ว</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">ข้อผิดพลาดในการกระทบยอด</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">ไม่รองรับ</string>
     <string name="system_status_healthy" formatted="false">สุขภาพดี</string>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="process_stopped" formatted="false">रुका हुआ</string>
+    <string name="venue_accounts_status_unverified" formatted="false">असत्यापित</string>
+    <string name="venue_accounts_status_unavailable" formatted="false">अनुपलब्ध</string>
+    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">मिलान हो गया</string>
+</resources>

@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Historiku i ekzekutimeve: %1$s</string>
     <string name="process_title" formatted="false">Proceset</string>
     <string name="process_running" formatted="false">Në ekzekutim</string>
-    <string name="process_stopped" formatted="false">Ndaluar</string>
     <string name="process_feeds" formatted="false">Rrjedhat</string>
     <string name="process_strategies" formatted="false">Strategjitë</string>
     <string name="process_executors" formatted="false">Ekzekutuesit</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Të simuluara</string>
     <string name="venue_accounts_status_stale" formatted="false">Të vjetra</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Gabim ore</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Të pa verifikuara</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Të padisponueshme</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Nuk zbatohet</string>
     <string name="venue_accounts_status_unknown" formatted="false">E panjohur</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">U rakordua</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Gabim në rakordim</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Nuk mbështetet</string>
     <string name="system_status_healthy" formatted="false">I shëndetshëm</string>

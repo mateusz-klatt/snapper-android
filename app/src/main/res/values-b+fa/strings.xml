@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">تاریخچهٔ اجرا: %1$s</string>
     <string name="process_title" formatted="false">فرایندها</string>
     <string name="process_running" formatted="false">در حال اجرا</string>
-    <string name="process_stopped" formatted="false">متوقف</string>
     <string name="process_feeds" formatted="false">فیدها</string>
     <string name="process_strategies" formatted="false">استراتژی‌ها</string>
     <string name="process_executors" formatted="false">اجراکننده‌ها</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">شبیه‌سازی شده</string>
     <string name="venue_accounts_status_stale" formatted="false">به‌روزرسانی‌نشده</string>
     <string name="venue_accounts_status_clock_error" formatted="false">خطای ساعت</string>
-    <string name="venue_accounts_status_unverified" formatted="false">تایید نشده</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">در دسترس نیست</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">قابل اجرا نیست</string>
     <string name="venue_accounts_status_unknown" formatted="false">نامشخص</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">مغایرت‌گیری شد</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">خطای مغایرت‌گیری</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">پشتیبانی نمی‌شود</string>
     <string name="system_status_healthy" formatted="false">سالم</string>

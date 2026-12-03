@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Utförandehistorik: %1$s</string>
     <string name="process_title" formatted="false">Processer</string>
     <string name="process_running" formatted="false">Körs</string>
-    <string name="process_stopped" formatted="false">Stoppad</string>
     <string name="process_feeds" formatted="false">Flöden</string>
     <string name="process_strategies" formatted="false">Strategier</string>
     <string name="process_executors" formatted="false">Utförare</string>
@@ -428,11 +427,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Simulerad</string>
     <string name="venue_accounts_status_stale" formatted="false">Föråldrad</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Klockfel</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Obekräftad</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Otillgänglig</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Ej tillämpligt</string>
     <string name="venue_accounts_status_unknown" formatted="false">Okänd</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Avstämd</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Avstämningsfel</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Stöds inte</string>
     <string name="system_status_healthy" formatted="false">Frisk</string>

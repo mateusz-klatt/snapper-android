@@ -282,7 +282,6 @@
     <string name="pnl_execution_history">Stair fhorghníomhaithe: %1$s</string>
     <string name="process_title" formatted="false">Próisis</string>
     <string name="process_running" formatted="false">Ag rith</string>
-    <string name="process_stopped" formatted="false">Stoptha</string>
     <string name="process_feeds" formatted="false">Fothaí</string>
     <string name="process_strategies" formatted="false">Straitéisí</string>
     <string name="process_executors" formatted="false">Feidhmitheoirí</string>
@@ -431,11 +430,8 @@
     <string name="venue_accounts_status_simulated" formatted="false">Insamhlaithe</string>
     <string name="venue_accounts_status_stale" formatted="false">As dáta</string>
     <string name="venue_accounts_status_clock_error" formatted="false">Earráid cloig</string>
-    <string name="venue_accounts_status_unverified" formatted="false">Neamhdheimhnithe</string>
-    <string name="venue_accounts_status_unavailable" formatted="false">Níl ar fáil</string>
     <string name="venue_accounts_status_not_applicable" formatted="false">Ní bhaineann</string>
     <string name="venue_accounts_status_unknown" formatted="false">Anaithnid</string>
-    <string name="venue_accounts_reconciliation_status_reconciled" formatted="false">Réitithe</string>
     <string name="venue_accounts_reconciliation_status_error" formatted="false">Earráid réitigh</string>
     <string name="venue_accounts_reconciliation_status_unsupported" formatted="false">Gan tacaíocht</string>
     <string name="system_status_healthy" formatted="false">Sláintiúil</string>
