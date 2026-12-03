@@ -519,4 +519,25 @@
     <string name="device_rules_no_desks" formatted="false">Inga deskar tillgängliga</string>
     <string name="device_rules_no_wallets" formatted="false">Plånböcker inte tillgängliga</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Plånbok kräver att en operatör har valts.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">Tvetydigt svar från börsen</string>
+    <string name="alert_argument_reason_unknown" formatted="false">Okänd orsak</string>
+    <string name="alert_argument_side_buy" formatted="false">KÖP</string>
+    <string name="alert_argument_side_sell" formatted="false">FÖRSÄLJNING</string>
+    <string name="alert_argument_status_error" formatted="false">Fel</string>
+    <string name="alert_argument_status_healthy" formatted="false">Frisk</string>
+    <string name="alert_argument_status_warning" formatted="false">Varning</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s rapporterade %3$s under %4$s på varandra följande heartbeats</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s blockerad av marginalkrav: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s utförd på %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s utförd på %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s avvisad: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s status är okänd: %4$s — verifiering hos handelsplattformen inväntas; anta inte att positionen är stängd</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s status är okänd: %4$s — verifiering hos handelsplattformen inväntas; anta inte att positionen är stängd</string>
+    <string name="alert_body_position_stop_loss_fired">Stop-loss utlöst för %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">System degraderat: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">Marginalvarning</string>
+    <string name="alert_title_order_fill_full" formatted="false">Order utförd</string>
+    <string name="alert_title_order_rejected" formatted="false">Order avvisad</string>
+    <string name="alert_title_order_unknown" formatted="false">Orderstatus okänd</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss utlöst</string>
 </resources>

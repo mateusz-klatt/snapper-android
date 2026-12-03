@@ -518,4 +518,25 @@
     <string name="device_rules_no_desks" formatted="false">ไม่มีโต๊ะซื้อขายที่ใช้งานได้</string>
     <string name="device_rules_no_wallets" formatted="false">กระเป๋าเงินไม่พร้อมใช้งาน</string>
     <string name="device_rule_wallet_scope_help" formatted="false">ขอบเขตกระเป๋าเงินต้องเลือกโอเปอเรเตอร์ก่อน</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">การตอบกลับจากตลาดซื้อขายไม่ชัดเจน</string>
+    <string name="alert_argument_reason_unknown" formatted="false">ไม่ทราบสาเหตุ</string>
+    <string name="alert_argument_side_buy" formatted="false">ซื้อ</string>
+    <string name="alert_argument_side_sell" formatted="false">ขาย</string>
+    <string name="alert_argument_status_error" formatted="false">ข้อผิดพลาด</string>
+    <string name="alert_argument_status_healthy" formatted="false">ปกติ</string>
+    <string name="alert_argument_status_warning" formatted="false">คำเตือน</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s รายงาน %3$s เป็นเวลา %4$s heartbeat ติดต่อกัน</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s ถูกบล็อกโดยมาร์จิ้น: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s ที่ %4$s จับคู่แล้วบน %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s ที่ %4$s จับคู่แล้วบน %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s ถูกปฏิเสธ: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s ไม่ทราบสถานะ: %4$s — อยู่ระหว่างรอการยืนยันจากแพลตฟอร์มซื้อขาย อย่าสันนิษฐานว่าปิดสถานะแล้ว</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s ไม่ทราบสถานะ: %4$s — อยู่ระหว่างรอการยืนยันจากแพลตฟอร์มซื้อขาย อย่าสันนิษฐานว่าปิดสถานะแล้ว</string>
+    <string name="alert_body_position_stop_loss_fired">ตัดขาดทุนถูกเรียกใช้บน %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">ระบบเสื่อมสภาพ: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">คำเตือนมาร์จิ้น</string>
+    <string name="alert_title_order_fill_full" formatted="false">คำสั่งถูกจับคู่แล้ว</string>
+    <string name="alert_title_order_rejected" formatted="false">คำสั่งถูกปฏิเสธ</string>
+    <string name="alert_title_order_unknown" formatted="false">ไม่ทราบสถานะคำสั่ง</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">คำสั่งตัดขาดทุนถูกเรียกใช้</string>
 </resources>

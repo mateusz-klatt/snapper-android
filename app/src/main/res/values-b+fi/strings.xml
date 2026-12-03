@@ -519,4 +519,25 @@
     <string name="device_rules_no_desks" formatted="false">Kaupankäyntiyksiköitä ei ole saatavilla</string>
     <string name="device_rules_no_wallets" formatted="false">Lompakot eivät ole saatavilla</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Lompakkokohde edellyttää valittua operaattoria.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">Pörssin monitulkintainen vastaus</string>
+    <string name="alert_argument_reason_unknown" formatted="false">Tuntematon syy</string>
+    <string name="alert_argument_side_buy" formatted="false">OSTO</string>
+    <string name="alert_argument_side_sell" formatted="false">MYYNTI</string>
+    <string name="alert_argument_status_error" formatted="false">Virhe</string>
+    <string name="alert_argument_status_healthy" formatted="false">Kunnossa</string>
+    <string name="alert_argument_status_warning" formatted="false">Varoitus</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s ilmoitti tilan %3$s %4$s peräkkäisen heartbeatin ajan</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s estetty vakuusvaatimuksen takia: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s toteutettu pörssissä %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s toteutettu pörssissä %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s hylätty: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s tila tuntematon: %4$s — kaupankäyntialustan varmennus on kesken; älä oleta position olevan suljettu</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s tila tuntematon: %4$s — kaupankäyntialustan varmennus on kesken; älä oleta position olevan suljettu</string>
+    <string name="alert_body_position_stop_loss_fired">Stop-loss aktivoitui kohteessa %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">Järjestelmä heikentynyt: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">Vakuusvaroitus</string>
+    <string name="alert_title_order_fill_full" formatted="false">Toimeksianto toteutettu</string>
+    <string name="alert_title_order_rejected" formatted="false">Toimeksianto hylätty</string>
+    <string name="alert_title_order_unknown" formatted="false">Toimeksiannon tila tuntematon</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss aktivoitui</string>
 </resources>

@@ -519,4 +519,25 @@
     <string name="device_rules_no_desks" formatted="false">Nuk ka tryeza tregtimi të disponueshme</string>
     <string name="device_rules_no_wallets" formatted="false">Portofolet nuk janë të disponueshme</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Fushëveprimi i portofolit kërkon një operator të zgjedhur.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">Përgjigje e paqartë nga bursa</string>
+    <string name="alert_argument_reason_unknown" formatted="false">Arsye e panjohur</string>
+    <string name="alert_argument_side_buy" formatted="false">BLERJE</string>
+    <string name="alert_argument_side_sell" formatted="false">SHITJE</string>
+    <string name="alert_argument_status_error" formatted="false">Gabim</string>
+    <string name="alert_argument_status_healthy" formatted="false">Në rregull</string>
+    <string name="alert_argument_status_warning" formatted="false">Paralajmërim</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s raportoi %3$s për %4$s heartbeat-e radhazi</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s u bllokua nga marzhi: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s u ekzekutua në %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s u ekzekutua në %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s u refuzua: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s — gjendje e panjohur: %4$s — verifikimi nga platforma është në pritje; mos supozoni se pozicioni është mbyllur</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s — gjendje e panjohur: %4$s — verifikimi nga platforma është në pritje; mos supozoni se pozicioni është mbyllur</string>
+    <string name="alert_body_position_stop_loss_fired">Ndalimi i humbjes u aktivizua për %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">Sistemi është degraduar: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">Paralajmërim për marzhën</string>
+    <string name="alert_title_order_fill_full" formatted="false">Urdhri u ekzekutua</string>
+    <string name="alert_title_order_rejected" formatted="false">Urdhri u refuzua</string>
+    <string name="alert_title_order_unknown" formatted="false">Gjendja e urdhrit e panjohur</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">Ndalimi i humbjes u aktivizua</string>
 </resources>

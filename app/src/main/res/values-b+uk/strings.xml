@@ -521,4 +521,25 @@
     <string name="device_rules_no_desks" formatted="false">Немає доступних торгових підрозділів</string>
     <string name="device_rules_no_wallets" formatted="false">Гаманці недоступні</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Область «Гаманець» вимагає вибраного оператора.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">Неоднозначна відповідь біржі</string>
+    <string name="alert_argument_reason_unknown" formatted="false">Невідома причина</string>
+    <string name="alert_argument_side_buy" formatted="false">КУПІВЛЯ</string>
+    <string name="alert_argument_side_sell" formatted="false">ПРОДАЖ</string>
+    <string name="alert_argument_status_error" formatted="false">Помилка</string>
+    <string name="alert_argument_status_healthy" formatted="false">Справний</string>
+    <string name="alert_argument_status_warning" formatted="false">Попередження</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s повідомив %3$s протягом %4$s послідовних heartbeatів</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s заблоковано через маржу: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s виконано на %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s виконано на %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s відхилено: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s стан невідомий: %4$s — очікується підтвердження платформи; не вважайте, що позицію закрито</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s стан невідомий: %4$s — очікується підтвердження платформи; не вважайте, що позицію закрито</string>
+    <string name="alert_body_position_stop_loss_fired">Стоп-лос спрацював для %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">Система деградована: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">Попередження про маржу</string>
+    <string name="alert_title_order_fill_full" formatted="false">Ордер виконано</string>
+    <string name="alert_title_order_rejected" formatted="false">Ордер відхилено</string>
+    <string name="alert_title_order_unknown" formatted="false">Стан ордера невідомий</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">Стоп-лос спрацював</string>
 </resources>

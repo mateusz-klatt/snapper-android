@@ -518,4 +518,25 @@
     <string name="device_rules_no_desks" formatted="false">Không có bàn giao dịch nào</string>
     <string name="device_rules_no_wallets" formatted="false">Ví không khả dụng</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Phạm vi ví yêu cầu phải chọn người vận hành.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">Phản hồi không rõ ràng từ sàn giao dịch</string>
+    <string name="alert_argument_reason_unknown" formatted="false">Không rõ lý do</string>
+    <string name="alert_argument_side_buy" formatted="false">MUA</string>
+    <string name="alert_argument_side_sell" formatted="false">BÁN</string>
+    <string name="alert_argument_status_error" formatted="false">Lỗi</string>
+    <string name="alert_argument_status_healthy" formatted="false">Ổn định</string>
+    <string name="alert_argument_status_warning" formatted="false">Cảnh báo</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s đã báo cáo %3$s trong %4$s heartbeat liên tiếp</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s bị chặn bởi ký quỹ: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s đã khớp trên %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s đã khớp trên %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s bị từ chối: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s không xác định được trạng thái: %4$s — đang chờ nền tảng giao dịch xác minh; không được cho rằng vị thế đã đóng</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s không xác định được trạng thái: %4$s — đang chờ nền tảng giao dịch xác minh; không được cho rằng vị thế đã đóng</string>
+    <string name="alert_body_position_stop_loss_fired">Cắt lỗ đã kích hoạt cho %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">Hệ thống suy giảm: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">Cảnh báo ký quỹ</string>
+    <string name="alert_title_order_fill_full" formatted="false">Lệnh đã khớp</string>
+    <string name="alert_title_order_rejected" formatted="false">Lệnh bị từ chối</string>
+    <string name="alert_title_order_unknown" formatted="false">Trạng thái lệnh không xác định</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">Cắt lỗ đã kích hoạt</string>
 </resources>

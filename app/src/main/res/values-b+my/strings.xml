@@ -518,4 +518,25 @@
     <string name="device_rules_no_desks" formatted="false">အသုံးပြုနိုင်သော ဒက်စ် မရှိပါ</string>
     <string name="device_rules_no_wallets" formatted="false">ဝေါလက်များ မရရှိနိုင်ပါ</string>
     <string name="device_rule_wallet_scope_help" formatted="false">ဝေါလက်အကျုံးဝင်မှုအတွက် လုပ်ဆောင်သူ ရွေးထားရန် လိုအပ်သည်။</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">အိတ်ချိန်း၏ မရှင်းလင်းသော တုံ့ပြန်ချက်</string>
+    <string name="alert_argument_reason_unknown" formatted="false">မသိရသော အကြောင်းရင်း</string>
+    <string name="alert_argument_side_buy" formatted="false">ဝယ်</string>
+    <string name="alert_argument_side_sell" formatted="false">ရောင်း</string>
+    <string name="alert_argument_status_error" formatted="false">အမှား</string>
+    <string name="alert_argument_status_healthy" formatted="false">ပုံမှန်</string>
+    <string name="alert_argument_status_warning" formatted="false">သတိပေးချက်</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s သည် %3$s ကို ဆက်တိုက် နှလုံးခုန်အချက်ပြမှု %4$s ကြိမ်အတွင်း အစီရင်ခံခဲ့သည်</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s ကို အာမခံငွေကြောင့် တားဆီးထားသည်: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s ကို %4$s နှုန်းဖြင့် %5$s တွင် ဖြည့်ဆည်းပြီး</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s ကို %4$s နှုန်းဖြင့် %5$s တွင် ဖြည့်ဆည်းပြီး</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s ကို ပယ်ချခဲ့သည်: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s — အခြေအနေ မသိရပါ: %4$s — ကုန်သွယ်ရေးပလက်ဖောင်း၏ အတည်ပြုချက်ကို စောင့်ဆိုင်းနေသည်၊ ပိုဇီရှင် ပိတ်ပြီးပြီဟု မယူဆပါနှင့်</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s — အခြေအနေ မသိရပါ: %4$s — ကုန်သွယ်ရေးပလက်ဖောင်း၏ အတည်ပြုချက်ကို စောင့်ဆိုင်းနေသည်၊ ပိုဇီရှင် ပိတ်ပြီးပြီဟု မယူဆပါနှင့်</string>
+    <string name="alert_body_position_stop_loss_fired">%1$s (%2$s) တွင် အရှုံးဖြတ် အသက်ဝင်ခဲ့သည်</string>
+    <string name="alert_title_critical_system_error">စနစ် လုပ်ဆောင်နိုင်မှု ကျဆင်းနေသည်: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">အာမခံငွေ သတိပေးချက်</string>
+    <string name="alert_title_order_fill_full" formatted="false">အော်ဒါ ပြည့်ပြီး</string>
+    <string name="alert_title_order_rejected" formatted="false">အော်ဒါ ပယ်ချခံရသည်</string>
+    <string name="alert_title_order_unknown" formatted="false">အော်ဒါ အခြေအနေ မသိရပါ</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">အရှုံးဖြတ် အသက်ဝင်ပြီး</string>
 </resources>

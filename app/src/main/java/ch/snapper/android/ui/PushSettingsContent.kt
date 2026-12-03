@@ -5,7 +5,6 @@ import android.os.Build
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -48,12 +47,4 @@ private fun statusResource(status: PushStatus): Int = when (status) {
     PushStatus.REJECTED -> R.string.push_rejected
     PushStatus.UNCERTAIN -> R.string.push_uncertain
     PushStatus.RESTART_REQUIRED -> R.string.push_restart
-}
-@Composable
-internal fun PushAlertContent(state: PushState, actions: PushActions) {
-    state.alert?.let { alert ->
-        AlertDialog(onDismissRequest = actions.dismissAlert,
-            title = { Text(alertTitleLabel(alert)) }, text = { Text(alert.body) },
-            confirmButton = { TextButton(onClick = actions.dismissAlert) { Text(stringResource(R.string.push_close)) } })
-    }
 }

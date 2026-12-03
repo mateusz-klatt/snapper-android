@@ -1,13 +1,18 @@
 package ch.snapper.android.ui
 
+import android.content.res.Configuration
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.test.platform.app.InstrumentationRegistry
 import ch.snapper.android.AppUiState
 import ch.snapper.android.R
 import ch.snapper.android.data.AlertDto
@@ -15,6 +20,7 @@ import ch.snapper.android.data.DashboardSnapshot
 import ch.snapper.android.data.UserDto
 import org.junit.Rule
 import org.junit.Test
+import java.util.Locale
 
 class AlertRecordsUiTest {
     @get:Rule val compose = createComposeRule()
@@ -75,6 +81,38 @@ class AlertRecordsUiTest {
         compose.onNodeWithText(source).assertDoesNotExist()
         toggle("missing")
         reveal("Body missing")
+    }
+
+    @Test
+    fun alertRerendersFromPackagedResourcesWhenOnlyTheAppLanguageChanges() {
+        val activityContext = InstrumentationRegistry.getInstrumentation().targetContext
+        val english = activityContext.createConfigurationContext(Configuration(activityContext.resources.configuration).apply {
+            setLocale(Locale.ENGLISH)
+        })
+        val polish = activityContext.createConfigurationContext(Configuration(activityContext.resources.configuration).apply {
+            setLocale(Locale.forLanguageTag("pl"))
+        })
+        val context = mutableStateOf(english)
+        val dto = alert("localized").copy(
+            titleLocKey = "alerts.title.order_fill_full", bodyLocKey = "alerts.body.order_fill_full_quoted",
+            bodyLocArgs = listOf("BUY", "1.25", "BTC", "60 USD", "venue"),
+        )
+        val screen = state(listOf(dto))
+        compose.setContent {
+            val resources = context.value
+            CompositionLocalProvider(
+                LocalContext provides resources,
+                LocalConfiguration provides resources.resources.configuration,
+            ) {
+                MaterialTheme { LazyColumn(Modifier.testTag("alerts")) { alertsScreen(screen) } }
+            }
+        }
+        reveal(english.getString(R.string.alert_title_order_fill_full))
+        reveal(english.getString(R.string.alert_body_order_fill_full_quoted, "BUY", "1.25", "BTC", "60 USD", "venue"))
+        compose.runOnIdle { context.value = polish }
+        reveal(polish.getString(R.string.alert_title_order_fill_full))
+        reveal(polish.getString(R.string.alert_body_order_fill_full_quoted, "KUPNO", "1.25", "BTC", "60 USD", "venue"))
+        compose.onNodeWithText("Body localized").assertDoesNotExist()
     }
 
     @Test fun loadingDoesNotClaimEmptyAndLoadedRecordsReplaceEmptyState() {

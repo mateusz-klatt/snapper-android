@@ -519,4 +519,25 @@
     <string name="device_rules_no_desks" formatted="false">هیچ میزی در دسترس نیست</string>
     <string name="device_rules_no_wallets" formatted="false">کیف پول‌ها در دسترس نیستند</string>
     <string name="device_rule_wallet_scope_help" formatted="false">دامنه کیف پول به اپراتور انتخاب‌شده نیاز دارد.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">پاسخ مبهم صرافی</string>
+    <string name="alert_argument_reason_unknown" formatted="false">دلیل نامشخص</string>
+    <string name="alert_argument_side_buy" formatted="false">خرید</string>
+    <string name="alert_argument_side_sell" formatted="false">فروش</string>
+    <string name="alert_argument_status_error" formatted="false">خطا</string>
+    <string name="alert_argument_status_healthy" formatted="false">سالم</string>
+    <string name="alert_argument_status_warning" formatted="false">هشدار</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s وضعیت %3$s را برای %4$s ضربان پیاپی گزارش کرد</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s به دلیل وجه تضمین مسدود شد: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s با قیمت %4$s در %5$s اجرا شد</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s با قیمت %4$s در %5$s اجرا شد</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s رد شد: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s وضعیت نامشخص: %4$s — راستی‌آزمایی پلتفرم معاملاتی در انتظار است؛ فرض نکنید موقعیت بسته است</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s وضعیت نامشخص: %4$s — راستی‌آزمایی پلتفرم معاملاتی در انتظار است؛ فرض نکنید موقعیت بسته است</string>
+    <string name="alert_body_position_stop_loss_fired">حد ضرر روی %1$s (%2$s) فعال شد</string>
+    <string name="alert_title_critical_system_error">افت عملکرد سیستم: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">هشدار وجه تضمین</string>
+    <string name="alert_title_order_fill_full" formatted="false">سفارش اجرا شد</string>
+    <string name="alert_title_order_rejected" formatted="false">سفارش رد شد</string>
+    <string name="alert_title_order_unknown" formatted="false">وضعیت سفارش نامشخص</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">حد ضرر فعال شد</string>
 </resources>

@@ -88,6 +88,7 @@ private fun ConnectionStatusRow(badge: HomeConnectionBadge) {
 
 @Composable
 private fun LatestAlertCard(alert: AlertDto) {
+    val message = localizedAlertText(alert)
     val border = if (alert.isSafetyCritical) BorderStroke(1.dp, MaterialTheme.colorScheme.error) else null
     Card(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag("home.latestAlert"), border = border) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -98,9 +99,9 @@ private fun LatestAlertCard(alert: AlertDto) {
             if (alert.isSafetyCritical) {
                 Text(stringResource(R.string.safety_critical), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.error)
             }
-            Text(alertTitleLabel(alert), style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (alert.body.isNotBlank()) {
-                Text(alert.body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            Text(message.title, style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            if (message.body.isNotBlank()) {
+                Text(message.body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

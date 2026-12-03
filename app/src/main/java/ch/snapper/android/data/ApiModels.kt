@@ -92,6 +92,10 @@ data class AlertDto(
     val body: String = "",
     @SerialName("thread_key") val threadKey: String? = null,
     @SerialName("source_topic") val sourceTopic: String? = null,
+    @SerialName("title_loc_key") val titleLocKey: String? = null,
+    @SerialName("title_loc_args") val titleLocArgs: List<String>? = null,
+    @SerialName("body_loc_key") val bodyLocKey: String? = null,
+    @SerialName("body_loc_args") val bodyLocArgs: List<String>? = null,
 ) {
     val displayTitle: String get() = title.ifBlank { alertType }
 }
