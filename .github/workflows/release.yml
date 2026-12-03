@@ -20,7 +20,7 @@ on:
       version_name:
         description: Release SemVer
         type: string
-        default: '0.2.0'
+        default: '4.0.0'
       release_notes:
         description: English release notes (maximum 500 characters)
         type: string
