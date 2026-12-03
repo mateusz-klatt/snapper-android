@@ -43,18 +43,19 @@ internal fun RecordCard(title: String, content: @Composable ColumnScope.() -> Un
 
 @Composable
 internal fun ErrorCard(error: UiError, retry: () -> Unit, actionLabel: Int = R.string.retry) {
-    val message = when (error) {
-        UiError.INVALID_ORIGIN -> R.string.error_origin
-        UiError.INVALID_CREDENTIALS -> R.string.error_credentials
-        UiError.SESSION_EXPIRED -> R.string.error_session
-        UiError.NETWORK -> R.string.error_network
-        UiError.SERVICE -> R.string.error_service
-        UiError.UNKNOWN -> R.string.error_unknown
-    }
     Card(colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.errorContainer)) {
         Column(Modifier.padding(16.dp)) {
-            Text(stringResource(message))
+            Text(stringResource(errorMessageRes(error)))
             TextButton(onClick = retry, modifier = Modifier.testTag("error.action")) { Text(stringResource(actionLabel)) }
         }
     }
+}
+
+internal fun errorMessageRes(error: UiError): Int = when (error) {
+    UiError.INVALID_ORIGIN -> R.string.error_origin
+    UiError.INVALID_CREDENTIALS -> R.string.error_credentials
+    UiError.SESSION_EXPIRED -> R.string.error_session
+    UiError.NETWORK -> R.string.error_network
+    UiError.SERVICE -> R.string.error_service
+    UiError.UNKNOWN -> R.string.error_unknown
 }

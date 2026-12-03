@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">คำสั่ง</string>
     <string name="market" formatted="false">ข้อมูลตลาด</string>
     <string name="wallet" formatted="false">กระเป๋าเงิน</string>
-    <string name="all_wallets" formatted="false">กระเป๋าเงินทั้งหมด</string>
     <string name="retry" formatted="false">ลองอีกครั้ง</string>
     <string name="loading" formatted="false">กำลังโหลด…</string>
     <string name="size" formatted="false">ขนาด</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">ยกเลิกคำสั่งหรือไม่</string>
     <string name="order_cancel_confirm" formatted="false">ยกเลิกคำสั่ง</string>
     <string name="order_keep_open" formatted="false">ให้เปิดไว้</string>
-    <string name="order_select_wallet" formatted="false">เลือกกระเป๋าเงินในหน้าหลักก่อนส่งคำสั่ง</string>
     <string name="order_created" formatted="false">ส่งคำสั่งแล้ว รีเฟรชเพื่อตรวจสอบสถานะการดำเนินการ</string>
     <string name="order_cancel_requested" formatted="false">ส่งคำขอยกเลิกแล้ว รีเฟรชเพื่อตรวจสอบสถานะคำสั่ง</string>
     <string name="order_unknown_outcome" formatted="false">ไม่ทราบผลคำขอ ตรวจสอบสถานะก่อนดำเนินการต่อ</string>
@@ -539,4 +537,8 @@
     <string name="alert_title_order_rejected" formatted="false">คำสั่งถูกปฏิเสธ</string>
     <string name="alert_title_order_unknown" formatted="false">ไม่ทราบสถานะคำสั่ง</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">คำสั่งตัดขาดทุนถูกเรียกใช้</string>
+    <string name="wallet_picker_loading" formatted="false">กำลังโหลดกระเป๋าเงิน…</string>
+    <string name="wallet_picker_paper_label">%1$s (จำลอง)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">เลือกกระเป๋าเงิน</string>
+    <string name="wallet_error_load_failed" formatted="false">โหลดกระเป๋าเงินไม่ได้</string>
 </resources>

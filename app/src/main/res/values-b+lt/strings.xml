@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Pavedimai</string>
     <string name="market" formatted="false">Rinkos duomenys</string>
     <string name="wallet" formatted="false">Piniginė</string>
-    <string name="all_wallets" formatted="false">Visos piniginės</string>
     <string name="retry" formatted="false">Bandyti dar kartą</string>
     <string name="loading" formatted="false">Įkeliama…</string>
     <string name="size" formatted="false">Dydis</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">Atšaukti pavedimą?</string>
     <string name="order_cancel_confirm" formatted="false">Atšaukti pavedimą</string>
     <string name="order_keep_open" formatted="false">Palikti atvirą</string>
-    <string name="order_select_wallet" formatted="false">Prieš pateikdami pavedimą pradžios ekrane pasirinkite piniginę.</string>
     <string name="order_created" formatted="false">Pavedimas pateiktas. Atnaujinkite, kad patikrintumėte vykdymo būseną.</string>
     <string name="order_cancel_requested" formatted="false">Pateikta atšaukimo užklausa. Atnaujinkite, kad patikrintumėte pavedimo būseną.</string>
     <string name="order_unknown_outcome" formatted="false">Užklausos rezultatas nežinomas. Prieš atlikdami kitus veiksmus patikrinkite būseną.</string>
@@ -542,4 +540,8 @@
     <string name="alert_title_order_rejected" formatted="false">Pavedimas atmestas</string>
     <string name="alert_title_order_unknown" formatted="false">Pavedimo būsena nežinoma</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Suveikė stop-loss</string>
+    <string name="wallet_picker_loading" formatted="false">Įkeliamos piniginės…</string>
+    <string name="wallet_picker_paper_label">%1$s (demonstracinė)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Pasirinkite piniginę</string>
+    <string name="wallet_error_load_failed" formatted="false">Nepavyko įkelti piniginių</string>
 </resources>

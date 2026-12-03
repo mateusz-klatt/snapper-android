@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Ordrer</string>
     <string name="market" formatted="false">Markedsdata</string>
     <string name="wallet" formatted="false">Wallet</string>
-    <string name="all_wallets" formatted="false">Alle wallets</string>
     <string name="retry" formatted="false">Prøv igen</string>
     <string name="loading" formatted="false">Indlæser…</string>
     <string name="size" formatted="false">Størrelse</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">Annullér ordre?</string>
     <string name="order_cancel_confirm" formatted="false">Annullér ordre</string>
     <string name="order_keep_open" formatted="false">Behold åben</string>
-    <string name="order_select_wallet" formatted="false">Vælg en wallet på startsiden, før du afgiver en ordre.</string>
     <string name="order_created" formatted="false">Ordre sendt. Opdatér for at kontrollere udførelsesstatus.</string>
     <string name="order_cancel_requested" formatted="false">Annullering anmodet. Opdatér for at kontrollere ordrestatus.</string>
     <string name="order_unknown_outcome" formatted="false">Resultatet af anmodningen er ukendt. Kontrollér status, før du foretager yderligere handlinger.</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">Ordre afvist</string>
     <string name="alert_title_order_unknown" formatted="false">Ordrestatus ukendt</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss udløst</string>
+    <string name="wallet_picker_loading" formatted="false">Indlæser wallets…</string>
+    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Vælg wallet</string>
+    <string name="wallet_error_load_failed" formatted="false">Kunne ikke indlæse wallets</string>
 </resources>

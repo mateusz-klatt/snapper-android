@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">פקודות</string>
     <string name="market" formatted="false">נתוני שוק</string>
     <string name="wallet" formatted="false">ארנק</string>
-    <string name="all_wallets" formatted="false">כל הארנקים</string>
     <string name="retry" formatted="false">נסה שוב</string>
     <string name="loading" formatted="false">טוען…</string>
     <string name="size" formatted="false">גודל</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">לבטל פקודה?</string>
     <string name="order_cancel_confirm" formatted="false">ביטול פקודה</string>
     <string name="order_keep_open" formatted="false">להשאיר פתוחה</string>
-    <string name="order_select_wallet" formatted="false">יש לבחור ארנק במסך הבית לפני הזנת פקודה.</string>
     <string name="order_created" formatted="false">הפקודה נשלחה. יש לרענן כדי לבדוק את מצב הביצוע.</string>
     <string name="order_cancel_requested" formatted="false">התבקש ביטול. יש לרענן כדי לבדוק את מצב הפקודה.</string>
     <string name="order_unknown_outcome" formatted="false">תוצאת הבקשה אינה ידועה. יש לבדוק את המצב לפני פעולה נוספת.</string>
@@ -541,4 +539,8 @@
     <string name="alert_title_order_rejected" formatted="false">הפקודה נדחתה</string>
     <string name="alert_title_order_unknown" formatted="false">מצב הפקודה לא ידוע</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">סטופ-לוס הופעל</string>
+    <string name="wallet_picker_loading" formatted="false">טוען ארנקים…</string>
+    <string name="wallet_picker_paper_label">%1$s (הדגמה)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">בחר ארנק</string>
+    <string name="wallet_error_load_failed" formatted="false">לא ניתן לטעון ארנקים</string>
 </resources>

@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Ordres</string>
     <string name="market" formatted="false">Données de marché</string>
     <string name="wallet" formatted="false">Portefeuille</string>
-    <string name="all_wallets" formatted="false">Tous les portefeuilles</string>
     <string name="retry" formatted="false">Réessayer</string>
     <string name="loading" formatted="false">Chargement…</string>
     <string name="size" formatted="false">Taille</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">Annuler l\'ordre ?</string>
     <string name="order_cancel_confirm" formatted="false">Annuler l\'ordre</string>
     <string name="order_keep_open" formatted="false">Conserver l\'ordre</string>
-    <string name="order_select_wallet" formatted="false">Sélectionnez un portefeuille dans l’accueil avant de passer un ordre.</string>
     <string name="order_created" formatted="false">Ordre envoyé. Actualisez pour vérifier l’état d’exécution.</string>
     <string name="order_cancel_requested" formatted="false">Annulation demandée. Actualisez pour vérifier l’état de l’ordre.</string>
     <string name="order_unknown_outcome" formatted="false">Le résultat de la demande est inconnu. Vérifiez son état avant toute autre action.</string>
@@ -541,4 +539,8 @@
     <string name="alert_title_order_rejected" formatted="false">Ordre rejeté</string>
     <string name="alert_title_order_unknown" formatted="false">État de l\'ordre inconnu</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop loss déclenché</string>
+    <string name="wallet_picker_loading" formatted="false">Chargement des portefeuilles…</string>
+    <string name="wallet_picker_paper_label">%1$s (simulé)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Sélectionner un portefeuille</string>
+    <string name="wallet_error_load_failed" formatted="false">Impossible de charger les portefeuilles</string>
 </resources>

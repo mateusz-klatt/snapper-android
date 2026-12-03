@@ -7,6 +7,8 @@ import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.isNotSelected
+import androidx.compose.ui.test.isSelected
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -84,10 +86,11 @@ class SnapperAppTest {
     }
 
     @Test
-    fun walletSelectionPassesThePublicIdAndAllWalletsClearsIt() {
-        val user = UserDto(username = "reader", role = "viewer")
-        val wallet = WalletDto(publicId = "wallet-one", label = "Practice", isPaper = true)
-        val snapshot = DashboardSnapshot(user, listOf(wallet), emptyList(), emptyList(), emptyList())
+    fun walletSelectionPassesPublicIdWithoutAllWalletsOption() {
+        val user = UserDto(username = "reader", role = "viewer", activeWalletPublicId = "wallet-one")
+        val first = WalletDto(publicId = "wallet-one", label = "Practice", isPaper = true)
+        val second = WalletDto(publicId = "wallet-two", label = "Live", isPaper = false)
+        val snapshot = DashboardSnapshot(user, listOf(first, second), emptyList(), emptyList(), emptyList())
         val selected = mutableListOf<String?>()
         compose.setContent {
             SnapperTheme {
@@ -95,11 +98,11 @@ class SnapperAppTest {
                     actions(selectWallet = { selected.add(it) }))
             }
         }
-        compose.onNodeWithTag("home.wallet").performClick()
-        compose.onNodeWithTag("wallet.wallet-one").performClick()
-        compose.onNodeWithTag("home.wallet").performClick()
-        compose.onNodeWithTag("wallet.all").performClick()
-        compose.runOnIdle { assertEquals(listOf("wallet-one", null), selected) }
+        compose.onNodeWithTag("wallet.picker").performClick()
+        compose.onNodeWithTag("wallet.all").assertDoesNotExist()
+        compose.onNodeWithTag("wallet.wallet-one").assert(isSelected())
+        compose.onNodeWithTag("wallet.wallet-two").assert(isNotSelected()).performClick()
+        compose.runOnIdle { assertEquals(listOf("wallet-two"), selected) }
     }
 
     @Test
@@ -113,7 +116,7 @@ class SnapperAppTest {
         compose.onNodeWithTag("nav.market").assertDoesNotExist()
         compose.runOnIdle { state.value = state.value.copy(user = user.copy(effectivePermissions = emptyList())) }
         compose.onNodeWithTag("nav.positions").assertDoesNotExist()
-        compose.onNodeWithTag("home.wallet").assertExists()
+        compose.onNodeWithTag("wallet.picker").assertExists()
     }
 
     @Test

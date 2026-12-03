@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Orders</string>
     <string name="market" formatted="false">Marktdata</string>
     <string name="wallet" formatted="false">Wallet</string>
-    <string name="all_wallets" formatted="false">Alle wallets</string>
     <string name="retry" formatted="false">Opnieuw proberen</string>
     <string name="loading" formatted="false">Laden…</string>
     <string name="size" formatted="false">Grootte</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">Order annuleren?</string>
     <string name="order_cancel_confirm" formatted="false">Order annuleren</string>
     <string name="order_keep_open" formatted="false">Open laten</string>
-    <string name="order_select_wallet" formatted="false">Selecteer een wallet op het startscherm voordat je een order plaatst.</string>
     <string name="order_created" formatted="false">Order verzonden. Vernieuw om de uitvoeringsstatus te controleren.</string>
     <string name="order_cancel_requested" formatted="false">Annulering aangevraagd. Vernieuw om de orderstatus te controleren.</string>
     <string name="order_unknown_outcome" formatted="false">De uitkomst van het verzoek is onbekend. Controleer de status voordat je verdere acties uitvoert.</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">Order geweigerd</string>
     <string name="alert_title_order_unknown" formatted="false">Orderstatus onbekend</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss geactiveerd</string>
+    <string name="wallet_picker_loading" formatted="false">Wallets laden…</string>
+    <string name="wallet_picker_paper_label">%1$s (gesimuleerd)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Selecteer wallet</string>
+    <string name="wallet_error_load_failed" formatted="false">Kan wallets niet laden</string>
 </resources>

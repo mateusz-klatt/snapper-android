@@ -1,0 +1,366 @@
+package ch.snapper.android
+
+import androidx.lifecycle.ViewModelStore
+import ch.snapper.android.data.CandleDto
+import ch.snapper.android.data.CreateOrderPayload
+import ch.snapper.android.data.DashboardSnapshot
+import ch.snapper.android.data.ExecutionDto
+import ch.snapper.android.data.ExecutionPlanDto
+import ch.snapper.android.data.InstrumentDto
+import ch.snapper.android.data.OrderDto
+import ch.snapper.android.data.OrderScope
+import ch.snapper.android.data.PnlClient
+import ch.snapper.android.data.PnlEquityCoverageDto
+import ch.snapper.android.data.PnlExecutionHistoryDto
+import ch.snapper.android.data.PnlSeriesDto
+import ch.snapper.android.data.PnlSeriesQuery
+import ch.snapper.android.data.PositionActionClient
+import ch.snapper.android.data.PositionActionIntent
+import ch.snapper.android.data.PositionDto
+import ch.snapper.android.data.RecordsClient
+import ch.snapper.android.data.SessionClient
+import ch.snapper.android.data.SignalDto
+import ch.snapper.android.data.SignalsClient
+import ch.snapper.android.data.UserDto
+import ch.snapper.android.data.VenueAccountDto
+import ch.snapper.android.data.VenueAccountsClient
+import ch.snapper.android.data.WalletDto
+import ch.snapper.android.features.positionactions.PositionActionKind
+import ch.snapper.android.features.records.OrderSegment
+import java.io.IOException
+import java.math.BigDecimal
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runCurrent
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Before
+import org.junit.Test
+
+@OptIn(ExperimentalCoroutinesApi::class)
+class SnapperViewModelWalletTest {
+    private val dispatcher = StandardTestDispatcher()
+    private val models = ViewModelStore()
+    private val settings = WalletFakeSettingsStore()
+    private val client = WalletFakeSessionClient()
+
+    @Before
+    fun setUp() {
+        Dispatchers.setMain(dispatcher)
+    }
+
+    @After
+    fun tearDown() {
+        models.clear()
+        Dispatchers.resetMain()
+    }
+
+    private fun model(): SnapperViewModel =
+        SnapperViewModel(settings, { client }, "https://snapper.example", false)
+            .also { models.put("wallet-test", it) }
+
+    @Test
+    fun autoSelectsFirstWalletOnLoginWhenServerReturnsUnscopedUser() = runTest(dispatcher) {
+        val model = model()
+        advanceUntilIdle()
+
+        model.login("alice", "pw")
+        advanceUntilIdle()
+
+        assertEquals(listOf("wallet-one"), client.selectWalletCalls)
+        assertEquals("wallet-one", model.state.value.user?.activeWalletPublicId)
+        assertEquals(listOf("wallet-one", "wallet-two"), model.state.value.snapshot?.wallets?.map { it.publicId })
+
+        model.actions.orders.open()
+        advanceUntilIdle()
+        val draft = model.state.value.orders.draft
+        assertNotNull(draft)
+        model.actions.orders.updateDraft(draft!!.copy(instrumentPublicId = "inst-btc", quantity = "1", price = "100"))
+        model.actions.orders.review()
+        assertEquals("wallet-one", model.state.value.orders.review?.body?.walletPublicId)
+    }
+
+    @Test
+    fun autoSelectsFirstWalletOnRestoreWhenRestoredUserHasNoActiveWallet() = runTest(dispatcher) {
+        client.restoredUser = baseUser(activeWalletPublicId = null)
+        val model = model()
+        advanceUntilIdle()
+
+        assertEquals(listOf("wallet-one"), client.selectWalletCalls)
+        assertEquals("wallet-one", model.state.value.user?.activeWalletPublicId)
+        assertNull(model.state.value.error)
+    }
+
+    @Test
+    fun preservesExplicitOrRestoredSelectionAcrossRefreshes() = runTest(dispatcher) {
+        client.restoredUser = baseUser(activeWalletPublicId = "wallet-two")
+        val model = model()
+        advanceUntilIdle()
+
+        assertTrue(client.selectWalletCalls.isEmpty())
+        assertEquals("wallet-two", model.state.value.user?.activeWalletPublicId)
+
+        model.refresh()
+        advanceUntilIdle()
+
+        assertTrue(client.selectWalletCalls.isEmpty())
+        assertEquals("wallet-two", model.state.value.user?.activeWalletPublicId)
+    }
+
+    @Test
+    fun selectWalletSkipsRedundantSelectionWhenAlreadyActiveAndHealthy() = runTest(dispatcher) {
+        val model = model()
+        advanceUntilIdle()
+        model.login("alice", "pw")
+        advanceUntilIdle()
+        val snapshotsAfterLogin = client.snapshotCalls
+
+        model.selectWallet("wallet-one")
+        advanceUntilIdle()
+
+        assertEquals(listOf("wallet-one"), client.selectWalletCalls)
+        assertEquals(snapshotsAfterLogin, client.snapshotCalls)
+    }
+
+    @Test
+    fun switchingWalletsPreservesFillsSegmentAndScopesPnlAndPositionActionsWithoutHome() = runTest(dispatcher) {
+        val model = model()
+        advanceUntilIdle()
+        model.login("alice", "pw")
+        advanceUntilIdle()
+
+        model.actions.records.selectSegment(OrderSegment.FILLS)
+        advanceUntilIdle()
+        assertEquals(listOf("wallet-one"), client.executionWalletRequests)
+        assertEquals(1, model.state.value.records.executions.size)
+
+        model.selectWallet("wallet-two")
+        runCurrent()
+        assertEquals(OrderSegment.FILLS, model.state.value.records.segment)
+        assertTrue(model.state.value.records.executions.isEmpty())
+
+        advanceUntilIdle()
+        assertEquals("wallet-two", model.state.value.user?.activeWalletPublicId)
+        assertEquals(OrderSegment.FILLS, model.state.value.records.segment)
+
+        model.actions.records.refreshExecutions()
+        model.actions.pnl.refresh()
+        advanceUntilIdle()
+        assertEquals(listOf("wallet-one", "wallet-two"), client.executionWalletRequests)
+        assertEquals(listOf("wallet-two"), client.pnlWalletRequests)
+
+        val walletTwoPosition = PositionDto(
+            publicId = "pos-two",
+            instrument = "ETH-USD",
+            exchange = "kraken",
+            quantity = BigDecimal("2"),
+            realizedPnl = BigDecimal.ZERO,
+            walletPublicId = "wallet-two",
+            instrumentPublicId = "inst-eth",
+            mode = "live",
+            positionCyclePublicId = "cycle-two",
+        )
+        model.actions.openPositionAction(walletTwoPosition, PositionActionKind.CLOSE)
+        model.actions.positionActions.review()
+        model.actions.positionActions.confirm()
+        advanceUntilIdle()
+
+        assertEquals(listOf("wallet-two"), client.submittedPositionActionWallets)
+    }
+
+    @Test
+    fun autoSelectFailureFallsBackGracefullyWithoutRetryLoop() = runTest(dispatcher) {
+        client.selectWalletAction = { throw IOException("temporary wallet service error") }
+        val model = model()
+        advanceUntilIdle()
+
+        model.login("alice", "pw")
+        advanceUntilIdle()
+
+        assertEquals(listOf("wallet-one"), client.selectWalletCalls)
+        assertNull(model.state.value.user?.activeWalletPublicId)
+        assertEquals(listOf("wallet-one", "wallet-two"), model.state.value.snapshot?.wallets?.map { it.publicId })
+        assertNull(model.state.value.error)
+
+        model.refresh()
+        advanceUntilIdle()
+        assertEquals(listOf("wallet-one"), client.selectWalletCalls)
+
+        client.selectWalletAction = { requested -> baseUser(activeWalletPublicId = requested) }
+        model.selectWallet("wallet-two")
+        advanceUntilIdle()
+        assertEquals("wallet-two", model.state.value.user?.activeWalletPublicId)
+    }
+
+    @Test
+    fun logoutResetsAutoSelectEligibilityForNextLogin() = runTest(dispatcher) {
+        val model = model()
+        advanceUntilIdle()
+        model.login("alice", "pw")
+        advanceUntilIdle()
+        model.selectWallet("wallet-two")
+        advanceUntilIdle()
+
+        model.logout()
+        advanceUntilIdle()
+        client.loginAction = { baseUser(activeWalletPublicId = null) }
+        model.login("alice", "pw")
+        advanceUntilIdle()
+
+        assertEquals(listOf("wallet-one", "wallet-two", "wallet-one"), client.selectWalletCalls)
+        assertEquals("wallet-one", model.state.value.user?.activeWalletPublicId)
+    }
+}
+
+private class WalletFakeSettingsStore : SettingsStore {
+    override val preferences = MutableStateFlow(ClientPreferences(null))
+    override suspend fun updateDisplayPreferences(
+        transform: (ch.snapper.android.data.DisplayPreferences) -> ch.snapper.android.data.DisplayPreferences,
+    ): ch.snapper.android.data.DisplayPreferences {
+        val updated = transform(preferences.value.displayPreferences)
+        preferences.value = preferences.value.copy(displayPreferences = updated)
+        return updated
+    }
+
+    override suspend fun setBackendUrl(origin: String) {
+        preferences.value = preferences.value.copy(backendUrl = origin)
+    }
+
+    override suspend fun setLanguage(language: String) {
+        preferences.value = preferences.value.copy(language = language)
+    }
+}
+
+private class WalletFakeSessionClient :
+    SessionClient,
+    PnlClient,
+    PositionActionClient,
+    RecordsClient,
+    SignalsClient,
+    VenueAccountsClient {
+    override val user = MutableStateFlow<UserDto?>(null)
+    var restoredUser: UserDto? = null
+    var loginAction: suspend () -> UserDto = { baseUser(activeWalletPublicId = null) }
+    var selectWalletAction: suspend (String?) -> UserDto = { requested -> baseUser(activeWalletPublicId = requested) }
+    val selectWalletCalls = mutableListOf<String?>()
+    val pnlWalletRequests = mutableListOf<String>()
+    val executionWalletRequests = mutableListOf<String?>()
+    val submittedPositionActionWallets = mutableListOf<String>()
+    var snapshotCalls = 0
+
+    private val wallets = listOf(
+        WalletDto("wallet-one", "Practice", isPaper = true),
+        WalletDto("wallet-two", "Live", isPaper = false),
+    )
+
+    override suspend fun restore(): UserDto? = restoredUser.also { user.value = it }
+
+    override suspend fun login(username: String, password: String, rememberMe: Boolean): UserDto =
+        loginAction().also { user.value = it }
+
+    override suspend fun selectWallet(publicId: String?): UserDto {
+        selectWalletCalls.add(publicId)
+        return selectWalletAction(publicId).also { user.value = it }
+    }
+
+    override suspend fun logout() {
+        user.value = null
+    }
+
+    override suspend fun snapshot(): DashboardSnapshot {
+        snapshotCalls++
+        val current = requireNotNull(user.value)
+        return DashboardSnapshot(current, wallets, emptyList(), emptyList(), emptyList())
+    }
+
+    override suspend fun candles(exchange: String, instrument: String, timeframe: String, limit: Int): List<CandleDto> =
+        emptyList()
+
+    override suspend fun orderExchanges(scope: OrderScope): List<String> = listOf("kraken")
+
+    override suspend fun orderInstruments(scope: OrderScope, exchange: String): List<InstrumentDto> = listOf(
+        InstrumentDto("inst-btc", "sym-btc", "BTC-USD", exchange, canTrade = true, instrumentResolved = true),
+    )
+
+    override suspend fun createOrder(scope: OrderScope, payload: CreateOrderPayload): ExecutionPlanDto =
+        ExecutionPlanDto("plan-order", "pending", payload.walletPublicId)
+
+    override suspend fun cancelOrder(scope: OrderScope, order: OrderDto): ExecutionPlanDto =
+        ExecutionPlanDto("plan-cancel", "pending", order.walletPublicId ?: "")
+
+    override suspend fun pnlSeries(query: PnlSeriesQuery): PnlSeriesDto {
+        pnlWalletRequests.add(query.walletPublicId)
+        return PnlSeriesDto(
+            walletPublicId = query.walletPublicId,
+            mode = query.mode,
+            granularity = query.granularity,
+            valuationCcy = query.valuationCcy,
+            fromTime = query.from.toString(),
+            toTime = query.to.toString(),
+            asOf = query.to.toString(),
+            markSource = "cache",
+            rateSources = emptyList(),
+            calcVersion = "1",
+            equityCoverage = PnlEquityCoverageDto(true, null, null, 1, null, null, null, null, null, null, 0, null),
+            executionHistory = PnlExecutionHistoryDto("complete", emptyList()),
+            points = emptyList(),
+        )
+    }
+
+    override suspend fun submit(scope: OrderScope, intent: PositionActionIntent): ExecutionPlanDto {
+        submittedPositionActionWallets.add(intent.target.walletPublicId)
+        return ExecutionPlanDto("plan-pos", "pending", intent.target.walletPublicId)
+    }
+
+    override suspend fun executions(walletPublicId: String?): List<ExecutionDto> {
+        executionWalletRequests.add(walletPublicId)
+        return listOf(
+            ExecutionDto(
+                publicId = "exec-${walletPublicId ?: "none"}",
+                instrument = "BTC-USD",
+                exchange = "kraken",
+                side = "buy",
+                size = BigDecimal.ONE,
+                price = BigDecimal("100"),
+                fee = BigDecimal("0.1"),
+                feeAsset = "USD",
+                status = "filled",
+                executedAt = "2026-10-15T00:00:00Z",
+                walletPublicId = walletPublicId,
+            ),
+        )
+    }
+
+    override suspend fun signals(walletPublicId: String?): List<SignalDto> = emptyList()
+
+    override suspend fun venueAccounts(walletPublicId: String?): List<VenueAccountDto> = emptyList()
+
+    override fun close() = Unit
+}
+
+private fun baseUser(activeWalletPublicId: String?): UserDto = UserDto(
+    username = "alice",
+    role = "trader",
+    activeWalletPublicId = activeWalletPublicId,
+    effectivePermissions = listOf(
+        "read:positions",
+        "read:orders",
+        "create:orders",
+        "cancel:orders",
+        "read:market_data",
+        "trade:paper",
+        "trade:live",
+        "read:account_state",
+        "read:signals",
+    ),
+)

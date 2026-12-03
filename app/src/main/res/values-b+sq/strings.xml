@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Urdhrat</string>
     <string name="market" formatted="false">Të dhëna tregu</string>
     <string name="wallet" formatted="false">Portofol</string>
-    <string name="all_wallets" formatted="false">Të gjitha portofolet</string>
     <string name="retry" formatted="false">Provo përsëri</string>
     <string name="loading" formatted="false">Po ngarkohet…</string>
     <string name="size" formatted="false">Madhësi</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">Të anulohet urdhri?</string>
     <string name="order_cancel_confirm" formatted="false">Anulo urdhrin</string>
     <string name="order_keep_open" formatted="false">Mbaje të hapur</string>
-    <string name="order_select_wallet" formatted="false">Zgjidh një portofol te Kreu përpara se të vendosësh një urdhër.</string>
     <string name="order_created" formatted="false">Urdhri u dërgua. Rifresko për të kontrolluar gjendjen e ekzekutimit.</string>
     <string name="order_cancel_requested" formatted="false">U kërkua anulimi. Rifresko për të kontrolluar gjendjen e urdhrit.</string>
     <string name="order_unknown_outcome" formatted="false">Rezultati i kërkesës nuk dihet. Kontrollo gjendjen para veprimeve të tjera.</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">Urdhri u refuzua</string>
     <string name="alert_title_order_unknown" formatted="false">Gjendja e urdhrit e panjohur</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Ndalimi i humbjes u aktivizua</string>
+    <string name="wallet_picker_loading" formatted="false">Po ngarkohen portofolet…</string>
+    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Zgjidh portofolin</string>
+    <string name="wallet_error_load_failed" formatted="false">Portofolet nuk u ngarkuan dot</string>
 </resources>

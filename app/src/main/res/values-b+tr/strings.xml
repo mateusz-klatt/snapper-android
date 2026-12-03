@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Emirler</string>
     <string name="market" formatted="false">Piyasa verileri</string>
     <string name="wallet" formatted="false">Cüzdan</string>
-    <string name="all_wallets" formatted="false">Tüm cüzdanlar</string>
     <string name="retry" formatted="false">Yeniden dene</string>
     <string name="loading" formatted="false">Yükleniyor…</string>
     <string name="size" formatted="false">Büyüklük</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">Emir iptal edilsin mi?</string>
     <string name="order_cancel_confirm" formatted="false">Emri iptal et</string>
     <string name="order_keep_open" formatted="false">Açık bırak</string>
-    <string name="order_select_wallet" formatted="false">Emir vermeden önce Ana Sayfa üzerinden bir cüzdan seçin.</string>
     <string name="order_created" formatted="false">Emir gönderildi. Gerçekleşme durumunu kontrol etmek için yenileyin.</string>
     <string name="order_cancel_requested" formatted="false">İptal istendi. Emir durumunu kontrol etmek için yenileyin.</string>
     <string name="order_unknown_outcome" formatted="false">İsteğin sonucu bilinmiyor. Başka işlem yapmadan önce durumu kontrol edin.</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">Emir reddedildi</string>
     <string name="alert_title_order_unknown" formatted="false">Emir durumu bilinmiyor</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Zarar durdur tetiklendi</string>
+    <string name="wallet_picker_loading" formatted="false">Cüzdanlar yükleniyor…</string>
+    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Cüzdan seç</string>
+    <string name="wallet_error_load_failed" formatted="false">Cüzdanlar yüklenemedi</string>
 </resources>

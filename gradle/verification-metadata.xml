@@ -2405,6 +2405,9 @@
          <artifact name="aapt2-9.5.3-16666295-osx.jar">
             <sha256 value="a43df4c45549e8a877a8d61b130ee255669eec8a36064f2fc8cd58206457f2a3" origin="Verified against Google Maven publisher SHA-256"/>
          </artifact>
+         <artifact name="aapt2-9.5.3-16666295-windows.jar">
+            <sha256 value="0cca28660dd8f8ac75c28023c14e929392e6d094ddac1564945d6ceca8fc6df8" origin="Verified against Google Maven publisher SHA-256"/>
+         </artifact>
          <artifact name="aapt2-9.5.3-16666295.pom">
             <sha256 value="969c8502435057e4e55abf0c31de8ae2e915719846e43b0736ce3e8eb6099062" origin="Verified against Google Maven publisher SHA-256"/>
          </artifact>
