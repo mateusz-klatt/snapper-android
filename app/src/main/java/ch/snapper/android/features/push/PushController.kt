@@ -38,9 +38,22 @@ data class PushActions(
     val savePreference: (String, String?, DevicePushRule) -> Boolean = { _, _, _ -> false },
     val removePreference: (String, String) -> Boolean = { _, _ -> false },
 )
-fun PushIdentity.scopeDigest(): String {
-    val values = listOf(backend, actor.publicId, actor.username, actor.activeWalletPublicId.orEmpty(),
-        actor.primaryOperatorPublicId.orEmpty(), actor.delegatePublicId.orEmpty()) + actor.effectivePermissions.sorted()
+/** Durable notification authority. Request bindings still carry the selected wallet and login epoch. */
+fun PushIdentity.scopeDigest(): String = digest(includeWallet = false)
+
+internal fun PushIdentity.legacyScopeDigest(): String = digest(includeWallet = true)
+
+private fun PushIdentity.digest(includeWallet: Boolean): String {
+    val values = buildList {
+        if (!includeWallet) add("push-account")
+        add(backend)
+        add(actor.publicId)
+        add(actor.username)
+        if (includeWallet) add(actor.activeWalletPublicId.orEmpty())
+        add(actor.primaryOperatorPublicId.orEmpty())
+        add(actor.delegatePublicId.orEmpty())
+        addAll(actor.effectivePermissions.sorted())
+    }
     return MessageDigest.getInstance("SHA-256").digest(values.joinToString("") { "${it.length}:$it" }.toByteArray())
         .joinToString("") { "%02x".format(it) }
 }
@@ -54,6 +67,8 @@ class PushController(
     private var intent: Intent? = null
     private var revision = 0L
     private var busy = false
+    private var reconcileAfterScopeChange = false
+    private var refreshWhenIdle = false
     private var cleanupsInFlight = 0
     private val sdkMutex = Mutex()
     private val mutable = MutableStateFlow(PushState())
@@ -80,12 +95,67 @@ class PushController(
     } == true
 
     fun invalidate() {
-        revision++
-        intent = null
-        mutable.value = PushState()
+        resetRequests()
         platform.delivery.invalidate()
         // Do not cancel a dispatched SDK operation and overlap it with its successor.
     }
+
+    fun suspendScope() {
+        binding()?.let(::verifyDeliveryOwner)
+        resetRequests()
+        reconcileAfterScopeChange = platform.delivery.binding() != null
+    }
+
+    fun resumeScope() {
+        if (!reconcileAfterScopeChange) return
+        reconcileAfterScopeChange = false
+        if (busy) refreshWhenIdle = true else refresh()
+    }
+
+    private fun resetRequests() {
+        revision++
+        intent = null
+        reconcileAfterScopeChange = false
+        refreshWhenIdle = false
+        mutable.value = PushState()
+    }
+
+    private fun finishRequest() {
+        busy = false
+        if (!refreshWhenIdle) return
+        refreshWhenIdle = false
+        refresh()
+    }
+
+    fun synchronizeDeliveryOwner() {
+        val owner = binding()
+        if (owner == null) invalidate() else verifyDeliveryOwner(owner)
+    }
+
+    private fun verifyDeliveryOwner(owner: PushBinding) {
+        val saved = platform.delivery.binding() ?: return
+        val identity = owner.identity
+        if (saved.backend != identity.backend || saved.registration.userPublicId != identity.actor.publicId) {
+            platform.delivery.invalidate()
+            return
+        }
+        val digest = identity.scopeDigest()
+        when (saved.scopeDigest) {
+            digest -> Unit
+            identity.legacyScopeDigest() -> {
+                if (matchesInstalledReceipt(saved)) platform.delivery.migrateScopeDigest(saved, digest)
+                else platform.delivery.invalidate()
+            }
+            else -> platform.delivery.invalidate()
+        }
+    }
+
+    private fun matchesInstalledReceipt(saved: AcceptedPushBinding): Boolean = runCatching {
+        val receipt = saved.registration
+        valid(saved.configuration) && receipt.installationId == platform.installationId &&
+            receipt.configurationId == saved.configuration.configurationId && receipt.packageName == packageName &&
+            receipt.status == "active" && receipt.protocol == "fcm_fid" && receipt.platform == "android"
+    }.getOrDefault(false)
 
     fun refresh() {
         if (busy || cleanupsInFlight > 0 || state.value.status == PushStatus.UNCERTAIN) return
@@ -98,7 +168,7 @@ class PushController(
                 refreshConfiguration(owner, request)
             } catch (_: Exception) {
                 if (current(owner, request)) mutable.value = state.value.copy(status = PushStatus.UNAVAILABLE)
-            } finally { busy = false }
+            } finally { finishRequest() }
         }
     }
 
@@ -112,7 +182,8 @@ class PushController(
             return
         }
         val saved = platform.delivery.binding()
-        if (saved != null && (saved.configuration != configuration || saved.scopeDigest != owner.identity.scopeDigest())) platform.delivery.invalidate()
+        if (saved != null && saved.configuration != configuration) platform.delivery.invalidate()
+        verifyDeliveryOwner(owner)
         mutable.value = state.value.copy(status = PushStatus.READY, configuration = configuration)
         refreshInventory(owner, request)
     }
@@ -217,7 +288,7 @@ class PushController(
                     } else PushPreferenceStatus.UNKNOWN
                     mutable.value = state.value.copy(preferenceStatus = status)
                 }
-            } finally { busy = false }
+            } finally { finishRequest() }
         }
         return true
     }
@@ -238,7 +309,7 @@ class PushController(
                 register(owner, request, config)
             } catch (error: Exception) {
                 registrationFailed(owner, request, error)
-            } finally { busy = false }
+            } finally { finishRequest() }
         }
     }
 
@@ -314,7 +385,7 @@ class PushController(
                 if (!current(captured.owner, request)) return@launch
                 rows.firstOrNull { it.bindingId == captured.command.bindingId }?.let { accept(captured, it) }
             } catch (_: Exception) { /* Preserve uncertainty, including failed reads. */ }
-            finally { busy = false }
+            finally { finishRequest() }
         }
     }
 
@@ -338,7 +409,11 @@ class PushController(
     }
 
     private suspend fun cleanupBackend(owner: PushBinding) {
-        val pending = platform.delivery.pendingRegistrations().filter { it.backend == owner.identity.backend && it.scopeDigest == owner.identity.scopeDigest() }
+        val identity = owner.identity
+        val digests = setOf(identity.scopeDigest(), identity.legacyScopeDigest())
+        val pending = platform.delivery.pendingRegistrations().filter {
+            it.backend == identity.backend && it.scopeDigest in digests && it.command.expectedUserPublicId == identity.actor.publicId
+        }
         if (pending.isNotEmpty()) {
             val inventory = owner.client.pushInventory()
             pending.forEach { dispatched ->
@@ -350,7 +425,10 @@ class PushController(
             }
         }
 
-        platform.delivery.pendingCleanup().filter { it.backend == owner.identity.backend && it.scopeDigest == owner.identity.scopeDigest() }.forEach { old ->
+        val cleanup = platform.delivery.pendingCleanup().filter {
+            it.backend == identity.backend && it.scopeDigest in digests && it.registration.userPublicId == identity.actor.publicId
+        }
+        cleanup.forEach { old ->
             try {
                 owner.client.revokePush(old.registration.publicId)
                 platform.delivery.cleaned(old)

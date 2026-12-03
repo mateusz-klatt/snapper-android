@@ -19,6 +19,7 @@ Native Android client for the [Snapper](https://github.com/mateusz-klatt/snapper
 - Read permission-gated health/status, strategy, backtest, user and AI-delegate inventories. Backtest rows translate status labels and format UTC calendar periods using the selected country, and display initial cash in USD with two decimal places; the underlying decimal value remains unchanged.
 - Edit account-level notification defaults independently of Android push registration.
 - Manage this registered device’s alert overrides in Settings, including device, desk and wallet scopes, priority, quiet hours and temporary muting.
+  Selecting another wallet in the same account keeps its registration and rules.
 - Inspect profile email/role and app version; confirm sign-out or backend changes before clearing the session.
 - Filter trading signals by strategy and export the selected rows as CSV to an Android document destination.
 - Inspect venue balances, positions and reconciliation with explicit observation/freshness status.

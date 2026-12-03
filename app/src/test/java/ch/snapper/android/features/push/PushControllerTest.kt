@@ -33,8 +33,7 @@ internal class FakeNotice : PushNotice {
     override fun show(hint: PushHint) { shown += hint }
     override fun cancelAll() { shown.clear() }
 }
-internal class FakePlatform : PushPlatform {
-    val store = MemoryPushStore()
+internal class FakePlatform(val store: MemoryPushStore = MemoryPushStore()) : PushPlatform {
     val notice = FakeNotice()
     override val installationId = INSTALL_ID
     override val delivery = PushDelivery(store, notice) { 1000 }
@@ -230,6 +229,46 @@ class PushControllerTest {
         assertEquals(PushState(), controller.state.value)
     }
 
+    @Test
+    fun walletScopeRefreshesCanonicalRulesAfterHeldMutationWithoutReplayingIt() = runTest {
+        val manager = identity.copy(actor = identity.actor.copy(
+            activeWalletPublicId = "first-wallet",
+            effectivePermissions = identity.actor.effectivePermissions + "manage:self_account",
+        ))
+        val client = FakePushClient()
+        val platform = FakePlatform()
+        var owner = PushBinding(manager, client)
+        val controller = PushController(backgroundScope, { owner }, platform, "test.app", "1")
+        controller.refresh(); runCurrent()
+        controller.enable(); runCurrent()
+        val saved = requireNotNull(platform.delivery.binding())
+        val gate = CompletableDeferred<Unit>()
+        try {
+            client.ruleGate = gate
+            val draft = DevicePushRule("drift", true, "low", null, null, null, "UTC")
+            assertTrue(controller.actions.savePreference(REG_ID, null, draft))
+            runCurrent()
+            assertEquals(PushPreferenceStatus.SAVING, controller.state.value.preferenceStatus)
+
+            controller.suspendScope()
+            owner = PushBinding(manager.copy(epoch = manager.epoch + 1,
+                actor = manager.actor.copy(activeWalletPublicId = "next-wallet")), client)
+            controller.synchronizeDeliveryOwner()
+            controller.resumeScope()
+            assertEquals(PushState(), controller.state.value)
+            val latest = client.preferenceRows.single().copy(publicId = "server-revision", enabled = false)
+            client.preferenceRows = listOf(latest)
+            gate.complete(Unit); runCurrent()
+
+            assertEquals(listOf(latest), controller.state.value.preferences)
+            assertEquals(PushPreferenceStatus.READY, controller.state.value.preferenceStatus)
+            assertEquals(1, client.ruleWrites)
+            assertEquals(1, client.posts)
+            assertEquals(saved, platform.delivery.binding())
+            assertEquals(0, platform.unregisters)
+        } finally { gate.complete(Unit) }
+    }
+
     @Test fun invalidObservedFidNeverPreparesOrDispatchesBackendRegistration() = runTest {
         listOf("", "a".repeat(257), "contains space", "nonascii-ą").forEach { fid ->
             val client = FakePushClient(); val platform = FakePlatform().apply { this.fid = fid }
@@ -358,6 +397,28 @@ class PushControllerTest {
         assertEquals(1, client.posts)
         assertTrue(client.rows.isEmpty())
         assertTrue(platform.store.pendingRegistrations.isEmpty())
+    }
+
+    @Test fun legacyPendingCleanupRequiresTheExactOriginalWalletAuthority() = runTest {
+        val original = identity.copy(actor = identity.actor.copy(activeWalletPublicId = "original"))
+        val client = FakePushClient()
+        var owner = PushBinding(original.copy(actor = original.actor.copy(activeWalletPublicId = "other")), client)
+        val platform = FakePlatform()
+        val registration = PushRegistration(REG_ID, original.actor.publicId, INSTALL_ID, "binding", CONFIG_ID,
+            "fcm_fid", "android", "test.app", "active")
+        val legacy = AcceptedPushBinding(original.backend, original.legacyScopeDigest(), configuration, registration, "fid")
+        platform.delivery.queueCleanup(legacy)
+        client.rows = listOf(registration)
+        val controller = PushController(backgroundScope, { owner }, platform, "test.app", "1")
+
+        controller.disable(); runCurrent()
+        assertEquals(listOf(registration), client.rows)
+        assertEquals(listOf(legacy), platform.delivery.pendingCleanup())
+
+        owner = PushBinding(original, client)
+        controller.disable(); runCurrent()
+        assertTrue(client.rows.isEmpty())
+        assertTrue(platform.delivery.pendingCleanup().isEmpty())
     }
 
     @Test fun deniedPermissionAndUnavailableBackendNeverInitializeSdkOrPost() = runTest {
