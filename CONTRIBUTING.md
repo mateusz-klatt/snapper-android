@@ -1,6 +1,6 @@
 # Contributing
 
-Use JDK 17 and Android SDK 37.0 with Build Tools 36.0.0, then run:
+Use JDK 17 and Android SDK 37.1 with Build Tools 36.0.0, then run:
 
 ```bash
 ./gradlew :app:assembleDebug :app:testDebugUnitTest :app:lintDebug
