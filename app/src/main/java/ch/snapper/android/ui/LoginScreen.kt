@@ -13,6 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -59,7 +61,8 @@ internal fun LanguagePicker(language: String, onSelect: (String) -> Unit) {
     var expanded by remember(language) { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     val needle = query.trim()
-    val label = SupportedLanguages.find(language)?.nativeName ?: stringResource(R.string.system_default)
+    val current = SupportedLanguages.find(language)
+    val label = current?.nativeName ?: stringResource(R.string.system_default)
     Box {
         OutlinedButton(onClick = { query = ""; expanded = true }, modifier = Modifier.testTag("language.menu")) {
             Text("${stringResource(R.string.language)}: $label")
@@ -68,12 +71,13 @@ internal fun LanguagePicker(language: String, onSelect: (String) -> Unit) {
             OutlinedTextField(value = query, onValueChange = { query = it }, singleLine = true,
                 label = { Text(stringResource(R.string.language)) }, modifier = Modifier.padding(8.dp).testTag("language.search"))
             DropdownMenuItem(text = { Text(stringResource(R.string.system_default)) },
-                onClick = { expanded = false; onSelect("") }, modifier = Modifier.testTag("language.option.default"))
+                onClick = { expanded = false; onSelect("") },
+                modifier = Modifier.testTag("language.option.default").semantics { selected = current == null })
             SupportedLanguages.options
                 .filter { needle.isEmpty() || it.tag.contains(needle, ignoreCase = true) || it.nativeName.contains(needle, ignoreCase = true) }
                 .forEach { option ->
                     DropdownMenuItem(text = { Text(option.nativeName) }, onClick = { expanded = false; onSelect(option.tag) },
-                        modifier = Modifier.testTag("language.option.${option.tag}"))
+                        modifier = Modifier.testTag("language.option.${option.tag}").semantics { selected = current?.tag == option.tag })
                 }
         }
     }

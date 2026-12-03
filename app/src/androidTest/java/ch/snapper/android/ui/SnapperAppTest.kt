@@ -9,6 +9,8 @@ import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -157,7 +159,8 @@ class SnapperAppTest {
         compose.onNodeWithText("English").assertDoesNotExist()
         compose.onNodeWithText("Polski").assertDoesNotExist()
         compose.onNodeWithTag("language.menu").performScrollTo().performClick()
-        compose.onNodeWithTag("language.option.default").assertExists()
+        compose.onNodeWithTag("language.option.default").assertExists().assertIsSelected()
+        compose.onNodeWithTag("language.option.de").assertIsNotSelected()
         SupportedLanguages.options.forEach { option ->
             compose.onNodeWithTag("language.option.${option.tag}").assertExists()
         }
@@ -165,7 +168,8 @@ class SnapperAppTest {
         compose.onNodeWithTag("language.option.de").performScrollTo().performClick()
         compose.onNodeWithTag("language.menu").assertTextContains(requireNotNull(SupportedLanguages.find("de")).nativeName, substring = true)
         compose.onNodeWithTag("language.menu").performScrollTo().performClick()
-        compose.onNodeWithTag("language.option.default").performScrollTo().performClick()
+        compose.onNodeWithTag("language.option.de").performScrollTo().assertIsSelected()
+        compose.onNodeWithTag("language.option.default").assertIsNotSelected().performScrollTo().performClick()
         compose.runOnIdle { assertEquals(listOf("de", ""), selected) }
     }
 }
