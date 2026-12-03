@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Méret</string>
     <string name="average_price" formatted="false">Átlagár</string>
     <string name="mark_price" formatted="false">Referenciaár</string>
+    <string name="positions_mark_stale">Elavult</string>
+    <string name="positions_mark_stale_as_of">Elavult. A referenciaár időpontja: %1$s</string>
     <string name="pnl" formatted="false">Nem realizált PnL</string>
     <string name="instrument" formatted="false">Instrumentum</string>
     <string name="price" formatted="false">Ár</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Megszakítás kérve</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Függőben</string>
+    <string name="device_rules_title" formatted="false">Eszközfelülírások</string>
+    <string name="device_rules_empty" formatted="false">Ezen az eszközön nincs eszközszintű felülírás.</string>
+    <string name="device_rule_add" formatted="false">Felülírás hozzáadása</string>
+    <string name="device_rule_remove" formatted="false">Eltávolítás</string>
+    <string name="device_rule_edit" formatted="false">Eszközbeállítás</string>
+    <string name="device_rule_scope_device" formatted="false">Eszközszintű</string>
+    <string name="device_rule_scope_desk" formatted="false">Operátor</string>
+    <string name="device_rule_scope_wallet" formatted="false">Pénztárca</string>
+    <string name="device_rule_enabled" formatted="false">Engedélyezve</string>
+    <string name="device_rule_muted" formatted="false">Némítva</string>
+    <string name="device_rule_quiet" formatted="false">Csendes órák</string>
+    <string name="device_rule_quiet_from" formatted="false">Kezdés</string>
+    <string name="device_rule_quiet_to" formatted="false">Vége</string>
+    <string name="device_rule_mute" formatted="false">Teljes némítás</string>
+    <string name="device_rule_mute_until" formatted="false">Némítás vége</string>
+    <string name="device_rule_mute_five" formatted="false">5 perc</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 perc</string>
+    <string name="device_rule_mute_hour" formatted="false">1 óra</string>
+    <string name="device_rule_cancel" formatted="false">Mégse</string>
+    <string name="device_rule_apply_to" formatted="false">Hatókör</string>
+    <string name="device_rule_select_scope" formatted="false">Válasszon…</string>
+    <string name="device_rule_alert_type" formatted="false">Riasztás típusa</string>
+    <string name="device_rules_no_desks" formatted="false">Nincs elérhető kereskedési részleg</string>
+    <string name="device_rules_no_wallets" formatted="false">A pénztárcák nem érhetők el</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">A pénztárcaszintű hatókörhöz ki kell választani egy operátort.</string>
 </resources>

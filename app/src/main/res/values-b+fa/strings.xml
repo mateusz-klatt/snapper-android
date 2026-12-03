@@ -19,6 +19,8 @@
     <string name="size" formatted="false">اندازه</string>
     <string name="average_price" formatted="false">میانگین قیمت</string>
     <string name="mark_price" formatted="false">قیمت مبنا</string>
+    <string name="positions_mark_stale">به‌روز نیست</string>
+    <string name="positions_mark_stale_as_of">به‌روز نیست. قیمت مرجع در زمان %1$s</string>
     <string name="pnl" formatted="false">سود و زیان تحقق‌نیافته</string>
     <string name="instrument" formatted="false">ابزار مالی</string>
     <string name="price" formatted="false">قیمت</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">درخواست لغو ثبت شد</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">در انتظار</string>
+    <string name="device_rules_title" formatted="false">تنظیمات اختصاصی دستگاه</string>
+    <string name="device_rules_empty" formatted="false">برای این دستگاه هیچ تنظیم اختصاصی وجود ندارد.</string>
+    <string name="device_rule_add" formatted="false">افزودن تنظیم اختصاصی</string>
+    <string name="device_rule_remove" formatted="false">حذف</string>
+    <string name="device_rule_edit" formatted="false">تنظیمات دستگاه</string>
+    <string name="device_rule_scope_device" formatted="false">سراسری دستگاه</string>
+    <string name="device_rule_scope_desk" formatted="false">اپراتور</string>
+    <string name="device_rule_scope_wallet" formatted="false">کیف پول</string>
+    <string name="device_rule_enabled" formatted="false">فعال</string>
+    <string name="device_rule_muted" formatted="false">بی‌صدا</string>
+    <string name="device_rule_quiet" formatted="false">ساعات سکوت</string>
+    <string name="device_rule_quiet_from" formatted="false">از</string>
+    <string name="device_rule_quiet_to" formatted="false">تا</string>
+    <string name="device_rule_mute" formatted="false">بی‌صدایی کامل</string>
+    <string name="device_rule_mute_until" formatted="false">بی‌صدا تا</string>
+    <string name="device_rule_mute_five" formatted="false">5 دقیقه</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 دقیقه</string>
+    <string name="device_rule_mute_hour" formatted="false">1 ساعت</string>
+    <string name="device_rule_cancel" formatted="false">لغو</string>
+    <string name="device_rule_apply_to" formatted="false">دامنه</string>
+    <string name="device_rule_select_scope" formatted="false">انتخاب…</string>
+    <string name="device_rule_alert_type" formatted="false">نوع هشدار</string>
+    <string name="device_rules_no_desks" formatted="false">هیچ میزی در دسترس نیست</string>
+    <string name="device_rules_no_wallets" formatted="false">کیف پول‌ها در دسترس نیستند</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">دامنه کیف پول به اپراتور انتخاب‌شده نیاز دارد.</string>
 </resources>

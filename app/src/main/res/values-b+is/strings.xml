@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Stærð</string>
     <string name="average_price" formatted="false">Meðalverð</string>
     <string name="mark_price" formatted="false">Viðmiðunarverð</string>
+    <string name="positions_mark_stale">Úrelt</string>
+    <string name="positions_mark_stale_as_of">Úrelt. Viðmiðunarverð frá %1$s</string>
     <string name="pnl" formatted="false">Óinnleystur hagnaður/tap</string>
     <string name="instrument" formatted="false">Gerningur</string>
     <string name="price" formatted="false">Verð</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Óskað eftir afturköllun</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Í bið</string>
+    <string name="device_rules_title" formatted="false">Tækissérstillingar</string>
+    <string name="device_rules_empty" formatted="false">Engar tækissérstillingar eru til fyrir þetta tæki.</string>
+    <string name="device_rule_add" formatted="false">Bæta við sérstillingu</string>
+    <string name="device_rule_remove" formatted="false">Fjarlægja</string>
+    <string name="device_rule_edit" formatted="false">Stilling tækis</string>
+    <string name="device_rule_scope_device" formatted="false">Fyrir allt tækið</string>
+    <string name="device_rule_scope_desk" formatted="false">Rekstraraðili</string>
+    <string name="device_rule_scope_wallet" formatted="false">Veski</string>
+    <string name="device_rule_enabled" formatted="false">Virkt</string>
+    <string name="device_rule_muted" formatted="false">Þaggað</string>
+    <string name="device_rule_quiet" formatted="false">Kyrrðartímar</string>
+    <string name="device_rule_quiet_from" formatted="false">Frá</string>
+    <string name="device_rule_quiet_to" formatted="false">Til</string>
+    <string name="device_rule_mute" formatted="false">Algjör þöggun</string>
+    <string name="device_rule_mute_until" formatted="false">Þagga til</string>
+    <string name="device_rule_mute_five" formatted="false">5 mín</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 mín</string>
+    <string name="device_rule_mute_hour" formatted="false">1 klst</string>
+    <string name="device_rule_cancel" formatted="false">Hætta við</string>
+    <string name="device_rule_apply_to" formatted="false">Gildissvið</string>
+    <string name="device_rule_select_scope" formatted="false">Veldu…</string>
+    <string name="device_rule_alert_type" formatted="false">Tegund viðvörunar</string>
+    <string name="device_rules_no_desks" formatted="false">Engin borð tiltæk</string>
+    <string name="device_rules_no_wallets" formatted="false">Veski ekki tiltæk</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Umfangið Veski krefst valins rekstraraðila.</string>
 </resources>

@@ -19,6 +19,8 @@
     <string name="size" formatted="false">サイズ</string>
     <string name="average_price" formatted="false">平均価格</string>
     <string name="mark_price" formatted="false">マーク価格</string>
+    <string name="positions_mark_stale">更新なし</string>
+    <string name="positions_mark_stale_as_of">更新なし。マーク価格の基準時刻：%1$s</string>
     <string name="pnl" formatted="false">未実現損益</string>
     <string name="instrument" formatted="false">銘柄</string>
     <string name="price" formatted="false">価格</string>
@@ -491,4 +493,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">キャンセル要求済み</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">待機中</string>
+    <string name="device_rules_title" formatted="false">デバイス別の上書き設定</string>
+    <string name="device_rules_empty" formatted="false">このデバイスにはデバイス別の上書き設定がありません。</string>
+    <string name="device_rule_add" formatted="false">上書きを追加</string>
+    <string name="device_rule_remove" formatted="false">削除</string>
+    <string name="device_rule_edit" formatted="false">デバイス別設定</string>
+    <string name="device_rule_scope_device" formatted="false">デバイス全体</string>
+    <string name="device_rule_scope_desk" formatted="false">オペレーター</string>
+    <string name="device_rule_scope_wallet" formatted="false">ウォレット</string>
+    <string name="device_rule_enabled" formatted="false">有効</string>
+    <string name="device_rule_muted" formatted="false">ミュート中</string>
+    <string name="device_rule_quiet" formatted="false">通知オフ時間帯</string>
+    <string name="device_rule_quiet_from" formatted="false">開始</string>
+    <string name="device_rule_quiet_to" formatted="false">終了</string>
+    <string name="device_rule_mute" formatted="false">強制ミュート</string>
+    <string name="device_rule_mute_until" formatted="false">ミュート期限</string>
+    <string name="device_rule_mute_five" formatted="false">5分</string>
+    <string name="device_rule_mute_thirty" formatted="false">30分</string>
+    <string name="device_rule_mute_hour" formatted="false">1時間</string>
+    <string name="device_rule_cancel" formatted="false">キャンセル</string>
+    <string name="device_rule_apply_to" formatted="false">範囲</string>
+    <string name="device_rule_select_scope" formatted="false">選択…</string>
+    <string name="device_rule_alert_type" formatted="false">アラートタイプ</string>
+    <string name="device_rules_no_desks" formatted="false">利用可能なデスクはありません</string>
+    <string name="device_rules_no_wallets" formatted="false">ウォレットを利用できません</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">ウォレット範囲を使用するには、オペレーターの選択が必要です。</string>
 </resources>

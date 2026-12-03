@@ -19,6 +19,8 @@
     <string name="size" formatted="false">সাইজ</string>
     <string name="average_price" formatted="false">গড় মূল্য</string>
     <string name="mark_price" formatted="false">মার্ক মূল্য</string>
+    <string name="positions_mark_stale">হালনাগাদ নয়</string>
+    <string name="positions_mark_stale_as_of">হালনাগাদ নয়। রেফারেন্স মূল্য রেকর্ডের সময়: %1$s</string>
     <string name="pnl" formatted="false">অবাস্তবায়িত PnL</string>
     <string name="instrument" formatted="false">ইনস্ট্রুমেন্ট</string>
     <string name="price" formatted="false">মূল্য</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">বাতিলের অনুরোধ করা হয়েছে</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">অপেক্ষমাণ</string>
+    <string name="device_rules_title" formatted="false">ডিভাইস ওভাররাইড</string>
+    <string name="device_rules_empty" formatted="false">এই ডিভাইসে ডিভাইস-ভিত্তিক কোনো ওভাররাইড নেই।</string>
+    <string name="device_rule_add" formatted="false">ওভাররাইড যোগ করুন</string>
+    <string name="device_rule_remove" formatted="false">সরান</string>
+    <string name="device_rule_edit" formatted="false">ডিভাইসের পছন্দ</string>
+    <string name="device_rule_scope_device" formatted="false">ডিভাইস গ্লোবাল</string>
+    <string name="device_rule_scope_desk" formatted="false">অপারেটর</string>
+    <string name="device_rule_scope_wallet" formatted="false">ওয়ালেট</string>
+    <string name="device_rule_enabled" formatted="false">সক্রিয়</string>
+    <string name="device_rule_muted" formatted="false">মিউট করা</string>
+    <string name="device_rule_quiet" formatted="false">নীরব সময়</string>
+    <string name="device_rule_quiet_from" formatted="false">থেকে</string>
+    <string name="device_rule_quiet_to" formatted="false">পর্যন্ত</string>
+    <string name="device_rule_mute" formatted="false">হার্ড মিউট</string>
+    <string name="device_rule_mute_until" formatted="false">এই সময় পর্যন্ত মিউট</string>
+    <string name="device_rule_mute_five" formatted="false">5 মিনিট</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 মিনিট</string>
+    <string name="device_rule_mute_hour" formatted="false">1 ঘণ্টা</string>
+    <string name="device_rule_cancel" formatted="false">বাতিল</string>
+    <string name="device_rule_apply_to" formatted="false">স্কোপ</string>
+    <string name="device_rule_select_scope" formatted="false">নির্বাচন করুন…</string>
+    <string name="device_rule_alert_type" formatted="false">অ্যালার্টের ধরন</string>
+    <string name="device_rules_no_desks" formatted="false">কোনো ডেস্ক উপলভ্য নেই</string>
+    <string name="device_rules_no_wallets" formatted="false">ওয়ালেট উপলভ্য নয়</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">ওয়ালেট স্কোপের জন্য নির্বাচিত অপারেটর দরকার।</string>
 </resources>

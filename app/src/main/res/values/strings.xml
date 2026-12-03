@@ -19,6 +19,8 @@
     <string name="size">Size</string>
     <string name="average_price">Average price</string>
     <string name="mark_price">Mark price</string>
+    <string name="positions_mark_stale">Stale</string>
+    <string name="positions_mark_stale_as_of">Stale. Mark as of %1$s</string>
     <string name="pnl">Unrealized PnL</string>
     <string name="instrument">Instrument</string>
     <string name="price">Price</string>
@@ -495,4 +497,31 @@
     <string name="backtests_status_cancel_requested" formatted="false">Cancellation requested</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Pending</string>
+    <string name="device_rules_title" formatted="false">Device overrides</string>
+    <string name="device_rules_empty" formatted="false">This device has no per-device overrides.</string>
+    <string name="device_rule_add" formatted="false">Add override</string>
+    <string name="device_rule_remove" formatted="false">Remove</string>
+    <string name="device_rule_edit" formatted="false">Device preference</string>
+    <string name="device_rule_scope_device" formatted="false">Device global</string>
+    <string name="device_rule_scope_desk" formatted="false">Operator</string>
+    <string name="device_rule_scope_wallet" formatted="false">Wallet</string>
+    <string name="device_rule_enabled" formatted="false">Enabled</string>
+    <string name="device_rule_muted" formatted="false">Muted</string>
+    <string name="device_rule_quiet" formatted="false">Quiet hours</string>
+    <string name="device_rule_quiet_from" formatted="false">From</string>
+    <string name="device_rule_quiet_to" formatted="false">To</string>
+    <string name="device_rule_mute" formatted="false">Hard mute</string>
+    <string name="device_rule_mute_until" formatted="false">Mute until</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 hour</string>
+    <string name="device_rule_cancel" formatted="false">Cancel</string>
+    <string name="device_rule_time_format" translatable="false">HH:mm</string>
+    <string name="device_rule_datetime_format" translatable="false">YYYY-MM-DD HH:mm</string>
+    <string name="device_rule_apply_to" formatted="false">Scope</string>
+    <string name="device_rule_select_scope" formatted="false">Select…</string>
+    <string name="device_rule_alert_type" formatted="false">Alert type</string>
+    <string name="device_rules_no_desks" formatted="false">No desks available</string>
+    <string name="device_rules_no_wallets" formatted="false">Wallets unavailable</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Wallet scope requires a selected operator.</string>
 </resources>

@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Dydis</string>
     <string name="average_price" formatted="false">Vidutinė kaina</string>
     <string name="mark_price" formatted="false">Orientacinė kaina</string>
+    <string name="positions_mark_stale">Pasenusi</string>
+    <string name="positions_mark_stale_as_of">Pasenusi. Orientacinės kainos laikas: %1$s</string>
     <string name="pnl" formatted="false">Nerealizuotas PnL</string>
     <string name="instrument" formatted="false">Instrumentas</string>
     <string name="price" formatted="false">Kaina</string>
@@ -494,4 +496,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Paprašyta atšaukti</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Laukiama</string>
+    <string name="device_rules_title" formatted="false">Įrenginio išimtys</string>
+    <string name="device_rules_empty" formatted="false">Šis įrenginys neturi įrenginio išimčių.</string>
+    <string name="device_rule_add" formatted="false">Pridėti išimtį</string>
+    <string name="device_rule_remove" formatted="false">Pašalinti</string>
+    <string name="device_rule_edit" formatted="false">Įrenginio nuostatos</string>
+    <string name="device_rule_scope_device" formatted="false">Įrenginio mastu</string>
+    <string name="device_rule_scope_desk" formatted="false">Operatorius</string>
+    <string name="device_rule_scope_wallet" formatted="false">Piniginė</string>
+    <string name="device_rule_enabled" formatted="false">Įjungta</string>
+    <string name="device_rule_muted" formatted="false">Nutildyta</string>
+    <string name="device_rule_quiet" formatted="false">Tylos valandos</string>
+    <string name="device_rule_quiet_from" formatted="false">Nuo</string>
+    <string name="device_rule_quiet_to" formatted="false">Iki</string>
+    <string name="device_rule_mute" formatted="false">Visiškas nutildymas</string>
+    <string name="device_rule_mute_until" formatted="false">Nutildyti iki</string>
+    <string name="device_rule_mute_five" formatted="false">5 min.</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min.</string>
+    <string name="device_rule_mute_hour" formatted="false">1 val.</string>
+    <string name="device_rule_cancel" formatted="false">Atšaukti</string>
+    <string name="device_rule_apply_to" formatted="false">Taikymo sritis</string>
+    <string name="device_rule_select_scope" formatted="false">Pasirinkite…</string>
+    <string name="device_rule_alert_type" formatted="false">Įspėjimo tipas</string>
+    <string name="device_rules_no_desks" formatted="false">Nėra pasiekiamų prekybos skyrių</string>
+    <string name="device_rules_no_wallets" formatted="false">Piniginės nepasiekiamos</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Piniginės taikymo sričiai reikia pasirinkti operatorių.</string>
 </resources>

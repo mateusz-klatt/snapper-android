@@ -19,6 +19,8 @@
     <string name="size" formatted="false">数量</string>
     <string name="average_price" formatted="false">均价</string>
     <string name="mark_price" formatted="false">标记价格</string>
+    <string name="positions_mark_stale">已过时</string>
+    <string name="positions_mark_stale_as_of">已过时。标记价格记录于 %1$s</string>
     <string name="pnl" formatted="false">未实现盈亏</string>
     <string name="instrument" formatted="false">品种</string>
     <string name="price" formatted="false">价格</string>
@@ -491,4 +493,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">已请求取消</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">等待中</string>
+    <string name="device_rules_title" formatted="false">设备覆盖项</string>
+    <string name="device_rules_empty" formatted="false">此设备没有按设备设置的覆盖项。</string>
+    <string name="device_rule_add" formatted="false">添加覆盖项</string>
+    <string name="device_rule_remove" formatted="false">移除</string>
+    <string name="device_rule_edit" formatted="false">设备偏好</string>
+    <string name="device_rule_scope_device" formatted="false">设备全局</string>
+    <string name="device_rule_scope_desk" formatted="false">操作员</string>
+    <string name="device_rule_scope_wallet" formatted="false">钱包</string>
+    <string name="device_rule_enabled" formatted="false">已启用</string>
+    <string name="device_rule_muted" formatted="false">已静音</string>
+    <string name="device_rule_quiet" formatted="false">免打扰时段</string>
+    <string name="device_rule_quiet_from" formatted="false">从</string>
+    <string name="device_rule_quiet_to" formatted="false">至</string>
+    <string name="device_rule_mute" formatted="false">强制静音</string>
+    <string name="device_rule_mute_until" formatted="false">静音至</string>
+    <string name="device_rule_mute_five" formatted="false">5 分钟</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 分钟</string>
+    <string name="device_rule_mute_hour" formatted="false">1 小时</string>
+    <string name="device_rule_cancel" formatted="false">取消</string>
+    <string name="device_rule_apply_to" formatted="false">范围</string>
+    <string name="device_rule_select_scope" formatted="false">选择…</string>
+    <string name="device_rule_alert_type" formatted="false">提醒类型</string>
+    <string name="device_rules_no_desks" formatted="false">没有可用的交易台</string>
+    <string name="device_rules_no_wallets" formatted="false">钱包不可用</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">钱包范围需要先选择运营方。</string>
 </resources>

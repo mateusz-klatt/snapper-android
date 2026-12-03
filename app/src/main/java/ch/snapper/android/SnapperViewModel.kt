@@ -92,7 +92,20 @@ class SnapperViewModel(
     private var pushSession: SessionClient? = null
     private var cachedPushBinding: PushBinding? = null
     private var pendingPushHint: PushHint? = null
-    private val push = pushPlatform?.let { PushController(viewModelScope, ::pushBinding, it, BuildConfig.APPLICATION_ID, BuildConfig.VERSION_NAME) }
+    private val push = pushPlatform?.let {
+        PushController(
+            viewModelScope, ::pushBinding, it, BuildConfig.APPLICATION_ID, BuildConfig.VERSION_NAME,
+            ::canCreateDeviceRule,
+        )
+    }
+
+    private fun canCreateDeviceRule(operatorPublicId: String?, walletPublicId: String?): Boolean {
+        if (operatorPublicId == null) return walletPublicId == null
+        val current = state.value
+        if (!current.desks.loaded || current.desks.loading || current.desks.desks.none { it.publicId == operatorPublicId }) return false
+        val snapshot = current.snapshot?.takeIf { sameScope(it.user, current.user) }
+        return walletPublicId == null || snapshot?.wallets?.any { it.publicId == walletPublicId } == true
+    }
     private fun pushBinding(): PushBinding? {
         val client = session as? PushClient ?: return null
         val profile = session?.user?.value ?: return null

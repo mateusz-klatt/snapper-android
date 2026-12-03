@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Saiz</string>
     <string name="average_price" formatted="false">Harga purata</string>
     <string name="mark_price" formatted="false">Harga rujukan</string>
+    <string name="positions_mark_stale">Tidak terkini</string>
+    <string name="positions_mark_stale_as_of">Tidak terkini. Harga rujukan setakat %1$s</string>
     <string name="pnl" formatted="false">P&amp;L belum direalisasikan</string>
     <string name="instrument" formatted="false">Instrumen</string>
     <string name="price" formatted="false">Harga</string>
@@ -491,4 +493,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Pembatalan diminta</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Menunggu</string>
+    <string name="device_rules_title" formatted="false">Penggantian peranti</string>
+    <string name="device_rules_empty" formatted="false">Peranti ini tiada penggantian per-peranti.</string>
+    <string name="device_rule_add" formatted="false">Tambah penggantian</string>
+    <string name="device_rule_remove" formatted="false">Buang</string>
+    <string name="device_rule_edit" formatted="false">Keutamaan peranti</string>
+    <string name="device_rule_scope_device" formatted="false">Global peranti</string>
+    <string name="device_rule_scope_desk" formatted="false">Operator</string>
+    <string name="device_rule_scope_wallet" formatted="false">Dompet</string>
+    <string name="device_rule_enabled" formatted="false">Didayakan</string>
+    <string name="device_rule_muted" formatted="false">Dibisukan</string>
+    <string name="device_rule_quiet" formatted="false">Waktu senyap</string>
+    <string name="device_rule_quiet_from" formatted="false">Dari</string>
+    <string name="device_rule_quiet_to" formatted="false">Hingga</string>
+    <string name="device_rule_mute" formatted="false">Bisu penuh</string>
+    <string name="device_rule_mute_until" formatted="false">Bisukan sehingga</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 jam</string>
+    <string name="device_rule_cancel" formatted="false">Batal</string>
+    <string name="device_rule_apply_to" formatted="false">Skop</string>
+    <string name="device_rule_select_scope" formatted="false">Pilih…</string>
+    <string name="device_rule_alert_type" formatted="false">Jenis amaran</string>
+    <string name="device_rules_no_desks" formatted="false">Tiada meja tersedia</string>
+    <string name="device_rules_no_wallets" formatted="false">Dompet tidak tersedia</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Skop dompet memerlukan operator yang dipilih.</string>
 </resources>

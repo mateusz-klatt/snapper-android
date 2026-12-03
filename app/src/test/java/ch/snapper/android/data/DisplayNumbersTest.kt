@@ -18,4 +18,11 @@ class DisplayNumbersTest {
         assertEquals("0", DisplayNumbers.format(BigDecimal("0.000"), Locale.US))
         assertEquals("—", DisplayNumbers.format(null, Locale.US))
     }
+
+    @Test fun markTickPrecisionAddsZerosWithoutDiscardingMorePreciseValues() {
+        assertEquals("1.234,50", DisplayNumbers.format(BigDecimal("1234.5"), Locale.GERMANY, 2))
+        assertEquals("0.1000", DisplayNumbers.format(BigDecimal("0.1"), Locale.ROOT, 4))
+        assertEquals("0.123456", DisplayNumbers.format(BigDecimal("0.123456"), Locale.US, 2))
+        assertEquals("—", DisplayNumbers.format(null, Locale.US, 2))
+    }
 }

@@ -16,6 +16,17 @@ internal interface SnapperApi {
     @POST("api/devices/android") suspend fun registerPush(@Body request: Envelope<PushRegistrationCommand>): Envelope<PushRegistration>
     @GET("api/devices/android") suspend fun pushInventory(): Envelope<List<PushRegistration>>
     @GET("api/devices/{registration}/prefs") suspend fun pushPreferences(@Path("registration") registration: String): Envelope<List<PushPreference>>
+    @PATCH("api/devices/{registration}/prefs")
+    suspend fun upsertDevicePushRule(
+        @Path("registration") registration: String,
+        @Body request: Envelope<DevicePushRule>,
+    ): Envelope<PushPreference>
+    @POST("api/devices/{registration}/prefs/{rule}/revoke")
+    suspend fun revokeDevicePushRule(
+        @Path("registration") registration: String,
+        @Path("rule") rule: String,
+        @Body request: Envelope<RevokeDevicePushRule>,
+    ): Envelope<PushPreference>
     @DELETE("api/devices/{registration}") suspend fun revokePush(@Path("registration") registration: String): Response<Unit>
     @GET("api/alerts/{alert}") suspend fun pushAlert(@Path("alert") alert: String): Envelope<AlertDto>
 

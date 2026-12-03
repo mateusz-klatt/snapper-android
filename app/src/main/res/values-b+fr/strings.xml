@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Taille</string>
     <string name="average_price" formatted="false">Prix moyen</string>
     <string name="mark_price" formatted="false">Prix de référence</string>
+    <string name="positions_mark_stale">Périmé</string>
+    <string name="positions_mark_stale_as_of">Périmé. Prix de référence relevé le %1$s</string>
     <string name="pnl" formatted="false">PnL latent</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Prix</string>
@@ -493,4 +495,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Annulation demandée</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">En attente</string>
+    <string name="device_rules_title" formatted="false">Exceptions par appareil</string>
+    <string name="device_rules_empty" formatted="false">Aucune exception propre à cet appareil.</string>
+    <string name="device_rule_add" formatted="false">Ajouter une exception</string>
+    <string name="device_rule_remove" formatted="false">Supprimer</string>
+    <string name="device_rule_edit" formatted="false">Préférences de l\'appareil</string>
+    <string name="device_rule_scope_device" formatted="false">À l\'échelle de l\'appareil</string>
+    <string name="device_rule_scope_desk" formatted="false">Opérateur</string>
+    <string name="device_rule_scope_wallet" formatted="false">Portefeuille</string>
+    <string name="device_rule_enabled" formatted="false">Activé</string>
+    <string name="device_rule_muted" formatted="false">En sourdine</string>
+    <string name="device_rule_quiet" formatted="false">Heures calmes</string>
+    <string name="device_rule_quiet_from" formatted="false">De</string>
+    <string name="device_rule_quiet_to" formatted="false">À</string>
+    <string name="device_rule_mute" formatted="false">Silence total</string>
+    <string name="device_rule_mute_until" formatted="false">Mettre en sourdine jusqu\'à</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 heure</string>
+    <string name="device_rule_cancel" formatted="false">Annuler</string>
+    <string name="device_rule_apply_to" formatted="false">Portée</string>
+    <string name="device_rule_select_scope" formatted="false">Sélectionner…</string>
+    <string name="device_rule_alert_type" formatted="false">Type d\'alerte</string>
+    <string name="device_rules_no_desks" formatted="false">Aucun desk disponible</string>
+    <string name="device_rules_no_wallets" formatted="false">Portefeuilles indisponibles</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">La portée Portefeuille nécessite la sélection d\'un opérateur.</string>
 </resources>

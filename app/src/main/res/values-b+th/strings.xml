@@ -19,6 +19,8 @@
     <string name="size" formatted="false">ขนาด</string>
     <string name="average_price" formatted="false">ราคาเฉลี่ย</string>
     <string name="mark_price" formatted="false">ราคาอ้างอิง</string>
+    <string name="positions_mark_stale">ไม่เป็นปัจจุบัน</string>
+    <string name="positions_mark_stale_as_of">ไม่เป็นปัจจุบัน ราคาอ้างอิง ณ %1$s</string>
     <string name="pnl" formatted="false">P&amp;L ที่ยังไม่รับรู้</string>
     <string name="instrument" formatted="false">ตราสาร</string>
     <string name="price" formatted="false">ราคา</string>
@@ -491,4 +493,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">ส่งคำขอยกเลิกแล้ว</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">รอดำเนินการ</string>
+    <string name="device_rules_title" formatted="false">การตั้งค่าแทนที่ของอุปกรณ์</string>
+    <string name="device_rules_empty" formatted="false">อุปกรณ์นี้ไม่มีการตั้งค่าแทนที่เฉพาะอุปกรณ์</string>
+    <string name="device_rule_add" formatted="false">เพิ่มการตั้งค่าแทนที่</string>
+    <string name="device_rule_remove" formatted="false">ลบ</string>
+    <string name="device_rule_edit" formatted="false">การตั้งค่าเฉพาะอุปกรณ์</string>
+    <string name="device_rule_scope_device" formatted="false">ทั้งอุปกรณ์</string>
+    <string name="device_rule_scope_desk" formatted="false">ผู้ดำเนินการ</string>
+    <string name="device_rule_scope_wallet" formatted="false">กระเป๋าเงิน</string>
+    <string name="device_rule_enabled" formatted="false">เปิดใช้งาน</string>
+    <string name="device_rule_muted" formatted="false">ปิดเสียง</string>
+    <string name="device_rule_quiet" formatted="false">ช่วงเวลางดรบกวน</string>
+    <string name="device_rule_quiet_from" formatted="false">จาก</string>
+    <string name="device_rule_quiet_to" formatted="false">ถึง</string>
+    <string name="device_rule_mute" formatted="false">ปิดเสียงทั้งหมด</string>
+    <string name="device_rule_mute_until" formatted="false">ปิดเสียงจนถึง</string>
+    <string name="device_rule_mute_five" formatted="false">5 นาที</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 นาที</string>
+    <string name="device_rule_mute_hour" formatted="false">1 ชม.</string>
+    <string name="device_rule_cancel" formatted="false">ยกเลิก</string>
+    <string name="device_rule_apply_to" formatted="false">ขอบเขต</string>
+    <string name="device_rule_select_scope" formatted="false">เลือก…</string>
+    <string name="device_rule_alert_type" formatted="false">ประเภทการแจ้งเตือน</string>
+    <string name="device_rules_no_desks" formatted="false">ไม่มีโต๊ะซื้อขายที่ใช้งานได้</string>
+    <string name="device_rules_no_wallets" formatted="false">กระเป๋าเงินไม่พร้อมใช้งาน</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">ขอบเขตกระเป๋าเงินต้องเลือกโอเปอเรเตอร์ก่อน</string>
 </resources>

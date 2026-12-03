@@ -7,14 +7,15 @@ import java.util.Locale
 
 /** Formatting never changes the exact domain value or rounds fractional financial digits. */
 object DisplayNumbers {
-    fun format(value: BigDecimal?, locale: Locale): String {
+    fun format(value: BigDecimal?, locale: Locale, minimumFractionDigits: Int = 0): String {
         val number = value?.stripTrailingZeros() ?: return "—"
-        val plain = number.toPlainString()
+        val minimum = minimumFractionDigits.coerceAtLeast(0)
+        val plain = if (minimum > number.scale()) number.setScale(minimum).toPlainString() else number.toPlainString()
         if (locale == Locale.ROOT) return plain
         return runCatching {
             NumberFormat.getNumberInstance(locale).apply {
-                maximumFractionDigits = number.scale().coerceAtLeast(0)
-                minimumFractionDigits = 0
+                maximumFractionDigits = number.scale().coerceAtLeast(minimum)
+                this.minimumFractionDigits = minimum
                 roundingMode = RoundingMode.UNNECESSARY
             }.format(number)
         }.getOrDefault(plain)

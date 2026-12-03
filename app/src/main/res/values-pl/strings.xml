@@ -19,6 +19,8 @@
     <string name="size">Wielkość</string>
     <string name="average_price">Średnia cena</string>
     <string name="mark_price">Cena referencyjna</string>
+    <string name="positions_mark_stale">Nieaktualne</string>
+    <string name="positions_mark_stale_as_of">Nieaktualne. Wycena z %1$s</string>
     <string name="pnl">Niezrealizowany PnL</string>
     <string name="instrument">Instrument</string>
     <string name="price">Cena</string>
@@ -494,4 +496,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Zażądano anulowania</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Oczekujące</string>
+    <string name="device_rules_title" formatted="false">Nadpisania dla urządzenia</string>
+    <string name="device_rules_empty" formatted="false">To urządzenie nie ma nadpisań dla urządzenia.</string>
+    <string name="device_rule_add" formatted="false">Dodaj nadpisanie</string>
+    <string name="device_rule_remove" formatted="false">Usuń</string>
+    <string name="device_rule_edit" formatted="false">Preferencje urządzenia</string>
+    <string name="device_rule_scope_device" formatted="false">Całe urządzenie</string>
+    <string name="device_rule_scope_desk" formatted="false">Operator</string>
+    <string name="device_rule_scope_wallet" formatted="false">Portfel</string>
+    <string name="device_rule_enabled" formatted="false">Włączone</string>
+    <string name="device_rule_muted" formatted="false">Wyciszone</string>
+    <string name="device_rule_quiet" formatted="false">Godziny ciszy</string>
+    <string name="device_rule_quiet_from" formatted="false">Od</string>
+    <string name="device_rule_quiet_to" formatted="false">Do</string>
+    <string name="device_rule_mute" formatted="false">Pełne wyciszenie</string>
+    <string name="device_rule_mute_until" formatted="false">Wycisz do</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 godz.</string>
+    <string name="device_rule_cancel" formatted="false">Anuluj</string>
+    <string name="device_rule_apply_to" formatted="false">Zakres</string>
+    <string name="device_rule_select_scope" formatted="false">Wybierz…</string>
+    <string name="device_rule_alert_type" formatted="false">Typ alertu</string>
+    <string name="device_rules_no_desks" formatted="false">Brak dostępnych desków tradingowych</string>
+    <string name="device_rules_no_wallets" formatted="false">Portfele niedostępne</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Aby użyć zakresu „Portfel”, wybierz operatora.</string>
 </resources>

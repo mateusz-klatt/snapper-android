@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Velikost</string>
     <string name="average_price" formatted="false">Průměrná cena</string>
     <string name="mark_price" formatted="false">Referenční cena</string>
+    <string name="positions_mark_stale">Neaktuální</string>
+    <string name="positions_mark_stale_as_of">Neaktuální. Referenční cena k %1$s</string>
     <string name="pnl" formatted="false">Nerealizovaný PnL</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Cena</string>
@@ -494,4 +496,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Požádáno o zrušení</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Čeká</string>
+    <string name="device_rules_title" formatted="false">Výjimky pro zařízení</string>
+    <string name="device_rules_empty" formatted="false">Toto zařízení nemá žádné vlastní výjimky.</string>
+    <string name="device_rule_add" formatted="false">Přidat výjimku</string>
+    <string name="device_rule_remove" formatted="false">Odstranit</string>
+    <string name="device_rule_edit" formatted="false">Předvolby zařízení</string>
+    <string name="device_rule_scope_device" formatted="false">Globální pro zařízení</string>
+    <string name="device_rule_scope_desk" formatted="false">Operátor</string>
+    <string name="device_rule_scope_wallet" formatted="false">Peněženka</string>
+    <string name="device_rule_enabled" formatted="false">Povoleno</string>
+    <string name="device_rule_muted" formatted="false">Ztlumeno</string>
+    <string name="device_rule_quiet" formatted="false">Tiché hodiny</string>
+    <string name="device_rule_quiet_from" formatted="false">Od</string>
+    <string name="device_rule_quiet_to" formatted="false">Do</string>
+    <string name="device_rule_mute" formatted="false">Tvrdé ztlumení</string>
+    <string name="device_rule_mute_until" formatted="false">Ztlumit do</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 hod.</string>
+    <string name="device_rule_cancel" formatted="false">Zrušit</string>
+    <string name="device_rule_apply_to" formatted="false">Rozsah</string>
+    <string name="device_rule_select_scope" formatted="false">Vybrat…</string>
+    <string name="device_rule_alert_type" formatted="false">Typ upozornění</string>
+    <string name="device_rules_no_desks" formatted="false">Nejsou dostupné žádné desky</string>
+    <string name="device_rules_no_wallets" formatted="false">Peněženky nejsou dostupné</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Rozsah peněženky vyžaduje vybraného operátora.</string>
 </resources>

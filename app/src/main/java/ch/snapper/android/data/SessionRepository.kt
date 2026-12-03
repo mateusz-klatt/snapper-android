@@ -400,6 +400,19 @@ class SessionRepository private constructor(
                 pushRead(identity, generation) { api.pushRegistrationState(configurationId, installationId).payload }
             override suspend fun pushInventory(): List<PushRegistration> = pushRead(identity, generation) { api.pushInventory().payload }
             override suspend fun pushPreferences(registrationId: String): List<PushPreference> = pushRead(identity, generation) { api.pushPreferences(registrationId).payload }
+            override suspend fun upsertDevicePushRule(registrationId: String, rule: DevicePushRule): PushPreference = operation.withLock {
+                pushPreflight(identity, generation, MANAGE_SELF_ACCOUNT_PERMISSION)
+                dispatchPush(identity, generation) {
+                    mutationApi.upsertDevicePushRule(registrationId, envelope("update_device_pref_command", rule)).payload
+                }
+            }
+            override suspend fun revokeDevicePushRule(registrationId: String, ruleId: String): PushPreference = operation.withLock {
+                pushPreflight(identity, generation, MANAGE_SELF_ACCOUNT_PERMISSION)
+                dispatchPush(identity, generation) {
+                    val command = envelope("revoke_device_pref_command", RevokeDevicePushRule())
+                    mutationApi.revokeDevicePushRule(registrationId, ruleId, command).payload
+                }
+            }
             override suspend fun pushAlert(alertId: String): AlertDto = pushRead(identity, generation, "read:notifications") { api.pushAlert(alertId).payload }
             override suspend fun registerPush(command: PushRegistrationCommand): PushRegistration = operation.withLock {
                 pushPreflight(identity, generation, MANAGE_SELF_ACCOUNT_PERMISSION)

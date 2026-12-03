@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Μέγεθος</string>
     <string name="average_price" formatted="false">Μέση τιμή</string>
     <string name="mark_price" formatted="false">Τιμή αναφοράς</string>
+    <string name="positions_mark_stale">Παρωχημένη</string>
+    <string name="positions_mark_stale_as_of">Παρωχημένη. Χρόνος καταγραφής τιμής αναφοράς: %1$s</string>
     <string name="pnl" formatted="false">Μη πραγματοποιημένα κέρδη/ζημίες</string>
     <string name="instrument" formatted="false">Μέσο</string>
     <string name="price" formatted="false">Τιμή</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Ζητήθηκε ακύρωση</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Σε εκκρεμότητα</string>
+    <string name="device_rules_title" formatted="false">Παρακάμψεις συσκευής</string>
+    <string name="device_rules_empty" formatted="false">Αυτή η συσκευή δεν έχει παρακάμψεις ανά συσκευή.</string>
+    <string name="device_rule_add" formatted="false">Προσθήκη παράκαμψης</string>
+    <string name="device_rule_remove" formatted="false">Αφαίρεση</string>
+    <string name="device_rule_edit" formatted="false">Προτίμηση συσκευής</string>
+    <string name="device_rule_scope_device" formatted="false">Σε όλη τη συσκευή</string>
+    <string name="device_rule_scope_desk" formatted="false">Χειριστής</string>
+    <string name="device_rule_scope_wallet" formatted="false">Πορτοφόλι</string>
+    <string name="device_rule_enabled" formatted="false">Ενεργοποιημένο</string>
+    <string name="device_rule_muted" formatted="false">Σε σίγαση</string>
+    <string name="device_rule_quiet" formatted="false">Ώρες ησυχίας</string>
+    <string name="device_rule_quiet_from" formatted="false">Από</string>
+    <string name="device_rule_quiet_to" formatted="false">Έως</string>
+    <string name="device_rule_mute" formatted="false">Πλήρης σίγαση</string>
+    <string name="device_rule_mute_until" formatted="false">Σίγαση έως</string>
+    <string name="device_rule_mute_five" formatted="false">5 λεπτά</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 λεπτά</string>
+    <string name="device_rule_mute_hour" formatted="false">1 ώρα</string>
+    <string name="device_rule_cancel" formatted="false">Ακύρωση</string>
+    <string name="device_rule_apply_to" formatted="false">Πεδίο</string>
+    <string name="device_rule_select_scope" formatted="false">Επιλέξτε…</string>
+    <string name="device_rule_alert_type" formatted="false">Τύπος ειδοποίησης</string>
+    <string name="device_rules_no_desks" formatted="false">Δεν υπάρχουν διαθέσιμα γραφεία</string>
+    <string name="device_rules_no_wallets" formatted="false">Τα πορτοφόλια δεν είναι διαθέσιμα</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Το πεδίο πορτοφολιού απαιτεί επιλεγμένο χειριστή.</string>
 </resources>

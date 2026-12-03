@@ -139,6 +139,50 @@ class PushRepositoryTest {
         assertNull(server.takeRequest(100, TimeUnit.MILLISECONDS))
     }
 
+    @Test
+    fun deviceRuleUpsertCarriesQuietHoursAndNeverReplaysAnAmbiguousResponse() = runBlocking {
+        val rule = DevicePushRule(
+            "order_unknown", false, "high", 1320, 420, "2026-12-03T22:30:00Z", "Europe/Budapest",
+            operatorPublicId = "desk", walletPublicId = "wallet",
+        )
+        server.enqueue(response(profile))
+        server.enqueue(MockResponse().setResponseCode(503).setHeader("Retry-After", "0"))
+
+        assertTrue(runCatching { withTimeout(5_000) { bound.upsertDevicePushRule("registration", rule) } }
+            .exceptionOrNull() is PushUncertainException)
+        assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path)
+        val request = requireNotNull(server.takeRequest(1, TimeUnit.SECONDS))
+        assertEquals("PATCH", request.method)
+        assertEquals("/api/devices/registration/prefs", request.path)
+        assertEquals("synthetic-csrf", request.getHeader("X-CSRF-Token"))
+        val envelope = Json.parseToJsonElement(request.body.readUtf8()).jsonObject
+        assertEquals("update_device_pref_command", envelope.getValue("type").jsonPrimitive.content)
+        assertEquals(
+            Json.parseToJsonElement("""{"alert_type":"order_unknown","enabled":false,"min_priority":"high","quiet_hours_start_min":1320,"quiet_hours_end_min":420,"mute_until":"2026-12-03T22:30:00Z","timezone":"Europe/Budapest","operator_public_id":"desk","wallet_public_id":"wallet"}"""),
+            envelope.getValue("payload"),
+        )
+        assertNull(server.takeRequest(100, TimeUnit.MILLISECONDS))
+    }
+
+    @Test
+    fun deviceRuleRevocationChecksCurrentPermissionAndUsesTheOwnedRuleRoute() = runBlocking {
+        val payload = """{"public_id":"pref","device_public_id":"registration","alert_type":"drift","enabled":true,"min_priority":"low","timezone":"UTC"}"""
+        server.enqueue(response(profile))
+        server.enqueue(response(payload))
+        assertEquals("pref", bound.revokeDevicePushRule("registration", "pref").publicId)
+        assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path)
+        val request = requireNotNull(server.takeRequest(1, TimeUnit.SECONDS))
+        assertEquals("POST", request.method)
+        assertEquals("/api/devices/registration/prefs/pref/revoke", request.path)
+        assertEquals("synthetic-csrf", request.getHeader("X-CSRF-Token"))
+        val envelope = Json.parseToJsonElement(request.body.readUtf8()).jsonObject
+        assertEquals("revoke_device_pref_command", envelope.getValue("type").jsonPrimitive.content)
+
+        server.enqueue(response(profile.replace("manage:self_account", "read:notifications")))
+        assertTrue(runCatching { withTimeout(5_000) { bound.revokeDevicePushRule("registration", "pref") } }.isFailure)
+        assertRequests("/api/auth/me")
+    }
+
     @Test fun notificationDetailRequiresFreshPermissionAndParsesPrivateContentOnlyOnForegroundRead() = runBlocking {
         val permitted = alertProfile
         loginAgain(permitted)

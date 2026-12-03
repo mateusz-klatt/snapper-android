@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Ukubwa</string>
     <string name="average_price" formatted="false">Bei ya wastani</string>
     <string name="mark_price" formatted="false">Bei elekezi</string>
+    <string name="positions_mark_stale">Imepitwa na wakati</string>
+    <string name="positions_mark_stale_as_of">Imepitwa na wakati. Bei ya marejeleo ya %1$s</string>
     <string name="pnl" formatted="false">Faida/hasara ambayo bado haijapatikana</string>
     <string name="instrument" formatted="false">Chombo cha kifedha</string>
     <string name="price" formatted="false">Bei</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Ughairi umeombwa</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Inasubiri</string>
+    <string name="device_rules_title" formatted="false">Mipangilio mbadala ya kifaa</string>
+    <string name="device_rules_empty" formatted="false">Kifaa hiki hakina mipangilio mbadala ya kila kifaa.</string>
+    <string name="device_rule_add" formatted="false">Ongeza mpangilio mbadala</string>
+    <string name="device_rule_remove" formatted="false">Ondoa</string>
+    <string name="device_rule_edit" formatted="false">Mapendeleo ya kifaa</string>
+    <string name="device_rule_scope_device" formatted="false">Kwa kifaa kizima</string>
+    <string name="device_rule_scope_desk" formatted="false">Opereta</string>
+    <string name="device_rule_scope_wallet" formatted="false">Pochi</string>
+    <string name="device_rule_enabled" formatted="false">Imewashwa</string>
+    <string name="device_rule_muted" formatted="false">Imenyamazishwa</string>
+    <string name="device_rule_quiet" formatted="false">Saa za utulivu</string>
+    <string name="device_rule_quiet_from" formatted="false">Kuanzia</string>
+    <string name="device_rule_quiet_to" formatted="false">Hadi</string>
+    <string name="device_rule_mute" formatted="false">Kunyamazisha kabisa</string>
+    <string name="device_rule_mute_until" formatted="false">Nyamazisha hadi</string>
+    <string name="device_rule_mute_five" formatted="false">Dakika 5</string>
+    <string name="device_rule_mute_thirty" formatted="false">Dakika 30</string>
+    <string name="device_rule_mute_hour" formatted="false">Saa 1</string>
+    <string name="device_rule_cancel" formatted="false">Ghairi</string>
+    <string name="device_rule_apply_to" formatted="false">Wigo</string>
+    <string name="device_rule_select_scope" formatted="false">Chagua…</string>
+    <string name="device_rule_alert_type" formatted="false">Aina ya arifa</string>
+    <string name="device_rules_no_desks" formatted="false">Hakuna dawati linalopatikana</string>
+    <string name="device_rules_no_wallets" formatted="false">Pochi hazipatikani</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Wigo wa pochi unahitaji opereta aliyechaguliwa.</string>
 </resources>

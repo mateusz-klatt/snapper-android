@@ -19,6 +19,8 @@
     <string name="size" formatted="false">수량</string>
     <string name="average_price" formatted="false">평균 가격</string>
     <string name="mark_price" formatted="false">마크 가격</string>
+    <string name="positions_mark_stale">갱신 지연</string>
+    <string name="positions_mark_stale_as_of">갱신 지연. 마크 가격 기준 시각: %1$s</string>
     <string name="pnl" formatted="false">미실현 손익</string>
     <string name="instrument" formatted="false">종목</string>
     <string name="price" formatted="false">가격</string>
@@ -491,4 +493,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">취소 요청됨</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">대기 중</string>
+    <string name="device_rules_title" formatted="false">기기별 예외 설정</string>
+    <string name="device_rules_empty" formatted="false">이 기기에는 기기별 예외 설정이 없습니다.</string>
+    <string name="device_rule_add" formatted="false">예외 설정 추가</string>
+    <string name="device_rule_remove" formatted="false">삭제</string>
+    <string name="device_rule_edit" formatted="false">기기 환경설정</string>
+    <string name="device_rule_scope_device" formatted="false">기기 전체</string>
+    <string name="device_rule_scope_desk" formatted="false">오퍼레이터</string>
+    <string name="device_rule_scope_wallet" formatted="false">지갑</string>
+    <string name="device_rule_enabled" formatted="false">사용 중</string>
+    <string name="device_rule_muted" formatted="false">음소거 중</string>
+    <string name="device_rule_quiet" formatted="false">무음 시간</string>
+    <string name="device_rule_quiet_from" formatted="false">시작</string>
+    <string name="device_rule_quiet_to" formatted="false">종료</string>
+    <string name="device_rule_mute" formatted="false">강제 음소거</string>
+    <string name="device_rule_mute_until" formatted="false">음소거 종료 시각</string>
+    <string name="device_rule_mute_five" formatted="false">5분</string>
+    <string name="device_rule_mute_thirty" formatted="false">30분</string>
+    <string name="device_rule_mute_hour" formatted="false">1시간</string>
+    <string name="device_rule_cancel" formatted="false">취소</string>
+    <string name="device_rule_apply_to" formatted="false">범위</string>
+    <string name="device_rule_select_scope" formatted="false">선택…</string>
+    <string name="device_rule_alert_type" formatted="false">알림 유형</string>
+    <string name="device_rules_no_desks" formatted="false">사용 가능한 데스크 없음</string>
+    <string name="device_rules_no_wallets" formatted="false">지갑을 사용할 수 없음</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">지갑 범위를 사용하려면 오퍼레이터를 선택해야 합니다.</string>
 </resources>

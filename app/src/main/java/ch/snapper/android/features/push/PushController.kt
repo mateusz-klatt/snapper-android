@@ -21,16 +21,22 @@ interface PushPlatform {
 }
 class PushRestartRequiredException : Exception()
 enum class PushStatus { OFF, LOADING, UNAVAILABLE, PERMISSION_REQUIRED, READY, REGISTERING, ACCEPTED, REJECTED, UNCERTAIN, RESTART_REQUIRED, CLEANUP_PENDING }
+enum class PushPreferenceStatus { LOADING, READY, SAVING, LOAD_FAILED, REJECTED, UNKNOWN }
+
 data class PushState(
     val status: PushStatus = PushStatus.OFF,
     val configuration: PushConfiguration? = null,
     val inventory: List<PushRegistration> = emptyList(),
     val preferences: List<PushPreference> = emptyList(),
     val alert: AlertDto? = null,
+    val preferenceDeviceId: String? = null,
+    val preferenceStatus: PushPreferenceStatus = PushPreferenceStatus.LOADING,
 )
 data class PushActions(
     val refresh: () -> Unit = {}, val enable: () -> Unit = {}, val disable: () -> Unit = {},
     val reconcile: () -> Unit = {}, val dismissAlert: () -> Unit = {},
+    val savePreference: (String, String?, DevicePushRule) -> Boolean = { _, _, _ -> false },
+    val removePreference: (String, String) -> Boolean = { _, _ -> false },
 )
 fun PushIdentity.scopeDigest(): String {
     val values = listOf(backend, actor.publicId, actor.username, actor.activeWalletPublicId.orEmpty(),
@@ -42,6 +48,7 @@ fun PushIdentity.scopeDigest(): String {
 class PushController(
     private val scope: CoroutineScope, private val binding: () -> PushBinding?, private val platform: PushPlatform,
     private val packageName: String, private val version: String,
+    private val canCreateScope: (String?, String?) -> Boolean = { desk, wallet -> desk == null && wallet == null },
 ) {
     private data class Intent(val owner: PushBinding, val configuration: PushConfiguration, val command: PushRegistrationCommand)
     private var intent: Intent? = null
@@ -54,11 +61,20 @@ class PushController(
     init {
         scope.launch {
             platform.delivery.bindings.collect { accepted ->
-                if (accepted == null && state.value.status == PushStatus.ACCEPTED) mutable.value = state.value.copy(status = PushStatus.READY)
+                if (accepted == null && state.value.status == PushStatus.ACCEPTED) {
+                    mutable.value = state.value.copy(
+                        status = PushStatus.READY, preferences = emptyList(), preferenceDeviceId = null,
+                    )
+                }
             }
         }
     }
-    val actions = PushActions(::refresh, ::enable, ::disable, ::reconcile) { mutable.value = state.value.copy(alert = null) }
+    val actions = PushActions(
+        ::refresh, ::enable, ::disable, ::reconcile,
+        dismissAlert = { mutable.value = state.value.copy(alert = null) },
+        savePreference = ::savePreference,
+        removePreference = ::removePreference,
+    )
     private fun current(owner: PushBinding, request: Long): Boolean = request == revision && binding()?.let {
         it.identity == owner.identity && it.client === owner.client
     } == true
@@ -107,10 +123,103 @@ class PushController(
         val active = platform.delivery.binding()
         if (active != null && inventory.none { it == active.registration }) platform.delivery.invalidate()
         mutable.value = state.value.copy(inventory = inventory, status = if (platform.delivery.binding() != null) PushStatus.ACCEPTED else PushStatus.READY)
-        if (active != null && platform.delivery.binding() != null) {
-            val prefs = owner.client.pushPreferences(active.registration.publicId)
-            if (current(owner, request)) mutable.value = state.value.copy(preferences = prefs)
+        val accepted = platform.delivery.binding()
+        if (accepted == null) {
+            mutable.value = state.value.copy(preferences = emptyList(), preferenceDeviceId = null)
+            return
         }
+        refreshPreferences(owner, request, accepted)
+    }
+
+    private fun currentDevice(owner: PushBinding, request: Long, accepted: AcceptedPushBinding): Boolean =
+        current(owner, request) && platform.delivery.binding() == accepted
+
+    private suspend fun refreshPreferences(owner: PushBinding, request: Long, accepted: AcceptedPushBinding) {
+        val deviceId = accepted.registration.publicId
+        val display = state.value
+        mutable.value = display.copy(
+            preferenceDeviceId = deviceId, preferenceStatus = PushPreferenceStatus.LOADING,
+            preferences = display.preferences.takeIf { display.preferenceDeviceId == deviceId }.orEmpty(),
+        )
+        try {
+            val rows = owner.client.pushPreferences(deviceId)
+            check(rows.all { it.devicePublicId == deviceId } && rows.distinctBy { it.ruleKey }.size == rows.size)
+            if (currentDevice(owner, request, accepted)) {
+                mutable.value = state.value.copy(preferences = rows, preferenceStatus = PushPreferenceStatus.READY)
+            }
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            if (currentDevice(owner, request, accepted)) {
+                mutable.value = state.value.copy(preferenceStatus = PushPreferenceStatus.LOAD_FAILED)
+            }
+        }
+    }
+
+    private fun savePreference(deviceId: String, existingId: String?, rule: DevicePushRule): Boolean {
+        if (rule.alertType !in deviceRuleAlertTypes || rule.minPriority !in deviceRulePriorities) return false
+        if (rule.walletPublicId != null && rule.operatorPublicId == null) return false
+        val preferences = state.value.preferences
+        val key = rule.ruleKey
+        val authorized = if (existingId == null) {
+            canCreateScope(rule.operatorPublicId, rule.walletPublicId) && preferences.none { it.ruleKey == key }
+        } else {
+            preferences.any { it.devicePublicId == deviceId && it.publicId == existingId && it.ruleKey == key }
+        }
+        if (!authorized) return false
+        return mutatePreference(deviceId) { client, rows ->
+            val saved = client.upsertDevicePushRule(deviceId, rule)
+            check(saved.devicePublicId == deviceId && saved.ruleKey == key)
+            rows.filterNot { it.ruleKey == key } + saved
+        }
+    }
+
+    private fun removePreference(deviceId: String, ruleId: String): Boolean {
+        val existing = state.value.preferences.singleOrNull { it.devicePublicId == deviceId && it.publicId == ruleId }
+            ?: return false
+        return mutatePreference(deviceId) { client, rows ->
+            val removed = client.revokeDevicePushRule(deviceId, existing.publicId)
+            check(removed.publicId == existing.publicId && removed.devicePublicId == deviceId && removed.ruleKey == existing.ruleKey)
+            rows.filterNot { it.publicId == existing.publicId }
+        }
+    }
+
+    private fun mutatePreference(
+        deviceId: String,
+        write: suspend (PushClient, List<PushPreference>) -> List<PushPreference>,
+    ): Boolean {
+        val display = state.value
+        if (busy || cleanupsInFlight > 0 || display.status != PushStatus.ACCEPTED ||
+            display.preferenceStatus !in setOf(PushPreferenceStatus.READY, PushPreferenceStatus.REJECTED)
+        ) return false
+        val owner = binding() ?: return false
+        if ("manage:self_account" !in owner.identity.actor.effectivePermissions) return false
+        val accepted = platform.delivery.binding() ?: return false
+        if (display.preferenceDeviceId != deviceId || accepted.registration.publicId != deviceId ||
+            accepted.scopeDigest != owner.identity.scopeDigest()
+        ) return false
+        val request = revision
+        busy = true
+        mutable.value = display.copy(preferenceStatus = PushPreferenceStatus.SAVING)
+        scope.launch {
+            try {
+                if (!currentDevice(owner, request, accepted)) return@launch
+                val rows = write(owner.client, display.preferences)
+                if (currentDevice(owner, request, accepted)) {
+                    mutable.value = state.value.copy(preferences = rows, preferenceStatus = PushPreferenceStatus.READY)
+                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                if (currentDevice(owner, request, accepted)) {
+                    val status = if (error is PushRejectedException && error.statusCode != 404) {
+                        PushPreferenceStatus.REJECTED
+                    } else PushPreferenceStatus.UNKNOWN
+                    mutable.value = state.value.copy(preferenceStatus = status)
+                }
+            } finally { busy = false }
+        }
+        return true
     }
 
     private fun valid(config: PushConfiguration): Boolean = config.protocol == "fcm_fid" && config.packageName == packageName &&
@@ -175,7 +284,7 @@ class PushController(
         return AcceptedPushBinding(captured.owner.identity.backend, captured.owner.identity.scopeDigest(), captured.configuration, receipt, command.firebaseInstallationId)
     }
 
-    private fun accept(captured: Intent, receipt: PushRegistration) {
+    private suspend fun accept(captured: Intent, receipt: PushRegistration) {
         val accepted = acceptedBinding(captured, receipt)
         if (!platform.permissionGranted()) {
             platform.delivery.invalidate()
@@ -189,6 +298,7 @@ class PushController(
         platform.delivery.resolved(captured.command.bindingId)
         intent = null
         mutable.value = state.value.copy(status = PushStatus.ACCEPTED, inventory = listOf(receipt))
+        refreshPreferences(captured.owner, revision, accepted)
     }
 
     /** Pure read reconciliation: uncertainty never triggers another POST or a fresh binding automatically. */

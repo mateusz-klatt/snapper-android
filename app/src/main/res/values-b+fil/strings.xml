@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Sukat</string>
     <string name="average_price" formatted="false">Karaniwang presyo</string>
     <string name="mark_price" formatted="false">Presyong batayan</string>
+    <string name="positions_mark_stale">Hindi na napapanahon</string>
+    <string name="positions_mark_stale_as_of">Hindi na napapanahon. Presyong sanggunian noong %1$s</string>
     <string name="pnl" formatted="false">Hindi pa na-realize na P&amp;L</string>
     <string name="instrument" formatted="false">Instrumento</string>
     <string name="price" formatted="false">Presyo</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Hiniling ang pagkansela</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Nakabinbin</string>
+    <string name="device_rules_title" formatted="false">Mga tanging tuntunin ng aparato</string>
+    <string name="device_rules_empty" formatted="false">Walang tanging tuntunin para sa aparatong ito.</string>
+    <string name="device_rule_add" formatted="false">Magdagdag ng tanging tuntunin</string>
+    <string name="device_rule_remove" formatted="false">Tanggalin</string>
+    <string name="device_rule_edit" formatted="false">Kagustuhan ng aparato</string>
+    <string name="device_rule_scope_device" formatted="false">Buong aparato</string>
+    <string name="device_rule_scope_desk" formatted="false">Tagapagpatakbo</string>
+    <string name="device_rule_scope_wallet" formatted="false">Pitaka</string>
+    <string name="device_rule_enabled" formatted="false">Pinagana</string>
+    <string name="device_rule_muted" formatted="false">Pinatahimik</string>
+    <string name="device_rule_quiet" formatted="false">Tahimik na oras</string>
+    <string name="device_rule_quiet_from" formatted="false">Mula</string>
+    <string name="device_rule_quiet_to" formatted="false">Hanggang</string>
+    <string name="device_rule_mute" formatted="false">Ganap na patahimikin</string>
+    <string name="device_rule_mute_until" formatted="false">Patahimikin hanggang</string>
+    <string name="device_rule_mute_five" formatted="false">5 minuto</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 minuto</string>
+    <string name="device_rule_mute_hour" formatted="false">1 oras</string>
+    <string name="device_rule_cancel" formatted="false">Kanselahin</string>
+    <string name="device_rule_apply_to" formatted="false">Saklaw</string>
+    <string name="device_rule_select_scope" formatted="false">Pumili…</string>
+    <string name="device_rule_alert_type" formatted="false">Uri ng alerto</string>
+    <string name="device_rules_no_desks" formatted="false">Walang available na desk</string>
+    <string name="device_rules_no_wallets" formatted="false">Hindi magagamit ang mga pitaka</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Nangangailangan ng napiling tagapagpatakbo ang saklaw ng pitaka.</string>
 </resources>

@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Khối lượng</string>
     <string name="average_price" formatted="false">Giá trung bình</string>
     <string name="mark_price" formatted="false">Giá đánh dấu</string>
+    <string name="positions_mark_stale">Chưa cập nhật</string>
+    <string name="positions_mark_stale_as_of">Chưa cập nhật. Giá tham chiếu tại thời điểm %1$s</string>
     <string name="pnl" formatted="false">PnL chưa thực hiện</string>
     <string name="instrument" formatted="false">Công cụ</string>
     <string name="price" formatted="false">Giá</string>
@@ -491,4 +493,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Đã yêu cầu hủy</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Đang chờ</string>
+    <string name="device_rules_title" formatted="false">Ghi đè theo thiết bị</string>
+    <string name="device_rules_empty" formatted="false">Thiết bị này không có ghi đè theo thiết bị.</string>
+    <string name="device_rule_add" formatted="false">Thêm ghi đè</string>
+    <string name="device_rule_remove" formatted="false">Xóa</string>
+    <string name="device_rule_edit" formatted="false">Tùy chọn thiết bị</string>
+    <string name="device_rule_scope_device" formatted="false">Toàn thiết bị</string>
+    <string name="device_rule_scope_desk" formatted="false">Người vận hành</string>
+    <string name="device_rule_scope_wallet" formatted="false">Ví</string>
+    <string name="device_rule_enabled" formatted="false">Đã bật</string>
+    <string name="device_rule_muted" formatted="false">Đã tắt tiếng</string>
+    <string name="device_rule_quiet" formatted="false">Giờ yên tĩnh</string>
+    <string name="device_rule_quiet_from" formatted="false">Từ</string>
+    <string name="device_rule_quiet_to" formatted="false">Đến</string>
+    <string name="device_rule_mute" formatted="false">Tắt hoàn toàn</string>
+    <string name="device_rule_mute_until" formatted="false">Tắt tiếng đến</string>
+    <string name="device_rule_mute_five" formatted="false">5 phút</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 phút</string>
+    <string name="device_rule_mute_hour" formatted="false">1 giờ</string>
+    <string name="device_rule_cancel" formatted="false">Hủy</string>
+    <string name="device_rule_apply_to" formatted="false">Phạm vi</string>
+    <string name="device_rule_select_scope" formatted="false">Chọn…</string>
+    <string name="device_rule_alert_type" formatted="false">Loại cảnh báo</string>
+    <string name="device_rules_no_desks" formatted="false">Không có bàn giao dịch nào</string>
+    <string name="device_rules_no_wallets" formatted="false">Ví không khả dụng</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Phạm vi ví yêu cầu phải chọn người vận hành.</string>
 </resources>

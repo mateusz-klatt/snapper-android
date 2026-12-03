@@ -143,7 +143,10 @@ private fun SettingsScreen(state: AppUiState, actions: AppActions) {
     Text(state.backendUrl)
     LanguagePicker(state.language, actions.selectLanguage)
     AccountLanguageStatusContent(state.accountLanguage, actions.retryAccountLanguage)
-    PushSettingsContent(state.push, actions.push)
+    PushSettingsContent(
+        state.push, actions.push,
+        DeviceRuleCatalog(state.desks, state.snapshot?.wallets, state.isLoading, actions.desks.reload, actions.refresh),
+    )
     DisplayPreferencesContent(state.displayPreferences, actions.selectCountry, actions.selectFinancialColor)
     Text(stringResource(R.string.backend_warning), style = MaterialTheme.typography.bodySmall)
     BackendEditor(state.backendUrl) { value -> pendingBackend = value; confirmation = AccountConfirmation.CHANGE_BACKEND }

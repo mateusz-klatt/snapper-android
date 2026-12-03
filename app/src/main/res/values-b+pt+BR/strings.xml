@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Tamanho</string>
     <string name="average_price" formatted="false">Preço médio</string>
     <string name="mark_price" formatted="false">Preço de referência</string>
+    <string name="positions_mark_stale">Desatualizado</string>
+    <string name="positions_mark_stale_as_of">Desatualizado. Preço de referência registrado em %1$s</string>
     <string name="pnl" formatted="false">P&amp;L não realizado</string>
     <string name="instrument" formatted="false">Instrumento</string>
     <string name="price" formatted="false">Preço</string>
@@ -493,4 +495,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Cancelamento solicitado</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Pendente</string>
+    <string name="device_rules_title" formatted="false">Exceções do dispositivo</string>
+    <string name="device_rules_empty" formatted="false">Este dispositivo não tem exceções específicas.</string>
+    <string name="device_rule_add" formatted="false">Adicionar exceção</string>
+    <string name="device_rule_remove" formatted="false">Remover</string>
+    <string name="device_rule_edit" formatted="false">Preferência do dispositivo</string>
+    <string name="device_rule_scope_device" formatted="false">Todo o dispositivo</string>
+    <string name="device_rule_scope_desk" formatted="false">Operador</string>
+    <string name="device_rule_scope_wallet" formatted="false">Carteira</string>
+    <string name="device_rule_enabled" formatted="false">Ativado</string>
+    <string name="device_rule_muted" formatted="false">Silenciado</string>
+    <string name="device_rule_quiet" formatted="false">Horário de silêncio</string>
+    <string name="device_rule_quiet_from" formatted="false">De</string>
+    <string name="device_rule_quiet_to" formatted="false">Até</string>
+    <string name="device_rule_mute" formatted="false">Silenciamento total</string>
+    <string name="device_rule_mute_until" formatted="false">Silenciar até</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 hora</string>
+    <string name="device_rule_cancel" formatted="false">Cancelar</string>
+    <string name="device_rule_apply_to" formatted="false">Escopo</string>
+    <string name="device_rule_select_scope" formatted="false">Selecionar…</string>
+    <string name="device_rule_alert_type" formatted="false">Tipo de alerta</string>
+    <string name="device_rules_no_desks" formatted="false">Nenhuma mesa disponível</string>
+    <string name="device_rules_no_wallets" formatted="false">Carteiras indisponíveis</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">O escopo de carteira exige um operador selecionado.</string>
 </resources>
