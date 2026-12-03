@@ -518,4 +518,25 @@
     <string name="device_rules_no_desks" formatted="false">Tidak ada desk yang tersedia</string>
     <string name="device_rules_no_wallets" formatted="false">Dompet tidak tersedia</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Cakupan dompet memerlukan operator yang dipilih.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">Respons bursa ambigu</string>
+    <string name="alert_argument_reason_unknown" formatted="false">Alasan tidak diketahui</string>
+    <string name="alert_argument_side_buy" formatted="false">BELI</string>
+    <string name="alert_argument_side_sell" formatted="false">JUAL</string>
+    <string name="alert_argument_status_error" formatted="false">Kesalahan</string>
+    <string name="alert_argument_status_healthy" formatted="false">Sehat</string>
+    <string name="alert_argument_status_warning" formatted="false">Peringatan</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s melaporkan %3$s selama %4$s heartbeat berturut-turut</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s diblokir oleh margin: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s dieksekusi di %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s dieksekusi di %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s ditolak: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s status tidak diketahui: %4$s — verifikasi dengan platform masih menunggu penyelesaian, jangan menganggap posisi telah ditutup</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s status tidak diketahui: %4$s — verifikasi dengan platform masih menunggu penyelesaian, jangan menganggap posisi telah ditutup</string>
+    <string name="alert_body_position_stop_loss_fired">Stop-loss terpicu pada %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">Sistem terdegradasi: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">Peringatan margin</string>
+    <string name="alert_title_order_fill_full" formatted="false">Pesanan terisi</string>
+    <string name="alert_title_order_rejected" formatted="false">Pesanan ditolak</string>
+    <string name="alert_title_order_unknown" formatted="false">Status pesanan tidak diketahui</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss terpicu</string>
 </resources>

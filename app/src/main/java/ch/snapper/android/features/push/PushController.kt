@@ -66,6 +66,7 @@ class PushController(
     private data class Intent(val owner: PushBinding, val configuration: PushConfiguration, val command: PushRegistrationCommand)
     private var intent: Intent? = null
     private var revision = 0L
+    private var alertRequest = 0L
     private var busy = false
     private var reconcileAfterScopeChange = false
     private var refreshWhenIdle = false
@@ -78,15 +79,17 @@ class PushController(
             platform.delivery.bindings.collect { accepted ->
                 if (accepted == null && state.value.status == PushStatus.ACCEPTED) {
                     mutable.value = state.value.copy(
-                        status = PushStatus.READY, preferences = emptyList(), preferenceDeviceId = null,
+                        status = PushStatus.READY, preferences = emptyList(), preferenceDeviceId = null, alert = null,
                     )
+                } else if (accepted == null && state.value.alert != null) {
+                    dismissAlert()
                 }
             }
         }
     }
     val actions = PushActions(
         ::refresh, ::enable, ::disable, ::reconcile,
-        dismissAlert = { mutable.value = state.value.copy(alert = null) },
+        dismissAlert = ::dismissAlert,
         savePreference = ::savePreference,
         removePreference = ::removePreference,
     )
@@ -440,16 +443,31 @@ class PushController(
         }
     }
 
+    private fun dismissAlert() {
+        alertRequest++
+        mutable.value = state.value.copy(alert = null)
+    }
+
     fun open(hint: PushHint) {
         val owner = binding() ?: return
         val request = revision
         val saved = platform.delivery.binding() ?: return
         if (!platform.delivery.matches(hint) || saved.scopeDigest != owner.identity.scopeDigest() || "read:notifications" !in owner.identity.actor.effectivePermissions) return
+        val openRequest = ++alertRequest
         scope.launch {
             try {
+                if (openRequest != alertRequest || !currentDevice(owner, request, saved) || !platform.delivery.matches(hint)) {
+                    return@launch
+                }
                 val alert = owner.client.pushAlert(hint.alertId)
-                if (current(owner, request) && platform.delivery.matches(hint) && alert.publicId == hint.alertId) mutable.value = state.value.copy(alert = alert)
-            } catch (_: Exception) { /* No private content or navigation without a fresh authorized receipt. */ }
+                if (openRequest == alertRequest && currentDevice(owner, request, saved) &&
+                    platform.delivery.matches(hint) && alert.publicId == hint.alertId
+                ) mutable.value = state.value.copy(alert = alert)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // A failed authorized read cannot open an alert.
+            }
         }
     }
 }

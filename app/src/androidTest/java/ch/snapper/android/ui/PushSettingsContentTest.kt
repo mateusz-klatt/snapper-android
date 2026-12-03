@@ -8,8 +8,13 @@ import androidx.test.platform.app.InstrumentationRegistry
 
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.runtime.mutableStateOf
+import ch.snapper.android.AppActions
+import ch.snapper.android.AppUiState
 import ch.snapper.android.features.push.*
 import ch.snapper.android.data.AlertDto
+import ch.snapper.android.data.DashboardSnapshot
+import ch.snapper.android.data.UserDto
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -100,13 +105,44 @@ class PushSettingsContentTest {
         compose.onNodeWithTag("push.disable").performClick()
         compose.runOnIdle { assertEquals(1, checks); assertEquals(1, disables); assertEquals(0, enables) }
     }
-    @Test fun genericInvitationIsSeparateFromAuthorizedForegroundDetailAndDoesNotExposeContentByDefault() {
+    @Test fun authorizedTapOpensExactOffPageAlertInAlertsAndCloseReturnsToHistory() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val body = "Fresh authorized alert details"
+        val recent = AlertDto("recent", "2026-01-02T00:00:00Z", "drift", "low", title = "Recent alert")
+        val target = AlertDto("older", "2026-01-01T00:00:00Z", "drift", "low", title = "Off-page alert", body = body)
+        val user = UserDto("viewer", "viewer", publicId = "viewer", effectivePermissions = listOf("read:notifications"))
+        val state = mutableStateOf(AppUiState(
+            user = user, isRestoring = false,
+            snapshot = DashboardSnapshot(user, emptyList(), emptyList(), emptyList(), listOf(recent)),
+        ))
         var dismissed = 0
-        compose.setContent { PushAlertContent(PushState(alert = AlertDto("alert", "2026-01-01T00:00:00Z", "drift", "low", title = "Authorized result", body = "Fresh detail")), PushActions(dismissAlert = { dismissed++ })) }
-        compose.onNodeWithText("Authorized result").assertExists()
-        compose.onNodeWithText("Fresh detail").assertExists()
-        compose.onNodeWithText("Close").performClick()
-        compose.runOnIdle { assertEquals(1, dismissed) }
+        var refreshes = 0
+        val actions = AppActions(
+            { _, _ -> }, { refreshes++ }, {}, {}, {}, {}, {}, { _, _, _ -> },
+            push = PushActions(dismissAlert = {
+                dismissed++
+                state.value = state.value.copy(push = PushState())
+            }),
+        )
+        compose.setContent { SnapperTheme { SnapperApp(state.value, actions) } }
+        compose.onNodeWithTag("nav.home").assertIsSelected()
+        compose.onNodeWithText(body).assertDoesNotExist()
+        compose.runOnIdle { state.value = state.value.copy(push = PushState(alert = target)) }
+        compose.onNodeWithTag("nav.alerts").assertIsSelected()
+        compose.onNodeWithText("Off-page alert").assertIsDisplayed()
+        compose.onNodeWithText(body).assertIsDisplayed()
+        compose.onNodeWithText("Recent alert").assertDoesNotExist()
+        compose.onNodeWithTag("alert.focus.close").assertTextEquals(context.getString(ch.snapper.android.R.string.push_close)).performClick()
+        compose.onNodeWithTag("nav.alerts").assertIsSelected()
+        compose.onNodeWithText("Recent alert").assertIsDisplayed()
+        compose.onNodeWithText(body).assertDoesNotExist()
+        compose.runOnIdle {
+            assertEquals(1, dismissed)
+            assertEquals(0, refreshes)
+            state.value = state.value.copy(user = user.copy(effectivePermissions = emptyList()), push = PushState(alert = target))
+        }
+        compose.onNodeWithTag("nav.alerts").assertDoesNotExist()
+        compose.onNodeWithText(body).assertDoesNotExist()
     }
 }
 

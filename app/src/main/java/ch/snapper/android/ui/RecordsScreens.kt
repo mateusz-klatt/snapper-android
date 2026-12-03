@@ -139,24 +139,41 @@ private fun LazyListScope.orderRows(state: AppUiState, actions: OrderActions, re
     }
 }
 
-internal fun LazyListScope.alertsScreen(state: AppUiState) {
+internal fun LazyListScope.alertsScreen(
+    state: AppUiState,
+    focusedAlert: AlertDto? = null,
+    dismissAlert: () -> Unit = {},
+) {
+    if (focusedAlert != null) {
+        item(key = "focused-alert.${focusedAlert.publicId}") {
+            AlertRecordCard(focusedAlert, true, R.string.push_close, "alert.focus.close", dismissAlert)
+        }
+        return
+    }
     val records = state.snapshot?.alerts.orEmpty()
     item { Text(stringResource(R.string.snapshot_limit), style = MaterialTheme.typography.bodySmall) }
     if (records.isEmpty() && !state.isLoading) item { Text(stringResource(R.string.empty)) }
     items(records, key = { it.publicId }) { alert ->
         var expanded by remember(alert.publicId) { mutableStateOf(false) }
-        RecordCard(alertTitleLabel(alert)) {
-            if (alert.isSafetyCritical) Text(stringResource(R.string.safety_critical), color = MaterialTheme.colorScheme.error)
-            Text(alert.body)
-            Text("${alertPriorityLabel(alert.priority)} · ${alertTypeLabel(alert.alertType)}", style = MaterialTheme.typography.labelMedium)
-            Text(alert.timestamp.displayTimestamp(), style = MaterialTheme.typography.bodySmall)
-            OutlinedButton(onClick = { expanded = !expanded }, modifier = Modifier.testTag("alert.details.${alert.publicId}")) {
-                Text(stringResource(if (expanded) R.string.records_hide_details else R.string.records_details))
-            }
-            if (expanded) {
-                alert.threadKey?.let { Metric(R.string.records_thread, it) }
-                alert.sourceTopic?.let { Metric(R.string.records_source_topic, it) }
-            }
+        val action = if (expanded) R.string.records_hide_details else R.string.records_details
+        AlertRecordCard(alert, expanded, action, "alert.details.${alert.publicId}") {
+            expanded = !expanded
+        }
+    }
+}
+
+@Composable
+private fun AlertRecordCard(alert: AlertDto, expanded: Boolean, action: Int, actionTag: String, onAction: () -> Unit) {
+    val message = localizedAlertText(alert)
+    RecordCard(message.title) {
+        if (alert.isSafetyCritical) Text(stringResource(R.string.safety_critical), color = MaterialTheme.colorScheme.error)
+        Text(message.body)
+        Text("${alertPriorityLabel(alert.priority)} · ${alertTypeLabel(alert.alertType)}", style = MaterialTheme.typography.labelMedium)
+        Text(alert.timestamp.displayTimestamp(), style = MaterialTheme.typography.bodySmall)
+        OutlinedButton(onClick = onAction, modifier = Modifier.testTag(actionTag)) { Text(stringResource(action)) }
+        if (expanded) {
+            alert.threadKey?.let { Metric(R.string.records_thread, it) }
+            alert.sourceTopic?.let { Metric(R.string.records_source_topic, it) }
         }
     }
 }
@@ -187,10 +204,6 @@ internal fun orderStatusLabelRes(value: String): Int? = when (value.lowercase())
     "rejected" -> R.string.records_status_rejected
     else -> null
 }
-
-@Composable
-internal fun alertTitleLabel(alert: AlertDto): String =
-    alert.title.ifBlank { alertTypeLabel(alert.alertType) }
 
 @Composable
 internal fun alertPriorityLabel(value: String): String = alertPriorityLabelRes(value)?.let { stringResource(it) } ?: value

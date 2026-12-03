@@ -519,4 +519,25 @@
     <string name="device_rules_no_desks" formatted="false">Δεν υπάρχουν διαθέσιμα γραφεία</string>
     <string name="device_rules_no_wallets" formatted="false">Τα πορτοφόλια δεν είναι διαθέσιμα</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Το πεδίο πορτοφολιού απαιτεί επιλεγμένο χειριστή.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">Αμφίσημη απόκριση του ανταλλακτηρίου</string>
+    <string name="alert_argument_reason_unknown" formatted="false">Άγνωστη αιτία</string>
+    <string name="alert_argument_side_buy" formatted="false">ΑΓΟΡΑ</string>
+    <string name="alert_argument_side_sell" formatted="false">ΠΩΛΗΣΗ</string>
+    <string name="alert_argument_status_error" formatted="false">Σφάλμα</string>
+    <string name="alert_argument_status_healthy" formatted="false">Κανονική λειτουργία</string>
+    <string name="alert_argument_status_warning" formatted="false">Προειδοποίηση</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s ανέφερε %3$s για %4$s διαδοχικά heartbeats</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s μπλοκαρίστηκε λόγω περιθωρίου: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s εκτελέστηκε στο %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s εκτελέστηκε στο %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s απορρίφθηκε: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s έχει άγνωστη κατάσταση: %4$s — εκκρεμεί η επαλήθευση από την πλατφόρμα· μην θεωρήσετε ότι η θέση έχει κλείσει</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s έχει άγνωστη κατάσταση: %4$s — εκκρεμεί η επαλήθευση από την πλατφόρμα· μην θεωρήσετε ότι η θέση έχει κλείσει</string>
+    <string name="alert_body_position_stop_loss_fired">Το όριο ζημίας ενεργοποιήθηκε για %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">Υποβαθμισμένο σύστημα: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">Προειδοποίηση περιθωρίου</string>
+    <string name="alert_title_order_fill_full" formatted="false">Η εντολή εκτελέστηκε</string>
+    <string name="alert_title_order_rejected" formatted="false">Η εντολή απορρίφθηκε</string>
+    <string name="alert_title_order_unknown" formatted="false">Άγνωστη κατάσταση εντολής</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">Ενεργοποιήθηκε το όριο ζημίας</string>
 </resources>

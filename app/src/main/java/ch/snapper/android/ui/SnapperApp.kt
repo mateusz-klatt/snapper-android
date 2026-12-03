@@ -1,7 +1,9 @@
 package ch.snapper.android.ui
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -38,7 +40,7 @@ fun SnapperApp(state: AppUiState, actions: AppActions) {
                 CircularProgressIndicator()
                 Text(stringResource(R.string.account_language_syncing))
             }
-            else -> { AuthenticatedApp(state, actions); PushAlertContent(state.push, actions.push) }
+            else -> AuthenticatedApp(state, actions)
         }
     }
 }
@@ -58,6 +60,15 @@ private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
     }
     val current = destinations.firstOrNull { it.name == selected } ?: Destination.HOME
     val sessionScope = state.user?.let { Triple(OrderScope.from(it), it.primaryOperatorPublicId, it.delegatePublicId) }
+    val focusedAlert = state.push.alert?.takeIf { Destination.ALERTS in destinations }
+    val listState = rememberLazyListState()
+    LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) {
+        if (focusedAlert != null) {
+            selected = Destination.ALERTS.name
+            listState.scrollToItem(0)
+        }
+    }
+    BackHandler(enabled = current == Destination.ALERTS && focusedAlert != null, onBack = actions.push.dismissAlert)
     val pnlWallet = state.snapshot?.wallets?.firstOrNull { it.publicId == state.user?.activeWalletPublicId }
     LaunchedEffect(current, state.backendUrl, sessionScope, if (current == Destination.PNL) pnlWallet else null) {
         when (current) {
@@ -87,12 +98,15 @@ private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
         PrimaryScrollableTabRow(selectedTabIndex = destinations.indexOf(current), edgePadding = 0.dp) {
             destinations.forEach { destination ->
-                Tab(selected = destination == current, onClick = { selected = destination.name },
+                Tab(selected = destination == current, onClick = {
+                    if (focusedAlert != null && destination != Destination.ALERTS) actions.push.dismissAlert()
+                    selected = destination.name
+                },
                     modifier = Modifier.testTag("nav.${destination.name.lowercase()}"),
                     text = { Text(stringResource(destination.label)) })
             }
         }
-        LazyColumn(Modifier.weight(1f).padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        LazyColumn(Modifier.weight(1f).padding(16.dp), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
             item { Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Text(stringResource(current.label), style = MaterialTheme.typography.headlineMedium)
             if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -106,7 +120,7 @@ private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
                 }
                 Destination.POSITIONS -> positionsScreen(state, actions)
                 Destination.ORDERS -> ordersScreen(state, actions.orders, state.records, actions.records)
-                Destination.ALERTS -> alertsScreen(state)
+                Destination.ALERTS -> alertsScreen(state, focusedAlert, actions.push.dismissAlert)
                 Destination.MARKET -> {
                     marketScreen(state.market, actions.loadMarket, state.marketCatalog, actions.marketCatalog)
                     item { MarketContextContent(state.marketContext, actions.marketContext) }
@@ -122,7 +136,9 @@ private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
                 Destination.NOTIFICATIONS -> notificationDefaultsScreen(state.notificationDefaults, actions.notificationDefaults)
                 Destination.SETTINGS -> item { Column(verticalArrangement = Arrangement.spacedBy(16.dp)) { SettingsScreen(state, actions) } }
             }
-            if (current in setOf(Destination.HOME, Destination.POSITIONS, Destination.ORDERS, Destination.ALERTS)) {
+            if (current in setOf(Destination.HOME, Destination.POSITIONS, Destination.ORDERS) ||
+                (current == Destination.ALERTS && focusedAlert == null)
+            ) {
                 item { OutlinedButton(onClick = actions.refresh, enabled = !state.isLoading, modifier = Modifier.testTag("dashboard.refresh")) {
                     Text(stringResource(R.string.refresh))
                 } }

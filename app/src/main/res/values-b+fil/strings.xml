@@ -519,4 +519,25 @@
     <string name="device_rules_no_desks" formatted="false">Walang available na desk</string>
     <string name="device_rules_no_wallets" formatted="false">Hindi magagamit ang mga pitaka</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Nangangailangan ng napiling tagapagpatakbo ang saklaw ng pitaka.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">Malabong tugon ng palitan</string>
+    <string name="alert_argument_reason_unknown" formatted="false">Hindi kilalang dahilan</string>
+    <string name="alert_argument_side_buy" formatted="false">PAGBILI</string>
+    <string name="alert_argument_side_sell" formatted="false">PAGBEBENTA</string>
+    <string name="alert_argument_status_error" formatted="false">May error</string>
+    <string name="alert_argument_status_healthy" formatted="false">Malusog</string>
+    <string name="alert_argument_status_warning" formatted="false">Babala</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s nag-ulat ng %3$s sa loob ng %4$s sunod-sunod na heartbeat</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s hinarang dahil sa margin: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s naisagawa sa %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s naisagawa sa %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s tinanggihan: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s hindi alam ang status: %4$s — nakabinbin ang beripikasyon sa plataporma; huwag ipagpalagay na sarado ang posisyon</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s hindi alam ang status: %4$s — nakabinbin ang beripikasyon sa plataporma; huwag ipagpalagay na sarado ang posisyon</string>
+    <string name="alert_body_position_stop_loss_fired">Na-activate ang stop-loss sa %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">Humina ang sistema: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">Babala sa margin</string>
+    <string name="alert_title_order_fill_full" formatted="false">Naisagawa ang order</string>
+    <string name="alert_title_order_rejected" formatted="false">Tinanggihan ang order</string>
+    <string name="alert_title_order_unknown" formatted="false">Hindi alam ang status ng order</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">Na-activate ang stop-loss</string>
 </resources>

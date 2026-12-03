@@ -519,4 +519,25 @@
     <string name="device_rules_no_desks" formatted="false">কোনো ডেস্ক উপলভ্য নেই</string>
     <string name="device_rules_no_wallets" formatted="false">ওয়ালেট উপলভ্য নয়</string>
     <string name="device_rule_wallet_scope_help" formatted="false">ওয়ালেট স্কোপের জন্য নির্বাচিত অপারেটর দরকার।</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">এক্সচেঞ্জের অস্পষ্ট প্রতিক্রিয়া</string>
+    <string name="alert_argument_reason_unknown" formatted="false">অজানা কারণ</string>
+    <string name="alert_argument_side_buy" formatted="false">ক্রয়</string>
+    <string name="alert_argument_side_sell" formatted="false">বিক্রয়</string>
+    <string name="alert_argument_status_error" formatted="false">ত্রুটি</string>
+    <string name="alert_argument_status_healthy" formatted="false">স্বাভাবিক</string>
+    <string name="alert_argument_status_warning" formatted="false">সতর্কতা</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s %3$s রিপোর্ট করেছে %4$s ধারাবাহিক heartbeat ধরে</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s মার্জিনের কারণে ব্লক হয়েছে: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s %5$s-এ নির্বাহিত</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s %5$s-এ নির্বাহিত</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s প্রত্যাখ্যাত: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s-এর অবস্থা অজানা: %4$s — ভেন্যুর যাচাই এখনও বাকি; পজিশন বন্ধ হয়ে গেছে বলে ধরে নেবেন না</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s-এর অবস্থা অজানা: %4$s — ভেন্যুর যাচাই এখনও বাকি; পজিশন বন্ধ হয়ে গেছে বলে ধরে নেবেন না</string>
+    <string name="alert_body_position_stop_loss_fired">%1$s (%2$s)-এ স্টপ-লস ট্রিগার হয়েছে</string>
+    <string name="alert_title_critical_system_error">সিস্টেম অবনমিত: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">মার্জিন সতর্কতা</string>
+    <string name="alert_title_order_fill_full" formatted="false">অর্ডার নির্বাহিত</string>
+    <string name="alert_title_order_rejected" formatted="false">অর্ডার প্রত্যাখ্যাত</string>
+    <string name="alert_title_order_unknown" formatted="false">অর্ডারের অবস্থা অজানা</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">স্টপ-লস ট্রিগার হয়েছে</string>
 </resources>

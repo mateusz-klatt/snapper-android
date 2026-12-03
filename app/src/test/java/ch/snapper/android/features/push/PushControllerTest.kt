@@ -63,6 +63,7 @@ internal class FakePushClient : PushClient {
     var revokeFailure = false
     var revokeGate: CompletableDeferred<Unit>? = null
     var detailGate: CompletableDeferred<Unit>? = null
+    val detailGatesById = mutableMapOf<String, CompletableDeferred<Unit>>()
     var prepareGate: CompletableDeferred<Unit>? = null
     var transform: (PushRegistration) -> PushRegistration = { it }
     var config = configuration
@@ -107,7 +108,11 @@ internal class FakePushClient : PushClient {
         return old
     }
     override suspend fun revokePush(registrationId: String) { check(!revokeFailure); withContext(NonCancellable) { revokeGate?.await() }; rows = rows.filterNot { it.publicId == registrationId } }
-    override suspend fun pushAlert(alertId: String): AlertDto { details++; withContext(NonCancellable) { detailGate?.await() }; return AlertDto(alertId, "2026-01-01T00:00:00Z", "drift", "low", title = "Authorized alert", body = "Private detail") }
+    override suspend fun pushAlert(alertId: String): AlertDto {
+        details++
+        withContext(NonCancellable) { (detailGatesById[alertId] ?: detailGate)?.await() }
+        return AlertDto(alertId, "2026-01-01T00:00:00Z", "drift", "low", title = "Authorized alert", body = "Private detail")
+    }
 }
 
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
@@ -505,5 +510,41 @@ class PushControllerTest {
         controller.actions.dismissAlert(); owner = PushBinding(identity.copy(actor = identity.actor.copy(effectivePermissions = emptySet())), client)
         controller.open(hint); runCurrent(); assertNull(controller.state.value.alert); assertEquals(1, client.details)
         controller.disable(); runCurrent(); controller.open(hint); runCurrent(); assertEquals(1, client.details)
+    }
+
+    @Test
+    fun lateReceiptCannotReplaceNewerTapAndDismissRetiresAnOpenRequest() = runTest {
+        val client = FakePushClient()
+        val platform = FakePlatform()
+        val controller = PushController(backgroundScope, { PushBinding(identity, client) }, platform, "test.app", "1")
+        controller.refresh()
+        runCurrent()
+        controller.enable()
+        runCurrent()
+        val registration = requireNotNull(platform.delivery.binding()).registration
+        val first = PushHint(CONFIG_ID, registration.bindingId, REG_ID, ALERT_ID, 2000)
+        val second = first.copy(alertId = "00000000-0000-4000-8000-000000000005")
+        val delayed = CompletableDeferred<Unit>()
+        client.detailGatesById[first.alertId] = delayed
+
+        controller.open(first)
+        runCurrent()
+        controller.open(second)
+        runCurrent()
+        assertEquals(second.alertId, controller.state.value.alert?.publicId)
+        delayed.complete(Unit)
+        runCurrent()
+        assertEquals(second.alertId, controller.state.value.alert?.publicId)
+        assertEquals(2, client.details)
+
+        val closed = CompletableDeferred<Unit>()
+        client.detailGatesById[first.alertId] = closed
+        controller.open(first)
+        runCurrent()
+        controller.actions.dismissAlert()
+        closed.complete(Unit)
+        runCurrent()
+        assertNull(controller.state.value.alert)
+        assertEquals(3, client.details)
     }
 }

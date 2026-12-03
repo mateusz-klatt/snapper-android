@@ -520,4 +520,25 @@
     <string name="device_rules_no_desks" formatted="false">אין דסקים זמינים</string>
     <string name="device_rules_no_wallets" formatted="false">ארנקים לא זמינים</string>
     <string name="device_rule_wallet_scope_help" formatted="false">טווח ארנק דורש אופרטור נבחר.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">תגובה דו-משמעית מהבורסה</string>
+    <string name="alert_argument_reason_unknown" formatted="false">סיבה לא ידועה</string>
+    <string name="alert_argument_side_buy" formatted="false">קנייה</string>
+    <string name="alert_argument_side_sell" formatted="false">מכירה</string>
+    <string name="alert_argument_status_error" formatted="false">שגיאה</string>
+    <string name="alert_argument_status_healthy" formatted="false">תקין</string>
+    <string name="alert_argument_status_warning" formatted="false">אזהרה</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s דיווח על %3$s במשך %4$s פעימות רצופות</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s נחסמה עקב מרג\'ין: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s ב-%4$s ב-%5$s בוצעה</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s ב-%4$s ב-%5$s בוצעה</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s נדחתה: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s מצב לא ידוע: %4$s — אימות מול פלטפורמת המסחר נמצא בהמתנה; אין להניח שהפוזיציה סגורה</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s מצב לא ידוע: %4$s — אימות מול פלטפורמת המסחר נמצא בהמתנה; אין להניח שהפוזיציה סגורה</string>
+    <string name="alert_body_position_stop_loss_fired">סטופ-לוס הופעל ב-%1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">מערכת במצב ירוד: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">אזהרת מרג\'ין</string>
+    <string name="alert_title_order_fill_full" formatted="false">הפקודה בוצעה</string>
+    <string name="alert_title_order_rejected" formatted="false">הפקודה נדחתה</string>
+    <string name="alert_title_order_unknown" formatted="false">מצב הפקודה לא ידוע</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">סטופ-לוס הופעל</string>
 </resources>

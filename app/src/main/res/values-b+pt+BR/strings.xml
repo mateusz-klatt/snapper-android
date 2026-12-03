@@ -520,4 +520,25 @@
     <string name="device_rules_no_desks" formatted="false">Nenhuma mesa disponível</string>
     <string name="device_rules_no_wallets" formatted="false">Carteiras indisponíveis</string>
     <string name="device_rule_wallet_scope_help" formatted="false">O escopo de carteira exige um operador selecionado.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">Resposta ambígua da exchange</string>
+    <string name="alert_argument_reason_unknown" formatted="false">Motivo desconhecido</string>
+    <string name="alert_argument_side_buy" formatted="false">COMPRA</string>
+    <string name="alert_argument_side_sell" formatted="false">VENDA</string>
+    <string name="alert_argument_status_error" formatted="false">Erro</string>
+    <string name="alert_argument_status_healthy" formatted="false">Saudável</string>
+    <string name="alert_argument_status_warning" formatted="false">Aviso</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s relatou %3$s por %4$s heartbeats consecutivos</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s bloqueada pela margem: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s executada na %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s executada na %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s rejeitada: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s — estado desconhecido: %4$s — verificação da corretora pendente; não presuma que a posição esteja encerrada</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s — estado desconhecido: %4$s — verificação da corretora pendente; não presuma que a posição esteja encerrada</string>
+    <string name="alert_body_position_stop_loss_fired">Stop-loss acionado em %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">Sistema degradado: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">Aviso de margem</string>
+    <string name="alert_title_order_fill_full" formatted="false">Ordem executada</string>
+    <string name="alert_title_order_rejected" formatted="false">Ordem rejeitada</string>
+    <string name="alert_title_order_unknown" formatted="false">Status da ordem desconhecido</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss acionado</string>
 </resources>

@@ -521,4 +521,25 @@
     <string name="device_rules_no_desks" formatted="false">Nie sú dostupné žiadne desky</string>
     <string name="device_rules_no_wallets" formatted="false">Peňaženky nie sú dostupné</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Rozsah peňaženky vyžaduje vybraného operátora.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">Nejednoznačná odpoveď burzy</string>
+    <string name="alert_argument_reason_unknown" formatted="false">Neznámy dôvod</string>
+    <string name="alert_argument_side_buy" formatted="false">NÁKUP</string>
+    <string name="alert_argument_side_sell" formatted="false">PREDAJ</string>
+    <string name="alert_argument_status_error" formatted="false">Chyba</string>
+    <string name="alert_argument_status_healthy" formatted="false">V poriadku</string>
+    <string name="alert_argument_status_warning" formatted="false">Upozornenie</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s hlási %3$s počas %4$s po sebe idúcich heartbeatov</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s zablokované kvôli marži: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s splnené na %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s splnené na %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s zamietnuté: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s — stav neznámy: %4$s — čaká sa na overenie platformou; nepredpokladajte, že pozícia je zatvorená</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s — stav neznámy: %4$s — čaká sa na overenie platformou; nepredpokladajte, že pozícia je zatvorená</string>
+    <string name="alert_body_position_stop_loss_fired">Stop-loss spustený pre %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">Systém je degradovaný: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">Upozornenie na maržu</string>
+    <string name="alert_title_order_fill_full" formatted="false">Pokyn splnený</string>
+    <string name="alert_title_order_rejected" formatted="false">Pokyn zamietnutý</string>
+    <string name="alert_title_order_unknown" formatted="false">Stav pokynu neznámy</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss spustený</string>
 </resources>

@@ -523,4 +523,25 @@
     <string name="device_rules_no_desks" formatted="false">لا توجد مكاتب متاحة</string>
     <string name="device_rules_no_wallets" formatted="false">المحافظ غير متاحة</string>
     <string name="device_rule_wallet_scope_help" formatted="false">يتطلب نطاق المحفظة اختيار مشغل.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">استجابة ملتبسة من البورصة</string>
+    <string name="alert_argument_reason_unknown" formatted="false">سبب غير معروف</string>
+    <string name="alert_argument_side_buy" formatted="false">شراء</string>
+    <string name="alert_argument_side_sell" formatted="false">بيع</string>
+    <string name="alert_argument_status_error" formatted="false">خطأ</string>
+    <string name="alert_argument_status_healthy" formatted="false">سليم</string>
+    <string name="alert_argument_status_warning" formatted="false">تحذير</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s أبلغ عن %3$s خلال %4$s نبضات متتالية</string>
+    <string name="alert_body_margin_warning">تم حظر %1$s %2$s %3$s بسبب الهامش: %4$s</string>
+    <string name="alert_body_order_fill_full">تم تنفيذ %1$s %2$s %3$s بسعر %4$s على %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">تم تنفيذ %1$s %2$s %3$s بسعر %4$s على %5$s</string>
+    <string name="alert_body_order_rejected">تم رفض %1$s %2$s %3$s: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s حالته غير معروفة: %4$s — لا يزال التحقق لدى منصة التداول معلقًا؛ لا تفترض أن المركز مغلق</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s حالته غير معروفة: %4$s — لا يزال التحقق لدى منصة التداول معلقًا؛ لا تفترض أن المركز مغلق</string>
+    <string name="alert_body_position_stop_loss_fired">تم تفعيل وقف الخسارة على %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">تدهور النظام: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">تحذير الهامش</string>
+    <string name="alert_title_order_fill_full" formatted="false">تم تنفيذ الأمر</string>
+    <string name="alert_title_order_rejected" formatted="false">تم رفض الأمر</string>
+    <string name="alert_title_order_unknown" formatted="false">حالة الأمر غير معروفة</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">تم تفعيل وقف الخسارة</string>
 </resources>

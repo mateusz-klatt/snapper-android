@@ -524,4 +524,25 @@
     <string name="device_rules_no_desks" formatted="false">No desks available</string>
     <string name="device_rules_no_wallets" formatted="false">Wallets unavailable</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Wallet scope requires a selected operator.</string>
+    <string name="alert_argument_reason_ambiguous" formatted="false">Ambiguous exchange response</string>
+    <string name="alert_argument_reason_unknown" formatted="false">Unknown reason</string>
+    <string name="alert_argument_side_buy" formatted="false">BUY</string>
+    <string name="alert_argument_side_sell" formatted="false">SELL</string>
+    <string name="alert_argument_status_error" formatted="false">Error</string>
+    <string name="alert_argument_status_healthy" formatted="false">Healthy</string>
+    <string name="alert_argument_status_warning" formatted="false">Warning</string>
+    <string name="alert_body_critical_system_error">%1$s/%2$s reported %3$s for %4$s consecutive heartbeats</string>
+    <string name="alert_body_margin_warning">%1$s %2$s %3$s blocked by margin: %4$s</string>
+    <string name="alert_body_order_fill_full">%1$s %2$s %3$s @ %4$s filled on %5$s</string>
+    <string name="alert_body_order_fill_full_quoted">%1$s %2$s %3$s @ %4$s filled on %5$s</string>
+    <string name="alert_body_order_rejected">%1$s %2$s %3$s rejected: %4$s</string>
+    <string name="alert_body_order_unknown">%1$s %2$s %3$s state unknown: %4$s — venue verification pending, do not assume the position is closed</string>
+    <string name="alert_body_order_unknown_unresolved">%1$s %2$s %3$s state unknown: %4$s — venue verification pending, do not assume the position is closed</string>
+    <string name="alert_body_position_stop_loss_fired">Stop-loss fired on %1$s (%2$s)</string>
+    <string name="alert_title_critical_system_error">System degraded: %1$s</string>
+    <string name="alert_title_margin_warning" formatted="false">Margin warning</string>
+    <string name="alert_title_order_fill_full" formatted="false">Order filled</string>
+    <string name="alert_title_order_rejected" formatted="false">Order rejected</string>
+    <string name="alert_title_order_unknown" formatted="false">Order state unknown</string>
+    <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss fired</string>
 </resources>
