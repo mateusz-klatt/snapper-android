@@ -18,6 +18,8 @@ Native Android client for the [Snapper](https://github.com/mateusz-klatt/snapper
 - Inspect accessible desks and, with explicit membership permissions, attach an existing viewer.
 - Read permission-gated health/status, strategy, backtest, user and AI-delegate inventories. Backtest rows translate status labels and format UTC calendar periods using the selected country, and display initial cash in USD with two decimal places; the underlying decimal value remains unchanged.
 - Edit account-level notification defaults independently of Android push registration.
+- Manage this registered device’s alert overrides in Settings, including device, desk and wallet scopes, priority, quiet hours and temporary muting.
+  Selecting another wallet in the same account keeps its registration and rules.
 - Inspect profile email/role and app version; confirm sign-out or backend changes before clearing the session.
 - Filter trading signals by strategy and export the selected rows as CSV to an Android document destination.
 - Inspect venue balances, positions and reconciliation with explicit observation/freshness status.
@@ -35,6 +37,8 @@ Native Android client for the [Snapper](https://github.com/mateusz-klatt/snapper
 - Select from 45 language catalogs, including Arabic, Hebrew and Persian RTL layouts, with light and dark themes. Additional catalogs reuse reviewed iOS translations; missing reviewed text remains English.
 - Choose a country/region independently of the interface language for numeric and record-timestamp formatting, and select automatic or explicit financial-direction colors. Automatic colors use red for rising values in China, Hong Kong, Japan and South Korea; other supported countries use green. Error and health-status colors retain their severity meaning.
 - Exact decimal quantities, prices and P&L; chart drawing converts coordinates separately.
+  Home and Positions label stale marks and show the recorded valuation time when available.
+  Unrealized P&L uses a neutral color while its mark is stale.
 
 The app combines REST snapshots with authenticated WebSocket updates while in the foreground. Market frames update the selected chart; authorized order, signal, AI-review, process, strategy and system events trigger fresh REST reads. Live connections stop in the background and reconnect on foreground entry. Refresh remains available. Orders, fills and alerts fetch up to 100 recent records; the Recent orders segment displays the newest 50. Positions are the current backend snapshot. Market charts request 100 candles and display price/time axes and a grid. System feeds, fills, signals and P&L refresh independently, with their own errors. Venue accounts poll every five seconds only while their screen is active and the app is in the foreground; stale observation or polling evidence cannot be labelled authoritative.
 

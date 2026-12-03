@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Määrä</string>
     <string name="average_price" formatted="false">Keskihinta</string>
     <string name="mark_price" formatted="false">Mark-hinta</string>
+    <string name="positions_mark_stale">Vanhentunut</string>
+    <string name="positions_mark_stale_as_of">Vanhentunut. Viitehinnan ajankohta: %1$s</string>
     <string name="pnl" formatted="false">Realisoitumaton PnL</string>
     <string name="instrument" formatted="false">Instrumentti</string>
     <string name="price" formatted="false">Hinta</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Peruutusta pyydetty</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Odottaa</string>
+    <string name="device_rules_title" formatted="false">Laitekohtaiset poikkeukset</string>
+    <string name="device_rules_empty" formatted="false">Tällä laitteella ei ole laitekohtaisia poikkeuksia.</string>
+    <string name="device_rule_add" formatted="false">Lisää poikkeus</string>
+    <string name="device_rule_remove" formatted="false">Poista</string>
+    <string name="device_rule_edit" formatted="false">Laiteasetus</string>
+    <string name="device_rule_scope_device" formatted="false">Koko laite</string>
+    <string name="device_rule_scope_desk" formatted="false">Operaattori</string>
+    <string name="device_rule_scope_wallet" formatted="false">Lompakko</string>
+    <string name="device_rule_enabled" formatted="false">Käytössä</string>
+    <string name="device_rule_muted" formatted="false">Mykistetty</string>
+    <string name="device_rule_quiet" formatted="false">Hiljaiset tunnit</string>
+    <string name="device_rule_quiet_from" formatted="false">Alkaen</string>
+    <string name="device_rule_quiet_to" formatted="false">Saakka</string>
+    <string name="device_rule_mute" formatted="false">Täysmykistys</string>
+    <string name="device_rule_mute_until" formatted="false">Mykistä kunnes</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 tunti</string>
+    <string name="device_rule_cancel" formatted="false">Peruuta</string>
+    <string name="device_rule_apply_to" formatted="false">Kohde</string>
+    <string name="device_rule_select_scope" formatted="false">Valitse…</string>
+    <string name="device_rule_alert_type" formatted="false">Hälytyksen tyyppi</string>
+    <string name="device_rules_no_desks" formatted="false">Kaupankäyntiyksiköitä ei ole saatavilla</string>
+    <string name="device_rules_no_wallets" formatted="false">Lompakot eivät ole saatavilla</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Lompakkokohde edellyttää valittua operaattoria.</string>
 </resources>

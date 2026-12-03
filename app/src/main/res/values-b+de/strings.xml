@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Positionsgröße</string>
     <string name="average_price" formatted="false">Durchschnittspreis</string>
     <string name="mark_price" formatted="false">Markpreis</string>
+    <string name="positions_mark_stale">Veraltet</string>
+    <string name="positions_mark_stale_as_of">Veraltet. Stand des Markpreises: %1$s</string>
     <string name="pnl" formatted="false">Unrealisierter PnL</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Preis</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Abbruch angefordert</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Ausstehend</string>
+    <string name="device_rules_title" formatted="false">Gerätespezifische Ausnahmen</string>
+    <string name="device_rules_empty" formatted="false">Für dieses Gerät gibt es keine gerätespezifischen Ausnahmen.</string>
+    <string name="device_rule_add" formatted="false">Überschreibung hinzufügen</string>
+    <string name="device_rule_remove" formatted="false">Entfernen</string>
+    <string name="device_rule_edit" formatted="false">Gerätespezifische Einstellung</string>
+    <string name="device_rule_scope_device" formatted="false">Geräteweit</string>
+    <string name="device_rule_scope_desk" formatted="false">Operator</string>
+    <string name="device_rule_scope_wallet" formatted="false">Wallet</string>
+    <string name="device_rule_enabled" formatted="false">Aktiviert</string>
+    <string name="device_rule_muted" formatted="false">Stumm</string>
+    <string name="device_rule_quiet" formatted="false">Ruhezeiten</string>
+    <string name="device_rule_quiet_from" formatted="false">Von</string>
+    <string name="device_rule_quiet_to" formatted="false">Bis</string>
+    <string name="device_rule_mute" formatted="false">Vollständig stummschalten</string>
+    <string name="device_rule_mute_until" formatted="false">Stumm bis</string>
+    <string name="device_rule_mute_five" formatted="false">5 Min.</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 Min.</string>
+    <string name="device_rule_mute_hour" formatted="false">1 Std.</string>
+    <string name="device_rule_cancel" formatted="false">Abbrechen</string>
+    <string name="device_rule_apply_to" formatted="false">Bereich</string>
+    <string name="device_rule_select_scope" formatted="false">Auswählen…</string>
+    <string name="device_rule_alert_type" formatted="false">Alarmtyp</string>
+    <string name="device_rules_no_desks" formatted="false">Keine Desks verfügbar</string>
+    <string name="device_rules_no_wallets" formatted="false">Wallets nicht verfügbar</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Der Wallet-Bereich erfordert einen ausgewählten Operator.</string>
 </resources>

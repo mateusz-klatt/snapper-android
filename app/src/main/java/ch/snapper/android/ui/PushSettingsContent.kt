@@ -16,7 +16,11 @@ import ch.snapper.android.R
 import ch.snapper.android.features.push.*
 
 @Composable
-internal fun PushSettingsContent(state: PushState, actions: PushActions) {
+internal fun PushSettingsContent(
+    state: PushState,
+    actions: PushActions,
+    catalog: DeviceRuleCatalog = DeviceRuleCatalog(),
+) {
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted -> if (granted) actions.enable() }
     Column(Modifier.testTag("push.settings")) {
         Text(stringResource(R.string.push_title))
@@ -30,6 +34,7 @@ internal fun PushSettingsContent(state: PushState, actions: PushActions) {
         }
         if (state.status == PushStatus.UNCERTAIN) TextButton(onClick = actions.reconcile, modifier = Modifier.testTag("push.reconcile")) { Text(stringResource(R.string.push_check)) }
         TextButton(onClick = actions.disable, modifier = Modifier.testTag("push.disable")) { Text(stringResource(R.string.push_disable)) }
+        if (state.status == PushStatus.ACCEPTED) DevicePushRulesContent(state, actions, catalog)
     }
 }
 private fun statusResource(status: PushStatus): Int = when (status) {

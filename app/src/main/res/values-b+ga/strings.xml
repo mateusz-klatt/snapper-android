@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Méid</string>
     <string name="average_price" formatted="false">Meánphraghas</string>
     <string name="mark_price" formatted="false">Praghas marcála</string>
+    <string name="positions_mark_stale">As dáta</string>
+    <string name="positions_mark_stale_as_of">As dáta. Praghas tagartha amhail %1$s</string>
     <string name="pnl" formatted="false">PnL neamhréadaithe</string>
     <string name="instrument" formatted="false">Ionstraim</string>
     <string name="price" formatted="false">Praghas</string>
@@ -495,4 +497,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Cealú iarrtha</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Ar feitheamh</string>
+    <string name="device_rules_title" formatted="false">Sáruithe gléis</string>
+    <string name="device_rules_empty" formatted="false">Níl aon sáruithe in aghaidh an ghléis ar an ngléas seo.</string>
+    <string name="device_rule_add" formatted="false">Cuir sárú leis</string>
+    <string name="device_rule_remove" formatted="false">Bain</string>
+    <string name="device_rule_edit" formatted="false">Rogha gléis</string>
+    <string name="device_rule_scope_device" formatted="false">Gléas iomlán</string>
+    <string name="device_rule_scope_desk" formatted="false">Oibreoir</string>
+    <string name="device_rule_scope_wallet" formatted="false">Sparán</string>
+    <string name="device_rule_enabled" formatted="false">Cumasaithe</string>
+    <string name="device_rule_muted" formatted="false">Balbhaithe</string>
+    <string name="device_rule_quiet" formatted="false">Uaireanta ciúine</string>
+    <string name="device_rule_quiet_from" formatted="false">Ó</string>
+    <string name="device_rule_quiet_to" formatted="false">Go dtí</string>
+    <string name="device_rule_mute" formatted="false">Balbhú crua</string>
+    <string name="device_rule_mute_until" formatted="false">Balbhaigh go dtí</string>
+    <string name="device_rule_mute_five" formatted="false">5 nóim</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 nóim</string>
+    <string name="device_rule_mute_hour" formatted="false">1 uair an chloig</string>
+    <string name="device_rule_cancel" formatted="false">Cealaigh</string>
+    <string name="device_rule_apply_to" formatted="false">Raon feidhme</string>
+    <string name="device_rule_select_scope" formatted="false">Roghnaigh…</string>
+    <string name="device_rule_alert_type" formatted="false">Cineál foláirimh</string>
+    <string name="device_rules_no_desks" formatted="false">Níl aon deasca ar fáil</string>
+    <string name="device_rules_no_wallets" formatted="false">Níl sparáin ar fáil</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Teastaíonn oibreoir roghnaithe ó raon feidhme Sparáin.</string>
 </resources>

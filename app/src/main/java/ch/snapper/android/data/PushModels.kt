@@ -50,7 +50,27 @@ data class PushPreference(
     @SerialName("min_priority") val minPriority: String,
     @SerialName("operator_public_id") val operatorPublicId: String? = null,
     @SerialName("wallet_public_id") val walletPublicId: String? = null,
+    @SerialName("quiet_hours_start_min") val quietHoursStartMin: Int? = null,
+    @SerialName("quiet_hours_end_min") val quietHoursEndMin: Int? = null,
+    @SerialName("mute_until") val muteUntil: String? = null,
+    val timezone: String = "UTC",
 )
+
+@Serializable
+data class DevicePushRule(
+    @SerialName("alert_type") val alertType: String,
+    val enabled: Boolean,
+    @SerialName("min_priority") val minPriority: String,
+    @SerialName("quiet_hours_start_min") val quietHoursStartMin: Int?,
+    @SerialName("quiet_hours_end_min") val quietHoursEndMin: Int?,
+    @SerialName("mute_until") val muteUntil: String?,
+    val timezone: String,
+    @SerialName("operator_public_id") val operatorPublicId: String? = null,
+    @SerialName("wallet_public_id") val walletPublicId: String? = null,
+)
+
+@Serializable
+internal data class RevokeDevicePushRule(val reason: String? = null)
 data class PushIdentity(val backend: String, val epoch: Long, val actor: OrderScope)
 data class PushBinding(val identity: PushIdentity, val client: PushClient)
 interface PushClient {
@@ -60,6 +80,10 @@ interface PushClient {
     suspend fun registerPush(command: PushRegistrationCommand): PushRegistration
     suspend fun pushInventory(): List<PushRegistration>
     suspend fun pushPreferences(registrationId: String): List<PushPreference>
+    suspend fun upsertDevicePushRule(registrationId: String, rule: DevicePushRule): PushPreference =
+        throw PushScopeChangedException()
+    suspend fun revokeDevicePushRule(registrationId: String, ruleId: String): PushPreference =
+        throw PushScopeChangedException()
     suspend fun revokePush(registrationId: String)
     suspend fun pushAlert(alertId: String): AlertDto
 }

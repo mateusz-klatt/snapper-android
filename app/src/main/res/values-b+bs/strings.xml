@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Veličina</string>
     <string name="average_price" formatted="false">Prosječna cijena</string>
     <string name="mark_price" formatted="false">Referentna cijena</string>
+    <string name="positions_mark_stale">Zastarjelo</string>
+    <string name="positions_mark_stale_as_of">Zastarjelo. Referentna cijena zabilježena u %1$s</string>
     <string name="pnl" formatted="false">Nerealizovani PnL</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Cijena</string>
@@ -493,4 +495,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Zatraženo otkazivanje</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Na čekanju</string>
+    <string name="device_rules_title" formatted="false">Izmjene za uređaj</string>
+    <string name="device_rules_empty" formatted="false">Ovaj uređaj nema izmjene specifične za uređaj.</string>
+    <string name="device_rule_add" formatted="false">Dodaj izmjenu</string>
+    <string name="device_rule_remove" formatted="false">Ukloni</string>
+    <string name="device_rule_edit" formatted="false">Postavke uređaja</string>
+    <string name="device_rule_scope_device" formatted="false">Globalno za uređaj</string>
+    <string name="device_rule_scope_desk" formatted="false">Operater</string>
+    <string name="device_rule_scope_wallet" formatted="false">Novčanik</string>
+    <string name="device_rule_enabled" formatted="false">Omogućeno</string>
+    <string name="device_rule_muted" formatted="false">Utišano</string>
+    <string name="device_rule_quiet" formatted="false">Tihi sati</string>
+    <string name="device_rule_quiet_from" formatted="false">Od</string>
+    <string name="device_rule_quiet_to" formatted="false">Do</string>
+    <string name="device_rule_mute" formatted="false">Potpuno utišavanje</string>
+    <string name="device_rule_mute_until" formatted="false">Utišaj do</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 sat</string>
+    <string name="device_rule_cancel" formatted="false">Odustani</string>
+    <string name="device_rule_apply_to" formatted="false">Opseg</string>
+    <string name="device_rule_select_scope" formatted="false">Odaberi…</string>
+    <string name="device_rule_alert_type" formatted="false">Vrsta upozorenja</string>
+    <string name="device_rules_no_desks" formatted="false">Nema dostupnih deskova</string>
+    <string name="device_rules_no_wallets" formatted="false">Novčanici nisu dostupni</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Za opseg „Novčanik“ potreban je odabran operater.</string>
 </resources>

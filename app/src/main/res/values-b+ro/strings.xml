@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Dimensiune</string>
     <string name="average_price" formatted="false">Preț mediu</string>
     <string name="mark_price" formatted="false">Preț de referință</string>
+    <string name="positions_mark_stale">Neactualizat</string>
+    <string name="positions_mark_stale_as_of">Neactualizat. Preț de referință înregistrat la %1$s</string>
     <string name="pnl" formatted="false">PnL nerealizat</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Preț</string>
@@ -493,4 +495,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Anulare solicitată</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">În așteptare</string>
+    <string name="device_rules_title" formatted="false">Excepții pe dispozitiv</string>
+    <string name="device_rules_empty" formatted="false">Acest dispozitiv nu are excepții proprii.</string>
+    <string name="device_rule_add" formatted="false">Adaugă excepție</string>
+    <string name="device_rule_remove" formatted="false">Elimină</string>
+    <string name="device_rule_edit" formatted="false">Preferință pentru dispozitiv</string>
+    <string name="device_rule_scope_device" formatted="false">La nivelul dispozitivului</string>
+    <string name="device_rule_scope_desk" formatted="false">Operator</string>
+    <string name="device_rule_scope_wallet" formatted="false">Portofel</string>
+    <string name="device_rule_enabled" formatted="false">Activat</string>
+    <string name="device_rule_muted" formatted="false">Silențiat</string>
+    <string name="device_rule_quiet" formatted="false">Interval de liniște</string>
+    <string name="device_rule_quiet_from" formatted="false">De la</string>
+    <string name="device_rule_quiet_to" formatted="false">Până la</string>
+    <string name="device_rule_mute" formatted="false">Silențiere totală</string>
+    <string name="device_rule_mute_until" formatted="false">Silențiat până la</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 oră</string>
+    <string name="device_rule_cancel" formatted="false">Anulare</string>
+    <string name="device_rule_apply_to" formatted="false">Domeniu</string>
+    <string name="device_rule_select_scope" formatted="false">Selectează…</string>
+    <string name="device_rule_alert_type" formatted="false">Tip de alertă</string>
+    <string name="device_rules_no_desks" formatted="false">Niciun birou disponibil</string>
+    <string name="device_rules_no_wallets" formatted="false">Portofele indisponibile</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Domeniul Portofel necesită un operator selectat.</string>
 </resources>

@@ -56,7 +56,12 @@ data class PositionDto(
     @SerialName("instrument_public_id") val instrumentPublicId: String = "",
     val mode: String = "",
     @SerialName("position_cycle_public_id") val positionCyclePublicId: String? = null,
-)
+    @SerialName("mark_stale") val markStale: Boolean? = null,
+    @SerialName("mark_as_of") val markAsOf: String? = null,
+    @SerialName("price_decimals") val priceDecimals: Int? = null,
+) {
+    val hasStaleMark: Boolean get() = markStale == true
+}
 
 @Serializable
 data class OrderDto(

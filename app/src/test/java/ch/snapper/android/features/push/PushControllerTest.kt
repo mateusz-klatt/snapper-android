@@ -33,8 +33,7 @@ internal class FakeNotice : PushNotice {
     override fun show(hint: PushHint) { shown += hint }
     override fun cancelAll() { shown.clear() }
 }
-internal class FakePlatform : PushPlatform {
-    val store = MemoryPushStore()
+internal class FakePlatform(val store: MemoryPushStore = MemoryPushStore()) : PushPlatform {
     val notice = FakeNotice()
     override val installationId = INSTALL_ID
     override val delivery = PushDelivery(store, notice) { 1000 }
@@ -70,6 +69,10 @@ internal class FakePushClient : PushClient {
     var command: PushRegistrationCommand? = null
     var gate: CompletableDeferred<Unit>? = null
     var rows = emptyList<PushRegistration>()
+    var preferenceRows = emptyList<PushPreference>()
+    var ruleWrites = 0
+    var loseRuleReceipt = false
+    var ruleGate: CompletableDeferred<Unit>? = null
     override suspend fun pushConfiguration() = PushConfigurationInfo(if (unavailable) "unavailable" else "configured", if (unavailable) null else config)
     override suspend fun pushRegistrationState(configurationId: String, installationId: String): PushRegistrationState { reads++; withContext(NonCancellable) { prepareGate?.await() }; return PushRegistrationState("opaque-revision") }
     override suspend fun registerPush(command: PushRegistrationCommand): PushRegistration {
@@ -84,13 +87,188 @@ internal class FakePushClient : PushClient {
     fun receipt(command: PushRegistrationCommand) = PushRegistration(REG_ID, command.expectedUserPublicId, command.installationId,
         command.bindingId, command.configurationId, "fcm_fid", "android", "test.app", "active")
     override suspend fun pushInventory(): List<PushRegistration> { check(!inventoryFailure); return rows }
-    override suspend fun pushPreferences(registrationId: String) = emptyList<PushPreference>()
+    override suspend fun pushPreferences(registrationId: String) = preferenceRows
+    override suspend fun upsertDevicePushRule(registrationId: String, rule: DevicePushRule): PushPreference {
+        ruleWrites++
+        val saved = PushPreference(
+            "rule-$ruleWrites", registrationId, rule.alertType, rule.enabled, rule.minPriority,
+            rule.operatorPublicId, rule.walletPublicId, rule.quietHoursStartMin, rule.quietHoursEndMin,
+            rule.muteUntil, rule.timezone,
+        )
+        preferenceRows = preferenceRows.filterNot { it.devicePublicId == registrationId && it.ruleKey == saved.ruleKey } + saved
+        withContext(NonCancellable) { ruleGate?.await() }
+        if (loseRuleReceipt) throw PushUncertainException()
+        return saved
+    }
+    override suspend fun revokeDevicePushRule(registrationId: String, ruleId: String): PushPreference {
+        ruleWrites++
+        val old = preferenceRows.single { it.devicePublicId == registrationId && it.publicId == ruleId }
+        preferenceRows = preferenceRows.filterNot { it == old }
+        return old
+    }
     override suspend fun revokePush(registrationId: String) { check(!revokeFailure); withContext(NonCancellable) { revokeGate?.await() }; rows = rows.filterNot { it.publicId == registrationId } }
     override suspend fun pushAlert(alertId: String): AlertDto { details++; withContext(NonCancellable) { detailGate?.await() }; return AlertDto(alertId, "2026-01-01T00:00:00Z", "drift", "low", title = "Authorized alert", body = "Private detail") }
 }
 
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class PushControllerTest {
+    @Test
+    fun ambiguousDeviceRuleWriteRequiresAReadAndPreservesOtherScopes() = runTest {
+        val manager = identity.copy(actor = identity.actor.copy(
+            effectivePermissions = identity.actor.effectivePermissions + "manage:self_account",
+        ))
+        val scoped = PushPreference("desk-rule", REG_ID, "drift", false, "high", operatorPublicId = "desk")
+        val client = FakePushClient().apply {
+            preferenceRows = listOf(scoped)
+            loseRuleReceipt = true
+        }
+        val platform = FakePlatform()
+        val controller = PushController(backgroundScope, { PushBinding(manager, client) }, platform, "test.app", "1")
+        controller.refresh()
+        runCurrent()
+        controller.enable()
+        runCurrent()
+        assertEquals(PushPreferenceStatus.READY, controller.state.value.preferenceStatus)
+        assertEquals(listOf(scoped), controller.state.value.preferences)
+
+        val draft = DevicePushRule("drift", true, "low", null, null, null, "UTC")
+        assertFalse(controller.actions.removePreference(ALERT_ID, scoped.publicId))
+        assertTrue(controller.actions.savePreference(REG_ID, null, draft))
+        runCurrent()
+        assertEquals(PushPreferenceStatus.UNKNOWN, controller.state.value.preferenceStatus)
+        assertFalse(controller.actions.savePreference(REG_ID, null, draft))
+        runCurrent()
+        assertEquals(1, client.ruleWrites)
+
+        controller.actions.refresh()
+        runCurrent()
+        val saved = controller.state.value.preferences.single { it.ruleKey.scope.kind == DeviceRuleScopeKind.DEVICE }
+        assertTrue(controller.actions.removePreference(REG_ID, saved.publicId))
+        runCurrent()
+        assertEquals(2, client.ruleWrites)
+        assertEquals(listOf(scoped), controller.state.value.preferences)
+    }
+
+    @Test
+    fun scopedRuleCreationAndEditingKeepAlertTypeScopeAndRegistrationFixed() = runTest {
+        val manager = identity.copy(actor = identity.actor.copy(
+            effectivePermissions = identity.actor.effectivePermissions + "manage:self_account",
+        ))
+        val deskRule = PushPreference("desk-rule", REG_ID, "drift", false, "high", operatorPublicId = "desk")
+        val globalRule = PushPreference("global-rule", REG_ID, "drift", true, "low")
+        val client = FakePushClient().apply { preferenceRows = listOf(deskRule, globalRule) }
+        val platform = FakePlatform()
+        val controller = PushController(backgroundScope, { PushBinding(manager, client) }, platform, "test.app", "1") { desk, wallet ->
+            desk == "desk" && (wallet == null || wallet == "wallet")
+        }
+        controller.refresh()
+        runCurrent()
+        controller.enable()
+        runCurrent()
+
+        val wallet = DevicePushRule("drift", true, "low", null, null, null, "UTC", "desk", "wallet")
+        assertFalse(controller.actions.savePreference(REG_ID, null, wallet.copy(operatorPublicId = null)))
+        assertFalse(controller.actions.savePreference(REG_ID, null, wallet.copy(walletPublicId = "foreign")))
+        assertFalse(controller.actions.savePreference(REG_ID, deskRule.publicId, wallet))
+        val deskDraft = wallet.copy(alertType = "order_unknown", walletPublicId = null)
+        assertTrue(controller.actions.savePreference(REG_ID, null, deskDraft))
+        runCurrent()
+        val otherDeskRule = controller.state.value.preferences.single { it.ruleKey == deskDraft.ruleKey }
+        assertTrue(controller.actions.savePreference(REG_ID, null, wallet))
+        runCurrent()
+        assertFalse(controller.actions.savePreference(REG_ID, null, wallet))
+
+        val created = controller.state.value.preferences.single { it.ruleKey == wallet.ruleKey }
+        assertFalse(controller.actions.savePreference(REG_ID, created.publicId, wallet.copy(alertType = "order_unknown")))
+        assertTrue(controller.actions.savePreference(REG_ID, created.publicId, wallet.copy(enabled = false)))
+        runCurrent()
+        val edited = controller.state.value.preferences.single { it.ruleKey == wallet.ruleKey }
+        assertFalse(edited.enabled)
+        assertNotEquals(created.publicId, edited.publicId)
+        assertEquals(setOf(globalRule, deskRule, otherDeskRule, edited), controller.state.value.preferences.toSet())
+
+        assertFalse(controller.actions.removePreference(ALERT_ID, edited.publicId))
+        assertTrue(controller.actions.removePreference(REG_ID, deskRule.publicId))
+        runCurrent()
+        assertEquals(setOf(globalRule, otherDeskRule, edited), controller.state.value.preferences.toSet())
+        assertEquals(4, client.ruleWrites)
+    }
+
+    @Test
+    fun retiredDeviceDropsQueuedWritesAndLateRuleReceipts() = runTest {
+        val manager = identity.copy(actor = identity.actor.copy(
+            effectivePermissions = identity.actor.effectivePermissions + "manage:self_account",
+        ))
+        val client = FakePushClient()
+        val platform = FakePlatform()
+        val controller = PushController(backgroundScope, { PushBinding(manager, client) }, platform, "test.app", "1")
+        val draft = DevicePushRule("drift", true, "low", null, null, null, "UTC")
+        controller.refresh()
+        runCurrent()
+        controller.enable()
+        runCurrent()
+
+        assertTrue(controller.actions.savePreference(REG_ID, null, draft))
+        controller.invalidate()
+        runCurrent()
+        assertEquals(0, client.ruleWrites)
+        assertEquals(PushState(), controller.state.value)
+
+        controller.refresh()
+        runCurrent()
+        controller.enable()
+        runCurrent()
+        val gate = CompletableDeferred<Unit>()
+        client.ruleGate = gate
+        assertTrue(controller.actions.savePreference(REG_ID, null, draft))
+        runCurrent()
+        assertEquals(1, client.ruleWrites)
+        controller.invalidate()
+        gate.complete(Unit)
+        runCurrent()
+        assertEquals(PushState(), controller.state.value)
+    }
+
+    @Test
+    fun walletScopeRefreshesCanonicalRulesAfterHeldMutationWithoutReplayingIt() = runTest {
+        val manager = identity.copy(actor = identity.actor.copy(
+            activeWalletPublicId = "first-wallet",
+            effectivePermissions = identity.actor.effectivePermissions + "manage:self_account",
+        ))
+        val client = FakePushClient()
+        val platform = FakePlatform()
+        var owner = PushBinding(manager, client)
+        val controller = PushController(backgroundScope, { owner }, platform, "test.app", "1")
+        controller.refresh(); runCurrent()
+        controller.enable(); runCurrent()
+        val saved = requireNotNull(platform.delivery.binding())
+        val gate = CompletableDeferred<Unit>()
+        try {
+            client.ruleGate = gate
+            val draft = DevicePushRule("drift", true, "low", null, null, null, "UTC")
+            assertTrue(controller.actions.savePreference(REG_ID, null, draft))
+            runCurrent()
+            assertEquals(PushPreferenceStatus.SAVING, controller.state.value.preferenceStatus)
+
+            controller.suspendScope()
+            owner = PushBinding(manager.copy(epoch = manager.epoch + 1,
+                actor = manager.actor.copy(activeWalletPublicId = "next-wallet")), client)
+            controller.synchronizeDeliveryOwner()
+            controller.resumeScope()
+            assertEquals(PushState(), controller.state.value)
+            val latest = client.preferenceRows.single().copy(publicId = "server-revision", enabled = false)
+            client.preferenceRows = listOf(latest)
+            gate.complete(Unit); runCurrent()
+
+            assertEquals(listOf(latest), controller.state.value.preferences)
+            assertEquals(PushPreferenceStatus.READY, controller.state.value.preferenceStatus)
+            assertEquals(1, client.ruleWrites)
+            assertEquals(1, client.posts)
+            assertEquals(saved, platform.delivery.binding())
+            assertEquals(0, platform.unregisters)
+        } finally { gate.complete(Unit) }
+    }
+
     @Test fun invalidObservedFidNeverPreparesOrDispatchesBackendRegistration() = runTest {
         listOf("", "a".repeat(257), "contains space", "nonascii-ą").forEach { fid ->
             val client = FakePushClient(); val platform = FakePlatform().apply { this.fid = fid }
@@ -219,6 +397,28 @@ class PushControllerTest {
         assertEquals(1, client.posts)
         assertTrue(client.rows.isEmpty())
         assertTrue(platform.store.pendingRegistrations.isEmpty())
+    }
+
+    @Test fun legacyPendingCleanupRequiresTheExactOriginalWalletAuthority() = runTest {
+        val original = identity.copy(actor = identity.actor.copy(activeWalletPublicId = "original"))
+        val client = FakePushClient()
+        var owner = PushBinding(original.copy(actor = original.actor.copy(activeWalletPublicId = "other")), client)
+        val platform = FakePlatform()
+        val registration = PushRegistration(REG_ID, original.actor.publicId, INSTALL_ID, "binding", CONFIG_ID,
+            "fcm_fid", "android", "test.app", "active")
+        val legacy = AcceptedPushBinding(original.backend, original.legacyScopeDigest(), configuration, registration, "fid")
+        platform.delivery.queueCleanup(legacy)
+        client.rows = listOf(registration)
+        val controller = PushController(backgroundScope, { owner }, platform, "test.app", "1")
+
+        controller.disable(); runCurrent()
+        assertEquals(listOf(registration), client.rows)
+        assertEquals(listOf(legacy), platform.delivery.pendingCleanup())
+
+        owner = PushBinding(original, client)
+        controller.disable(); runCurrent()
+        assertTrue(client.rows.isEmpty())
+        assertTrue(platform.delivery.pendingCleanup().isEmpty())
     }
 
     @Test fun deniedPermissionAndUnavailableBackendNeverInitializeSdkOrPost() = runTest {

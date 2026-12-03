@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Dimensione</string>
     <string name="average_price" formatted="false">Prezzo medio</string>
     <string name="mark_price" formatted="false">Prezzo di riferimento</string>
+    <string name="positions_mark_stale">Non aggiornato</string>
+    <string name="positions_mark_stale_as_of">Non aggiornato. Prezzo di riferimento del %1$s</string>
     <string name="pnl" formatted="false">PnL non realizzato</string>
     <string name="instrument" formatted="false">Strumento</string>
     <string name="price" formatted="false">Prezzo</string>
@@ -493,4 +495,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Annullamento richiesto</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">In attesa</string>
+    <string name="device_rules_title" formatted="false">Override del dispositivo</string>
+    <string name="device_rules_empty" formatted="false">Questo dispositivo non ha eccezioni specifiche.</string>
+    <string name="device_rule_add" formatted="false">Aggiungi override</string>
+    <string name="device_rule_remove" formatted="false">Rimuovi</string>
+    <string name="device_rule_edit" formatted="false">Preferenza dispositivo</string>
+    <string name="device_rule_scope_device" formatted="false">Globale per il dispositivo</string>
+    <string name="device_rule_scope_desk" formatted="false">Operatore</string>
+    <string name="device_rule_scope_wallet" formatted="false">Wallet</string>
+    <string name="device_rule_enabled" formatted="false">Abilitato</string>
+    <string name="device_rule_muted" formatted="false">Silenziato</string>
+    <string name="device_rule_quiet" formatted="false">Ore di silenzio</string>
+    <string name="device_rule_quiet_from" formatted="false">Da</string>
+    <string name="device_rule_quiet_to" formatted="false">A</string>
+    <string name="device_rule_mute" formatted="false">Silenzio totale</string>
+    <string name="device_rule_mute_until" formatted="false">Silenzia fino a</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 ora</string>
+    <string name="device_rule_cancel" formatted="false">Annulla</string>
+    <string name="device_rule_apply_to" formatted="false">Ambito</string>
+    <string name="device_rule_select_scope" formatted="false">Seleziona…</string>
+    <string name="device_rule_alert_type" formatted="false">Tipo di allerta</string>
+    <string name="device_rules_no_desks" formatted="false">Nessun desk disponibile</string>
+    <string name="device_rules_no_wallets" formatted="false">Wallet non disponibili</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">L\'ambito Wallet richiede un operatore selezionato.</string>
 </resources>

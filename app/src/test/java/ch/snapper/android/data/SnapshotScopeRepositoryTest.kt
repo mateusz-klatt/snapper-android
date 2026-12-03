@@ -1,5 +1,6 @@
 package ch.snapper.android.data
 
+import java.math.BigDecimal
 import kotlinx.coroutines.runBlocking
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
@@ -26,7 +27,8 @@ class SnapshotScopeRepositoryTest {
     private fun readsBeforeOrdersRefresh(next: String) {
         server.enqueue(response(profile()))
         server.enqueue(response("""[{"public_id":"w1","label":"Wallet","is_paper":true}]"""))
-        server.enqueue(response("""[{"public_id":"old-position","instrument":"BTC","exchange":"venue","quantity":1,"realized_pnl":0,"wallet_public_id":"w1"}]"""))
+        server.enqueue(response("""[{"public_id":"old-position","instrument":"BTC","exchange":"venue","quantity":1,"realized_pnl":0,"wallet_public_id":"w1",
+            "mark_price":50000.123400,"mark_stale":true,"mark_as_of":"2026-11-30T12:34:56.123456Z","price_decimals":6}]"""))
         server.enqueue(MockResponse().setResponseCode(401))
         server.enqueue(response("""{"user":$next}"""))
     }
@@ -55,7 +57,12 @@ class SnapshotScopeRepositoryTest {
         login(); readsBeforeOrdersRefresh(profile())
         server.enqueue(response("[]")); server.enqueue(response("[]"))
         val snapshot = repository.snapshot()
-        assertEquals("old-position", snapshot.positions.single().publicId)
+        val position = snapshot.positions.single()
+        assertEquals("old-position", position.publicId)
+        assertEquals(BigDecimal("50000.123400"), position.markPrice)
+        assertTrue(position.hasStaleMark)
+        assertEquals("2026-11-30T12:34:56.123456Z", position.markAsOf)
+        assertEquals(6, position.priceDecimals)
         assertEquals("d1", snapshot.user.delegatePublicId)
         repeat(5) { server.takeRequest() }
         assertEquals("/api/orders?wallet_public_id=w1", server.takeRequest().path)

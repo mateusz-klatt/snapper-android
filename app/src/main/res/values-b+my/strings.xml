@@ -19,6 +19,8 @@
     <string name="size" formatted="false">ပမာဏ</string>
     <string name="average_price" formatted="false">ပျမ်းမျှဈေး</string>
     <string name="mark_price" formatted="false">ရည်ညွှန်းဈေး</string>
+    <string name="positions_mark_stale">သက်တမ်းလွန်</string>
+    <string name="positions_mark_stale_as_of">သက်တမ်းလွန်။ ရည်ညွှန်းဈေး မှတ်တမ်းတင်ချိန်: %1$s</string>
     <string name="pnl" formatted="false">အကောင်အထည်မပေါ်သေးသော P&amp;L</string>
     <string name="instrument" formatted="false">ကုန်သွယ်ပစ္စည်း</string>
     <string name="price" formatted="false">ဈေးနှုန်း</string>
@@ -491,4 +493,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">ပယ်ဖျက်ရန် တောင်းဆိုပြီး</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">စောင့်ဆိုင်းဆဲ</string>
+    <string name="device_rules_title" formatted="false">စက်ပစ္စည်း ခြွင်းချက်သတ်မှတ်ချက်များ</string>
+    <string name="device_rules_empty" formatted="false">ဤစက်တွင် စက်အလိုက် ခြွင်းချက်သတ်မှတ်ချက် မရှိပါ။</string>
+    <string name="device_rule_add" formatted="false">ခြွင်းချက်သတ်မှတ်ချက် ထည့်ပါ</string>
+    <string name="device_rule_remove" formatted="false">ဖယ်ရှားပါ</string>
+    <string name="device_rule_edit" formatted="false">စက်ပစ္စည်း နှစ်သက်ရာ သတ်မှတ်ချက်</string>
+    <string name="device_rule_scope_device" formatted="false">စက်ပစ္စည်းတစ်ခုလုံး</string>
+    <string name="device_rule_scope_desk" formatted="false">လုပ်ဆောင်သူ</string>
+    <string name="device_rule_scope_wallet" formatted="false">ဝေါလက်</string>
+    <string name="device_rule_enabled" formatted="false">ဖွင့်ထားသည်</string>
+    <string name="device_rule_muted" formatted="false">အသံပိတ်ထားသည်</string>
+    <string name="device_rule_quiet" formatted="false">ငြိမ်သက်ချိန်</string>
+    <string name="device_rule_quiet_from" formatted="false">မှ</string>
+    <string name="device_rule_quiet_to" formatted="false">သို့</string>
+    <string name="device_rule_mute" formatted="false">အပြည့်အဝ အသံပိတ်</string>
+    <string name="device_rule_mute_until" formatted="false">ဤအချိန်အထိ အသံပိတ်</string>
+    <string name="device_rule_mute_five" formatted="false">5 မိနစ်</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 မိနစ်</string>
+    <string name="device_rule_mute_hour" formatted="false">1 နာရီ</string>
+    <string name="device_rule_cancel" formatted="false">ပယ်ဖျက်ပါ</string>
+    <string name="device_rule_apply_to" formatted="false">အကျုံးဝင်မှု</string>
+    <string name="device_rule_select_scope" formatted="false">ရွေးပါ…</string>
+    <string name="device_rule_alert_type" formatted="false">အချက်ပေးချက်အမျိုးအစား</string>
+    <string name="device_rules_no_desks" formatted="false">အသုံးပြုနိုင်သော ဒက်စ် မရှိပါ</string>
+    <string name="device_rules_no_wallets" formatted="false">ဝေါလက်များ မရရှိနိုင်ပါ</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">ဝေါလက်အကျုံးဝင်မှုအတွက် လုပ်ဆောင်သူ ရွေးထားရန် လိုအပ်သည်။</string>
 </resources>

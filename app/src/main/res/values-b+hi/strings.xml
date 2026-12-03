@@ -19,6 +19,8 @@
     <string name="size" formatted="false">साइज</string>
     <string name="average_price" formatted="false">औसत प्राइस</string>
     <string name="mark_price" formatted="false">मार्क प्राइस</string>
+    <string name="positions_mark_stale">अद्यतन नहीं</string>
+    <string name="positions_mark_stale_as_of">अद्यतन नहीं। संदर्भ मूल्य दर्ज करने का समय: %1$s</string>
     <string name="pnl" formatted="false">अप्राप्त P&amp;L</string>
     <string name="instrument" formatted="false">इंस्ट्रूमेंट</string>
     <string name="price" formatted="false">प्राइस</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">रद्द करने का अनुरोध किया गया</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">लंबित</string>
+    <string name="device_rules_title" formatted="false">डिवाइस ओवरराइड</string>
+    <string name="device_rules_empty" formatted="false">इस डिवाइस में कोई प्रति-डिवाइस ओवरराइड नहीं है।</string>
+    <string name="device_rule_add" formatted="false">ओवरराइड जोड़ें</string>
+    <string name="device_rule_remove" formatted="false">हटाएं</string>
+    <string name="device_rule_edit" formatted="false">डिवाइस प्रेफरेंस</string>
+    <string name="device_rule_scope_device" formatted="false">पूरे डिवाइस पर</string>
+    <string name="device_rule_scope_desk" formatted="false">ऑपरेटर</string>
+    <string name="device_rule_scope_wallet" formatted="false">वॉलेट</string>
+    <string name="device_rule_enabled" formatted="false">सक्षम</string>
+    <string name="device_rule_muted" formatted="false">म्यूट</string>
+    <string name="device_rule_quiet" formatted="false">शांत समय</string>
+    <string name="device_rule_quiet_from" formatted="false">से</string>
+    <string name="device_rule_quiet_to" formatted="false">तक</string>
+    <string name="device_rule_mute" formatted="false">हार्ड म्यूट</string>
+    <string name="device_rule_mute_until" formatted="false">इस समय तक म्यूट</string>
+    <string name="device_rule_mute_five" formatted="false">5 मिनट</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 मिनट</string>
+    <string name="device_rule_mute_hour" formatted="false">1 घंटा</string>
+    <string name="device_rule_cancel" formatted="false">रद्द करें</string>
+    <string name="device_rule_apply_to" formatted="false">स्कोप</string>
+    <string name="device_rule_select_scope" formatted="false">चुनें…</string>
+    <string name="device_rule_alert_type" formatted="false">अलर्ट प्रकार</string>
+    <string name="device_rules_no_desks" formatted="false">कोई डेस्क उपलब्ध नहीं है</string>
+    <string name="device_rules_no_wallets" formatted="false">वॉलेट उपलब्ध नहीं हैं</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">वॉलेट स्कोप के लिए चुना हुआ ऑपरेटर जरूरी है।</string>
 </resources>

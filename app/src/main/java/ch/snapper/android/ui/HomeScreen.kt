@@ -175,22 +175,37 @@ private fun HomePositionsCard(positions: List<PositionDto>) {
             Text(stringResource(R.string.venue_accounts_positions), style = MaterialTheme.typography.titleMedium)
             positions.forEachIndexed { index, position ->
                 if (index > 0) HorizontalDivider()
-                Row(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag("home.positions.row"), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-                    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(position.instrument, style = MaterialTheme.typography.titleSmall)
-                        Text(
-                            stringResource(R.string.home_position_qty_at_price, position.quantity.display(), position.averagePrice.display()),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(position.unrealizedPnl.display(), style = MaterialTheme.typography.titleSmall, color = financialColor(position.unrealizedPnl))
-                        Text(stringResource(R.string.positions_timeline_chart_unrealized), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                }
+                HomePositionRow(position)
             }
         }
+    }
+}
+
+@Composable
+private fun HomePositionRow(position: PositionDto) {
+    Column(
+        Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag("home.positions.row"),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(position.instrument, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    stringResource(R.string.home_position_qty_at_price, position.quantity.display(), position.averagePrice.display()),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(position.unrealizedPnl.display(), style = MaterialTheme.typography.titleSmall, color = positionPnlColor(position))
+                Text(stringResource(R.string.positions_timeline_chart_unrealized), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        if (position.hasStaleMark) PositionMark(position)
     }
 }
 

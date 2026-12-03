@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Storlek</string>
     <string name="average_price" formatted="false">Genomsnittspris</string>
     <string name="mark_price" formatted="false">Markpris</string>
+    <string name="positions_mark_stale">Inaktuellt</string>
+    <string name="positions_mark_stale_as_of">Inaktuellt. Referenspris från %1$s</string>
     <string name="pnl" formatted="false">Orealiserad PnL</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Pris</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Avbrytande begärt</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Väntande</string>
+    <string name="device_rules_title" formatted="false">Enhetsspecifika undantag</string>
+    <string name="device_rules_empty" formatted="false">Den här enheten har inga enhetsspecifika undantag.</string>
+    <string name="device_rule_add" formatted="false">Lägg till undantag</string>
+    <string name="device_rule_remove" formatted="false">Ta bort</string>
+    <string name="device_rule_edit" formatted="false">Enhetsinställning</string>
+    <string name="device_rule_scope_device" formatted="false">Hela enheten</string>
+    <string name="device_rule_scope_desk" formatted="false">Operatör</string>
+    <string name="device_rule_scope_wallet" formatted="false">Plånbok</string>
+    <string name="device_rule_enabled" formatted="false">Aktiverad</string>
+    <string name="device_rule_muted" formatted="false">Tystad</string>
+    <string name="device_rule_quiet" formatted="false">Stör ej-tider</string>
+    <string name="device_rule_quiet_from" formatted="false">Från</string>
+    <string name="device_rule_quiet_to" formatted="false">Till</string>
+    <string name="device_rule_mute" formatted="false">Fullständig tystning</string>
+    <string name="device_rule_mute_until" formatted="false">Tysta till</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 tim</string>
+    <string name="device_rule_cancel" formatted="false">Avbryt</string>
+    <string name="device_rule_apply_to" formatted="false">Omfattning</string>
+    <string name="device_rule_select_scope" formatted="false">Välj…</string>
+    <string name="device_rule_alert_type" formatted="false">Larmtyp</string>
+    <string name="device_rules_no_desks" formatted="false">Inga deskar tillgängliga</string>
+    <string name="device_rules_no_wallets" formatted="false">Plånböcker inte tillgängliga</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Plånbok kräver att en operatör har valts.</string>
 </resources>

@@ -19,6 +19,8 @@
     <string name="size" formatted="false">倉位大小</string>
     <string name="average_price" formatted="false">平均價格</string>
     <string name="mark_price" formatted="false">標記價格</string>
+    <string name="positions_mark_stale">已過時</string>
+    <string name="positions_mark_stale_as_of">已過時。標記價格記錄於 %1$s</string>
     <string name="pnl" formatted="false">未實現盈虧</string>
     <string name="instrument" formatted="false">品種</string>
     <string name="price" formatted="false">價格</string>
@@ -491,4 +493,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">已請求取消</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">等待中</string>
+    <string name="device_rules_title" formatted="false">裝置例外設定</string>
+    <string name="device_rules_empty" formatted="false">此裝置沒有專屬例外設定。</string>
+    <string name="device_rule_add" formatted="false">新增例外設定</string>
+    <string name="device_rule_remove" formatted="false">移除</string>
+    <string name="device_rule_edit" formatted="false">裝置偏好設定</string>
+    <string name="device_rule_scope_device" formatted="false">整部裝置</string>
+    <string name="device_rule_scope_desk" formatted="false">操作員</string>
+    <string name="device_rule_scope_wallet" formatted="false">錢包</string>
+    <string name="device_rule_enabled" formatted="false">已啟用</string>
+    <string name="device_rule_muted" formatted="false">已靜音</string>
+    <string name="device_rule_quiet" formatted="false">靜音時段</string>
+    <string name="device_rule_quiet_from" formatted="false">開始</string>
+    <string name="device_rule_quiet_to" formatted="false">至</string>
+    <string name="device_rule_mute" formatted="false">強制靜音</string>
+    <string name="device_rule_mute_until" formatted="false">靜音至</string>
+    <string name="device_rule_mute_five" formatted="false">5 分鐘</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 分鐘</string>
+    <string name="device_rule_mute_hour" formatted="false">1 小時</string>
+    <string name="device_rule_cancel" formatted="false">取消</string>
+    <string name="device_rule_apply_to" formatted="false">範圍</string>
+    <string name="device_rule_select_scope" formatted="false">選擇…</string>
+    <string name="device_rule_alert_type" formatted="false">警示類型</string>
+    <string name="device_rules_no_desks" formatted="false">沒有可用的交易台</string>
+    <string name="device_rules_no_wallets" formatted="false">錢包無法使用</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">錢包範圍需要先選擇操作員。</string>
 </resources>

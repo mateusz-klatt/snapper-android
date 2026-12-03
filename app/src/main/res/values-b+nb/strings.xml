@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Størrelse</string>
     <string name="average_price" formatted="false">Gjennomsnittspris</string>
     <string name="mark_price" formatted="false">Markpris</string>
+    <string name="positions_mark_stale">Utdatert</string>
+    <string name="positions_mark_stale_as_of">Utdatert. Referansepris fra %1$s</string>
     <string name="pnl" formatted="false">Urealisert PnL</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Pris</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Avbrudd forespurt</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Venter</string>
+    <string name="device_rules_title" formatted="false">Enhetsoverstyringer</string>
+    <string name="device_rules_empty" formatted="false">Denne enheten har ingen enhetsspesifikke overstyringer.</string>
+    <string name="device_rule_add" formatted="false">Legg til overstyring</string>
+    <string name="device_rule_remove" formatted="false">Fjern</string>
+    <string name="device_rule_edit" formatted="false">Enhetsinnstilling</string>
+    <string name="device_rule_scope_device" formatted="false">Global for enhet</string>
+    <string name="device_rule_scope_desk" formatted="false">Operatør</string>
+    <string name="device_rule_scope_wallet" formatted="false">Lommebok</string>
+    <string name="device_rule_enabled" formatted="false">Aktivert</string>
+    <string name="device_rule_muted" formatted="false">Dempet</string>
+    <string name="device_rule_quiet" formatted="false">Stille timer</string>
+    <string name="device_rule_quiet_from" formatted="false">Fra</string>
+    <string name="device_rule_quiet_to" formatted="false">Til</string>
+    <string name="device_rule_mute" formatted="false">Hard demping</string>
+    <string name="device_rule_mute_until" formatted="false">Demp til</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 time</string>
+    <string name="device_rule_cancel" formatted="false">Avbryt</string>
+    <string name="device_rule_apply_to" formatted="false">Omfang</string>
+    <string name="device_rule_select_scope" formatted="false">Velg…</string>
+    <string name="device_rule_alert_type" formatted="false">Varseltype</string>
+    <string name="device_rules_no_desks" formatted="false">Ingen desker tilgjengelige</string>
+    <string name="device_rules_no_wallets" formatted="false">Lommebøker utilgjengelige</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Lommebok-omfang krever en valgt operatør.</string>
 </resources>

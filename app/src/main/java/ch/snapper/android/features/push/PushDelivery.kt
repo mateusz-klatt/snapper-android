@@ -74,6 +74,17 @@ class PushDelivery(private val store: PushStore, private val notice: PushNotice,
         }
     }
     @Synchronized fun binding(): AcceptedPushBinding? = mutableBinding.value
+    /** Rewrite a proven legacy owner without changing the receipt, SDK lease, or seen hints. */
+    @Synchronized fun migrateScopeDigest(previous: AcceptedPushBinding, digest: String) {
+        if (mutableBinding.value != previous) return
+        try {
+            val updated = previous.copy(scopeDigest = digest)
+            store.accepted = updated
+            mutableBinding.value = updated
+        } catch (_: Exception) {
+            invalidate()
+        }
+    }
     @Synchronized fun invalidate() {
         val old = mutableBinding.value
         mutableBinding.value = null

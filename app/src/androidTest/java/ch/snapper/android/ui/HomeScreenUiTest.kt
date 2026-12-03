@@ -32,12 +32,19 @@ class HomeScreenUiTest {
     @Test fun glanceRendersStatusBadgePositionsOrdersAlertAndPendingCount() {
         val permissions = listOf("read:system_status", "read:positions", "read:orders", "read:notifications", "read:signals")
         val user = UserDto("trader", "operator", "u1", activeWalletPublicId = "w1", delegatePublicId = "del-1", effectivePermissions = permissions)
+        val markTime = "2026-10-16T11:58:00Z"
         val snapshot = DashboardSnapshot(
             user = user,
             wallets = listOf(WalletDto("w1", "Primary", isPaper = true)),
             positions = listOf(
-                PositionDto("p1", "BTC-USD", "kraken", BigDecimal("0.25"), BigDecimal.ZERO, BigDecimal("50000"), BigDecimal("123.456789"), walletPublicId = "w1"),
-                PositionDto("p2", "ETH-USD", "kraken", BigDecimal("1.5"), BigDecimal.ZERO, BigDecimal("3000"), BigDecimal("12.5"), walletPublicId = "w1"),
+                PositionDto(
+                    "p1", "BTC-USD", "kraken", BigDecimal("0.25"), BigDecimal.ZERO, BigDecimal("50000"), BigDecimal("123.456789"),
+                    markPrice = BigDecimal("50900.1"), walletPublicId = "w1", markStale = true, markAsOf = markTime, priceDecimals = 2,
+                ),
+                PositionDto(
+                    "p2", "ETH-USD", "kraken", BigDecimal("1.5"), BigDecimal.ZERO, BigDecimal("3000"), BigDecimal("12.5"),
+                    markPrice = BigDecimal("3020.3"), walletPublicId = "w1", markStale = false,
+                ),
             ),
             orders = listOf(
                 OrderDto("o1", "c1", "ETH-USD", "kraken", "buy", "open", "limit", BigDecimal("1.5"), BigDecimal.ZERO, "2026-10-16T11:59:00Z", walletPublicId = "w1"),
@@ -57,9 +64,11 @@ class HomeScreenUiTest {
         var openedAiReviews = 0
         val actions = AppActions({ _, _ -> }, {}, {}, {}, {}, {}, {}, { _, _, _ -> })
         var runningLabel = ""
+        var staleMarkLabel = ""
         compose.setContent {
             runningLabel = stringResource(R.string.system_running)
             CompositionLocalProvider(LocalNumberLocale provides Locale.ROOT, LocalDisplayTimeZone provides ZoneOffset.UTC) {
+                staleMarkLabel = stringResource(R.string.positions_mark_stale_as_of, markTime.displayTimestamp())
                 SnapperTheme {
                     Column(Modifier.verticalScroll(rememberScrollState())) {
                         HomeScreen(state.value, actions) { openedAiReviews++ }
@@ -76,7 +85,9 @@ class HomeScreenUiTest {
         compose.onNodeWithTag("home.positions").assertExists()
         val positionRows = compose.onAllNodesWithTag("home.positions.row").assertCountEquals(2)
         positionRows[0].performScrollTo().assertTextContains("BTC-USD").assertTextContains("123.456789")
+            .assertTextContains("50900.10").assertTextContains(staleMarkLabel)
         positionRows[1].performScrollTo().assertTextContains("ETH-USD")
+        compose.onNodeWithTag("position.p2.mark-staleness", useUnmergedTree = true).assertDoesNotExist()
         compose.onNodeWithTag("home.orders").assertExists()
         val orderRows = compose.onAllNodesWithTag("home.orders.row").assertCountEquals(2)
         orderRows[0].performScrollTo().assertTextContains("ETH-USD")

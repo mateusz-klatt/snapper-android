@@ -92,7 +92,20 @@ class SnapperViewModel(
     private var pushSession: SessionClient? = null
     private var cachedPushBinding: PushBinding? = null
     private var pendingPushHint: PushHint? = null
-    private val push = pushPlatform?.let { PushController(viewModelScope, ::pushBinding, it, BuildConfig.APPLICATION_ID, BuildConfig.VERSION_NAME) }
+    private val push = pushPlatform?.let {
+        PushController(
+            viewModelScope, ::pushBinding, it, BuildConfig.APPLICATION_ID, BuildConfig.VERSION_NAME,
+            ::canCreateDeviceRule,
+        )
+    }
+
+    private fun canCreateDeviceRule(operatorPublicId: String?, walletPublicId: String?): Boolean {
+        if (operatorPublicId == null) return walletPublicId == null
+        val current = state.value
+        if (!current.desks.loaded || current.desks.loading || current.desks.desks.none { it.publicId == operatorPublicId }) return false
+        val snapshot = current.snapshot?.takeIf { sameScope(it.user, current.user) }
+        return walletPublicId == null || snapshot?.wallets?.any { it.publicId == walletPublicId } == true
+    }
     private fun pushBinding(): PushBinding? {
         val client = session as? PushClient ?: return null
         val profile = session?.user?.value ?: return null
@@ -110,16 +123,20 @@ class SnapperViewModel(
     }
     private fun consumePushHint() {
         if (!state.value.accountLanguageReady || state.value.user == null) return
-        val owner = pushBinding()
-        if (owner == null) {
-            push?.invalidate()
-            pendingPushHint = null
-            return
-        }
-        val saved = pushPlatform?.delivery?.binding()
-        if (saved != null && saved.scopeDigest != owner.identity.scopeDigest()) push?.invalidate()
+        push?.synchronizeDeliveryOwner()
+        push?.resumeScope()
         pendingPushHint?.let { push?.open(it) }
         pendingPushHint = null
+    }
+
+    private fun resetPushScope(retireRegistration: Boolean) {
+        pendingPushHint = null
+        push?.let { controller ->
+            if (retireRegistration) controller.disable() else controller.suspendScope()
+            mutableState.update { it.copy(push = controller.state.value) }
+        }
+        pushSession = null
+        cachedPushBinding = null
     }
 
     private fun languageBinding(): AccountLanguageBinding? {
@@ -135,9 +152,6 @@ class SnapperViewModel(
     }
 
     private fun invalidateLanguage() {
-        if (state.value.user != null) push?.disable()
-        pushSession = null
-        cachedPushBinding = null
         languageDescriptionRevision++
         languageDescriptionJob?.cancel()
         accountLanguage.invalidate()
@@ -388,6 +402,7 @@ class SnapperViewModel(
     }
 
     private fun invalidateObservedProfile(profile: UserDto?) {
+        resetPushScope(retireRegistration = !samePushAuthority(state.value.user, profile))
         invalidateLanguage()
         invalidateHomePending()
         features.invalidate()
@@ -408,6 +423,7 @@ class SnapperViewModel(
             val epoch = sessionEpoch
             val user = client.login(username.trim(), password)
             if (request != revision || session !== client || epoch != sessionEpoch) return@runOperation
+            if (state.value.user != null) resetPushScope(retireRegistration = true)
             invalidateLanguage()
             mutableState.update { it.copy(user = user, snapshot = null) }
             live.synchronizeBinding()
@@ -423,6 +439,7 @@ class SnapperViewModel(
     fun selectWallet(publicId: String?) {
         if (state.value.isLoading || state.value.user == null) return
         resetOrderFlow()
+        resetPushScope(retireRegistration = false)
         invalidateLanguage()
         invalidateHomePending()
         features.invalidate()
@@ -436,7 +453,8 @@ class SnapperViewModel(
         runOperation { request ->
             val client = currentSession()
             val profile = selectWalletProfile(client, publicId, request, sessionEpoch)
-            if (request != revision || session !== client) return@runOperation
+            if (request != revision || session !== client || !sameScope(profile, client.user.value)) return@runOperation
+            if (!samePushAuthority(state.value.user, profile)) resetPushScope(retireRegistration = true)
             mutableState.update { it.copy(user = profile) }
             live.synchronizeBinding()
             if (synchronizeLanguage() && request == revision && session === client) refreshSnapshot(client, request)
@@ -473,6 +491,9 @@ class SnapperViewModel(
         first.activeWalletPublicId == second.activeWalletPublicId &&
         first.effectivePermissions.orEmpty().toSet() == second.effectivePermissions.orEmpty().toSet()
 
+    private fun samePushAuthority(first: UserDto?, second: UserDto?): Boolean = first != null && second != null &&
+        sameScope(first.copy(activeWalletPublicId = null), second.copy(activeWalletPublicId = null))
+
     fun logout() {
         clearVisibleSession()
         runOperation { retireSession() }
@@ -496,7 +517,7 @@ class SnapperViewModel(
     }
 
     private fun clearVisibleSession() {
-        pendingPushHint = null
+        resetPushScope(retireRegistration = true)
         invalidateLanguage()
         invalidateHomePending()
         features.invalidate()

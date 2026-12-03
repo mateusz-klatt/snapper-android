@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Размер</string>
     <string name="average_price" formatted="false">Средняя цена</string>
     <string name="mark_price" formatted="false">Маркировочная цена</string>
+    <string name="positions_mark_stale">Устарела</string>
+    <string name="positions_mark_stale_as_of">Устарела. Цена оценки по состоянию на %1$s</string>
     <string name="pnl" formatted="false">Нереализованный PnL</string>
     <string name="instrument" formatted="false">Инструмент</string>
     <string name="price" formatted="false">Цена</string>
@@ -494,4 +496,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Запрошена отмена</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Ожидает</string>
+    <string name="device_rules_title" formatted="false">Индивидуальные настройки устройства</string>
+    <string name="device_rules_empty" formatted="false">Для этого устройства нет индивидуальных настроек.</string>
+    <string name="device_rule_add" formatted="false">Добавить индивидуальную настройку</string>
+    <string name="device_rule_remove" formatted="false">Удалить</string>
+    <string name="device_rule_edit" formatted="false">Настройки устройства</string>
+    <string name="device_rule_scope_device" formatted="false">Глобально для устройства</string>
+    <string name="device_rule_scope_desk" formatted="false">Оператор</string>
+    <string name="device_rule_scope_wallet" formatted="false">Кошелёк</string>
+    <string name="device_rule_enabled" formatted="false">Включено</string>
+    <string name="device_rule_muted" formatted="false">Без звука</string>
+    <string name="device_rule_quiet" formatted="false">Тихие часы</string>
+    <string name="device_rule_quiet_from" formatted="false">С</string>
+    <string name="device_rule_quiet_to" formatted="false">До</string>
+    <string name="device_rule_mute" formatted="false">Полное отключение уведомлений</string>
+    <string name="device_rule_mute_until" formatted="false">Отключить до</string>
+    <string name="device_rule_mute_five" formatted="false">5 мин</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 мин</string>
+    <string name="device_rule_mute_hour" formatted="false">1 час</string>
+    <string name="device_rule_cancel" formatted="false">Отмена</string>
+    <string name="device_rule_apply_to" formatted="false">Область</string>
+    <string name="device_rule_select_scope" formatted="false">Выберите…</string>
+    <string name="device_rule_alert_type" formatted="false">Тип оповещения</string>
+    <string name="device_rules_no_desks" formatted="false">Нет доступных торговых групп</string>
+    <string name="device_rules_no_wallets" formatted="false">Кошельки недоступны</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Для области «Кошелёк» нужно выбрать оператора.</string>
 </resources>

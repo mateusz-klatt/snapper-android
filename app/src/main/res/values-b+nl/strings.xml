@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Grootte</string>
     <string name="average_price" formatted="false">Gemiddelde prijs</string>
     <string name="mark_price" formatted="false">Markprijs</string>
+    <string name="positions_mark_stale">Verouderd</string>
+    <string name="positions_mark_stale_as_of">Verouderd. Markprijs van %1$s</string>
     <string name="pnl" formatted="false">Ongerealiseerde P&amp;L</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Prijs</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Annulering aangevraagd</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">In afwachting</string>
+    <string name="device_rules_title" formatted="false">Apparaatspecifieke uitzonderingen</string>
+    <string name="device_rules_empty" formatted="false">Dit apparaat heeft geen apparaatspecifieke uitzonderingen.</string>
+    <string name="device_rule_add" formatted="false">Uitzondering toevoegen</string>
+    <string name="device_rule_remove" formatted="false">Verwijderen</string>
+    <string name="device_rule_edit" formatted="false">Apparaatvoorkeur</string>
+    <string name="device_rule_scope_device" formatted="false">Voor dit apparaat</string>
+    <string name="device_rule_scope_desk" formatted="false">Operator</string>
+    <string name="device_rule_scope_wallet" formatted="false">Wallet</string>
+    <string name="device_rule_enabled" formatted="false">Ingeschakeld</string>
+    <string name="device_rule_muted" formatted="false">Gedempt</string>
+    <string name="device_rule_quiet" formatted="false">Stille uren</string>
+    <string name="device_rule_quiet_from" formatted="false">Van</string>
+    <string name="device_rule_quiet_to" formatted="false">Tot</string>
+    <string name="device_rule_mute" formatted="false">Strikt dempen</string>
+    <string name="device_rule_mute_until" formatted="false">Dempen tot</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 uur</string>
+    <string name="device_rule_cancel" formatted="false">Annuleren</string>
+    <string name="device_rule_apply_to" formatted="false">Bereik</string>
+    <string name="device_rule_select_scope" formatted="false">Selecteer…</string>
+    <string name="device_rule_alert_type" formatted="false">Alerttype</string>
+    <string name="device_rules_no_desks" formatted="false">Geen desks beschikbaar</string>
+    <string name="device_rules_no_wallets" formatted="false">Wallets niet beschikbaar</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Voor walletbereik is een geselecteerde operator vereist.</string>
 </resources>

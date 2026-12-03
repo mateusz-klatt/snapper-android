@@ -1,12 +1,15 @@
 package ch.snapper.android.ui
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
+import ch.snapper.android.R
 import ch.snapper.android.data.DashboardSnapshot
 import ch.snapper.android.data.PositionDto
 import ch.snapper.android.data.UserDto
@@ -43,12 +46,17 @@ class ActionNavigationTest {
         val user = UserDto("trader", "viewer", "u", activeWalletPublicId = "w", effectivePermissions = listOf("read:positions", "read:market_data", "create:orders"))
         val wallet = WalletDto("w", "Paper", isPaper = true)
         val position = PositionDto("p", "BTC-USD", "kraken", BigDecimal("2"), BigDecimal.ZERO,
-            walletPublicId = "w", instrumentPublicId = "i", mode = "paper")
+            walletPublicId = "w", instrumentPublicId = "i", mode = "paper", markStale = true)
         val state = mutableStateOf(AppUiState(user = user, isRestoring = false,
             snapshot = DashboardSnapshot(user, listOf(wallet), listOf(position), emptyList(), emptyList())))
         val selected = mutableListOf<PositionActionKind>()
-        compose.setContent { SnapperTheme { SnapperApp(state.value, actions().copy(openPositionAction = { _, kind -> selected += kind })) } }
+        var staleMarkLabel = ""
+        compose.setContent {
+            staleMarkLabel = stringResource(R.string.positions_mark_stale)
+            SnapperTheme { SnapperApp(state.value, actions().copy(openPositionAction = { _, kind -> selected += kind })) }
+        }
         compose.onNodeWithTag("nav.positions").performScrollTo().performClick()
+        compose.onNodeWithTag("position.p.mark-staleness").performScrollTo().assertTextEquals(staleMarkLabel)
         compose.onNodeWithTag("position.p.close").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(listOf(PositionActionKind.CLOSE), selected) }
         compose.onNodeWithTag("position.p.reduce").assertExists()

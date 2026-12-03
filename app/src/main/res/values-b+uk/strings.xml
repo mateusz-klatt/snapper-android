@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Розмір</string>
     <string name="average_price" formatted="false">Середня ціна</string>
     <string name="mark_price" formatted="false">Маркувальна ціна</string>
+    <string name="positions_mark_stale">Застаріла</string>
+    <string name="positions_mark_stale_as_of">Застаріла. Ціна оцінки станом на %1$s</string>
     <string name="pnl" formatted="false">Нереалізований PnL</string>
     <string name="instrument" formatted="false">Інструмент</string>
     <string name="price" formatted="false">Ціна</string>
@@ -494,4 +496,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">Надіслано запит на скасування</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Очікує</string>
+    <string name="device_rules_title" formatted="false">Перевизначення пристрою</string>
+    <string name="device_rules_empty" formatted="false">Для цього пристрою немає окремих перевизначень.</string>
+    <string name="device_rule_add" formatted="false">Додати перевизначення</string>
+    <string name="device_rule_remove" formatted="false">Видалити</string>
+    <string name="device_rule_edit" formatted="false">Налаштування пристрою</string>
+    <string name="device_rule_scope_device" formatted="false">Глобально для пристрою</string>
+    <string name="device_rule_scope_desk" formatted="false">Оператор</string>
+    <string name="device_rule_scope_wallet" formatted="false">Гаманець</string>
+    <string name="device_rule_enabled" formatted="false">Увімкнено</string>
+    <string name="device_rule_muted" formatted="false">Без звуку</string>
+    <string name="device_rule_quiet" formatted="false">Години тиші</string>
+    <string name="device_rule_quiet_from" formatted="false">Від</string>
+    <string name="device_rule_quiet_to" formatted="false">До</string>
+    <string name="device_rule_mute" formatted="false">Повне вимкнення звуку</string>
+    <string name="device_rule_mute_until" formatted="false">Вимкнути звук до</string>
+    <string name="device_rule_mute_five" formatted="false">5 хв</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 хв</string>
+    <string name="device_rule_mute_hour" formatted="false">1 год</string>
+    <string name="device_rule_cancel" formatted="false">Скасувати</string>
+    <string name="device_rule_apply_to" formatted="false">Область</string>
+    <string name="device_rule_select_scope" formatted="false">Вибрати…</string>
+    <string name="device_rule_alert_type" formatted="false">Тип сповіщення</string>
+    <string name="device_rules_no_desks" formatted="false">Немає доступних торгових підрозділів</string>
+    <string name="device_rules_no_wallets" formatted="false">Гаманці недоступні</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Область «Гаманець» вимагає вибраного оператора.</string>
 </resources>

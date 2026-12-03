@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Madhësi</string>
     <string name="average_price" formatted="false">Çmim mesatar</string>
     <string name="mark_price" formatted="false">Çmim referencë</string>
+    <string name="positions_mark_stale">I vjetruar</string>
+    <string name="positions_mark_stale_as_of">I vjetruar. Çmimi i referencës i regjistruar më %1$s</string>
     <string name="pnl" formatted="false">PnL i parealizuar</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Çmim</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">U kërkua anulimi</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Në pritje</string>
+    <string name="device_rules_title" formatted="false">Mbivendosje pajisjeje</string>
+    <string name="device_rules_empty" formatted="false">Kjo pajisje nuk ka mbivendosje për pajisje.</string>
+    <string name="device_rule_add" formatted="false">Shto mbivendosje</string>
+    <string name="device_rule_remove" formatted="false">Hiq</string>
+    <string name="device_rule_edit" formatted="false">Preferenca e pajisjes</string>
+    <string name="device_rule_scope_device" formatted="false">Global për pajisjen</string>
+    <string name="device_rule_scope_desk" formatted="false">Operator</string>
+    <string name="device_rule_scope_wallet" formatted="false">Portofol</string>
+    <string name="device_rule_enabled" formatted="false">Aktivizuar</string>
+    <string name="device_rule_muted" formatted="false">Heshtur</string>
+    <string name="device_rule_quiet" formatted="false">Orë qetësie</string>
+    <string name="device_rule_quiet_from" formatted="false">Nga</string>
+    <string name="device_rule_quiet_to" formatted="false">Deri</string>
+    <string name="device_rule_mute" formatted="false">Heshtje e plotë</string>
+    <string name="device_rule_mute_until" formatted="false">Hesht deri më</string>
+    <string name="device_rule_mute_five" formatted="false">5 min</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 min</string>
+    <string name="device_rule_mute_hour" formatted="false">1 orë</string>
+    <string name="device_rule_cancel" formatted="false">Anulo</string>
+    <string name="device_rule_apply_to" formatted="false">Fushëveprimi</string>
+    <string name="device_rule_select_scope" formatted="false">Zgjidh…</string>
+    <string name="device_rule_alert_type" formatted="false">Lloji i sinjalizimit</string>
+    <string name="device_rules_no_desks" formatted="false">Nuk ka tryeza tregtimi të disponueshme</string>
+    <string name="device_rules_no_wallets" formatted="false">Portofolet nuk janë të disponueshme</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Fushëveprimi i portofolit kërkon një operator të zgjedhur.</string>
 </resources>

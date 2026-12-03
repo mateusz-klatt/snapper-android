@@ -36,8 +36,8 @@ internal fun LazyListScope.positionsScreen(state: AppUiState, actions: AppAction
             Text(position.exchange, style = MaterialTheme.typography.labelMedium)
             Metric(R.string.size, position.quantity.display())
             Metric(R.string.average_price, position.averagePrice.display())
-            Metric(R.string.mark_price, position.markPrice.display())
-            FinancialMetric(R.string.pnl, position.unrealizedPnl)
+            PositionMark(position)
+            Metric(R.string.pnl, position.unrealizedPnl.display(), positionPnlColor(position))
             PositionControls(position, state, actions)
         }
     }

@@ -19,6 +19,8 @@
     <string name="size" formatted="false">Büyüklük</string>
     <string name="average_price" formatted="false">Ortalama fiyat</string>
     <string name="mark_price" formatted="false">Mark fiyatı</string>
+    <string name="positions_mark_stale">Güncel değil</string>
+    <string name="positions_mark_stale_as_of">Güncel değil. Referans fiyatın kayıt zamanı: %1$s</string>
     <string name="pnl" formatted="false">Gerçekleşmemiş PnL</string>
     <string name="instrument" formatted="false">Enstrüman</string>
     <string name="price" formatted="false">Fiyat</string>
@@ -492,4 +494,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">İptal istendi</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">Beklemede</string>
+    <string name="device_rules_title" formatted="false">Cihaza özel ayarlar</string>
+    <string name="device_rules_empty" formatted="false">Bu cihazda cihaza özel ayar yok.</string>
+    <string name="device_rule_add" formatted="false">Özel ayar ekle</string>
+    <string name="device_rule_remove" formatted="false">Kaldır</string>
+    <string name="device_rule_edit" formatted="false">Cihaz tercihi</string>
+    <string name="device_rule_scope_device" formatted="false">Cihaz geneli</string>
+    <string name="device_rule_scope_desk" formatted="false">Operatör</string>
+    <string name="device_rule_scope_wallet" formatted="false">Cüzdan</string>
+    <string name="device_rule_enabled" formatted="false">Etkin</string>
+    <string name="device_rule_muted" formatted="false">Sessizde</string>
+    <string name="device_rule_quiet" formatted="false">Sessiz saatler</string>
+    <string name="device_rule_quiet_from" formatted="false">Başlangıç</string>
+    <string name="device_rule_quiet_to" formatted="false">Bitiş</string>
+    <string name="device_rule_mute" formatted="false">Tam sessize alma</string>
+    <string name="device_rule_mute_until" formatted="false">Şu zamana kadar sessize al</string>
+    <string name="device_rule_mute_five" formatted="false">5 dk</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 dk</string>
+    <string name="device_rule_mute_hour" formatted="false">1 saat</string>
+    <string name="device_rule_cancel" formatted="false">İptal</string>
+    <string name="device_rule_apply_to" formatted="false">Kapsam</string>
+    <string name="device_rule_select_scope" formatted="false">Seçin…</string>
+    <string name="device_rule_alert_type" formatted="false">Uyarı türü</string>
+    <string name="device_rules_no_desks" formatted="false">Kullanılabilir masa yok</string>
+    <string name="device_rules_no_wallets" formatted="false">Cüzdanlar kullanılamıyor</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">Cüzdan kapsamı için seçilmiş bir operatör gerekir.</string>
 </resources>

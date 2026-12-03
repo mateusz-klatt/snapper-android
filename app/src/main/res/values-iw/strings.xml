@@ -19,6 +19,8 @@
     <string name="size" formatted="false">גודל</string>
     <string name="average_price" formatted="false">מחיר ממוצע</string>
     <string name="mark_price" formatted="false">מחיר ייחוס</string>
+    <string name="positions_mark_stale">לא עדכני</string>
+    <string name="positions_mark_stale_as_of">לא עדכני. מחיר הייחוס נכון ל־%1$s</string>
     <string name="pnl" formatted="false">PnL לא ממומש</string>
     <string name="instrument" formatted="false">מכשיר פיננסי</string>
     <string name="price" formatted="false">מחיר</string>
@@ -493,4 +495,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">התבקש ביטול</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">ממתין</string>
+    <string name="device_rules_title" formatted="false">עקיפות מכשיר</string>
+    <string name="device_rules_empty" formatted="false">למכשיר הזה אין עקיפות לפי מכשיר.</string>
+    <string name="device_rule_add" formatted="false">הוספת עקיפה</string>
+    <string name="device_rule_remove" formatted="false">הסרה</string>
+    <string name="device_rule_edit" formatted="false">העדפת מכשיר</string>
+    <string name="device_rule_scope_device" formatted="false">גלובלי למכשיר</string>
+    <string name="device_rule_scope_desk" formatted="false">אופרטור</string>
+    <string name="device_rule_scope_wallet" formatted="false">ארנק</string>
+    <string name="device_rule_enabled" formatted="false">פעיל</string>
+    <string name="device_rule_muted" formatted="false">מושתק</string>
+    <string name="device_rule_quiet" formatted="false">שעות שקטות</string>
+    <string name="device_rule_quiet_from" formatted="false">מ</string>
+    <string name="device_rule_quiet_to" formatted="false">עד</string>
+    <string name="device_rule_mute" formatted="false">השתקה מלאה</string>
+    <string name="device_rule_mute_until" formatted="false">השתקה עד</string>
+    <string name="device_rule_mute_five" formatted="false">5 דקות</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 דקות</string>
+    <string name="device_rule_mute_hour" formatted="false">שעה אחת</string>
+    <string name="device_rule_cancel" formatted="false">ביטול</string>
+    <string name="device_rule_apply_to" formatted="false">תחולה</string>
+    <string name="device_rule_select_scope" formatted="false">בחירה…</string>
+    <string name="device_rule_alert_type" formatted="false">סוג התראה</string>
+    <string name="device_rules_no_desks" formatted="false">אין דסקים זמינים</string>
+    <string name="device_rules_no_wallets" formatted="false">ארנקים לא זמינים</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">טווח ארנק דורש אופרטור נבחר.</string>
 </resources>

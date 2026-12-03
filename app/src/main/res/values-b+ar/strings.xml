@@ -19,6 +19,8 @@
     <string name="size" formatted="false">الحجم</string>
     <string name="average_price" formatted="false">متوسط السعر</string>
     <string name="mark_price" formatted="false">السعر المرجعي</string>
+    <string name="positions_mark_stale">غير محدّث</string>
+    <string name="positions_mark_stale_as_of">غير محدّث. السعر المرجعي كما في %1$s</string>
     <string name="pnl" formatted="false">الربح/الخسارة غير المحقق</string>
     <string name="instrument" formatted="false">الأداة</string>
     <string name="price" formatted="false">السعر</string>
@@ -496,4 +498,29 @@
     <string name="backtests_status_cancel_requested" formatted="false">طُلب الإلغاء</string>
     <string name="system_status_ok" formatted="false">OK</string>
     <string name="records_status_pending" formatted="false">قيد الانتظار</string>
+    <string name="device_rules_title" formatted="false">تجاوزات الجهاز</string>
+    <string name="device_rules_empty" formatted="false">لا يحتوي هذا الجهاز على تجاوزات خاصة به.</string>
+    <string name="device_rule_add" formatted="false">إضافة تجاوز</string>
+    <string name="device_rule_remove" formatted="false">إزالة</string>
+    <string name="device_rule_edit" formatted="false">تفضيل الجهاز</string>
+    <string name="device_rule_scope_device" formatted="false">على مستوى الجهاز</string>
+    <string name="device_rule_scope_desk" formatted="false">المشغل</string>
+    <string name="device_rule_scope_wallet" formatted="false">المحفظة</string>
+    <string name="device_rule_enabled" formatted="false">مفعل</string>
+    <string name="device_rule_muted" formatted="false">مكتوم</string>
+    <string name="device_rule_quiet" formatted="false">ساعات الهدوء</string>
+    <string name="device_rule_quiet_from" formatted="false">من</string>
+    <string name="device_rule_quiet_to" formatted="false">إلى</string>
+    <string name="device_rule_mute" formatted="false">كتم تام</string>
+    <string name="device_rule_mute_until" formatted="false">كتم الإشعارات حتى</string>
+    <string name="device_rule_mute_five" formatted="false">5 دقائق</string>
+    <string name="device_rule_mute_thirty" formatted="false">30 دقيقة</string>
+    <string name="device_rule_mute_hour" formatted="false">ساعة واحدة</string>
+    <string name="device_rule_cancel" formatted="false">إلغاء</string>
+    <string name="device_rule_apply_to" formatted="false">النطاق</string>
+    <string name="device_rule_select_scope" formatted="false">اختر…</string>
+    <string name="device_rule_alert_type" formatted="false">نوع التنبيه</string>
+    <string name="device_rules_no_desks" formatted="false">لا توجد مكاتب متاحة</string>
+    <string name="device_rules_no_wallets" formatted="false">المحافظ غير متاحة</string>
+    <string name="device_rule_wallet_scope_help" formatted="false">يتطلب نطاق المحفظة اختيار مشغل.</string>
 </resources>
