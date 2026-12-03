@@ -76,7 +76,12 @@ class LanguagePickerIntegrationTest {
         compose.onNodeWithTag("language.menu").performScrollTo().performClick()
         compose.onNodeWithTag("language.option.default").performScrollTo().performClick()
         compose.waitUntil(10_000) { runBlocking { DataStoreSettings(context).preferences.first().language.isEmpty() } }
-        compose.onNodeWithTag("language.menu").assertTextContains(localizedContext("").getString(R.string.system_default), substring = true)
+        val systemDefault = localizedContext("").getString(R.string.system_default)
+        compose.waitUntil(10_000) {
+            compose.onAllNodes(hasTestTag("language.menu") and hasText(systemDefault, substring = true))
+                .fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("language.menu").assertTextContains(systemDefault, substring = true)
     }
 
     @Test fun arabicUsesReviewedResourcesAndMirrorsLayoutWithoutChipShortcuts() {
