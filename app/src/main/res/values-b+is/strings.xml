@@ -589,4 +589,5 @@
     <string name="positions_direction_short">Skortstaða</string>
     <string name="positions_direction_flat">Engin staða</string>
     <string name="positions_row_avgprice">Meðalverð %1$s</string>
+    <string name="strategies_status_stopped">Stöðvað</string>
 </resources>

@@ -588,4 +588,5 @@
     <string name="positions_direction_short">Bán</string>
     <string name="positions_direction_flat">Không có vị thế</string>
     <string name="positions_row_avgprice">TB %1$s</string>
+    <string name="strategies_status_stopped">Đã dừng</string>
 </resources>

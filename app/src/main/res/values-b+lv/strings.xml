@@ -590,4 +590,5 @@
     <string name="positions_direction_short">Īsā</string>
     <string name="positions_direction_flat">Bez pozīcijas</string>
     <string name="positions_row_avgprice">Vid. %1$s</string>
+    <string name="strategies_status_stopped">Apturēts</string>
 </resources>

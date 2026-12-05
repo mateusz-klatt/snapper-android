@@ -589,4 +589,5 @@
     <string name="positions_direction_short">Short</string>
     <string name="positions_direction_flat">Glattgestellt</string>
     <string name="positions_row_avgprice">Ø %1$s</string>
+    <string name="strategies_status_stopped">Gestoppt</string>
 </resources>

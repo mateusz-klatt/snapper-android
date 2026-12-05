@@ -591,4 +591,5 @@
     <string name="positions_direction_short">Krótka</string>
     <string name="positions_direction_flat">Zerowa</string>
     <string name="positions_row_avgprice">Śr. %1$s</string>
+    <string name="strategies_status_stopped">Zatrzymany</string>
 </resources>

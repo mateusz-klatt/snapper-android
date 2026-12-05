@@ -592,4 +592,5 @@
     <string name="positions_direction_short">Short</string>
     <string name="positions_direction_flat">Flat</string>
     <string name="positions_row_avgprice">Avg %1$s</string>
+    <string name="strategies_status_stopped">Stopped</string>
 </resources>

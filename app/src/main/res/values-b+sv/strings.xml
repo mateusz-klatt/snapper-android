@@ -589,4 +589,5 @@
     <string name="positions_direction_short">Kort</string>
     <string name="positions_direction_flat">Ingen position</string>
     <string name="positions_row_avgprice">Snitt %1$s</string>
+    <string name="strategies_status_stopped">Stoppad</string>
 </resources>

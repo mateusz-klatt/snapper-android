@@ -592,4 +592,5 @@
     <string name="positions_direction_short">Gearr</string>
     <string name="positions_direction_flat">Gan suíomh</string>
     <string name="positions_row_avgprice">Meán %1$s</string>
+    <string name="strategies_status_stopped">Stoptha</string>
 </resources>

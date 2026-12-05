@@ -588,4 +588,5 @@
     <string name="positions_direction_short">숏</string>
     <string name="positions_direction_flat">포지션 없음</string>
     <string name="positions_row_avgprice">평단 %1$s</string>
+    <string name="strategies_status_stopped">중지됨</string>
 </resources>

@@ -591,4 +591,5 @@
     <string name="positions_direction_short">Trumpoji</string>
     <string name="positions_direction_flat">Be pozicijos</string>
     <string name="positions_row_avgprice">Vid. %1$s</string>
+    <string name="strategies_status_stopped">Sustabdyta</string>
 </resources>

@@ -590,4 +590,5 @@
     <string name="positions_direction_short">Corta</string>
     <string name="positions_direction_flat">Sin posición</string>
     <string name="positions_row_avgprice">Prom. %1$s</string>
+    <string name="strategies_status_stopped">Detenido</string>
 </resources>

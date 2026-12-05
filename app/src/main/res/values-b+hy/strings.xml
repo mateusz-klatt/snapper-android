@@ -589,4 +589,5 @@
     <string name="positions_direction_short">Կարճ</string>
     <string name="positions_direction_flat">Առանց դիրքի</string>
     <string name="positions_row_avgprice">Միջին %1$s</string>
+    <string name="strategies_status_stopped">Կանգնեցված</string>
 </resources>

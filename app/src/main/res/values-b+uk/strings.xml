@@ -591,4 +591,5 @@
     <string name="positions_direction_short">Коротка</string>
     <string name="positions_direction_flat">Без позиції</string>
     <string name="positions_row_avgprice">Сер. %1$s</string>
+    <string name="strategies_status_stopped">Зупинено</string>
 </resources>

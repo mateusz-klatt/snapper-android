@@ -589,4 +589,5 @@
     <string name="positions_direction_short">I shkurtër</string>
     <string name="positions_direction_flat">Pa pozicion</string>
     <string name="positions_row_avgprice">Mes. %1$s</string>
+    <string name="strategies_status_stopped">Ndaluar</string>
 </resources>

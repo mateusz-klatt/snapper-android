@@ -588,4 +588,5 @@
     <string name="positions_direction_short">အရောင်းအနေအထား</string>
     <string name="positions_direction_flat">အနေအထားမရှိ</string>
     <string name="positions_row_avgprice">ပျမ်းမျှ %1$s</string>
+    <string name="strategies_status_stopped">ရပ်တန့်ထားသည်</string>
 </resources>

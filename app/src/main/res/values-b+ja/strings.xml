@@ -588,4 +588,5 @@
     <string name="positions_direction_short">ショート</string>
     <string name="positions_direction_flat">ポジションなし</string>
     <string name="positions_row_avgprice">平均 %1$s</string>
+    <string name="strategies_status_stopped">停止</string>
 </resources>

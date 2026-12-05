@@ -590,4 +590,5 @@
     <string name="positions_direction_short">Courte</string>
     <string name="positions_direction_flat">Neutre</string>
     <string name="positions_row_avgprice">Moy. %1$s</string>
+    <string name="strategies_status_stopped">Arrêté</string>
 </resources>

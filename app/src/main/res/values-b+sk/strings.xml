@@ -591,4 +591,5 @@
     <string name="positions_direction_short">Krátka</string>
     <string name="positions_direction_flat">Bez pozície</string>
     <string name="positions_row_avgprice">Priem. %1$s</string>
+    <string name="strategies_status_stopped">Zastavené</string>
 </resources>

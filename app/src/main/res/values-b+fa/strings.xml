@@ -589,4 +589,5 @@
     <string name="positions_direction_short">فروش</string>
     <string name="positions_direction_flat">بدون موقعیت</string>
     <string name="positions_row_avgprice">میانگین %1$s</string>
+    <string name="strategies_status_stopped">متوقف</string>
 </resources>

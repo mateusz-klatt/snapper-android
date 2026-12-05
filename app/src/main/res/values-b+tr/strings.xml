@@ -589,4 +589,5 @@
     <string name="positions_direction_short">Kısa</string>
     <string name="positions_direction_flat">Pozisyon yok</string>
     <string name="positions_row_avgprice">Ort. %1$s</string>
+    <string name="strategies_status_stopped">Durduruldu</string>
 </resources>

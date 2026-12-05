@@ -589,4 +589,5 @@
     <string name="positions_direction_short">शॉर्ट</string>
     <string name="positions_direction_flat">कोई पोज़ीशन नहीं</string>
     <string name="positions_row_avgprice">औसत %1$s</string>
+    <string name="strategies_status_stopped">रुका हुआ</string>
 </resources>

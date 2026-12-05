@@ -588,4 +588,5 @@
     <string name="positions_direction_short">Short</string>
     <string name="positions_direction_flat">Tanpa posisi</string>
     <string name="positions_row_avgprice">Rata-rata %1$s</string>
+    <string name="strategies_status_stopped">Dihentikan</string>
 </resources>

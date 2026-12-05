@@ -590,4 +590,5 @@
     <string name="positions_direction_short">Short</string>
     <string name="positions_direction_flat">Neutra</string>
     <string name="positions_row_avgprice">Prezzo medio %1$s</string>
+    <string name="strategies_status_stopped">Arrestato</string>
 </resources>

@@ -590,4 +590,5 @@
     <string name="positions_direction_short">Short</string>
     <string name="positions_direction_flat">Fără poziție</string>
     <string name="positions_row_avgprice">Med. %1$s</string>
+    <string name="strategies_status_stopped">Oprit</string>
 </resources>

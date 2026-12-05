@@ -589,4 +589,5 @@
     <string name="positions_direction_short">Nafasi ya kuuza</string>
     <string name="positions_direction_flat">Hakuna nafasi</string>
     <string name="positions_row_avgprice">Wastani: %1$s</string>
+    <string name="strategies_status_stopped">Imesimamishwa</string>
 </resources>

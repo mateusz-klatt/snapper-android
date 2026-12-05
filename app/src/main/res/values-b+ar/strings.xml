@@ -593,4 +593,5 @@
     <string name="positions_direction_short">بيع</string>
     <string name="positions_direction_flat">دون مركز</string>
     <string name="positions_row_avgprice">متوسط %1$s</string>
+    <string name="strategies_status_stopped">متوقف</string>
 </resources>

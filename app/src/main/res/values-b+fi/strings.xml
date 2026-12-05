@@ -589,4 +589,5 @@
     <string name="positions_direction_short">Lyhyt</string>
     <string name="positions_direction_flat">Ei positiota</string>
     <string name="positions_row_avgprice">Keskihinta %1$s</string>
+    <string name="strategies_status_stopped">Pysäytetty</string>
 </resources>
