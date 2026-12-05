@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Toimeksiannot</string>
     <string name="market" formatted="false">Markkinatiedot</string>
     <string name="wallet" formatted="false">Lompakko</string>
-    <string name="all_wallets" formatted="false">Kaikki lompakot</string>
     <string name="retry" formatted="false">Yritä uudelleen</string>
     <string name="loading" formatted="false">Ladataan…</string>
     <string name="size" formatted="false">Määrä</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">Peruutetaanko toimeksianto?</string>
     <string name="order_cancel_confirm" formatted="false">Peruuta toimeksianto</string>
     <string name="order_keep_open" formatted="false">Pidä avoinna</string>
-    <string name="order_select_wallet" formatted="false">Valitse lompakko etusivulla ennen toimeksiannon tekemistä.</string>
     <string name="order_created" formatted="false">Toimeksianto lähetetty. Tarkista toteutuksen tila päivittämällä.</string>
     <string name="order_cancel_requested" formatted="false">Peruutusta pyydetty. Tarkista toimeksiannon tila päivittämällä.</string>
     <string name="order_unknown_outcome" formatted="false">Pyynnön tulos on tuntematon. Tarkista tila ennen muita toimia.</string>
@@ -541,4 +539,8 @@
     <string name="alert_title_order_rejected" formatted="false">Toimeksianto hylätty</string>
     <string name="alert_title_order_unknown" formatted="false">Toimeksiannon tila tuntematon</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss aktivoitui</string>
+    <string name="wallet_picker_loading" formatted="false">Ladataan lompakoita…</string>
+    <string name="wallet_picker_paper_label">%1$s (simuloitu)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Valitse lompakko</string>
+    <string name="wallet_error_load_failed" formatted="false">Lompakoiden lataaminen epäonnistui</string>
 </resources>

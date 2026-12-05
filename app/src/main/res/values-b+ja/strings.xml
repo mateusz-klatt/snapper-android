@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">注文</string>
     <string name="market" formatted="false">市場データ</string>
     <string name="wallet" formatted="false">ウォレット</string>
-    <string name="all_wallets" formatted="false">すべてのウォレット</string>
     <string name="retry" formatted="false">再試行</string>
     <string name="loading" formatted="false">読み込み中…</string>
     <string name="size" formatted="false">サイズ</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">注文をキャンセルしますか？</string>
     <string name="order_cancel_confirm" formatted="false">注文をキャンセル</string>
     <string name="order_keep_open" formatted="false">注文を残す</string>
-    <string name="order_select_wallet" formatted="false">注文前にホームでウォレットを選択してください。</string>
     <string name="order_created" formatted="false">注文を送信しました。更新して約定状況を確認してください。</string>
     <string name="order_cancel_requested" formatted="false">キャンセルをリクエストしました。更新して注文状況を確認してください。</string>
     <string name="order_unknown_outcome" formatted="false">リクエストの結果が不明です。次の操作を行う前に状況を確認してください。</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">注文拒否</string>
     <string name="alert_title_order_unknown" formatted="false">注文状態不明</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">ストップロス発動</string>
+    <string name="wallet_picker_loading" formatted="false">ウォレットを読み込み中…</string>
+    <string name="wallet_picker_paper_label">%1$s（ペーパー）</string>
+    <string name="wallet_picker_select_wallet" formatted="false">ウォレットを選択</string>
+    <string name="wallet_error_load_failed" formatted="false">ウォレットを読み込めませんでした</string>
 </resources>

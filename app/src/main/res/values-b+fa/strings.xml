@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">سفارش‌ها</string>
     <string name="market" formatted="false">داده‌های بازار</string>
     <string name="wallet" formatted="false">کیف پول</string>
-    <string name="all_wallets" formatted="false">همه کیف پول‌ها</string>
     <string name="retry" formatted="false">تلاش مجدد</string>
     <string name="loading" formatted="false">در حال بارگذاری…</string>
     <string name="size" formatted="false">اندازه</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">سفارش لغو شود؟</string>
     <string name="order_cancel_confirm" formatted="false">لغو سفارش</string>
     <string name="order_keep_open" formatted="false">باز نگه‌داشتن</string>
-    <string name="order_select_wallet" formatted="false">پیش از ثبت سفارش، در صفحهٔ اصلی یک کیف پول انتخاب کنید.</string>
     <string name="order_created" formatted="false">سفارش ارسال شد. برای بررسی وضعیت اجرا، تازه‌سازی کنید.</string>
     <string name="order_cancel_requested" formatted="false">درخواست لغو ثبت شد. برای بررسی وضعیت سفارش، تازه‌سازی کنید.</string>
     <string name="order_unknown_outcome" formatted="false">نتیجهٔ درخواست نامشخص است. پیش از اقدام بعدی، وضعیت را بررسی کنید.</string>
@@ -541,4 +539,8 @@
     <string name="alert_title_order_rejected" formatted="false">سفارش رد شد</string>
     <string name="alert_title_order_unknown" formatted="false">وضعیت سفارش نامشخص</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">حد ضرر فعال شد</string>
+    <string name="wallet_picker_loading" formatted="false">در حال بارگیری کیف پول‌ها…</string>
+    <string name="wallet_picker_paper_label">%1$s (آزمایشی)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">انتخاب کیف پول</string>
+    <string name="wallet_error_load_failed" formatted="false">کیف پول‌ها بارگذاری نشدند</string>
 </resources>

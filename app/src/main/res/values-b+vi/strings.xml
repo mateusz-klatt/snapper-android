@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Lệnh</string>
     <string name="market" formatted="false">Dữ liệu thị trường</string>
     <string name="wallet" formatted="false">Ví</string>
-    <string name="all_wallets" formatted="false">Tất cả ví</string>
     <string name="retry" formatted="false">Thử lại</string>
     <string name="loading" formatted="false">Đang tải…</string>
     <string name="size" formatted="false">Khối lượng</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">Hủy lệnh?</string>
     <string name="order_cancel_confirm" formatted="false">Hủy lệnh</string>
     <string name="order_keep_open" formatted="false">Giữ lệnh mở</string>
-    <string name="order_select_wallet" formatted="false">Chọn ví trên Trang chủ trước khi đặt lệnh.</string>
     <string name="order_created" formatted="false">Đã gửi lệnh. Làm mới để kiểm tra trạng thái khớp lệnh.</string>
     <string name="order_cancel_requested" formatted="false">Đã yêu cầu hủy. Làm mới để kiểm tra trạng thái lệnh.</string>
     <string name="order_unknown_outcome" formatted="false">Chưa rõ kết quả yêu cầu. Kiểm tra trạng thái trước khi thực hiện thao tác tiếp theo.</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">Lệnh bị từ chối</string>
     <string name="alert_title_order_unknown" formatted="false">Trạng thái lệnh không xác định</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Cắt lỗ đã kích hoạt</string>
+    <string name="wallet_picker_loading" formatted="false">Đang tải ví…</string>
+    <string name="wallet_picker_paper_label">%1$s (mô phỏng)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Chọn ví</string>
+    <string name="wallet_error_load_failed" formatted="false">Không thể tải ví</string>
 </resources>

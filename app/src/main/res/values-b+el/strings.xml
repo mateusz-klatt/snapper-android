@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Εντολές</string>
     <string name="market" formatted="false">Δεδομένα αγοράς</string>
     <string name="wallet" formatted="false">Πορτοφόλι</string>
-    <string name="all_wallets" formatted="false">Όλα τα πορτοφόλια</string>
     <string name="retry" formatted="false">Επανάληψη</string>
     <string name="loading" formatted="false">Φόρτωση…</string>
     <string name="size" formatted="false">Μέγεθος</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">Ακύρωση εντολής;</string>
     <string name="order_cancel_confirm" formatted="false">Ακύρωση εντολής</string>
     <string name="order_keep_open" formatted="false">Να μείνει ανοιχτή</string>
-    <string name="order_select_wallet" formatted="false">Επιλέξτε ένα πορτοφόλι στην Αρχική πριν υποβάλετε εντολή.</string>
     <string name="order_created" formatted="false">Η εντολή υποβλήθηκε. Ανανεώστε για να ελέγξετε την κατάσταση εκτέλεσης.</string>
     <string name="order_cancel_requested" formatted="false">Ζητήθηκε ακύρωση. Ανανεώστε για να ελέγξετε την κατάσταση της εντολής.</string>
     <string name="order_unknown_outcome" formatted="false">Το αποτέλεσμα του αιτήματος είναι άγνωστο. Ελέγξτε την κατάσταση πριν από περαιτέρω ενέργειες.</string>
@@ -541,4 +539,8 @@
     <string name="alert_title_order_rejected" formatted="false">Η εντολή απορρίφθηκε</string>
     <string name="alert_title_order_unknown" formatted="false">Άγνωστη κατάσταση εντολής</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Ενεργοποιήθηκε το όριο ζημίας</string>
+    <string name="wallet_picker_loading" formatted="false">Φόρτωση πορτοφολιών…</string>
+    <string name="wallet_picker_paper_label">%1$s (εικονικό)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Επιλέξτε πορτοφόλι</string>
+    <string name="wallet_error_load_failed" formatted="false">Δεν ήταν δυνατή η φόρτωση πορτοφολιών</string>
 </resources>

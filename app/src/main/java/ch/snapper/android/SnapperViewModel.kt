@@ -41,8 +41,10 @@ import ch.snapper.android.data.PushClient
 import ch.snapper.android.data.PushIdentity
 import ch.snapper.android.data.PushBinding
 import ch.snapper.android.data.AiReviewsClient
+import ch.snapper.android.data.DashboardSnapshot
 import ch.snapper.android.features.home.HomeState
 import ch.snapper.android.features.system.SystemFeed
+import ch.snapper.android.features.wallet.WalletSelection
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 
@@ -73,6 +75,7 @@ class SnapperViewModel(
     private var foreground = false
     private var homeVisible = false
     private var homeTicker: Job? = null
+    private var allowWalletAutoSelect = true
     @VisibleForTesting
     internal val homeTickerJob: Job? get() = homeTicker
     private var pendingAiRevision = 0L
@@ -402,18 +405,13 @@ class SnapperViewModel(
     }
 
     private fun invalidateObservedProfile(profile: UserDto?) {
-        resetPushScope(retireRegistration = !samePushAuthority(state.value.user, profile))
-        invalidateLanguage()
-        invalidateHomePending()
-        features.invalidate()
-        privileged.invalidate()
-        live.invalidate()
-        resetOrderFlow()
-        sessionEpoch++
-        marketRevision++
-        marketRequest?.cancel()
-        mutableState.update { it.copy(user = profile, snapshot = null, market = MarketState(), home = HomeState(now = clock.instant())) }
-        updateHomeTicker()
+        val pushAuthorityChanged = !samePushAuthority(state.value.user, profile)
+        if (profile == null || pushAuthorityChanged) allowWalletAutoSelect = true
+        clearWalletScope(
+            profile = profile,
+            preserveOrderSegment = !pushAuthorityChanged,
+            retirePushRegistration = pushAuthorityChanged,
+        )
     }
 
     fun login(username: String, password: String) {
@@ -424,6 +422,7 @@ class SnapperViewModel(
             val user = client.login(username.trim(), password)
             if (request != revision || session !== client || epoch != sessionEpoch) return@runOperation
             if (state.value.user != null) resetPushScope(retireRegistration = true)
+            allowWalletAutoSelect = true
             invalidateLanguage()
             mutableState.update { it.copy(user = user, snapshot = null) }
             live.synchronizeBinding()
@@ -438,18 +437,13 @@ class SnapperViewModel(
 
     fun selectWallet(publicId: String?) {
         if (state.value.isLoading || state.value.user == null) return
-        resetOrderFlow()
-        resetPushScope(retireRegistration = false)
-        invalidateLanguage()
-        invalidateHomePending()
-        features.invalidate()
-        privileged.invalidate()
-        live.invalidate()
-        marketRequest?.cancel()
-        marketRevision++
-        sessionEpoch++
-        mutableState.update { it.copy(snapshot = null, market = MarketState(), home = HomeState(now = clock.instant())) }
-        updateHomeTicker()
+        if (publicId == state.value.user?.activeWalletPublicId && state.value.snapshot != null && state.value.error == null) return
+        allowWalletAutoSelect = false
+        clearWalletScope(
+            profile = state.value.user,
+            preserveOrderSegment = true,
+            retirePushRegistration = false,
+        )
         runOperation { request ->
             val client = currentSession()
             val profile = selectWalletProfile(client, publicId, request, sessionEpoch)
@@ -459,6 +453,25 @@ class SnapperViewModel(
             live.synchronizeBinding()
             if (synchronizeLanguage() && request == revision && session === client) refreshSnapshot(client, request)
         }
+    }
+
+    private fun clearWalletScope(
+        profile: UserDto?,
+        preserveOrderSegment: Boolean,
+        retirePushRegistration: Boolean,
+    ) {
+        resetOrderFlow()
+        resetPushScope(retireRegistration = retirePushRegistration)
+        invalidateLanguage()
+        invalidateHomePending()
+        features.invalidate(preserveOrderSegment = preserveOrderSegment)
+        privileged.invalidate()
+        live.invalidate()
+        marketRequest?.cancel()
+        marketRevision++
+        sessionEpoch++
+        mutableState.update { it.copy(user = profile, snapshot = null, market = MarketState(), home = HomeState(now = clock.instant())) }
+        updateHomeTicker()
     }
 
     private suspend fun selectWalletProfile(client: SessionClient, publicId: String?, request: Long, epoch: Long): UserDto {
@@ -478,6 +491,83 @@ class SnapperViewModel(
 
     private suspend fun refreshSnapshot(client: SessionClient, request: Long) {
         val snapshot = client.snapshot()
+        if (session !== client || request != revision || !sameScope(snapshot.user, client.user.value)) return
+        val autoWalletId = WalletSelection.autoSelectTarget(allowWalletAutoSelect, snapshot.user.activeWalletPublicId, snapshot.wallets)
+        if (autoWalletId != null) {
+            allowWalletAutoSelect = false
+            val profile = try {
+                // The account and "no active wallet" preconditions are re-checked under the repository lock.
+                client.selectWalletIfUnselected(snapshot.user, autoWalletId)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                if (error is SessionExpiredException || (error is HttpException && error.code() == 401)) throw error
+                if (request != revision || session !== client) return
+                // Only a definite client-error rejection (4xx other than 408) proves the wallet did not change,
+                // so only then is the unscoped snapshot still current. Any other failure (5xx or 408 from a
+                // gateway, I/O or decoding after the request was sent, cookie persistence) may follow a rotation
+                // the server already applied: reload the canonical scope instead of trusting the old one.
+                if (isDefiniteRejection(error) && sameScope(snapshot.user, client.user.value)) {
+                    publishSnapshot(client, request, snapshot)
+                } else {
+                    reloadCanonicalScope(client, request)
+                }
+                return
+            }
+            if (request != revision || session !== client) return
+            if (profile == null) {
+                // The account or active wallet changed while the selection waited and nothing was sent, so the
+                // snapshot is stale. One bounded reload, independent of the auto-select flag: it never selects.
+                reloadCanonicalScope(client, request)
+                return
+            }
+            if (!sameScope(profile, client.user.value)) return
+            applyAutoSelectedWallet(client, request, profile)
+            return
+        }
+        publishSnapshot(client, request, snapshot)
+    }
+
+    private fun isDefiniteRejection(error: Exception): Boolean =
+        error is HttpException && error.code() in 400..499 && error.code() != 408
+
+    /**
+     * Reads /me plus the snapshot once and publishes whatever scope the server reports now, resetting
+     * wallet-scoped state first when it differs from what is displayed. Never recurses and never auto-selects.
+     */
+    private suspend fun reloadCanonicalScope(client: SessionClient, request: Long) {
+        val canonical = client.snapshot()
+        if (session !== client || request != revision || !sameScope(canonical.user, client.user.value)) return
+        if (!sameScope(canonical.user, state.value.user)) {
+            clearWalletScope(
+                profile = canonical.user,
+                preserveOrderSegment = true,
+                retirePushRegistration = !samePushAuthority(state.value.user, canonical.user),
+            )
+            live.synchronizeBinding()
+            if (!synchronizeLanguage() || request != revision || session !== client) return
+        }
+        publishSnapshot(client, request, canonical)
+    }
+
+    private suspend fun applyAutoSelectedWallet(client: SessionClient, request: Long, profile: UserDto) {
+        if (!sameScope(profile, state.value.user)) {
+            clearWalletScope(
+                profile = profile,
+                preserveOrderSegment = true,
+                retirePushRegistration = !samePushAuthority(state.value.user, profile),
+            )
+        } else {
+            mutableState.update { it.copy(user = profile) }
+        }
+        live.synchronizeBinding()
+        if (synchronizeLanguage() && request == revision && session === client) {
+            val scoped = client.snapshot()
+            publishSnapshot(client, request, scoped)
+        }
+    }
+
+    private fun publishSnapshot(client: SessionClient, request: Long, snapshot: DashboardSnapshot) {
         if (session === client && request == revision && sameScope(snapshot.user, client.user.value)) {
             mutableState.update { it.copy(user = snapshot.user, snapshot = snapshot, orders = it.orders.copy(snapshotRefreshFailed = false)) }
             if (homeVisible) loadHome(force = true)
@@ -517,6 +607,7 @@ class SnapperViewModel(
     }
 
     private fun clearVisibleSession() {
+        allowWalletAutoSelect = true
         resetPushScope(retireRegistration = true)
         invalidateLanguage()
         invalidateHomePending()

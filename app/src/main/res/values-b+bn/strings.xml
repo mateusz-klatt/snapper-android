@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">অর্ডার</string>
     <string name="market" formatted="false">বাজার ডেটা</string>
     <string name="wallet" formatted="false">ওয়ালেট</string>
-    <string name="all_wallets" formatted="false">সব ওয়ালেট</string>
     <string name="retry" formatted="false">আবার চেষ্টা করুন</string>
     <string name="loading" formatted="false">লোড হচ্ছে…</string>
     <string name="size" formatted="false">সাইজ</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">অর্ডার বাতিল করবেন?</string>
     <string name="order_cancel_confirm" formatted="false">অর্ডার বাতিল করুন</string>
     <string name="order_keep_open" formatted="false">ওপেন রাখুন</string>
-    <string name="order_select_wallet" formatted="false">অর্ডার দেওয়ার আগে হোমে একটি ওয়ালেট নির্বাচন করুন।</string>
     <string name="order_created" formatted="false">অর্ডার জমা দেওয়া হয়েছে। কার্যকরের অবস্থা দেখতে রিফ্রেশ করুন।</string>
     <string name="order_cancel_requested" formatted="false">বাতিলের অনুরোধ করা হয়েছে। অর্ডারের অবস্থা দেখতে রিফ্রেশ করুন।</string>
     <string name="order_unknown_outcome" formatted="false">অনুরোধের ফলাফল অজানা। পরবর্তী পদক্ষেপের আগে অবস্থা দেখুন।</string>
@@ -541,4 +539,8 @@
     <string name="alert_title_order_rejected" formatted="false">অর্ডার প্রত্যাখ্যাত</string>
     <string name="alert_title_order_unknown" formatted="false">অর্ডারের অবস্থা অজানা</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">স্টপ-লস ট্রিগার হয়েছে</string>
+    <string name="wallet_picker_loading" formatted="false">ওয়ালেট লোড হচ্ছে…</string>
+    <string name="wallet_picker_paper_label">%1$s (পেপার ট্রেডিং)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">ওয়ালেট নির্বাচন করুন</string>
+    <string name="wallet_error_load_failed" formatted="false">ওয়ালেট লোড করা যায়নি</string>
 </resources>

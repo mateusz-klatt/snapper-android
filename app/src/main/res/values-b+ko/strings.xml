@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">주문</string>
     <string name="market" formatted="false">시장 데이터</string>
     <string name="wallet" formatted="false">지갑</string>
-    <string name="all_wallets" formatted="false">모든 지갑</string>
     <string name="retry" formatted="false">재시도</string>
     <string name="loading" formatted="false">불러오는 중…</string>
     <string name="size" formatted="false">수량</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">주문을 취소하시겠습니까?</string>
     <string name="order_cancel_confirm" formatted="false">주문 취소</string>
     <string name="order_keep_open" formatted="false">열어 두기</string>
-    <string name="order_select_wallet" formatted="false">주문하기 전에 홈에서 지갑을 선택하세요.</string>
     <string name="order_created" formatted="false">주문이 제출되었습니다. 새로고침하여 체결 상태를 확인하세요.</string>
     <string name="order_cancel_requested" formatted="false">취소가 요청되었습니다. 새로고침하여 주문 상태를 확인하세요.</string>
     <string name="order_unknown_outcome" formatted="false">요청 결과를 알 수 없습니다. 추가 작업 전에 상태를 확인하세요.</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">주문 거부됨</string>
     <string name="alert_title_order_unknown" formatted="false">주문 상태 알 수 없음</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">스탑로스 발동</string>
+    <string name="wallet_picker_loading" formatted="false">지갑 불러오는 중…</string>
+    <string name="wallet_picker_paper_label">%1$s (모의)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">지갑 선택</string>
+    <string name="wallet_error_load_failed" formatted="false">지갑을 불러오지 못했습니다</string>
 </resources>

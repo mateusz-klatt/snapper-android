@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Ordini</string>
     <string name="market" formatted="false">Dati di mercato</string>
     <string name="wallet" formatted="false">Wallet</string>
-    <string name="all_wallets" formatted="false">Tutti i wallet</string>
     <string name="retry" formatted="false">Riprova</string>
     <string name="loading" formatted="false">Caricamento…</string>
     <string name="size" formatted="false">Dimensione</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">Annullare l\'ordine?</string>
     <string name="order_cancel_confirm" formatted="false">Annulla ordine</string>
     <string name="order_keep_open" formatted="false">Mantieni aperto</string>
-    <string name="order_select_wallet" formatted="false">Seleziona un wallet nella Home prima di inserire un ordine.</string>
     <string name="order_created" formatted="false">Ordine inviato. Aggiorna per verificarne lo stato di esecuzione.</string>
     <string name="order_cancel_requested" formatted="false">Annullamento richiesto. Aggiorna per verificare lo stato dell’ordine.</string>
     <string name="order_unknown_outcome" formatted="false">L’esito della richiesta è sconosciuto. Verifica lo stato prima di eseguire altre azioni.</string>
@@ -542,4 +540,8 @@
     <string name="alert_title_order_rejected" formatted="false">Ordine rifiutato</string>
     <string name="alert_title_order_unknown" formatted="false">Stato dell\'ordine sconosciuto</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss attivato</string>
+    <string name="wallet_picker_loading" formatted="false">Caricamento wallet…</string>
+    <string name="wallet_picker_paper_label">%1$s (simulato)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Seleziona wallet</string>
+    <string name="wallet_error_load_failed" formatted="false">Impossibile caricare i wallet</string>
 </resources>

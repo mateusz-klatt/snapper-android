@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Fyrirmæli</string>
     <string name="market" formatted="false">Markaðsgögn</string>
     <string name="wallet" formatted="false">Veski</string>
-    <string name="all_wallets" formatted="false">Öll veski</string>
     <string name="retry" formatted="false">Reyna aftur</string>
     <string name="loading" formatted="false">Hleður…</string>
     <string name="size" formatted="false">Stærð</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">Afturkalla fyrirmæli?</string>
     <string name="order_cancel_confirm" formatted="false">Afturkalla fyrirmæli</string>
     <string name="order_keep_open" formatted="false">Halda opinni</string>
-    <string name="order_select_wallet" formatted="false">Veldu veski á heimasíðunni áður en þú leggur inn fyrirmæli.</string>
     <string name="order_created" formatted="false">Fyrirmæli send. Endurhladdu til að athuga framkvæmdarstöðu.</string>
     <string name="order_cancel_requested" formatted="false">Óskað eftir afturköllun. Endurhladdu til að athuga stöðu fyrirmæla.</string>
     <string name="order_unknown_outcome" formatted="false">Niðurstaða beiðninnar er óþekkt. Athugaðu stöðuna áður en þú grípur til frekari aðgerða.</string>
@@ -541,4 +539,8 @@
     <string name="alert_title_order_rejected" formatted="false">Fyrirmælum hafnað</string>
     <string name="alert_title_order_unknown" formatted="false">Staða fyrirmæla óþekkt</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss virkjað</string>
+    <string name="wallet_picker_loading" formatted="false">Hleður veskjum…</string>
+    <string name="wallet_picker_paper_label">%1$s (sýndarviðskipti)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Veldu veski</string>
+    <string name="wallet_error_load_failed" formatted="false">Ekki tókst að hlaða veskjum</string>
 </resources>

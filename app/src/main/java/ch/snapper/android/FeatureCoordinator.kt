@@ -113,7 +113,7 @@ internal class FeatureCoordinator(
 
     private fun catalogCurrent(context: Context, request: Long): Boolean = current(context) && request == catalogRevision
 
-    fun invalidate() {
+    fun invalidate(preserveOrderSegment: Boolean = false) {
         epoch++
         diagnosticsController?.invalidate()
         diagnosticsObserver?.cancel()
@@ -151,7 +151,8 @@ internal class FeatureCoordinator(
         accountsController = null
         accountsContext = null
         update { it.copy(marketCatalog = MarketCatalogState(), desks = DeskState(), system = SystemState(),
-            records = RecordsState(), notificationDefaults = NotificationDefaultsState(), signals = SignalsState(),
+            records = if (preserveOrderSegment) RecordsState(segment = it.records.segment) else RecordsState(),
+            notificationDefaults = NotificationDefaultsState(), signals = SignalsState(),
             venueAccounts = VenueAccountsState(), pnl = PnlState(), marketContext = MarketContextState(), marketDiagnostics = MarketDiagnosticsState()) }
     }
 

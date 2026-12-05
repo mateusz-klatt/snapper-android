@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Pesanan</string>
     <string name="market" formatted="false">Data pasaran</string>
     <string name="wallet" formatted="false">Dompet</string>
-    <string name="all_wallets" formatted="false">Semua dompet</string>
     <string name="retry" formatted="false">Cuba Lagi</string>
     <string name="loading" formatted="false">Memuatkan…</string>
     <string name="size" formatted="false">Saiz</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">Batal pesanan?</string>
     <string name="order_cancel_confirm" formatted="false">Batal pesanan</string>
     <string name="order_keep_open" formatted="false">Biarkan terbuka</string>
-    <string name="order_select_wallet" formatted="false">Pilih dompet di Utama sebelum membuat pesanan.</string>
     <string name="order_created" formatted="false">Pesanan dihantar. Muat semula untuk menyemak status pelaksanaan.</string>
     <string name="order_cancel_requested" formatted="false">Pembatalan diminta. Muat semula untuk menyemak status pesanan.</string>
     <string name="order_unknown_outcome" formatted="false">Hasil permintaan tidak diketahui. Semak status sebelum mengambil tindakan lanjut.</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">Pesanan ditolak</string>
     <string name="alert_title_order_unknown" formatted="false">Status pesanan tidak diketahui</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Henti rugi dicetuskan</string>
+    <string name="wallet_picker_loading" formatted="false">Memuatkan dompet…</string>
+    <string name="wallet_picker_paper_label">%1$s (simulasi)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Pilih dompet</string>
+    <string name="wallet_error_load_failed" formatted="false">Tidak dapat memuatkan dompet</string>
 </resources>

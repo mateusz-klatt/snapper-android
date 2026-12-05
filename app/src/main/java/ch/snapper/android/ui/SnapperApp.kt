@@ -10,22 +10,29 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
 import ch.snapper.android.R
 import ch.snapper.android.BuildConfig
 import ch.snapper.android.data.OrderScope
+import ch.snapper.android.features.records.OrderSegment
 import ch.snapper.android.features.system.SystemFeed
 
 private const val POSITIONS_READ_PERMISSION = "read:positions"
 
-private enum class Destination(val label: Int, val permission: String? = null) {
-    HOME(R.string.home), POSITIONS(R.string.positions, POSITIONS_READ_PERMISSION),
-    ORDERS(R.string.orders, "read:orders"), ALERTS(R.string.alerts, "read:notifications"),
-    MARKET(R.string.market, "read:market_data"), SYSTEM(R.string.system_tools),
-    ACCOUNTS(R.string.venue_accounts_title, "read:account_state"), SIGNALS(R.string.signals_title, "read:signals"),
-    PNL(R.string.positions_timeline_chart_title, POSITIONS_READ_PERMISSION), DESKS(R.string.desk_nav_title),
+private enum class Destination(val label: Int, val permission: String? = null, val walletScoped: Boolean = false) {
+    HOME(R.string.home, walletScoped = true),
+    POSITIONS(R.string.positions, POSITIONS_READ_PERMISSION, walletScoped = true),
+    ORDERS(R.string.orders, "read:orders", walletScoped = true),
+    ALERTS(R.string.alerts, "read:notifications"),
+    MARKET(R.string.market, "read:market_data"),
+    SYSTEM(R.string.system_tools),
+    ACCOUNTS(R.string.venue_accounts_title, "read:account_state", walletScoped = true),
+    SIGNALS(R.string.signals_title, "read:signals", walletScoped = true),
+    PNL(R.string.positions_timeline_chart_title, POSITIONS_READ_PERMISSION, walletScoped = true),
+    DESKS(R.string.desk_nav_title),
     PROCESSES(R.string.process_title), AI_REVIEWS(R.string.ai_reviews_decisions_title),
     NOTIFICATIONS(R.string.notification_defaults_title), SETTINGS(R.string.settings)
 }
@@ -36,18 +43,31 @@ fun SnapperApp(state: AppUiState, actions: AppActions) {
         when {
             state.isRestoring -> Column(Modifier.padding(32.dp)) { CircularProgressIndicator(); Text(stringResource(R.string.loading)) }
             state.user == null -> LoginScreen(state, actions)
-            !state.accountLanguageReady -> Column(Modifier.padding(32.dp).testTag("accountLanguage.preparing")) {
-                CircularProgressIndicator()
-                Text(stringResource(R.string.account_language_syncing))
-            }
-            else -> AuthenticatedApp(state, actions)
+            else -> AuthenticatedSession(state, actions)
         }
     }
 }
 
+/**
+ * Owns navigation for one signed-in session. The language gate swaps [AuthenticatedApp] out while a wallet switch
+ * re-syncs the account language, so the selected tab lives here to survive that. It is dropped on logout.
+ */
 @Composable
-private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
+private fun AuthenticatedSession(state: AppUiState, actions: AppActions) {
     var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
+    if (state.accountLanguageReady) {
+        AuthenticatedApp(state, actions, selected) { selected = it }
+    } else {
+        Column(Modifier.padding(32.dp).testTag("accountLanguage.preparing")) {
+            CircularProgressIndicator()
+            Text(stringResource(R.string.account_language_syncing))
+        }
+    }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun AuthenticatedApp(state: AppUiState, actions: AppActions, selected: String, onSelect: (String) -> Unit) {
     val permissions = state.user?.effectivePermissions.orEmpty().toSet()
     val destinations = Destination.entries.filter {
         when (it) {
@@ -64,7 +84,7 @@ private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
     val listState = rememberLazyListState()
     LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) {
         if (focusedAlert != null) {
-            selected = Destination.ALERTS.name
+            onSelect(Destination.ALERTS.name)
             listState.scrollToItem(0)
         }
     }
@@ -73,6 +93,7 @@ private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
     LaunchedEffect(current, state.backendUrl, sessionScope, if (current == Destination.PNL) pnlWallet else null) {
         when (current) {
             Destination.HOME -> actions.loadHome()
+            Destination.ORDERS -> if (state.records.segment == OrderSegment.FILLS) actions.records.refreshExecutions()
             Destination.MARKET -> actions.loadCatalog()
             Destination.DESKS -> actions.desks.reload()
             Destination.NOTIFICATIONS -> actions.notificationDefaults.refresh()
@@ -96,26 +117,35 @@ private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
         if (current == Destination.MARKET && catalog.canLoad) actions.selectMarket(catalog.exchange, catalog.instrument, catalog.timeframe)
     }
     Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+        TopAppBar(
+            title = { Text(stringResource(current.label), maxLines = 1, overflow = TextOverflow.Ellipsis) },
+            actions = { if (current.walletScoped) WalletSelector(state, actions) },
+            windowInsets = WindowInsets(0),
+            colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
+        )
         PrimaryScrollableTabRow(selectedTabIndex = destinations.indexOf(current), edgePadding = 0.dp) {
             destinations.forEach { destination ->
                 Tab(selected = destination == current, onClick = {
                     if (focusedAlert != null && destination != Destination.ALERTS) actions.push.dismissAlert()
-                    selected = destination.name
+                    onSelect(destination.name)
                 },
                     modifier = Modifier.testTag("nav.${destination.name.lowercase()}"),
                     text = { Text(stringResource(destination.label)) })
             }
         }
         LazyColumn(Modifier.weight(1f).padding(16.dp), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            item { Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            Text(stringResource(current.label), style = MaterialTheme.typography.headlineMedium)
-            if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
-            state.error?.let { ErrorCard(it, actions.refresh) }
-            } }
+            if (state.isLoading || state.error != null) {
+                item {
+                    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                        if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
+                        state.error?.let { ErrorCard(it, actions.refresh) }
+                    }
+                }
+            }
             when (current) {
                 Destination.HOME -> item {
                     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        HomeScreen(state, actions) { selected = Destination.AI_REVIEWS.name }
+                        HomeScreen(state, actions) { onSelect(Destination.AI_REVIEWS.name) }
                     }
                 }
                 Destination.POSITIONS -> positionsScreen(state, actions)

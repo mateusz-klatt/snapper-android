@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Order</string>
     <string name="market" formatted="false">Marktdaten</string>
     <string name="wallet" formatted="false">Wallet</string>
-    <string name="all_wallets" formatted="false">Alle Wallets</string>
     <string name="retry" formatted="false">Erneut versuchen</string>
     <string name="loading" formatted="false">Wird geladen…</string>
     <string name="size" formatted="false">Positionsgröße</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">Order stornieren?</string>
     <string name="order_cancel_confirm" formatted="false">Order stornieren</string>
     <string name="order_keep_open" formatted="false">Offen lassen</string>
-    <string name="order_select_wallet" formatted="false">Wähle auf der Startseite eine Wallet aus, bevor du eine Order aufgibst.</string>
     <string name="order_created" formatted="false">Order übermittelt. Aktualisiere die Ansicht, um den Ausführungsstatus zu prüfen.</string>
     <string name="order_cancel_requested" formatted="false">Stornierung angefordert. Aktualisiere die Ansicht, um den Orderstatus zu prüfen.</string>
     <string name="order_unknown_outcome" formatted="false">Das Ergebnis der Anfrage ist unbekannt. Prüfe den Status, bevor du weitere Aktionen ausführst.</string>
@@ -541,4 +539,8 @@
     <string name="alert_title_order_rejected" formatted="false">Order abgelehnt</string>
     <string name="alert_title_order_unknown" formatted="false">Orderstatus unbekannt</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-Loss ausgelöst</string>
+    <string name="wallet_picker_loading" formatted="false">Wallets werden geladen…</string>
+    <string name="wallet_picker_paper_label">%1$s (simuliert)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Wallet auswählen</string>
+    <string name="wallet_error_load_failed" formatted="false">Wallets konnten nicht geladen werden</string>
 </resources>

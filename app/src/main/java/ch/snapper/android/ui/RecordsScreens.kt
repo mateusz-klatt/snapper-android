@@ -27,7 +27,8 @@ import ch.snapper.android.features.positionactions.PositionActionKind
 import ch.snapper.android.positionActionTarget
 
 internal fun LazyListScope.positionsScreen(state: AppUiState, actions: AppActions) {
-    val records = state.snapshot?.positions.orEmpty()
+    val selectedWallet = state.user?.activeWalletPublicId
+    val records = state.snapshot?.positions.orEmpty().filter { RecordFilters.walletMatches(it.walletPublicId, selectedWallet) }
     item { Text(stringResource(R.string.snapshot_limit), style = MaterialTheme.typography.bodySmall) }
     if (records.isEmpty() && !state.isLoading) item { Text(stringResource(R.string.empty)) }
     item { PositionActionFeedback(state.positionActions, actions.positionActions, actions.refresh) }

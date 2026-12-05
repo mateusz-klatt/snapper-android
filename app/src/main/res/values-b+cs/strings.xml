@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Pokyny</string>
     <string name="market" formatted="false">Tržní data</string>
     <string name="wallet" formatted="false">Peněženka</string>
-    <string name="all_wallets" formatted="false">Všechny peněženky</string>
     <string name="retry" formatted="false">Zkusit znovu</string>
     <string name="loading" formatted="false">Načítání…</string>
     <string name="size" formatted="false">Velikost</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">Zrušit pokyn?</string>
     <string name="order_cancel_confirm" formatted="false">Zrušit pokyn</string>
     <string name="order_keep_open" formatted="false">Ponechat otevřený</string>
-    <string name="order_select_wallet" formatted="false">Před zadáním pokynu vyberte na domovské stránce peněženku.</string>
     <string name="order_created" formatted="false">Pokyn byl odeslán. Obnovením zkontrolujete stav provedení.</string>
     <string name="order_cancel_requested" formatted="false">Bylo požádáno o zrušení. Obnovením zkontrolujete stav pokynu.</string>
     <string name="order_unknown_outcome" formatted="false">Výsledek požadavku není znám. Před další akcí zkontrolujte stav.</string>
@@ -543,4 +541,8 @@
     <string name="alert_title_order_rejected" formatted="false">Pokyn zamítnut</string>
     <string name="alert_title_order_unknown" formatted="false">Stav pokynu neznámý</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss aktivován</string>
+    <string name="wallet_picker_loading" formatted="false">Načítání peněženek…</string>
+    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Vyberte peněženku</string>
+    <string name="wallet_error_load_failed" formatted="false">Peněženky se nepodařilo načíst</string>
 </resources>

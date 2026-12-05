@@ -34,11 +34,23 @@ import retrofit2.converter.kotlinx.serialization.asConverterFactory
 
 class SessionExpiredException : IOException("Your session has expired. Please sign in again.")
 
+/** True while [current] is still [expected]'s account (same scope) and neither has an active wallet. */
+internal fun canAutoSelectWallet(expected: UserDto, current: UserDto?): Boolean =
+    current != null && expected.activeWalletPublicId == null && current.activeWalletPublicId == null &&
+        OrderScope.from(expected) == OrderScope.from(current)
+
 interface SessionClient {
     val user: StateFlow<UserDto?>
     suspend fun restore(): UserDto?
     suspend fun login(username: String, password: String, rememberMe: Boolean = true): UserDto
     suspend fun selectWallet(publicId: String?): UserDto
+    /**
+     * Selects [publicId] only while the session still belongs to [expected]'s account and has no active wallet.
+     * Returns null without sending anything when that precondition no longer holds. Implementations backed by a
+     * shared request lock must evaluate the precondition under that lock.
+     */
+    suspend fun selectWalletIfUnselected(expected: UserDto, publicId: String): UserDto? =
+        if (canAutoSelectWallet(expected, user.value)) selectWallet(publicId) else null
     suspend fun logout()
     suspend fun snapshot(): DashboardSnapshot
     suspend fun candles(exchange: String, instrument: String, timeframe: String = "1h", limit: Int = 100): List<CandleDto>
@@ -153,11 +165,17 @@ class SessionRepository private constructor(
         }
     }
 
-    override suspend fun selectWallet(publicId: String?): UserDto = operation.withLock {
+    override suspend fun selectWallet(publicId: String?): UserDto = operation.withLock { selectWalletLocked(publicId) }
+
+    override suspend fun selectWalletIfUnselected(expected: UserDto, publicId: String): UserDto? = operation.withLock {
+        if (canAutoSelectWallet(expected, mutableUser.value)) selectWalletLocked(publicId) else null
+    }
+
+    private suspend fun selectWalletLocked(publicId: String?): UserDto {
         val generation = cookies.generation()
         ensureCurrent(generation)
         check(mutableUser.value != null) { "Sign in first" }
-        try {
+        return try {
             rotate(generation, RefreshPayload(publicId, (publicId == null).takeIf { it }))
         } catch (error: HttpException) {
             if (error.code() == 401 && cookies.generation() == generation) {

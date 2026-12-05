@@ -31,7 +31,10 @@ internal fun OrderControls(state: AppUiState, actions: OrderActions) {
         if (state.user?.hasPermission("create:orders") == true) {
             Button(onClick = actions.open, enabled = wallet != null && canReadCatalogue && !state.orders.isSubmitting && !state.isLoading,
                 modifier = Modifier.testTag("order.new")) { Text(stringResource(R.string.order_new)) }
-            if (wallet == null) Text(stringResource(R.string.order_select_wallet))
+            if (wallet == null) {
+                val walletPrompt = if (state.snapshot?.wallets.isNullOrEmpty()) R.string.device_rules_no_wallets else R.string.wallet_picker_select_wallet
+                Text(stringResource(walletPrompt), modifier = Modifier.testTag("order.selectWallet"))
+            }
             if (!canReadCatalogue) Text(stringResource(R.string.order_forbidden))
         }
         if (state.orders.isDismissed || (state.orders.draft == null && state.orders.pendingCancel == null)) {

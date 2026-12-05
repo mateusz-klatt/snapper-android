@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Nalozi</string>
     <string name="market" formatted="false">Tržišni podaci</string>
     <string name="wallet" formatted="false">Novčanik</string>
-    <string name="all_wallets" formatted="false">Svi novčanici</string>
     <string name="retry" formatted="false">Pokušaj ponovo</string>
     <string name="loading" formatted="false">Učitavanje…</string>
     <string name="size" formatted="false">Veličina</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">Otkazati nalog?</string>
     <string name="order_cancel_confirm" formatted="false">Otkaži nalog</string>
     <string name="order_keep_open" formatted="false">Ostavi otvoreno</string>
-    <string name="order_select_wallet" formatted="false">Pre postavljanja naloga odaberite novčanik na početnoj stranici.</string>
     <string name="order_created" formatted="false">Nalog je poslan. Osvežite da proverite status izvršenja.</string>
     <string name="order_cancel_requested" formatted="false">Zatraženo je otkazivanje. Osvežite da proverite status naloga.</string>
     <string name="order_unknown_outcome" formatted="false">Ishod zahteva nije poznat. Proverite status pre daljnjih radnji.</string>
@@ -542,4 +540,8 @@
     <string name="alert_title_order_rejected" formatted="false">Nalog odbijen</string>
     <string name="alert_title_order_unknown" formatted="false">Status naloga nepoznat</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss aktiviran</string>
+    <string name="wallet_picker_loading" formatted="false">Učitavanje novčanika…</string>
+    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Izaberite novčanik</string>
+    <string name="wallet_error_load_failed" formatted="false">Nije moguće učitati novčanike</string>
 </resources>

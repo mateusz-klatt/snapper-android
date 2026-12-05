@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Oda</string>
     <string name="market" formatted="false">Data ya soko</string>
     <string name="wallet" formatted="false">Pochi</string>
-    <string name="all_wallets" formatted="false">Pochi zote</string>
     <string name="retry" formatted="false">Jaribu tena</string>
     <string name="loading" formatted="false">Inapakia…</string>
     <string name="size" formatted="false">Ukubwa</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">Ghairi oda?</string>
     <string name="order_cancel_confirm" formatted="false">Ghairi oda</string>
     <string name="order_keep_open" formatted="false">Liache wazi</string>
-    <string name="order_select_wallet" formatted="false">Chagua pochi kwenye ukurasa wa mwanzo kabla ya kuweka oda.</string>
     <string name="order_created" formatted="false">Oda imewasilishwa. Onyesha upya ili kukagua hali ya utekelezaji.</string>
     <string name="order_cancel_requested" formatted="false">Ughairi umeombwa. Onyesha upya ili kukagua hali ya oda.</string>
     <string name="order_unknown_outcome" formatted="false">Matokeo ya ombi hayajulikani. Kagua hali kabla ya kuchukua hatua nyingine.</string>
@@ -541,4 +539,8 @@
     <string name="alert_title_order_rejected" formatted="false">Oda imekataliwa</string>
     <string name="alert_title_order_unknown" formatted="false">Hali ya oda haijulikani</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Kusitisha hasara kumetekelezwa</string>
+    <string name="wallet_picker_loading" formatted="false">Pochi zinapakiwa…</string>
+    <string name="wallet_picker_paper_label">%1$s (majaribio)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Chagua pochi</string>
+    <string name="wallet_error_load_failed" formatted="false">Haikuweza kupakia pochi</string>
 </resources>

@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">အော်ဒါများ</string>
     <string name="market" formatted="false">စျေးကွက်ဒေတာ</string>
     <string name="wallet" formatted="false">ဝေါလက်</string>
-    <string name="all_wallets" formatted="false">ဝေါလက်အားလုံး</string>
     <string name="retry" formatted="false">ပြန်လည်ကြိုးစားပါ</string>
     <string name="loading" formatted="false">ဖွင့်နေသည်…</string>
     <string name="size" formatted="false">ပမာဏ</string>
@@ -78,7 +77,6 @@
     <string name="order_cancel_title" formatted="false">အော်ဒါ ပယ်ဖျက်မည်လား?</string>
     <string name="order_cancel_confirm" formatted="false">အော်ဒါ ပယ်ဖျက်ပါ</string>
     <string name="order_keep_open" formatted="false">ဖွင့်ထားပါ</string>
-    <string name="order_select_wallet" formatted="false">အော်ဒါမတင်မီ ပင်မတွင် ဝေါလက် ရွေးပါ။</string>
     <string name="order_created" formatted="false">အော်ဒါ ပေးပို့ပြီးပါပြီ။ အကောင်အထည်ဖော်မှု အခြေအနေကို စစ်ဆေးရန် ပြန်လည်မွမ်းမံပါ။</string>
     <string name="order_cancel_requested" formatted="false">ပယ်ဖျက်ရန် တောင်းဆိုပြီးပါပြီ။ အော်ဒါအခြေအနေကို စစ်ဆေးရန် ပြန်လည်မွမ်းမံပါ။</string>
     <string name="order_unknown_outcome" formatted="false">တောင်းဆိုမှုရလဒ်ကို မသိရပါ။ နောက်ထပ်လုပ်ဆောင်မှု မပြုမီ အခြေအနေကို စစ်ဆေးပါ။</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">အော်ဒါ ပယ်ချခံရသည်</string>
     <string name="alert_title_order_unknown" formatted="false">အော်ဒါ အခြေအနေ မသိရပါ</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">အရှုံးဖြတ် အသက်ဝင်ပြီး</string>
+    <string name="wallet_picker_loading" formatted="false">ဝေါလက်များကို တင်နေသည်…</string>
+    <string name="wallet_picker_paper_label">%1$s (စမ်းသပ်)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">ဝေါလက်ကို ရွေးပါ</string>
+    <string name="wallet_error_load_failed" formatted="false">ဝေါလက်များကို တင်၍မရပါ</string>
 </resources>
