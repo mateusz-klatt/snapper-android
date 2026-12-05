@@ -102,7 +102,7 @@ class MarketChartUiTest {
         val diagnostics = MarketDiagnosticsState(permitted = true, selection = MarketDiagnosticsSelection("kraken", "BTC-USD", "1h"),
             pairs = listOf(MarketPairStatsDto("kraken:BTC-USD", "kraken:ETH-USD", BigDecimal("0.9"), 25, null, BigDecimal("0.01"), null, null, 25, true)),
             pairsLoaded = true)
-        showScreen({ MarketState("kraken", "BTC-USD", "1h", candles(), tick = tick(delayed = false)) },
+        showScreen({ MarketState("kraken", "BTC-USD", "1h", candles(), tick = tick(delayed = false), loaded = true) },
             contextState = { context.copy(related = related) }, diagnostics = diagnostics)
         fun top(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().positionInRoot
         val last = top("marketContext.metric.last")

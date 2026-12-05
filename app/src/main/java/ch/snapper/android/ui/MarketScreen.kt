@@ -123,7 +123,7 @@ private fun MarketStatusRow(state: MarketState, retry: () -> Unit) {
                     CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                 }
                 state.error != null -> ErrorCard(state.error, retry)
-                state.candles.isNotEmpty() -> MarketStatusLabel(R.string.market_status_live, "market.live") {
+                state.loaded -> MarketStatusLabel(R.string.market_status_live, "market.live") {
                     Box(Modifier.size(8.dp).background(FinancialGreen, CircleShape))
                 }
             }

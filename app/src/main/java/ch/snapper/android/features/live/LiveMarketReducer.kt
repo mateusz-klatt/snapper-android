@@ -9,6 +9,7 @@ data class LiveMarketState(
     val selection: LiveSelection? = null,
     val loading: Boolean = false,
     val snapshotFailed: Boolean = false,
+    val snapshotLoaded: Boolean = false,
     val candles: List<CandleDto> = emptyList(),
     val pending: Map<Instant, LiveMarketFrame.Candle> = emptyMap(),
     val live: Map<Instant, LiveMarketFrame.Candle> = emptyMap(),
@@ -48,7 +49,7 @@ object LiveMarketReducer {
         val accepted = state.pending.filter { (time, frame) -> replacesSnapshot(frame, valid[time], now) }
         val merged = (valid + accepted.mapValues { stampedValue(it.value) }).toSortedMap().entries.toList().takeLast(MAX_CANDLES)
         val retained = merged.map { it.key }.toSet()
-        return state.copy(loading = false, snapshotFailed = false, candles = merged.map { it.value },
+        return state.copy(loading = false, snapshotFailed = false, snapshotLoaded = true, candles = merged.map { it.value },
             live = accepted.filterKeys { it in retained }, pending = emptyMap())
     }
 

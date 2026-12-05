@@ -51,6 +51,8 @@ data class MarketState(
     val error: UiError? = null,
     val liveStatus: LiveConnectionStatus = LiveConnectionStatus.STOPPED,
     val tick: LiveMarketFrame.Tick? = null,
+    /** True once a snapshot for this selection completed successfully, even with zero candles (iOS `isReady`). */
+    val loaded: Boolean = false,
 )
 
 data class AppUiState(

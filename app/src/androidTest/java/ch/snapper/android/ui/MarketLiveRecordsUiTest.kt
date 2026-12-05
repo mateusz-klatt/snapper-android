@@ -40,7 +40,7 @@ class MarketLiveRecordsUiTest {
         metrics = MarketMetrics(BigDecimal("13.987654321098765432"), BigDecimal("1.250000000000000001"),
             BigDecimal("14.5"), BigDecimal("9.5")))
 
-    private fun populated() = MarketState("kraken", "ETH-USD", "5m", listOf(candle))
+    private fun populated() = MarketState("kraken", "ETH-USD", "5m", listOf(candle), loaded = true)
 
     private fun tick(price: String, delayed: Boolean = false) = LiveMarketFrame.Tick(LiveSelection("kraken", "ETH-USD", "5m"),
         LiveStamp("session", 7, "tick", Instant.parse("2026-10-16T10:01:00Z")), BigDecimal(price), null, null,
@@ -113,13 +113,18 @@ class MarketLiveRecordsUiTest {
         compose.onNodeWithTag("market.loading").assertDoesNotExist()
         compose.onNodeWithTag("market.live").assertDoesNotExist()
 
-        compose.runOnIdle { screen.value = screen.value.copy(error = null) }
+        // An untouched selection (no successful snapshot yet) is not ready.
+        compose.runOnIdle { screen.value = screen.value.copy(error = null, loaded = false) }
+        compose.onNodeWithTag("market.live").assertDoesNotExist()
+
+        compose.runOnIdle { screen.value = screen.value.copy(loaded = true) }
         compose.onNodeWithTag("market.live").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("market.loading").assertDoesNotExist()
         compose.onNodeWithTag("error.action").assertDoesNotExist()
 
+        // Like iOS isReady, a successful snapshot with zero candles is still Live.
         compose.runOnIdle { screen.value = screen.value.copy(candles = emptyList()) }
-        compose.onNodeWithTag("market.live").assertDoesNotExist()
+        compose.onNodeWithTag("market.live").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun successiveTicksConvergeOnTheLatestPriceThroughTheThrottle() {
