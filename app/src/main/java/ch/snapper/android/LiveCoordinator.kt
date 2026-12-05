@@ -274,7 +274,7 @@ class LiveCoordinator(
         if (marketVisible && selection != null) {
             decoder.decode(bytes, selection, instant)?.let { frame ->
                 val topic = if (frame is LiveMarketFrame.Candle) selection.candleTopic else selection.tickTopic
-                stream.message(frame.stamp.sessionId, topic, frame.stamp.sequenceId)
+                stream.message(frame.stamp.sessionId, topic, frame.stamp.sequenceId, frame.stamp.timestamp)
                 view = view.copy(market = LiveMarketReducer.receive(view.market, view.market.generation, frame))
                 emit()
                 return
