@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Mga order</string>
     <string name="market" formatted="false">Datos ng merkado</string>
     <string name="wallet" formatted="false">Pitaka</string>
-    <string name="all_wallets" formatted="false">Lahat ng pitaka</string>
     <string name="retry" formatted="false">Subukan muli</string>
     <string name="loading" formatted="false">Kinukuha…</string>
     <string name="size" formatted="false">Sukat</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">Kanselahin ang order?</string>
     <string name="order_cancel_confirm" formatted="false">Kanselahin ang order</string>
     <string name="order_keep_open" formatted="false">Panatilihing bukas</string>
-    <string name="order_select_wallet" formatted="false">Pumili ng pitaka sa Pangunahin bago maglagay ng order.</string>
     <string name="order_created" formatted="false">Naisumite ang order. I-refresh para tingnan ang katayuan ng execution.</string>
     <string name="order_cancel_requested" formatted="false">Hiniling ang pagkansela. I-refresh para tingnan ang katayuan ng order.</string>
     <string name="order_unknown_outcome" formatted="false">Hindi alam ang resulta ng kahilingan. Tingnan ang katayuan bago gumawa ng karagdagang aksyon.</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">Tinanggihan ang order</string>
     <string name="alert_title_order_unknown" formatted="false">Hindi alam ang status ng order</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Na-activate ang stop-loss</string>
+    <string name="wallet_picker_loading" formatted="false">Kinukuha ang mga pitaka…</string>
+    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Pumili ng pitaka</string>
+    <string name="wallet_error_load_failed" formatted="false">Hindi makuha ang mga pitaka</string>
 </resources>

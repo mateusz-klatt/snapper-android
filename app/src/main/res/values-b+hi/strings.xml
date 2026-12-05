@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">ऑर्डर</string>
     <string name="market" formatted="false">मार्केट डेटा</string>
     <string name="wallet" formatted="false">वॉलेट</string>
-    <string name="all_wallets" formatted="false">सभी वॉलेट</string>
     <string name="retry" formatted="false">पुनः प्रयास करें</string>
     <string name="loading" formatted="false">लोड हो रहा है…</string>
     <string name="size" formatted="false">साइज</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">ऑर्डर रद्द करें?</string>
     <string name="order_cancel_confirm" formatted="false">ऑर्डर रद्द करें</string>
     <string name="order_keep_open" formatted="false">ओपन रखें</string>
-    <string name="order_select_wallet" formatted="false">ऑर्डर देने से पहले होम पर वॉलेट चुनें।</string>
     <string name="order_created" formatted="false">ऑर्डर भेज दिया गया। निष्पादन की स्थिति जाँचने के लिए रीफ़्रेश करें।</string>
     <string name="order_cancel_requested" formatted="false">रद्द करने का अनुरोध किया गया। ऑर्डर की स्थिति जाँचने के लिए रीफ़्रेश करें।</string>
     <string name="order_unknown_outcome" formatted="false">अनुरोध का परिणाम अज्ञात है। आगे कोई कार्रवाई करने से पहले स्थिति जाँचें।</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">ऑर्डर अस्वीकृत</string>
     <string name="alert_title_order_unknown" formatted="false">ऑर्डर की स्थिति अज्ञात</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">स्टॉप-लॉस ट्रिगर हुआ</string>
+    <string name="wallet_picker_loading" formatted="false">वॉलेट लोड हो रहे हैं…</string>
+    <string name="wallet_picker_paper_label">%1$s (पेपर)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">वॉलेट चुनें</string>
+    <string name="wallet_error_load_failed" formatted="false">वॉलेट लोड नहीं हो सके</string>
 </resources>

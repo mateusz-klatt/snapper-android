@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">訂單</string>
     <string name="market" formatted="false">市場數據</string>
     <string name="wallet" formatted="false">錢包</string>
-    <string name="all_wallets" formatted="false">所有錢包</string>
     <string name="retry" formatted="false">重試</string>
     <string name="loading" formatted="false">正在載入…</string>
     <string name="size" formatted="false">倉位大小</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">要取消訂單嗎？</string>
     <string name="order_cancel_confirm" formatted="false">取消訂單</string>
     <string name="order_keep_open" formatted="false">保留訂單</string>
-    <string name="order_select_wallet" formatted="false">下單前請在首頁選擇錢包。</string>
     <string name="order_created" formatted="false">訂單已提交。請重新整理以查看執行狀態。</string>
     <string name="order_cancel_requested" formatted="false">已請求取消訂單。請重新整理以查看訂單狀態。</string>
     <string name="order_unknown_outcome" formatted="false">請求結果未知。請先檢查狀態，再進行其他操作。</string>
@@ -539,4 +537,8 @@
     <string name="alert_title_order_rejected" formatted="false">訂單已拒絕</string>
     <string name="alert_title_order_unknown" formatted="false">訂單狀態未知</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">止損已觸發</string>
+    <string name="wallet_picker_loading" formatted="false">正在載入錢包…</string>
+    <string name="wallet_picker_paper_label">%1$s（模擬）</string>
+    <string name="wallet_picker_select_wallet" formatted="false">選擇錢包</string>
+    <string name="wallet_error_load_failed" formatted="false">無法載入錢包</string>
 </resources>

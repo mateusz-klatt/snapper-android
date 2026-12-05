@@ -1,15 +1,21 @@
 package ch.snapper.android.data
 
 import java.io.IOException
+import java.util.concurrent.CopyOnWriteArrayList
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeout
+import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
+import okhttp3.mockwebserver.RecordedRequest
 import okhttp3.mockwebserver.SocketPolicy
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -237,6 +243,76 @@ class SessionRepositoryTest {
         assertEquals("csrf", logout.getHeader("X-CSRF-Token"))
         assertTrue(storage.read().isEmpty())
         assertNull(repository.user.value)
+    }
+    @Test fun conditionalWalletSelectionSendsWhenAccountAndEmptyWalletStillMatch() = runBlocking {
+        server.enqueue(response(profile))
+        val expected = repository.restore()!!
+        server.takeRequest()
+        server.enqueue(auth())
+        val selected = repository.selectWalletIfUnselected(expected, "wallet-1")
+        assertEquals("user-1", selected?.publicId)
+        val select = server.takeRequest()
+        assertEquals("/api/auth/refresh", select.path)
+        assertTrue(select.body.readUtf8().contains("\"active_wallet_public_id\":\"wallet-1\""))
+    }
+    @Test fun conditionalWalletSelectionIsRejectedUnderTheLockWhenQueuedReadActivatedAWallet() = runBlocking {
+        val activated = profile.replace("\"effective_permissions\"", "\"active_wallet_public_id\":\"wallet-9\",\"effective_permissions\"")
+        assertQueuedReadBlocksStaleSelection(activated) { assertEquals("wallet-9", it.activeWalletPublicId) }
+    }
+    @Test fun conditionalWalletSelectionIsRejectedUnderTheLockWhenQueuedReadSwitchedAccount() = runBlocking {
+        val other = profile.replace("\"reader\"", "\"other\"").replace("user-1", "user-2")
+        assertQueuedReadBlocksStaleSelection(other) { assertEquals("user-2", it.publicId) }
+    }
+    /** Holds the next /api/auth/me response on the server thread until [release] is counted down. */
+    private class MeGate {
+        val arrived = CountDownLatch(1)
+        val release = CountDownLatch(1)
+    }
+    private class GatedDispatcher : Dispatcher() {
+        // QueueDispatcher is final, so keep a plain FIFO of canned responses.
+        val queue = LinkedBlockingQueue<MockResponse>()
+        @Volatile var gate: MeGate? = null
+        override fun dispatch(request: RecordedRequest): MockResponse {
+            val held = gate
+            if (held != null && request.path == "/api/auth/me") {
+                gate = null
+                held.arrived.countDown()
+                check(held.release.await(10, TimeUnit.SECONDS)) { "gate was never released" }
+            }
+            return queue.poll(5, TimeUnit.SECONDS) ?: MockResponse().setResponseCode(599)
+        }
+    }
+    /**
+     * Deterministic interleaving: the queued /me read is parked on the server while it holds the repository lock,
+     * the selection is started only after the read was observed in flight and is verified to be parked on the
+     * lock (not resolved), and only then is the read released. A precondition evaluated before taking the lock
+     * would see the stale scope, queue up, and send the select once released, so these tests would fail.
+     */
+    private suspend fun assertQueuedReadBlocksStaleSelection(queuedProfile: String, check: (UserDto) -> Unit) = coroutineScope {
+        val gated = GatedDispatcher().also { server.dispatcher = it }
+        val events = CopyOnWriteArrayList<String>()
+        gated.queue.add(response(profile))
+        val expected = repository.restore()!!
+        server.takeRequest()
+        val gate = MeGate()
+        gated.gate = gate
+        gated.queue.add(response(queuedProfile))
+        val queuedRead = async { repository.restore() }
+        withContext(Dispatchers.IO) { assertTrue(gate.arrived.await(5, TimeUnit.SECONDS)) }
+        events.add("queued-read-in-flight")
+        // UNDISPATCHED runs the call inline until it suspends, which can only be on the held repository lock.
+        val selection = async(start = CoroutineStart.UNDISPATCHED) {
+            repository.selectWalletIfUnselected(expected, "wallet-1").also { events.add("selection-resolved") }
+        }
+        events.add("selection-started")
+        assertFalse("selection must wait for the lock held by the queued read", selection.isCompleted)
+        assertEquals(2, server.requestCount)
+        gate.release.countDown()
+        check(queuedRead.await()!!)
+        assertNull(selection.await())
+        assertEquals(listOf("queued-read-in-flight", "selection-started", "selection-resolved"), events.toList())
+        check(repository.user.value!!)
+        assertEquals("only the two /me reads may reach the server", 2, server.requestCount)
     }
     @Test fun closePreventsLateLoginFromRestoringSession() = runBlocking {
         server.enqueue(auth().setBodyDelay(1, TimeUnit.SECONDS).addHeader("Set-Cookie", "session=secret; Path=/"))

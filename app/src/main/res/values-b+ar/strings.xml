@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">الأوامر</string>
     <string name="market" formatted="false">بيانات السوق</string>
     <string name="wallet" formatted="false">المحفظة</string>
-    <string name="all_wallets" formatted="false">كل المحافظ</string>
     <string name="retry" formatted="false">إعادة المحاولة</string>
     <string name="loading" formatted="false">جارٍ التحميل…</string>
     <string name="size" formatted="false">الحجم</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">إلغاء الأمر؟</string>
     <string name="order_cancel_confirm" formatted="false">إلغاء الأمر</string>
     <string name="order_keep_open" formatted="false">إبقاؤه مفتوحًا</string>
-    <string name="order_select_wallet" formatted="false">اختر محفظة في الصفحة الرئيسية قبل وضع أمر.</string>
     <string name="order_created" formatted="false">تم إرسال الأمر. حدّث للتحقّق من حالة التنفيذ.</string>
     <string name="order_cancel_requested" formatted="false">تم طلب الإلغاء. حدّث للتحقّق من حالة الأمر.</string>
     <string name="order_unknown_outcome" formatted="false">نتيجة الطلب غير معروفة. تحقّق من الحالة قبل اتخاذ أي إجراء آخر.</string>
@@ -544,4 +542,8 @@
     <string name="alert_title_order_rejected" formatted="false">تم رفض الأمر</string>
     <string name="alert_title_order_unknown" formatted="false">حالة الأمر غير معروفة</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">تم تفعيل وقف الخسارة</string>
+    <string name="wallet_picker_loading" formatted="false">جارٍ تحميل المحافظ…</string>
+    <string name="wallet_picker_paper_label">%1$s (تجريبية)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">اختر محفظة</string>
+    <string name="wallet_error_load_failed" formatted="false">تعذر تحميل المحافظ</string>
 </resources>

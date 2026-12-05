@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Ordrar</string>
     <string name="market" formatted="false">Marknadsdata</string>
     <string name="wallet" formatted="false">Plånbok</string>
-    <string name="all_wallets" formatted="false">Alla plånböcker</string>
     <string name="retry" formatted="false">Försök igen</string>
     <string name="loading" formatted="false">Laddar…</string>
     <string name="size" formatted="false">Storlek</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">Avbryta order?</string>
     <string name="order_cancel_confirm" formatted="false">Avbryt order</string>
     <string name="order_keep_open" formatted="false">Behåll öppen</string>
-    <string name="order_select_wallet" formatted="false">Välj en plånbok på startsidan innan du lägger en order.</string>
     <string name="order_created" formatted="false">Order skickad. Uppdatera för att kontrollera utförandestatus.</string>
     <string name="order_cancel_requested" formatted="false">Annullering begärd. Uppdatera för att kontrollera orderstatus.</string>
     <string name="order_unknown_outcome" formatted="false">Resultatet av begäran är okänt. Kontrollera status innan du vidtar fler åtgärder.</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">Order avvisad</string>
     <string name="alert_title_order_unknown" formatted="false">Orderstatus okänd</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss utlöst</string>
+    <string name="wallet_picker_loading" formatted="false">Läser in plånböcker…</string>
+    <string name="wallet_picker_paper_label">%1$s (simulerad)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Välj plånbok</string>
+    <string name="wallet_error_load_failed" formatted="false">Kunde inte ladda plånböcker</string>
 </resources>

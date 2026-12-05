@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Orduithe</string>
     <string name="market" formatted="false">Sonraí margaidh</string>
     <string name="wallet" formatted="false">Sparán</string>
-    <string name="all_wallets" formatted="false">Gach sparán</string>
     <string name="retry" formatted="false">Bain triail eile as</string>
     <string name="loading" formatted="false">Á luchtú…</string>
     <string name="size" formatted="false">Méid</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">Cealaigh ordú?</string>
     <string name="order_cancel_confirm" formatted="false">Cealaigh ordú</string>
     <string name="order_keep_open" formatted="false">Coinnigh oscailte</string>
-    <string name="order_select_wallet" formatted="false">Roghnaigh sparán ar an leathanach Baile sula gcuireann tú ordú isteach.</string>
     <string name="order_created" formatted="false">Ordú seolta. Athnuaigh chun stádas an fhorghníomhaithe a sheiceáil.</string>
     <string name="order_cancel_requested" formatted="false">Cealú iarrtha. Athnuaigh chun stádas an ordaithe a sheiceáil.</string>
     <string name="order_unknown_outcome" formatted="false">Ní fios toradh an iarratais. Seiceáil an stádas sula ndéanann tú aon ghníomh eile.</string>
@@ -543,4 +541,8 @@
     <string name="alert_title_order_rejected" formatted="false">Ordú diúltaithe</string>
     <string name="alert_title_order_unknown" formatted="false">Stádas an ordaithe anaithnid</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Spreagadh stad caillteanais</string>
+    <string name="wallet_picker_loading" formatted="false">Sparáin á luchtú…</string>
+    <string name="wallet_picker_paper_label">%1$s (ionsamhlaithe)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Roghnaigh sparán</string>
+    <string name="wallet_error_load_failed" formatted="false">Níorbh fhéidir sparáin a luchtú</string>
 </resources>

@@ -33,7 +33,6 @@ private val StatusRed = Color(0xFFDC2626)
 @Composable
 internal fun HomeScreen(state: AppUiState, actions: AppActions, onOpenAiReviews: () -> Unit = {}) {
     val glance = HomeGlanceReducer.derive(state)
-    WalletSelector(state, actions)
     ConnectionStatusRow(glance.badge)
     glance.latestAlert?.let { LatestAlertCard(it) }
     if (glance.showTraderStatus) TraderStatusSection(glance, actions.loadHome)
@@ -42,25 +41,6 @@ internal fun HomeScreen(state: AppUiState, actions: AppActions, onOpenAiReviews:
     if (glance.showOrders && glance.recentOrders.isNotEmpty()) HomeRecentOrdersCard(glance.recentOrders)
     Text(stringResource(R.string.snapshot_note), style = MaterialTheme.typography.bodySmall)
     Text(stringResource(R.string.snapshot_limit), style = MaterialTheme.typography.bodySmall)
-}
-
-@Composable
-private fun WalletSelector(state: AppUiState, actions: AppActions) {
-    var expanded by remember { mutableStateOf(false) }
-    val selected = state.snapshot?.wallets?.firstOrNull { it.publicId == state.user?.activeWalletPublicId }
-    Text(stringResource(R.string.wallet))
-    Box {
-        OutlinedButton(onClick = { expanded = true }, modifier = Modifier.testTag("home.wallet")) {
-            Text(selected?.label ?: stringResource(if (state.user?.activeWalletPublicId == null) R.string.all_wallets else R.string.wallet))
-        }
-        DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
-            DropdownMenuItem(modifier = Modifier.testTag("wallet.all"), text = { Text(stringResource(R.string.all_wallets)) }, onClick = { expanded = false; actions.selectWallet(null) })
-            state.snapshot?.wallets?.forEach { wallet ->
-                DropdownMenuItem(modifier = Modifier.testTag("wallet.${wallet.publicId}"), text = { Text(wallet.label + if (wallet.isPaper) " · ${stringResource(R.string.paper)}" else "") },
-                    onClick = { expanded = false; actions.selectWallet(wallet.publicId) })
-            }
-        }
-    }
 }
 
 @Composable

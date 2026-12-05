@@ -13,7 +13,6 @@
     <string name="orders">Orders</string>
     <string name="market">Market data</string>
     <string name="wallet">Wallet</string>
-    <string name="all_wallets">All wallets</string>
     <string name="retry">Retry</string>
     <string name="loading">Loading…</string>
     <string name="size">Size</string>
@@ -87,7 +86,6 @@
     <string name="order_cancel_title">Cancel order?</string>
     <string name="order_cancel_confirm">Cancel order</string>
     <string name="order_keep_open">Keep open</string>
-    <string name="order_select_wallet">Select a wallet on Home before placing an order.</string>
     <string name="order_created">Order submitted. Refresh to check execution status.</string>
     <string name="order_cancel_requested">Cancellation requested. Refresh to check the order status.</string>
     <string name="order_unknown_outcome">The request outcome is unknown. Check status before taking further action.</string>
@@ -543,4 +541,8 @@
     <string name="alert_title_order_rejected" formatted="false">Order rejected</string>
     <string name="alert_title_order_unknown" formatted="false">Order state unknown</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss fired</string>
+    <string name="wallet_picker_loading" formatted="false">Loading wallets…</string>
+    <string name="wallet_picker_paper_label">%1$s (paper)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Select wallet</string>
+    <string name="wallet_error_load_failed" formatted="false">Couldn\'t load wallets</string>
 </resources>

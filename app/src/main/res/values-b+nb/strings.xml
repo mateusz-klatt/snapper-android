@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Ordrer</string>
     <string name="market" formatted="false">Markedsdata</string>
     <string name="wallet" formatted="false">Lommebok</string>
-    <string name="all_wallets" formatted="false">Alle lommebøker</string>
     <string name="retry" formatted="false">Prøv igjen</string>
     <string name="loading" formatted="false">Laster…</string>
     <string name="size" formatted="false">Størrelse</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">Avbryte ordre?</string>
     <string name="order_cancel_confirm" formatted="false">Avbryt ordre</string>
     <string name="order_keep_open" formatted="false">Behold åpen</string>
-    <string name="order_select_wallet" formatted="false">Velg en lommebok på Hjem før du legger inn en ordre.</string>
     <string name="order_created" formatted="false">Ordre sendt. Oppdater for å kontrollere utførelsesstatus.</string>
     <string name="order_cancel_requested" formatted="false">Kansellering forespurt. Oppdater for å kontrollere ordrestatus.</string>
     <string name="order_unknown_outcome" formatted="false">Resultatet av forespørselen er ukjent. Kontroller status før du utfører flere handlinger.</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">Ordre avvist</string>
     <string name="alert_title_order_unknown" formatted="false">Ordrestatus ukjent</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss utløst</string>
+    <string name="wallet_picker_loading" formatted="false">Laster lommebøker…</string>
+    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Velg lommebok</string>
+    <string name="wallet_error_load_failed" formatted="false">Kunne ikke laste lommebøker</string>
 </resources>

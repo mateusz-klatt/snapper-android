@@ -13,7 +13,6 @@
     <string name="orders" formatted="false">Հանձնարարականներ</string>
     <string name="market" formatted="false">Շուկայի տվյալներ</string>
     <string name="wallet" formatted="false">Դրամապանակ</string>
-    <string name="all_wallets" formatted="false">Բոլոր դրամապանակները</string>
     <string name="retry" formatted="false">Կրկին փորձել</string>
     <string name="loading" formatted="false">Բեռնվում է…</string>
     <string name="size" formatted="false">Չափ</string>
@@ -86,7 +85,6 @@
     <string name="order_cancel_title" formatted="false">Չեղարկե՞լ հանձնարարականը։</string>
     <string name="order_cancel_confirm" formatted="false">Չեղարկել հանձնարարականը</string>
     <string name="order_keep_open" formatted="false">Թողնել բաց</string>
-    <string name="order_select_wallet" formatted="false">Հանձնարարական ներկայացնելուց առաջ գլխավոր էջում ընտրեք դրամապանակ։</string>
     <string name="order_created" formatted="false">Հանձնարարականն ուղարկված է։ Թարմացրեք՝ կատարման կարգավիճակը ստուգելու համար։</string>
     <string name="order_cancel_requested" formatted="false">Չեղարկումը պահանջված է։ Թարմացրեք՝ հանձնարարականի կարգավիճակը ստուգելու համար։</string>
     <string name="order_unknown_outcome" formatted="false">Հարցման արդյունքն անհայտ է։ Հետագա գործողություններից առաջ ստուգեք կարգավիճակը։</string>
@@ -540,4 +538,8 @@
     <string name="alert_title_order_rejected" formatted="false">Հանձնարարականը մերժվել է</string>
     <string name="alert_title_order_unknown" formatted="false">Հանձնարարականի կարգավիճակն անհայտ է</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Կորստի սահմանափակումը գործարկվեց</string>
+    <string name="wallet_picker_loading" formatted="false">Դրամապանակները բեռնվում են…</string>
+    <string name="wallet_picker_paper_label">%1$s (փորձնական)</string>
+    <string name="wallet_picker_select_wallet" formatted="false">Ընտրեք դրամապանակ</string>
+    <string name="wallet_error_load_failed" formatted="false">Չհաջողվեց բեռնել դրամապանակները</string>
 </resources>
