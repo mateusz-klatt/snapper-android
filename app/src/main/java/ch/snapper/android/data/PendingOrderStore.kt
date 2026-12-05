@@ -109,17 +109,27 @@ class MemoryPendingSlots : PendingSlots {
 
 /**
  * What every view model sees of the store: the slots read so far, the namespaces that are [inFlight] (a Send, Retry,
- * Acknowledge or Clear is running for that backend and identity in some activity), and the server outcome of an attempt whose local record could not be
- * settled ([knownOutcomes], e.g. created but not deleted).
+ * Acknowledge or Clear is running for that backend and identity in some activity), and, per namespace, the
+ * [recoveries] of attempts whose local record could not be settled (e.g. created but not deleted, or a 409 whose slot
+ * read empty or unreadable).
  */
 data class PendingSnapshot(
     val slots: Map<String, PendingLoad> = emptyMap(),
     val inFlight: Set<String> = emptySet(),
-    val knownOutcomes: Map<String, PendingOutcome> = emptyMap(),
+    val recoveries: Map<String, PendingRecovery> = emptyMap(),
 )
 
-/** A server outcome that is known while its local record could not be settled. */
-enum class PendingOutcome { CREATED, REJECTED, ALREADY_SUBMITTED }
+/**
+ * The outcome of an attempt whose local record could not be settled. [UNKNOWN] is a send whose outcome is not known
+ * and whose record could not be kept: it still blocks new creates, since the order may exist.
+ */
+enum class PendingOutcome { CREATED, REJECTED, ALREADY_SUBMITTED, UNKNOWN }
+
+/**
+ * A settle that failed for the attempt with [key]: bound to its namespace, so it gates new creates there whatever the
+ * slot now reads (empty, unreadable or another record), until Acknowledge or "Clear local record" clears it.
+ */
+data class PendingRecovery(val key: String, val outcome: PendingOutcome)
 
 /**
  * The process-wide create intents (one instance per process, held by the application), so every activity and view
@@ -169,28 +179,60 @@ class PendingOrderStore(private val slots: PendingSlots, private val io: Corouti
     /** Ends a claim; called from the `finally` of the coroutine that took it. */
     fun release(namespace: String) = mutableState.update { it.copy(inFlight = it.inFlight - namespace) }
 
-    /** Records the server outcome of [key] whose local record could not be settled, so every instance shows it. */
-    fun remember(key: String, outcome: PendingOutcome) = mutableState.update { it.copy(knownOutcomes = it.knownOutcomes + (key to outcome)) }
+    /**
+     * Records, for [namespace], the outcome of the attempt with [key] whose local record could not be settled, so every
+     * instance shows it and gates new creates there until it is cleared.
+     */
+    fun remember(namespace: String, key: String, outcome: PendingOutcome) =
+        mutableState.update { it.copy(recoveries = it.recoveries + (namespace to PendingRecovery(key, outcome))) }
 
-    /** Replaces the slot's record only while it still holds [record]'s idempotency key. */
+    /** Drops [namespace]'s recovery entry while it is for [key] (null: whatever entry), when Acknowledge or Clear succeeds. */
+    private fun forgetRecovery(namespace: String, key: String?) = mutableState.update { state ->
+        val entry = state.recoveries[namespace]
+        if (entry != null && (key == null || entry.key == key)) state.copy(recoveries = state.recoveries - namespace) else state
+    }
+
+    /** Clears [namespace]'s recovery entry for [key] when the slot no longer holds anything to delete. */
+    suspend fun forget(namespace: String, key: String): Boolean = locked {
+        val current = slots.read(namespace)
+        publish(namespace, current)
+        val entry = mutableState.value.recoveries[namespace]
+        (current.record == null && !current.unreadable && entry?.key == key).also { if (it) forgetRecovery(namespace, key) }
+    }
+
+    /**
+     * Replaces the slot's record only while it still holds [record]'s idempotency key. A record the backend already
+     * reported as submitted (409) keeps [PendingOrderRecord.alreadySubmitted]: it is never downgraded back to a
+     * retryable one, so the caller re-reading the slot sees the merged record. A refusal publishes the slot as read, so
+     * every view sees what actually occupies it.
+     */
     suspend fun replace(record: PendingOrderRecord): Boolean = locked {
-        (slots.read(record.namespace).record?.idempotencyKey == record.idempotencyKey).also {
+        val current = slots.read(record.namespace)
+        (current.record?.idempotencyKey == record.idempotencyKey).also {
             if (it) {
-                slots.write(record)
-                publish(record.namespace, PendingLoad(record))
-                mutableState.update { state -> state.copy(knownOutcomes = state.knownOutcomes - record.idempotencyKey) }
+                val merged = if (current.record?.alreadySubmitted == true) record.copy(alreadySubmitted = true) else record
+                slots.write(merged)
+                publish(record.namespace, PendingLoad(merged))
+                forgetRecovery(record.namespace, record.idempotencyKey)
+            } else {
+                publish(record.namespace, current)
             }
         }
     }
 
-    /** Clears the slot only while it holds [key], or, with a null [key], only while it is unreadable. */
+    /**
+     * Clears the slot only while it holds [key], or, with a null [key], only while it is unreadable. A refusal publishes
+     * the slot as read, so every view sees what actually occupies it.
+     */
     suspend fun delete(namespace: String, key: String?): Boolean = locked {
         val current = slots.read(namespace)
         (if (key == null) current.unreadable else current.record?.idempotencyKey == key).also {
             if (it) {
                 slots.remove(namespace)
                 publish(namespace, PendingLoad(null))
-                if (key != null) mutableState.update { state -> state.copy(knownOutcomes = state.knownOutcomes - key) }
+                forgetRecovery(namespace, key)
+            } else {
+                publish(namespace, current)
             }
         }
     }
