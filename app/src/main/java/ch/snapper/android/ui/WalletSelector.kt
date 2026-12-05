@@ -47,13 +47,11 @@ internal fun WalletSelector(state: AppUiState, actions: AppActions) {
     var expanded by remember { mutableStateOf(false) }
     val ui = WalletSelectorState.derive(state)
     val labelText = when (val label = ui.label) {
-        is WalletSelectorLabel.Selected -> label.wallet.label
+        is WalletSelectorLabel.Selected -> walletDisplayName(label.wallet)
         WalletSelectorLabel.Loading -> stringResource(R.string.wallet_picker_loading)
         WalletSelectorLabel.Unavailable -> stringResource(R.string.device_rules_no_wallets)
         WalletSelectorLabel.SelectWallet -> stringResource(R.string.wallet_picker_select_wallet)
     }
-    val paperSelected = (ui.label as? WalletSelectorLabel.Selected)?.wallet?.isPaper == true
-    val spokenLabel = (ui.label as? WalletSelectorLabel.Selected)?.wallet?.let { walletDisplayName(it) } ?: labelText
     val changeWalletLabel = stringResource(R.string.wallet_picker_select_wallet)
     Box(Modifier.padding(end = 8.dp)) {
         FilledTonalButton(
@@ -73,8 +71,8 @@ internal fun WalletSelector(state: AppUiState, actions: AppActions) {
                 .testTag("wallet.picker"),
         ) {
             Row(
-                // Announce the full localized name, including the paper marker rendered separately below.
-                modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(spokenLabel) },
+                // Announce the full localized "name · mode" label as a single node.
+                modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(labelText) },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -90,15 +88,6 @@ internal fun WalletSelector(state: AppUiState, actions: AppActions) {
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.weight(1f, fill = false),
                 )
-                if (paperSelected) {
-                    // Laid out at intrinsic width before the flexible name, so only the name ever shrinks.
-                    Text(
-                        text = stringResource(R.string.paper),
-                        maxLines = 1,
-                        softWrap = false,
-                        style = MaterialTheme.typography.labelSmall,
-                    )
-                }
                 Icon(
                     painter = painterResource(R.drawable.ic_chevron_down),
                     contentDescription = null,
@@ -167,6 +156,7 @@ internal fun WalletSelector(state: AppUiState, actions: AppActions) {
     }
 }
 
+/** Matches iOS: "<wallet name> · <Mode>", e.g. "paper · Paper" or "main · Live". */
 @Composable
 internal fun walletDisplayName(wallet: WalletDto): String =
-    if (wallet.isPaper) stringResource(R.string.wallet_picker_paper_label, wallet.label) else wallet.label
+    stringResource(R.string.wallet_chip_label, wallet.label, stringResource(if (wallet.isPaper) R.string.paper else R.string.order_live))

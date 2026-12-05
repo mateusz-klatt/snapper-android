@@ -53,7 +53,7 @@ interface SessionClient {
         if (canAutoSelectWallet(expected, user.value)) selectWallet(publicId) else null
     suspend fun logout()
     suspend fun snapshot(): DashboardSnapshot
-    suspend fun candles(exchange: String, instrument: String, timeframe: String = "1h", limit: Int = 100): List<CandleDto>
+    suspend fun candles(exchange: String, instrument: String, timeframe: String = "1m", limit: Int = 100): List<CandleDto>
     suspend fun orderExchanges(scope: OrderScope): List<String>
     suspend fun orderInstruments(scope: OrderScope, exchange: String): List<InstrumentDto>
     suspend fun createOrder(scope: OrderScope, payload: CreateOrderPayload): ExecutionPlanDto

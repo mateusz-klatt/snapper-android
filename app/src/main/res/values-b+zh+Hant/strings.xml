@@ -554,7 +554,7 @@
     <string name="alert_title_order_unknown" formatted="false">訂單狀態未知</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">止損已觸發</string>
     <string name="wallet_picker_loading" formatted="false">正在載入錢包…</string>
-    <string name="wallet_picker_paper_label">%1$s（模擬）</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">選擇錢包</string>
     <string name="wallet_error_load_failed" formatted="false">無法載入錢包</string>
     <string name="nav_more">更多</string>
@@ -589,4 +589,5 @@
     <string name="positions_direction_flat">空倉</string>
     <string name="positions_row_avgprice">均價 %1$s</string>
     <string name="strategies_status_stopped">已停止</string>
+    <string name="login_advanced">進階（自訂後端）</string>
 </resources>

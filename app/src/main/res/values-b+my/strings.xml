@@ -554,7 +554,7 @@
     <string name="alert_title_order_unknown" formatted="false">အော်ဒါ အခြေအနေ မသိရပါ</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">အရှုံးဖြတ် အသက်ဝင်ပြီး</string>
     <string name="wallet_picker_loading" formatted="false">ဝေါလက်များကို တင်နေသည်…</string>
-    <string name="wallet_picker_paper_label">%1$s (စမ်းသပ်)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">ဝေါလက်ကို ရွေးပါ</string>
     <string name="wallet_error_load_failed" formatted="false">ဝေါလက်များကို တင်၍မရပါ</string>
     <string name="nav_more">နောက်ထပ်</string>
@@ -589,4 +589,5 @@
     <string name="positions_direction_flat">အနေအထားမရှိ</string>
     <string name="positions_row_avgprice">ပျမ်းမျှ %1$s</string>
     <string name="strategies_status_stopped">ရပ်တန့်ထားသည်</string>
+    <string name="login_advanced">အဆင့်မြင့် (စိတ်ကြိုက် ဆာဗာ)</string>
 </resources>
