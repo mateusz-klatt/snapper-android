@@ -124,7 +124,7 @@ class LiveCoordinatorTest {
         coordinator.invalidate()
     }
 
-    @Test fun aSnapshotRetryKeepsTheSocketsReplayWatermarks() = runTest {
+    @Test fun aSnapshotRetryKeepsTheMonitorsReplayWatermarks() = runTest {
         val transport = Transport(); val bound = binding(transport)
         val snapshots = mutableListOf<MarketLoadTicket>()
         val coordinator = LiveCoordinator(backgroundScope, { bound }, snapshots::add, {}, {}) { testScheduler.currentTime }
@@ -151,7 +151,7 @@ class LiveCoordinatorTest {
         coordinator.invalidate()
     }
 
-    @Test fun aSameSocketRetryKeepsTheLastPriceAndLiveCandleWhenRestHasNothing() = runTest {
+    @Test fun aRetryWithAReplayedOldTickRestoresTheChartAsOnMasterWhileTheDotStaysStale() = runTest {
         val transport = Transport(); val bound = binding(transport)
         val snapshots = mutableListOf<MarketLoadTicket>()
         val coordinator = LiveCoordinator(backgroundScope, { bound }, snapshots::add, {}, {}) { testScheduler.currentTime }
@@ -164,42 +164,46 @@ class LiveCoordinatorTest {
         advanceTimeBy(MarketStream.STALE_AFTER_MILLIS); runCurrent()
         assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
 
-        // Retry, REST returns no matching candle: the retained live candle and last price stay on screen.
+        // Retry resets the chart state exactly like master.
         coordinator.selectMarket(selection, forceRefresh = true); runCurrent()
-        // While the retry is in flight, before the REST callback, the chart and last price stay visible.
-        assertTrue(coordinator.state.market.loading)
-        assertEquals(listOf(candle), coordinator.state.market.candles)
+        assertEquals(2, snapshots.size)
+        assertTrue(coordinator.state.market.candles.isEmpty())
+        assertNull(coordinator.state.market.tick)
+        // The socket retransmits: the chart takes the data back, as master allows, but it is no sign of life.
+        socket.candle(seq = 10, complete = false); socket.tick(seq = 2); runCurrent()
         assertEquals(tick, coordinator.state.market.tick)
         assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
         coordinator.snapshotCompleted(snapshots.last(), emptyList())
         assertEquals(listOf(candle), coordinator.state.market.candles)
-        assertEquals(tick, coordinator.state.market.tick)
-        // Seeding the retry is not a sign of life.
-        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
-
-        // Retry, REST fails again: the same.
-        coordinator.selectMarket(selection, forceRefresh = true); runCurrent()
-        assertEquals(listOf(candle), coordinator.state.market.candles)
-        coordinator.snapshotFailed(snapshots.last())
-        assertEquals(3, snapshots.size)
-        assertEquals(listOf(candle), coordinator.state.market.candles)
-        assertEquals(tick, coordinator.state.market.tick)
-        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
-
-        // Retransmissions are still replays; a newer frame is data again.
-        socket.candle(seq = 10, complete = false); socket.tick(seq = 2); runCurrent()
         assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
         socket.tick(seq = 3); runCurrent()
         assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
 
-        // A candle the socket delivers while a retry is in flight is shown at once; REST still merges on completion.
-        coordinator.selectMarket(selection, forceRefresh = true); runCurrent()
-        socket.candle(seq = 11, complete = false, close = "2"); runCurrent()
-        assertTrue(coordinator.state.market.loading)
-        assertEquals(java.math.BigDecimal("2"), coordinator.state.market.candles.single().close)
-        coordinator.snapshotCompleted(snapshots.last(), emptyList())
-        assertFalse(coordinator.state.market.loading)
-        assertEquals(java.math.BigDecimal("2"), coordinator.state.market.candles.single().close)
+    @Test fun aSelectionSwitchNeedsTheNewMarketsFirstFrame() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, {}, {}, {}) { testScheduler.currentTime }
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        val first = establish(transport)
+        first.tick(seq = 2); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        listOf(selection.copy(instrument = "ETH"), selection.copy(instrument = "ETH", timeframe = "5m"),
+            selection.copy(exchange = "other", instrument = "ETH", timeframe = "5m")).forEachIndexed { index, next ->
+            val previous = transport.sockets.last()
+            coordinator.selectMarket(next)
+            assertNotEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+            runCurrent()
+            assertTrue(previous.cancelled)
+            val socket = establish(transport)
+            assertTrue(next.candleTopic in socket.subscriptions() && next.tickTopic in socket.subscriptions())
+            assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+            // The previous market's frames are not the new market's data.
+            socket.tick(seq = 10 + index); runCurrent()
+            assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+            socket.tick(seq = 1, exchange = next.exchange, instrument = next.instrument); runCurrent()
+            assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        }
         coordinator.invalidate()
     }
 
@@ -486,9 +490,9 @@ class LiveCoordinatorTest {
         fun control(type: String, extra: String = "") {
             observer.frame("""{"type":"$type","session_id":"server","sequence_id":${++sequence},"public_id":"control-$sequence","timestamp":"2026-10-16T12:00:00Z"$extra}""".toByteArray())
         }
-        fun tick(seq: Int = 2) {
-            observer.frame("""{"type":"tick","topic":"market.venue.BTC.ticks","session_id":"publisher","sequence_id":$seq,
-                "public_id":"tick-$seq","timestamp":"2026-10-16T12:00:00Z","exchange":"venue","instrument":"BTC",
+        fun tick(seq: Int = 2, exchange: String = "venue", instrument: String = "BTC") {
+            observer.frame("""{"type":"tick","topic":"market.$exchange.$instrument.ticks","session_id":"publisher","sequence_id":$seq,
+                "public_id":"tick-$seq","timestamp":"2026-10-16T12:00:00Z","exchange":"$exchange","instrument":"$instrument",
                 "last":"1","volume":"1"}""".toByteArray())
         }
         fun candle(seq: Int, complete: Boolean, close: String = "1") {

@@ -92,12 +92,10 @@ class LiveCoordinator(
         synchronizeBinding()
         if (!LiveFrameDecoder.validSelection(selection)) return
         if (view.market.selection == selection && !forceRefresh) return
-        // A forced refresh of the same selection keeps its socket, so it keeps the replay watermarks too.
-        val sameSelection = view.market.selection == selection
-        view = view.copy(market = LiveMarketReducer.select(view.market, selection, sameSelection).copy(loading = false))
+        view = view.copy(market = LiveMarketReducer.select(view.market, selection).copy(loading = false))
         emit()
         connectIfNeeded()
-        if (foreground && marketVisible) beginSnapshot(keepWatermarks = sameSelection)
+        if (foreground && marketVisible) beginSnapshot()
     }
 
     fun snapshotCompleted(ticket: MarketLoadTicket, rows: List<CandleDto>) {
@@ -144,12 +142,11 @@ class LiveCoordinator(
         emit()
     }
 
-    /** [keepWatermarks] only for a REST-only refresh on the current subscription; every other caller follows a new socket. */
-    private fun beginSnapshot(keepWatermarks: Boolean = false) {
+    private fun beginSnapshot() {
         val owner = currentBinding() ?: return
         val selection = view.market.selection ?: return
         if (!foreground || !marketVisible || "read:market_data" !in owner.identity.auth.effectivePermissions) return
-        view = view.copy(market = LiveMarketReducer.select(view.market, selection, keepWatermarks))
+        view = view.copy(market = LiveMarketReducer.select(view.market, selection))
         emit()
         pendingSnapshot = MarketLoadTicket(owner.identity, selection, view.market.generation)
         when {
@@ -276,7 +273,8 @@ class LiveCoordinator(
         val selection = view.market.selection
         if (marketVisible && selection != null) {
             decoder.decode(bytes, selection, instant)?.let { frame ->
-                if (LiveMarketReducer.accepts(view.market, view.market.generation, frame)) stream.message()
+                val topic = if (frame is LiveMarketFrame.Candle) selection.candleTopic else selection.tickTopic
+                stream.message(frame.stamp.sessionId, topic, frame.stamp.sequenceId)
                 view = view.copy(market = LiveMarketReducer.receive(view.market, view.market.generation, frame))
                 emit()
                 return

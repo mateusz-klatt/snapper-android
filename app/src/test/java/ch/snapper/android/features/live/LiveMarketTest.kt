@@ -107,11 +107,7 @@ class LiveMarketTest {
         val complete = candle(1, "2", true)
         state = LiveMarketReducer.receive(state, state.generation, complete)
         val provisional = complete.copy(complete = false, stamp = complete.stamp.copy(sequenceId = 2, publicId = "new"))
-        val afterProvisional = LiveMarketReducer.receive(state, state.generation, provisional)
-        assertOnlyWatermarked(state, afterProvisional, provisional)
-        // The no-op frame was accepted once; its replay is not.
-        assertFalse(LiveMarketReducer.accepts(afterProvisional, afterProvisional.generation, provisional))
-        assertEquals(afterProvisional, LiveMarketReducer.receive(afterProvisional, afterProvisional.generation, provisional))
+        assertEquals(state, LiveMarketReducer.receive(state, state.generation, provisional))
         assertEquals(state, LiveMarketReducer.receive(state, state.generation, complete))
         val older = complete.copy(stamp = complete.stamp.copy(sequenceId = 0, publicId = "old"))
         assertEquals(state, LiveMarketReducer.receive(state, state.generation, older))
@@ -155,32 +151,14 @@ class LiveMarketTest {
         assertEquals(finalRow, state.candles.single())
         assertTrue(state.live.isEmpty())
         val late = provisional.copy(stamp = provisional.stamp.copy(sequenceId = 3))
-        assertOnlyWatermarked(state, LiveMarketReducer.receive(state, state.generation, late), late)
+        assertEquals(state, LiveMarketReducer.receive(state, state.generation, late))
     }
 
     @Test fun unknownSnapshotFinalityIsConservativelyProtected() {
         val provisional = candle(1, "2")
         var state = LiveMarketReducer.select(LiveMarketState(), selection)
         state = LiveMarketReducer.snapshot(state, state.generation, listOf(provisional.value), now)
-        assertOnlyWatermarked(state, LiveMarketReducer.receive(state, state.generation, provisional), provisional)
-    }
-
-    @Test fun aSameSelectionRefreshCanKeepTheReplayWatermarks() {
-        var state = LiveMarketReducer.select(LiveMarketState(), selection)
-        val frame = candle(1)
-        state = LiveMarketReducer.receive(state, state.generation, frame)
-        val retried = LiveMarketReducer.select(state, selection, keepWatermarks = true)
-        assertEquals(state.watermarks, retried.watermarks)
-        assertFalse(LiveMarketReducer.accepts(retried, retried.generation, frame))
-        assertTrue(LiveMarketReducer.select(state, selection).watermarks.isEmpty())
-        assertTrue(LiveMarketReducer.select(state, selection.copy(instrument = "ETH-USD"), keepWatermarks = true).watermarks.isEmpty())
-    }
-
-    /** The frame changed nothing but its publisher's watermark, which now sits at its sequence. */
-    private fun assertOnlyWatermarked(before: LiveMarketState, after: LiveMarketState, frame: LiveMarketFrame) {
-        assertEquals(before, after.copy(watermarks = before.watermarks))
-        val topic = if (frame is LiveMarketFrame.Candle) selection.candleTopic else selection.tickTopic
-        assertEquals(frame.stamp.sequenceId, after.watermarks[frame.stamp.sessionId to topic])
+        assertEquals(state, LiveMarketReducer.receive(state, state.generation, provisional))
     }
 
     @Test fun interleavedPublisherCannotReplayEarlierSequenceAtSameTimestamp() {

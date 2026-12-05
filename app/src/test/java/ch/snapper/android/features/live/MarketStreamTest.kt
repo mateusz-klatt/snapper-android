@@ -22,6 +22,11 @@ class MarketStreamTest {
     private val stale = MarketStream.STALE_AFTER_MILLIS
     private val waiting = MarketStreamState.RECONNECTING
 
+    private var sequence = 0L
+
+    /** A fresh (never seen) frame from one publisher on one topic. */
+    private fun MarketStreamMonitor.frame() = message("publisher", "market.venue.BTC.ticks", ++sequence)
+
     private fun TestScope.monitor() = MarketStreamMonitor(backgroundScope, elapsedMillis = { testScheduler.currentTime })
 
     private fun derive(status: LiveConnectionStatus, requested: Boolean = true, subscribed: Boolean = false,
@@ -55,11 +60,11 @@ class MarketStreamTest {
         // The acknowledgement starts the stale clock but is not data.
         stream.connection(SUBSCRIBED, true, true)
         assertEquals(waiting, stream.state.value)
-        advanceTimeBy(10_000); stream.message()
+        advanceTimeBy(10_000); stream.frame()
         assertEquals(LIVE, stream.state.value)
 
         // Messages keep it live past the threshold measured from the acknowledgement.
-        advanceTimeBy(20_000); stream.message()
+        advanceTimeBy(20_000); stream.frame()
         advanceTimeBy(10_000); runCurrent()
         assertEquals(LIVE, stream.state.value)
 
@@ -69,13 +74,13 @@ class MarketStreamTest {
         advanceTimeBy(1); runCurrent()
         assertEquals(STALE, stream.state.value)
 
-        stream.message()
+        stream.frame()
         assertEquals(LIVE, stream.state.value)
 
         // Close: the connection enters its backoff, then retries the market topics.
         stream.connection(RECONNECTING, true, false)
         assertEquals(waiting, stream.state.value)
-        stream.message()
+        stream.frame()
         advanceTimeBy(stale * 3); runCurrent()
         assertEquals(waiting, stream.state.value)
         stream.connection(CONNECTING, true, false); stream.connection(AUTHENTICATING, true, false)
@@ -84,7 +89,7 @@ class MarketStreamTest {
         // A new subscription needs its own first frame.
         stream.connection(SUBSCRIBED, true, true)
         assertEquals(waiting, stream.state.value)
-        stream.message()
+        stream.frame()
         assertEquals(LIVE, stream.state.value)
 
         stream.connection(STOPPED, false, false)
@@ -102,13 +107,13 @@ class MarketStreamTest {
         assertEquals(STALE, stream.state.value)
         advanceTimeBy(stale * 10); runCurrent()
         assertEquals(STALE, stream.state.value)
-        stream.message()
+        stream.frame()
         assertEquals(LIVE, stream.state.value)
     }
 
     @Test fun reauthenticationKeepsTheStreamLiveAndExhaustedRetriesAreDisconnected() = runTest {
         val stream = monitor()
-        stream.connection(SUBSCRIBED, true, true); stream.message()
+        stream.connection(SUBSCRIBED, true, true); stream.frame()
         stream.connection(AUTHENTICATING, true, true)
         assertEquals(LIVE, stream.state.value)
         stream.connection(SUBSCRIBED, true, true)
@@ -134,6 +139,34 @@ class MarketStreamTest {
         stream.connection(RECONNECTING, true, false); stream.connection(CONNECTING, true, false)
         stream.connection(AUTHENTICATING, true, false)
         assertEquals(waiting, stream.state.value)
+    }
+
+    @Test fun replaysPerPublisherAndTopicNeverReviveAStaleStream() = runTest {
+        val stream = monitor()
+        val ticks = "market.venue.BTC.ticks"; val candles = "market.venue.BTC.candles.1m"
+        stream.connection(SUBSCRIBED, true, true)
+        stream.message("a", ticks, 5)
+        assertEquals(LIVE, stream.state.value)
+        advanceTimeBy(stale); runCurrent()
+        assertEquals(STALE, stream.state.value)
+        stream.message("a", ticks, 5); stream.message("a", ticks, 4)
+        assertEquals(STALE, stream.state.value)
+        // Watermarks are per (publisher, topic): the same sequence on another topic or from another publisher is new.
+        stream.message("a", candles, 5)
+        assertEquals(LIVE, stream.state.value)
+        advanceTimeBy(stale); runCurrent()
+        stream.message("b", ticks, 1)
+        assertEquals(LIVE, stream.state.value)
+        advanceTimeBy(stale); runCurrent()
+        // A re-authentication keeps the subscription and its watermarks.
+        stream.connection(AUTHENTICATING, true, true); stream.connection(SUBSCRIBED, true, true)
+        stream.message("b", ticks, 1)
+        assertEquals(STALE, stream.state.value)
+        // A replaced subscription starts from none: its first frame counts even with an old sequence.
+        stream.connection(RECONNECTING, true, false); stream.connection(SUBSCRIBED, true, true)
+        assertEquals(waiting, stream.state.value)
+        stream.message("a", ticks, 1)
+        assertEquals(LIVE, stream.state.value)
     }
 
     @Test fun eventOnlyRetriesNeverShowTheMarketReconnecting() = runTest {

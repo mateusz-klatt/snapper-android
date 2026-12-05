@@ -41,8 +41,11 @@ object MarketStream {
 }
 
 /**
- * Derives [MarketStreamState] from connection status changes and accepted market frames. Confined to the owner's
- * dispatcher. The watchdog starts with the subscription acknowledgement and marks the stream stale after
+ * Derives [MarketStreamState] from connection status changes and market frames. Confined to the owner's dispatcher.
+ * Liveness has its own replay protection, independent of what the chart reducer does with a frame: a frame is a sign of
+ * life only when its sequence is above the highest one seen from its publisher on its topic during the current
+ * subscription. Those watermarks reset only when the subscription is replaced (a selection change or a reconnect), never
+ * on a REST snapshot retry, so duplicates and replays cannot revive a stale dot. The watchdog starts with the subscription acknowledgement and marks the stream stale after
  * [staleAfterMillis] without an accepted frame; it only re-arms when a frame arrived during its wait, so a quiet stream
  * settles on [MarketStreamState.STALE] instead of polling.
  */
@@ -61,6 +64,8 @@ class MarketStreamMonitor(
     private var stale = false
     private var lastMessageAt = 0L
     private var messages = 0L
+    /** Insertion-ordered by last update, bounded like the reducer's watermarks. */
+    private val watermarks = LinkedHashMap<Pair<String, String>, Long>()
     private var watchdog: Job? = null
 
     fun connection(status: LiveConnectionStatus, marketRequested: Boolean, marketSubscribed: Boolean) {
@@ -76,14 +81,20 @@ class MarketStreamMonitor(
             lastMessageAt = elapsedMillis()
             delivered = false
             stale = false
+            watermarks.clear()
         }
         subscribed = marketSubscribed
         publish()
     }
 
-    /** A frame for the selected market passed sequence validation on the subscribed stream. */
-    fun message() {
+    /** A decoded frame for the selected market from [publisher] on [topic]; replays of a seen [sequence] are ignored. */
+    fun message(publisher: String, topic: String, sequence: Long) {
         if (!subscribed) return
+        val key = publisher to topic
+        if (sequence <= (watermarks[key] ?: -1L)) return
+        watermarks.remove(key)
+        watermarks[key] = sequence
+        if (watermarks.size > MAX_PUBLISHERS) watermarks.remove(watermarks.keys.first())
         lastMessageAt = elapsedMillis()
         messages++
         if (stale || !delivered) {
@@ -108,6 +119,10 @@ class MarketStreamMonitor(
      */
     private fun effectiveStatus(): LiveConnectionStatus =
         if (status == LiveConnectionStatus.AUTHENTICATING && acknowledged) LiveConnectionStatus.SUBSCRIBED else status
+
+    private companion object {
+        const val MAX_PUBLISHERS = 100
+    }
 
     private fun watch(after: Long) {
         if (watchdog?.isActive == true) return
