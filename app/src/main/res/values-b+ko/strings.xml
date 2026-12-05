@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">체결</string>
     <string name="records_refresh" formatted="false">새로고침</string>
     <string name="records_fee" formatted="false">수수료</string>
-    <string name="records_details" formatted="false">상세 정보</string>
-    <string name="records_hide_details" formatted="false">닫기</string>
-    <string name="records_thread" formatted="false">스레드</string>
-    <string name="records_source_topic" formatted="false">소스 토픽</string>
     <string name="notification_defaults_title" formatted="false">사용자 기본 설정</string>
     <string name="notification_preferences_nav_title" formatted="false">알림 환경설정</string>
     <string name="notification_defaults_footer" formatted="false">수신 알림과 일치하는 기기별 예외 설정이 없을 때 기본 설정이 적용됩니다.</string>
@@ -589,5 +585,17 @@
     <string name="positions_direction_flat">포지션 없음</string>
     <string name="positions_row_avgprice">평단 %1$s</string>
     <string name="strategies_status_stopped">중지됨</string>
+    <string name="alerts_loading">알림 불러오는 중…</string>
+    <string name="alerts_error_loadfailed">알림을 불러오지 못했습니다</string>
+    <string name="alerts_empty_title">알림 없음</string>
+    <string name="alerts_empty_message">새 알림은 발생 시 여기에 표시됩니다.</string>
+    <string name="alerts_detail_navtitle">알림 세부 정보</string>
+    <string name="alerts_detail_type">유형</string>
+    <string name="alerts_detail_priority">우선순위</string>
+    <string name="alerts_detail_safetycritical">안전상 중요</string>
+    <string name="alerts_detail_timestamp">타임스탬프</string>
+    <string name="alerts_detail_thread">스레드</string>
+    <string name="alerts_detail_sourcetopic">소스 토픽</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. 우선순위: %3$s.</string>
     <string name="login_advanced">고급 (사용자 지정 백엔드)</string>
 </resources>

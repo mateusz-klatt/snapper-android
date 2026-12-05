@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Execuții</string>
     <string name="records_refresh" formatted="false">Reîmprospătează</string>
     <string name="records_fee" formatted="false">Comision</string>
-    <string name="records_details" formatted="false">Detalii</string>
-    <string name="records_hide_details" formatted="false">Închide</string>
-    <string name="records_thread" formatted="false">Fir</string>
-    <string name="records_source_topic" formatted="false">Topic sursă</string>
     <string name="notification_defaults_title" formatted="false">Setări implicite ale utilizatorului</string>
     <string name="notification_preferences_nav_title" formatted="false">Preferințe notificări</string>
     <string name="notification_defaults_footer" formatted="false">Setările implicite se aplică atunci când nicio excepție pentru dispozitiv nu se potrivește cu o alertă primită.</string>
@@ -591,5 +587,17 @@
     <string name="positions_direction_flat">Fără poziție</string>
     <string name="positions_row_avgprice">Med. %1$s</string>
     <string name="strategies_status_stopped">Oprit</string>
+    <string name="alerts_loading">Se încarcă alertele…</string>
+    <string name="alerts_error_loadfailed">Nu s-au putut încărca alertele</string>
+    <string name="alerts_empty_title">Nicio alertă</string>
+    <string name="alerts_empty_message">Alertele noi vor apărea aici când sunt declanșate.</string>
+    <string name="alerts_detail_navtitle">Detalii alertă</string>
+    <string name="alerts_detail_type">Tip</string>
+    <string name="alerts_detail_priority">Prioritate</string>
+    <string name="alerts_detail_safetycritical">Critic pentru siguranță</string>
+    <string name="alerts_detail_timestamp">Marcaj de timp</string>
+    <string name="alerts_detail_thread">Fir</string>
+    <string name="alerts_detail_sourcetopic">Topic sursă</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioritate: %3$s.</string>
     <string name="login_advanced">Avansat (backend personalizat)</string>
 </resources>

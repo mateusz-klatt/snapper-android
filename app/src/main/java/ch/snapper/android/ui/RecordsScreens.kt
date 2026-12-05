@@ -18,7 +18,6 @@ import ch.snapper.android.R
 import ch.snapper.android.OrderActions
 import ch.snapper.android.OrderForm
 import ch.snapper.android.OrderOutcome
-import ch.snapper.android.data.AlertDto
 
 internal fun LazyListScope.ordersScreen(
     state: AppUiState,
@@ -92,45 +91,6 @@ private fun LazyListScope.orderRows(state: AppUiState, actions: OrderActions, re
                     Text(stringResource(R.string.order_cancel_confirm))
                 }
             }
-        }
-    }
-}
-
-internal fun LazyListScope.alertsScreen(
-    state: AppUiState,
-    focusedAlert: AlertDto? = null,
-    dismissAlert: () -> Unit = {},
-) {
-    if (focusedAlert != null) {
-        item(key = "focused-alert.${focusedAlert.publicId}") {
-            AlertRecordCard(focusedAlert, true, R.string.push_close, "alert.focus.close", dismissAlert)
-        }
-        return
-    }
-    val records = state.snapshot?.alerts.orEmpty()
-    item { Text(stringResource(R.string.snapshot_limit), style = MaterialTheme.typography.bodySmall) }
-    if (records.isEmpty() && !state.isLoading) item { Text(stringResource(R.string.empty)) }
-    items(records, key = { it.publicId }) { alert ->
-        var expanded by remember(alert.publicId) { mutableStateOf(false) }
-        val action = if (expanded) R.string.records_hide_details else R.string.records_details
-        AlertRecordCard(alert, expanded, action, "alert.details.${alert.publicId}") {
-            expanded = !expanded
-        }
-    }
-}
-
-@Composable
-private fun AlertRecordCard(alert: AlertDto, expanded: Boolean, action: Int, actionTag: String, onAction: () -> Unit) {
-    val message = localizedAlertText(alert)
-    RecordCard(message.title) {
-        if (alert.isSafetyCritical) Text(stringResource(R.string.safety_critical), color = MaterialTheme.colorScheme.error)
-        Text(message.body)
-        Text("${alertPriorityLabel(alert.priority)} · ${alertTypeLabel(alert.alertType)}", style = MaterialTheme.typography.labelMedium)
-        Text(alert.timestamp.displayTimestamp(), style = MaterialTheme.typography.bodySmall)
-        OutlinedButton(onClick = onAction, modifier = Modifier.testTag(actionTag)) { Text(stringResource(action)) }
-        if (expanded) {
-            alert.threadKey?.let { Metric(R.string.records_thread, it) }
-            alert.sourceTopic?.let { Metric(R.string.records_source_topic, it) }
         }
     }
 }

@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Eksekusi</string>
     <string name="records_refresh" formatted="false">Segarkan</string>
     <string name="records_fee" formatted="false">Biaya</string>
-    <string name="records_details" formatted="false">Detail</string>
-    <string name="records_hide_details" formatted="false">Tutup</string>
-    <string name="records_thread" formatted="false">Utas</string>
-    <string name="records_source_topic" formatted="false">Topik sumber</string>
     <string name="notification_defaults_title" formatted="false">Default pengguna</string>
     <string name="notification_preferences_nav_title" formatted="false">Preferensi notifikasi</string>
     <string name="notification_defaults_footer" formatted="false">Pengaturan bawaan berlaku jika tidak ada pengaturan khusus perangkat yang cocok dengan peringatan masuk.</string>
@@ -589,5 +585,17 @@
     <string name="positions_direction_flat">Tanpa posisi</string>
     <string name="positions_row_avgprice">Rata-rata %1$s</string>
     <string name="strategies_status_stopped">Dihentikan</string>
+    <string name="alerts_loading">Memuat peringatan…</string>
+    <string name="alerts_error_loadfailed">Gagal memuat peringatan</string>
+    <string name="alerts_empty_title">Tidak ada peringatan</string>
+    <string name="alerts_empty_message">Peringatan baru akan muncul di sini ketika terpicu.</string>
+    <string name="alerts_detail_navtitle">Detail peringatan</string>
+    <string name="alerts_detail_type">Tipe</string>
+    <string name="alerts_detail_priority">Prioritas</string>
+    <string name="alerts_detail_safetycritical">Kritis bagi keselamatan</string>
+    <string name="alerts_detail_timestamp">Waktu</string>
+    <string name="alerts_detail_thread">Utas</string>
+    <string name="alerts_detail_sourcetopic">Topik sumber</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioritas: %3$s.</string>
     <string name="login_advanced">Lanjutan (backend kustom)</string>
 </resources>

@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Utførelser</string>
     <string name="records_refresh" formatted="false">Oppdater</string>
     <string name="records_fee" formatted="false">Gebyr</string>
-    <string name="records_details" formatted="false">Detaljer</string>
-    <string name="records_hide_details" formatted="false">Lukk</string>
-    <string name="records_thread" formatted="false">Tråd</string>
-    <string name="records_source_topic" formatted="false">Kildetema</string>
     <string name="notification_defaults_title" formatted="false">Brukerstandard</string>
     <string name="notification_preferences_nav_title" formatted="false">Varslingsinnstillinger</string>
     <string name="notification_defaults_footer" formatted="false">Standard gjelder når ingen enhetsspesifikk overstyring samsvarer med et innkommende varsel.</string>
@@ -590,5 +586,17 @@
     <string name="positions_direction_flat">Ingen posisjon</string>
     <string name="positions_row_avgprice">Snitt %1$s</string>
     <string name="strategies_status_stopped">Stoppet</string>
+    <string name="alerts_loading">Laster varsler…</string>
+    <string name="alerts_error_loadfailed">Kunne ikke laste varsler</string>
+    <string name="alerts_empty_title">Ingen varsler</string>
+    <string name="alerts_empty_message">Nye varsler vises her når de utløses.</string>
+    <string name="alerts_detail_navtitle">Varseldetaljer</string>
+    <string name="alerts_detail_type">Type</string>
+    <string name="alerts_detail_priority">Prioritet</string>
+    <string name="alerts_detail_safetycritical">Sikkerhetskritisk</string>
+    <string name="alerts_detail_timestamp">Tidsstempel</string>
+    <string name="alerts_detail_thread">Tråd</string>
+    <string name="alerts_detail_sourcetopic">Kildetema</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioritet: %3$s.</string>
     <string name="login_advanced">Avansert (egendefinert backend)</string>
 </resources>

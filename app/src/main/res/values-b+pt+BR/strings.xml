@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Execuções</string>
     <string name="records_refresh" formatted="false">Atualizar</string>
     <string name="records_fee" formatted="false">Taxa</string>
-    <string name="records_details" formatted="false">Detalhes</string>
-    <string name="records_hide_details" formatted="false">Fechar</string>
-    <string name="records_thread" formatted="false">Encadeamento</string>
-    <string name="records_source_topic" formatted="false">Tópico de origem</string>
     <string name="notification_defaults_title" formatted="false">Padrões do usuário</string>
     <string name="notification_preferences_nav_title" formatted="false">Preferências de notificação</string>
     <string name="notification_defaults_footer" formatted="false">Os padrões se aplicam quando nenhuma exceção do dispositivo corresponde a um alerta recebido.</string>
@@ -591,5 +587,17 @@
     <string name="positions_direction_flat">Zerada</string>
     <string name="positions_row_avgprice">Méd. %1$s</string>
     <string name="strategies_status_stopped">Parado</string>
+    <string name="alerts_loading">Carregando alertas…</string>
+    <string name="alerts_error_loadfailed">Não foi possível carregar os alertas</string>
+    <string name="alerts_empty_title">Nenhum alerta</string>
+    <string name="alerts_empty_message">Novos alertas aparecerão aqui quando forem disparados.</string>
+    <string name="alerts_detail_navtitle">Detalhes do alerta</string>
+    <string name="alerts_detail_type">Tipo</string>
+    <string name="alerts_detail_priority">Prioridade</string>
+    <string name="alerts_detail_safetycritical">Crítico para a segurança</string>
+    <string name="alerts_detail_timestamp">Horário</string>
+    <string name="alerts_detail_thread">Encadeamento</string>
+    <string name="alerts_detail_sourcetopic">Tópico de origem</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioridade: %3$s.</string>
     <string name="login_advanced">Avançado (backend personalizado)</string>
 </resources>

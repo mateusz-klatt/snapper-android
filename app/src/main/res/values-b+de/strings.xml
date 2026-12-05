@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Ausführungen</string>
     <string name="records_refresh" formatted="false">Aktualisieren</string>
     <string name="records_fee" formatted="false">Gebühr</string>
-    <string name="records_details" formatted="false">Details</string>
-    <string name="records_hide_details" formatted="false">Schließen</string>
-    <string name="records_thread" formatted="false">Thread</string>
-    <string name="records_source_topic" formatted="false">Quellthema</string>
     <string name="notification_defaults_title" formatted="false">Benutzerstandards</string>
     <string name="notification_preferences_nav_title" formatted="false">Benachrichtigungseinstellungen</string>
     <string name="notification_defaults_footer" formatted="false">Standardeinstellungen greifen, wenn keine geräteindividuelle Überschreibung auf einen eingehenden Alarm passt.</string>
@@ -590,5 +586,17 @@
     <string name="positions_direction_flat">Glattgestellt</string>
     <string name="positions_row_avgprice">Ø %1$s</string>
     <string name="strategies_status_stopped">Gestoppt</string>
+    <string name="alerts_loading">Alarme werden geladen…</string>
+    <string name="alerts_error_loadfailed">Alarme konnten nicht geladen werden</string>
+    <string name="alerts_empty_title">Keine Alarme</string>
+    <string name="alerts_empty_message">Neue Alarme erscheinen hier, sobald sie ausgelöst werden.</string>
+    <string name="alerts_detail_navtitle">Alarmdetails</string>
+    <string name="alerts_detail_type">Typ</string>
+    <string name="alerts_detail_priority">Priorität</string>
+    <string name="alerts_detail_safetycritical">Sicherheitskritisch</string>
+    <string name="alerts_detail_timestamp">Zeitstempel</string>
+    <string name="alerts_detail_thread">Thread</string>
+    <string name="alerts_detail_sourcetopic">Quellthema</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Priorität: %3$s.</string>
     <string name="login_advanced">Erweitert (eigenes Backend)</string>
 </resources>

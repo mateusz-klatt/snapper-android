@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Izpildes</string>
     <string name="records_refresh" formatted="false">Atsvaidzināt</string>
     <string name="records_fee" formatted="false">Komisijas maksa</string>
-    <string name="records_details" formatted="false">Informācija</string>
-    <string name="records_hide_details" formatted="false">Aizvērt</string>
-    <string name="records_thread" formatted="false">Pavediens</string>
-    <string name="records_source_topic" formatted="false">Avota temats</string>
     <string name="notification_defaults_title" formatted="false">Lietotāja noklusējumi</string>
     <string name="notification_preferences_nav_title" formatted="false">Paziņojumu preferences</string>
     <string name="notification_defaults_footer" formatted="false">Noklusējumi tiek piemēroti, kad ienākošajam brīdinājumam neatbilst neviens ierīces izņēmums.</string>
@@ -591,5 +587,17 @@
     <string name="positions_direction_flat">Bez pozīcijas</string>
     <string name="positions_row_avgprice">Vid. %1$s</string>
     <string name="strategies_status_stopped">Apturēts</string>
+    <string name="alerts_loading">Notiek brīdinājumu ielāde…</string>
+    <string name="alerts_error_loadfailed">Neizdevās ielādēt brīdinājumus</string>
+    <string name="alerts_empty_title">Nav brīdinājumu</string>
+    <string name="alerts_empty_message">Jauni brīdinājumi parādīsies šeit, kad tie tiks aktivizēti.</string>
+    <string name="alerts_detail_navtitle">Brīdinājuma detaļas</string>
+    <string name="alerts_detail_type">Tips</string>
+    <string name="alerts_detail_priority">Prioritāte</string>
+    <string name="alerts_detail_safetycritical">Drošībai kritisks</string>
+    <string name="alerts_detail_timestamp">Laika zīmogs</string>
+    <string name="alerts_detail_thread">Pavediens</string>
+    <string name="alerts_detail_sourcetopic">Avota temats</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioritāte: %3$s.</string>
     <string name="login_advanced">Papildu (pielāgots serveris)</string>
 </resources>

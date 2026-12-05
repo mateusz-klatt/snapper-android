@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Utföranden</string>
     <string name="records_refresh" formatted="false">Uppdatera</string>
     <string name="records_fee" formatted="false">Avgift</string>
-    <string name="records_details" formatted="false">Detaljer</string>
-    <string name="records_hide_details" formatted="false">Stäng</string>
-    <string name="records_thread" formatted="false">Tråd</string>
-    <string name="records_source_topic" formatted="false">Källämne</string>
     <string name="notification_defaults_title" formatted="false">Användarens standardinställningar</string>
     <string name="notification_preferences_nav_title" formatted="false">Aviseringsinställningar</string>
     <string name="notification_defaults_footer" formatted="false">Standardvärden gäller när inget enhetsspecifikt åsidosättande matchar ett inkommande larm.</string>
@@ -590,5 +586,17 @@
     <string name="positions_direction_flat">Ingen position</string>
     <string name="positions_row_avgprice">Snitt %1$s</string>
     <string name="strategies_status_stopped">Stoppad</string>
+    <string name="alerts_loading">Laddar larm…</string>
+    <string name="alerts_error_loadfailed">Kunde inte ladda larm</string>
+    <string name="alerts_empty_title">Inga larm</string>
+    <string name="alerts_empty_message">Nya larm visas här när de utlöses.</string>
+    <string name="alerts_detail_navtitle">Larmdetaljer</string>
+    <string name="alerts_detail_type">Typ</string>
+    <string name="alerts_detail_priority">Prioritet</string>
+    <string name="alerts_detail_safetycritical">Säkerhetskritisk</string>
+    <string name="alerts_detail_timestamp">Tidsstämpel</string>
+    <string name="alerts_detail_thread">Tråd</string>
+    <string name="alerts_detail_sourcetopic">Källämne</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioritet: %3$s.</string>
     <string name="login_advanced">Avancerat (anpassad backend)</string>
 </resources>

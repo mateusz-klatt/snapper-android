@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Gerçekleşmeler</string>
     <string name="records_refresh" formatted="false">Yenile</string>
     <string name="records_fee" formatted="false">Ücret</string>
-    <string name="records_details" formatted="false">Ayrıntılar</string>
-    <string name="records_hide_details" formatted="false">Kapat</string>
-    <string name="records_thread" formatted="false">Konu dizisi</string>
-    <string name="records_source_topic" formatted="false">Kaynak konu</string>
     <string name="notification_defaults_title" formatted="false">Kullanıcı varsayılanları</string>
     <string name="notification_preferences_nav_title" formatted="false">Bildirim tercihleri</string>
     <string name="notification_defaults_footer" formatted="false">Varsayılanlar, gelen bir uyarıyla eşleşen cihaza özel ayar olmadığında uygulanır.</string>
@@ -590,5 +586,17 @@
     <string name="positions_direction_flat">Pozisyon yok</string>
     <string name="positions_row_avgprice">Ort. %1$s</string>
     <string name="strategies_status_stopped">Durduruldu</string>
+    <string name="alerts_loading">Uyarılar yükleniyor…</string>
+    <string name="alerts_error_loadfailed">Uyarılar yüklenemedi</string>
+    <string name="alerts_empty_title">Uyarı yok</string>
+    <string name="alerts_empty_message">Yeni uyarılar tetiklendiğinde burada görünecek.</string>
+    <string name="alerts_detail_navtitle">Uyarı ayrıntısı</string>
+    <string name="alerts_detail_type">Tür</string>
+    <string name="alerts_detail_priority">Öncelik</string>
+    <string name="alerts_detail_safetycritical">Güvenlik açısından kritik</string>
+    <string name="alerts_detail_timestamp">Zaman damgası</string>
+    <string name="alerts_detail_thread">Konu dizisi</string>
+    <string name="alerts_detail_sourcetopic">Kaynak konu</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Öncelik: %3$s.</string>
     <string name="login_advanced">Gelişmiş (özel sunucu)</string>
 </resources>

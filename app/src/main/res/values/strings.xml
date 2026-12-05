@@ -173,10 +173,6 @@
     <string name="records_fills">Fills</string>
     <string name="records_refresh">Refresh</string>
     <string name="records_fee">Fee</string>
-    <string name="records_details">Details</string>
-    <string name="records_hide_details">Close</string>
-    <string name="records_thread">Thread</string>
-    <string name="records_source_topic">Source topic</string>
     <string name="notification_defaults_title">User defaults</string>
     <string name="notification_preferences_nav_title">Notification preferences</string>
     <string name="notification_defaults_footer">Defaults apply when no per-device override matches an inbound alert.</string>
@@ -593,5 +589,17 @@
     <string name="positions_direction_flat">Flat</string>
     <string name="positions_row_avgprice">Avg %1$s</string>
     <string name="strategies_status_stopped">Stopped</string>
+    <string name="alerts_loading">Loading alerts…</string>
+    <string name="alerts_error_loadfailed">Couldn\'t load alerts</string>
+    <string name="alerts_empty_title">No alerts</string>
+    <string name="alerts_empty_message">New alerts will appear here when they fire.</string>
+    <string name="alerts_detail_navtitle">Alert detail</string>
+    <string name="alerts_detail_type">Type</string>
+    <string name="alerts_detail_priority">Priority</string>
+    <string name="alerts_detail_safetycritical">Safety-critical</string>
+    <string name="alerts_detail_timestamp">Timestamp</string>
+    <string name="alerts_detail_thread">Thread</string>
+    <string name="alerts_detail_sourcetopic">Source topic</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. %3$s priority.</string>
     <string name="login_advanced">Advanced (custom backend)</string>
 </resources>

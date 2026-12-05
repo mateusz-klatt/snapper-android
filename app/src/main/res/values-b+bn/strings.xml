@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">অর্ডার নির্বাহ</string>
     <string name="records_refresh" formatted="false">রিফ্রেশ</string>
     <string name="records_fee" formatted="false">ফি</string>
-    <string name="records_details" formatted="false">বিস্তারিত</string>
-    <string name="records_hide_details" formatted="false">বন্ধ করুন</string>
-    <string name="records_thread" formatted="false">থ্রেড</string>
-    <string name="records_source_topic" formatted="false">উৎস টপিক</string>
     <string name="notification_defaults_title" formatted="false">ব্যবহারকারীর ডিফল্ট</string>
     <string name="notification_preferences_nav_title" formatted="false">নোটিফিকেশন পছন্দ</string>
     <string name="notification_defaults_footer" formatted="false">কোনো ডিভাইস-ভিত্তিক ওভাররাইড ইনবাউন্ড অ্যালার্টের সঙ্গে না মিললে ডিফল্ট প্রযোজ্য হয়।</string>
@@ -590,5 +586,17 @@
     <string name="positions_direction_flat">পজিশন নেই</string>
     <string name="positions_row_avgprice">গড় %1$s</string>
     <string name="strategies_status_stopped">বন্ধ</string>
+    <string name="alerts_loading">অ্যালার্ট লোড হচ্ছে…</string>
+    <string name="alerts_error_loadfailed">অ্যালার্ট লোড করা যায়নি</string>
+    <string name="alerts_empty_title">কোনো অ্যালার্ট নেই</string>
+    <string name="alerts_empty_message">নতুন অ্যালার্ট ট্রিগার হলে এখানে দেখা যাবে।</string>
+    <string name="alerts_detail_navtitle">অ্যালার্টের বিস্তারিত</string>
+    <string name="alerts_detail_type">ধরন</string>
+    <string name="alerts_detail_priority">অগ্রাধিকার</string>
+    <string name="alerts_detail_safetycritical">নিরাপত্তার জন্য গুরুত্বপূর্ণ</string>
+    <string name="alerts_detail_timestamp">টাইমস্ট্যাম্প</string>
+    <string name="alerts_detail_thread">থ্রেড</string>
+    <string name="alerts_detail_sourcetopic">উৎস টপিক</string>
+    <string name="alerts_accessibility_label_row">%1$s। %2$s। অগ্রাধিকার: %3$s।</string>
     <string name="login_advanced">উন্নত (কাস্টম ব্যাকএন্ড)</string>
 </resources>
