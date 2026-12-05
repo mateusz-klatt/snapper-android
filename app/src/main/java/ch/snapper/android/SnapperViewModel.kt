@@ -19,6 +19,7 @@ import ch.snapper.android.data.MemoryPendingSlots
 import ch.snapper.android.data.PendingLoad
 import ch.snapper.android.data.PendingOrderRecord
 import ch.snapper.android.data.PendingOrderStore
+import ch.snapper.android.data.PendingRecovery
 import ch.snapper.android.data.PendingPhase
 import ch.snapper.android.data.PendingOutcome
 import java.time.Instant
@@ -780,8 +781,14 @@ class SnapperViewModel(
     private val intent: PendingOrderRecord? get() = slot()?.record
     private val intentUnreadable: Boolean get() = slot()?.unreadable == true
 
+    /** The current namespace's entry for a settle that could not be stored, whatever its slot now reads. */
+    private fun recovery(): PendingRecovery? = currentNamespace()?.let { pendingOrders.state.value.recoveries[it] }
+
     /** Whether the persisted slot of the current backend and identity has been read; until then nothing may start. */
     private fun intentReady(): Boolean = slot() != null
+
+    /** A record, an unreadable slot or a recovery entry blocks a new create until it is acknowledged or cleared. */
+    private fun createBlocked(): Boolean = intent != null || intentUnreadable || recovery() != null
 
     /** Reads the slot of the current backend and identity off the UI thread when either changed (or when [force]d). */
     private fun syncIntent(force: Boolean = false) {
@@ -799,22 +806,28 @@ class SnapperViewModel(
     private fun publishIntent() {
         val record = intent
         val shared = pendingOrders.state.value
+        val recovery = recovery()
+        val busy = currentNamespace() in shared.inFlight
         val unresolved = when {
             !intentReady() -> null
-            intentUnreadable -> UnresolvedCreate(null, "", null, canRetry = false, busy = currentNamespace() in shared.inFlight)
-            record == null || record.idempotencyKey == inFlightKey -> null
+            intentUnreadable -> recovered(recovery, busy)
+            record == null -> recovery?.let { recovered(it, busy) }
+            record.idempotencyKey == inFlightKey -> null
             else -> record.verifiedBody().let { body ->
-                val busy = record.namespace in shared.inFlight
-                val known = shared.knownOutcomes[record.idempotencyKey]
+                val known = recovery?.takeIf { it.key == record.idempotencyKey }?.outcome
                 UnresolvedCreate(body, record.walletLabel, Instant.ofEpochMilli(record.createdAtMillis),
-                    canRetry = body != null && !record.alreadySubmitted && known == null && !busy && createJob?.isActive != true &&
-                        record.backend == state.value.backendUrl && record.scope == orderScope(),
+                    canRetry = body != null && !record.alreadySubmitted && (recovery == null || known == PendingOutcome.UNKNOWN) &&
+                        !busy && createJob?.isActive != true && record.backend == state.value.backendUrl && record.scope == orderScope(),
                     alreadySubmitted = record.alreadySubmitted || known == PendingOutcome.ALREADY_SUBMITTED,
                     busy = busy, knownOutcome = known)
             }
         }
         if (state.value.orders.unresolved != unresolved) updateOrders { it.copy(unresolved = unresolved) }
     }
+
+    /** An unreadable or emptied slot, shown from its [recovery] entry when there is one: never retryable. */
+    private fun recovered(recovery: PendingRecovery?, busy: Boolean) = UnresolvedCreate(null, "", null, canRetry = false,
+        alreadySubmitted = recovery?.outcome == PendingOutcome.ALREADY_SUBMITTED, busy = busy, knownOutcome = recovery?.outcome)
 
     /**
      * Deletes the unresolved intent (only while the slot still holds it) after the warning that it may have been placed;
@@ -824,15 +837,22 @@ class SnapperViewModel(
      */
     fun acknowledgeUnknownOrder() {
         val namespace = currentNamespace() ?: return
-        if (orderBusy() || !intentReady() || (intent == null && !intentUnreadable)) return
-        val key = if (intentUnreadable) null else intent?.idempotencyKey
+        if (orderBusy() || !intentReady() || !createBlocked()) return
+        val unreadable = intentUnreadable
+        val key = intent?.idempotencyKey
+        val recovery = recovery()
         viewModelScope.launch {
             var claimed = false
             try {
                 claimed = pendingOrders.claim(namespace)
                 if (!claimed) return@launch
-                val cleared = pendingOrders.delete(namespace, key)
-                val occupied = pendingOrders.state.value.slots[namespace]?.let { it.record != null || it.unreadable } == true
+                val cleared = when {
+                    unreadable -> pendingOrders.delete(namespace, null)
+                    key != null -> pendingOrders.delete(namespace, key)
+                    else -> pendingOrders.forget(namespace, requireNotNull(recovery).key)
+                }
+                val shared = pendingOrders.state.value
+                val occupied = shared.slots[namespace]?.let { it.record != null || it.unreadable } == true || namespace in shared.recoveries
                 updateOrders { it.copy(issue = if (cleared || !occupied) null else OrderIssue.SAVE_FAILED) }
             } catch (error: CancellationException) {
                 throw error
@@ -872,7 +892,7 @@ class SnapperViewModel(
         val client = session ?: return
         val scope = orderScope() ?: return
         if (orderWallet() == null || state.value.isLoading || orderBusy() || state.value.orders.cancel != null || !intentReady() ||
-            intent != null || intentUnreadable ||
+            createBlocked() ||
             !Capabilities.of(scope).let { it.allows(Capability.ORDER_CREATE) && it.allows(Surface.MARKET) }) return
         resetOrderFlow()
         val request = orderRevision
@@ -936,7 +956,7 @@ class SnapperViewModel(
         val wallet = orderWallet() ?: return
         val scope = orderScope() ?: return
         val draft = flow.draft ?: return
-        if (!flow.canReview || !Capabilities.of(scope).allows(Capability.ORDER_CREATE) || !intentReady() || intent != null || intentUnreadable) return
+        if (!flow.canReview || !Capabilities.of(scope).allows(Capability.ORDER_CREATE) || !intentReady() || createBlocked()) return
         val instrument = flow.instruments.firstOrNull { it.instrumentPublicId == draft.instrumentPublicId }
         val candidate = OrderForm.build(draft, instrument, wallet, "") ?: return
         val key = reviewedKey?.takeIf { it.first == candidate }?.second ?: UUID.randomUUID().toString()
@@ -965,7 +985,7 @@ class SnapperViewModel(
             current.copy(phase = PendingPhase.SENDING, attempts = current.attempts + 1)
         } else {
             val review = state.value.orders.review ?: return
-            if (token != review.token || intent != null || intentUnreadable) return
+            if (token != review.token || createBlocked()) return
             if (!orderCurrent(client, review.scope, request)) { resetOrderFlow(); return }
             runCatching {
                 PendingOrderRecord.create(state.value.backendUrl, review.scope, review.walletLabel, review.body, client.orderWire(review.body), clock.millis())
@@ -1022,12 +1042,12 @@ class SnapperViewModel(
         syncIntent(force = true)
     }
 
-    /** The outcome to keep showing when its record could not be settled; an unknown one is already what the record says. */
-    private fun knownOutcome(result: CreateResult): PendingOutcome? = when (result) {
+    /** The outcome to keep showing, and gating new creates, when its record could not be settled. */
+    private fun knownOutcome(result: CreateResult): PendingOutcome = when (result) {
         CreateResult.CREATED -> PendingOutcome.CREATED
         CreateResult.REJECTED -> PendingOutcome.REJECTED
         CreateResult.ALREADY_SUBMITTED -> PendingOutcome.ALREADY_SUBMITTED
-        CreateResult.UNKNOWN -> null
+        CreateResult.UNKNOWN -> PendingOutcome.UNKNOWN
     }
 
     /**
@@ -1048,7 +1068,7 @@ class SnapperViewModel(
         } catch (_: Exception) {
             false
         }
-        if (!stored) knownOutcome(result)?.let { pendingOrders.remember(record.idempotencyKey, it) }
+        if (!stored) pendingOrders.remember(record.namespace, record.idempotencyKey, knownOutcome(result))
         if (inFlightKey == record.idempotencyKey) inFlightKey = null
         createJob = null
         if (!orderCurrent(client, record.scope, request)) {

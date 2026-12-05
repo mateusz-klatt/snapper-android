@@ -72,7 +72,7 @@ class PendingOrderStoreTest {
         assertTrue(store.claim(record.namespace))
         store.release(record.namespace)
         store.release(PendingOrderRecord.namespace("https://a.example", "person-b"))
-        store.remember(record.idempotencyKey, PendingOutcome.CREATED)
+        store.remember(record.namespace, record.idempotencyKey, PendingOutcome.CREATED)
         assertTrue(store.delete(record.namespace, record.idempotencyKey))
         assertEquals(PendingSnapshot(mapOf(record.namespace to PendingLoad(null))), store.state.value)
     }
@@ -167,5 +167,31 @@ class PendingOrderStoreTest {
         assertTrue(stored != retry)
         assertEquals(stored, store.state.value.slots[record.namespace]?.record)
         assertTrue(requireNotNull(slots().read(record.namespace).record).alreadySubmitted)
+    }
+
+    @Test fun aRecoveryIsBoundToItsNamespaceAndClearedOnlyForItsKey() = runBlocking {
+        val memory = MemoryPendingSlots()
+        val store = PendingOrderStore(memory, Dispatchers.IO)
+        val otherNamespace = PendingOrderRecord.namespace("https://a.example", "person-b")
+        store.remember(record.namespace, record.idempotencyKey, PendingOutcome.ALREADY_SUBMITTED)
+        assertEquals(PendingRecovery(record.idempotencyKey, PendingOutcome.ALREADY_SUBMITTED), store.state.value.recoveries[record.namespace])
+        assertNull(store.state.value.recoveries[otherNamespace])
+        assertFalse(store.forget(record.namespace, "other-key"))
+        assertFalse(store.forget(otherNamespace, record.idempotencyKey))
+        memory.write(record)
+        assertFalse(store.forget(record.namespace, record.idempotencyKey))
+        assertEquals(PendingLoad(record), store.state.value.slots[record.namespace])
+        assertFalse(store.delete(record.namespace, null))
+        assertTrue(store.state.value.recoveries.containsKey(record.namespace))
+        memory.remove(record.namespace)
+        assertTrue(store.forget(record.namespace, record.idempotencyKey))
+        assertTrue(store.state.value.recoveries.isEmpty())
+        store.remember(record.namespace, record.idempotencyKey, PendingOutcome.CREATED)
+        assertNull(store.reserveIfEmpty(record("other-key")))
+        assertTrue(store.delete(record.namespace, "other-key"))
+        assertTrue(store.state.value.recoveries.containsKey(record.namespace))
+        assertNull(store.reserveIfEmpty(record))
+        assertTrue(store.replace(record.copy(phase = PendingPhase.UNKNOWN)))
+        assertTrue(store.state.value.recoveries.isEmpty())
     }
 }
