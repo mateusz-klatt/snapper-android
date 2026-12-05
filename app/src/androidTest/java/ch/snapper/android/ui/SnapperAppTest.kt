@@ -52,6 +52,24 @@ class SnapperAppTest {
     ) = AppActions(login, refresh, selectWallet, {}, saveBackend, selectLanguage, clearError, { _, _, _ -> })
 
     @Test
+    fun loginAdvancedKeepsUnsavedBackendDraftAcrossCollapse() {
+        var saves = 0
+        compose.setContent {
+            SnapperTheme {
+                SnapperApp(AppUiState(backendUrl = "https://snapper.example", isRestoring = false),
+                    actions(saveBackend = { saves++ }))
+            }
+        }
+        compose.onNodeWithTag("login.advanced").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("settings.backend").performScrollTo().performTextReplacement("https://draft.example")
+        compose.onNodeWithTag("login.advanced").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("settings.backend").assertDoesNotExist()
+        compose.onNodeWithTag("login.advanced").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("settings.backend").performScrollTo().assertTextContains("https://draft.example")
+        compose.runOnIdle { assertEquals(0, saves) }
+    }
+
+    @Test
     fun loginBackendUrlStaysCollapsedUnderAdvancedUntilExpanded() {
         var saved: String? = null
         compose.setContent {
