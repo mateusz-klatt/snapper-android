@@ -32,20 +32,20 @@ class LocalNetworkAccessTest {
     val compose = createAndroidComposeRule<MainActivity>()
 
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
-    private var originalLanguage = ""
+    private var originalLocale = ""
     private var originalRequested = false
 
     @Before fun isolatePreferences() {
-        originalLanguage = runBlocking { DataStoreSettings(context).preferences.first().language }
+        originalLocale = runBlocking { DataStoreSettings(context).preferences.first().displayPreferences.countryCode }
         val preferences = context.getSharedPreferences("local_network_permission", Context.MODE_PRIVATE)
         originalRequested = preferences.getBoolean("requested", false)
         assertTrue(preferences.edit().putBoolean("requested", false).commit())
-        runBlocking { DataStoreSettings(context).setLanguage("") }
+        runBlocking { DataStoreSettings(context).setLocale("") }
         compose.activityRule.scenario.recreate()
     }
 
     @After fun restorePreferences() {
-        runBlocking { DataStoreSettings(context).setLanguage(originalLanguage) }
+        runBlocking { DataStoreSettings(context).setLocale(originalLocale) }
         assertTrue(context.getSharedPreferences("local_network_permission", Context.MODE_PRIVATE)
             .edit().putBoolean("requested", originalRequested).commit())
     }
@@ -60,9 +60,9 @@ class LocalNetworkAccessTest {
         assertEquals(PackageManager.PERMISSION_DENIED, context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK))
         expandAdvanced()
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("settings.localNetwork").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithTag("language.menu").performScrollTo().performClick()
-        compose.onNodeWithTag("language.search").performTextInput("pl")
-        compose.onNodeWithTag("language.option.pl").performScrollTo().performClick()
+        compose.onNodeWithTag("locale.switcher.trigger").performScrollTo().performClick()
+        compose.onNodeWithTag("locale.search").performTextInput("pl")
+        compose.onNodeWithTag("locale.option.pl").performScrollTo().performClick()
         expandAdvanced()
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("settings.localNetwork").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("settings.localNetwork").performScrollTo().performClick()

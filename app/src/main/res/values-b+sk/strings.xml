@@ -360,7 +360,9 @@
     <string name="display_financial_current">Aktuálne: %1$s</string>
     <string name="display_financial_green_short" formatted="false">zelená rast / červená pokles</string>
     <string name="display_financial_red_short" formatted="false">červená rast / zelená pokles</string>
-    <string name="display_country" formatted="false">Krajina / oblasť</string>
+    <string name="locale_switcher_trigger">Zmeniť jazyk</string>
+    <string name="locale_switcher_flag">Prepnúť na %1$s</string>
+    <string name="locale_switcher_current">Aktuálny jazyk: %1$s</string>
     <string name="market_context_last" formatted="false">Posledná cena</string>
     <string name="market_context_change" formatted="false">Zmena za 24 h</string>
     <string name="market_context_high" formatted="false">Najvyššia</string>

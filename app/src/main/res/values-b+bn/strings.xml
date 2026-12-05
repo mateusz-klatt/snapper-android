@@ -360,7 +360,9 @@
     <string name="display_financial_current">বর্তমানে: %1$s</string>
     <string name="display_financial_green_short" formatted="false">সবুজ ঊর্ধ্বগতি / লাল নিম্নগতি</string>
     <string name="display_financial_red_short" formatted="false">লাল ঊর্ধ্বগতি / সবুজ নিম্নগতি</string>
-    <string name="display_country" formatted="false">দেশ / অঞ্চল</string>
+    <string name="locale_switcher_trigger">ভাষা বদলান</string>
+    <string name="locale_switcher_flag">ভাষা %1$s-এ বদলান</string>
+    <string name="locale_switcher_current">বর্তমান ভাষা: %1$s</string>
     <string name="market_context_last" formatted="false">সর্বশেষ দাম</string>
     <string name="market_context_change" formatted="false">২৪ ঘণ্টার পরিবর্তন</string>
     <string name="market_context_high" formatted="false">সর্বোচ্চ</string>

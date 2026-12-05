@@ -360,7 +360,9 @@
     <string name="display_financial_current">Núna: %1$s</string>
     <string name="display_financial_green_short" formatted="false">grænt hækkun / rautt lækkun</string>
     <string name="display_financial_red_short" formatted="false">rautt hækkun / grænt lækkun</string>
-    <string name="display_country" formatted="false">Land / svæði</string>
+    <string name="locale_switcher_trigger">Skipta um tungumál</string>
+    <string name="locale_switcher_flag">Skipta yfir í %1$s</string>
+    <string name="locale_switcher_current">Núverandi tungumál: %1$s</string>
     <string name="market_context_last" formatted="false">Síðasta verð</string>
     <string name="market_context_change" formatted="false">24 klst. breyting</string>
     <string name="market_context_high" formatted="false">Hæsta</string>

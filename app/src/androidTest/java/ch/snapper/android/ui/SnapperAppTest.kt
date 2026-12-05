@@ -29,7 +29,8 @@ import ch.snapper.android.AppUiState
 import ch.snapper.android.R
 import ch.snapper.android.UiError
 import ch.snapper.android.data.DashboardSnapshot
-import ch.snapper.android.data.SupportedLanguages
+import ch.snapper.android.data.DisplayCountries
+import ch.snapper.android.data.LocaleSelection
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.data.WalletDto
 import org.junit.Assert.assertEquals
@@ -46,10 +47,10 @@ class SnapperAppTest {
         login: (String, String) -> Unit = { _, _ -> },
         refresh: () -> Unit = {},
         selectWallet: (String?) -> Unit = {},
-        selectLanguage: (String) -> Unit = {},
+        selectLocale: (String) -> Unit = {},
         clearError: () -> Unit = {},
         saveBackend: (String) -> Unit = {},
-    ) = AppActions(login, refresh, selectWallet, {}, saveBackend, selectLanguage, clearError, { _, _, _ -> })
+    ) = AppActions(login, refresh, selectWallet, {}, saveBackend, selectLocale, clearError, { _, _, _ -> })
 
     @Test
     fun loginAdvancedKeepsUnsavedBackendDraftAcrossCollapse() {
@@ -193,32 +194,35 @@ class SnapperAppTest {
     }
 
     @Test
-    fun settingsLanguagePickerOffersAllSupportedLanguagesWithoutChipShortcuts() {
+    fun settingsLocaleSwitcherOffersEveryLocaleInTheIosGridAndOneCombinedSelection() {
         val state = mutableStateOf(AppUiState(user = UserDto("reader", "viewer"), isRestoring = false))
         val selected = mutableListOf<String>()
         compose.setContent {
             SnapperTheme {
-                SnapperApp(state.value, actions(selectLanguage = {
+                SnapperApp(state.value, actions(selectLocale = {
                     selected += it
-                    state.value = state.value.copy(language = it)
+                    state.value = state.value.copy(language = LocaleSelection.languageOf(it),
+                        displayPreferences = state.value.displayPreferences.copy(countryCode = it))
                 }))
             }
         }
         compose.openTab("settings")
-        compose.onNodeWithText("English").assertDoesNotExist()
-        compose.onNodeWithText("Polski").assertDoesNotExist()
-        compose.onNodeWithTag("language.menu").performScrollTo().performClick()
-        compose.onNodeWithTag("language.option.default").assertExists().assertIsSelected()
-        compose.onNodeWithTag("language.option.de").assertIsNotSelected()
-        SupportedLanguages.options.forEach { option ->
-            compose.onNodeWithTag("language.option.${option.tag}").assertExists()
+        compose.onNodeWithTag("display.country").assertDoesNotExist()
+        compose.onNodeWithTag("locale.switcher.trigger").performScrollTo().performClick()
+        compose.onNodeWithTag("locale.option.default").assertIsSelected()
+        compose.onNodeWithTag("locale.option.de").assertIsNotSelected()
+        LocaleSelection.gridOrder.forEach { compose.onNodeWithTag("locale.option.${it.code}").assertExists() }
+        compose.onNodeWithTag("locale.search").performTextInput("Deutschland")
+        compose.onNodeWithTag("locale.option.pl").assertDoesNotExist()
+        compose.onNodeWithTag("locale.option.de").performClick()
+        val germany = requireNotNull(DisplayCountries.find("de"))
+        compose.onNodeWithTag("locale.switcher.trigger").assertTextContains(germany.nativeName, substring = true)
+        compose.onNodeWithTag("locale.switcher.trigger").performScrollTo().performClick()
+        compose.onNodeWithTag("locale.option.de").performScrollTo().assertIsSelected()
+        compose.onNodeWithTag("locale.option.default").assertIsNotSelected().performClick()
+        compose.runOnIdle {
+            assertEquals(listOf("de", ""), selected)
+            assertEquals("", state.value.language)
         }
-        compose.onNodeWithTag("language.search").performTextInput("de")
-        compose.onNodeWithTag("language.option.de").performScrollTo().performClick()
-        compose.onNodeWithTag("language.menu").assertTextContains(requireNotNull(SupportedLanguages.find("de")).nativeName, substring = true)
-        compose.onNodeWithTag("language.menu").performScrollTo().performClick()
-        compose.onNodeWithTag("language.option.de").performScrollTo().assertIsSelected()
-        compose.onNodeWithTag("language.option.default").assertIsNotSelected().performScrollTo().performClick()
-        compose.runOnIdle { assertEquals(listOf("de", ""), selected) }
     }
 }

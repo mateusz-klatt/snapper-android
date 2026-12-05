@@ -13,15 +13,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.selected
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
 import ch.snapper.android.R
-import ch.snapper.android.data.SupportedLanguages
 
 @Composable
 internal fun LoginScreen(state: AppUiState, actions: AppActions) {
@@ -29,7 +26,7 @@ internal fun LoginScreen(state: AppUiState, actions: AppActions) {
     var password by remember { mutableStateOf("") }
     Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        LanguagePicker(state.language, actions.selectLanguage)
+        LocaleSwitcher(state.displayPreferences.countryCode, actions.selectLocale)
         Image(painterResource(R.drawable.snapper_logo), contentDescription = null, modifier = Modifier.size(80.dp))
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
         Text(stringResource(R.string.subtitle))
@@ -79,33 +76,6 @@ private fun AdvancedBackendSection(backend: String, save: (String) -> Unit) {
             )
         }
         if (expanded) BackendEditor(backend, draft, { draft = it }, save)
-    }
-}
-
-@Composable
-internal fun LanguagePicker(language: String, onSelect: (String) -> Unit) {
-    var expanded by remember(language) { mutableStateOf(false) }
-    var query by remember { mutableStateOf("") }
-    val needle = query.trim()
-    val current = SupportedLanguages.find(language)
-    val label = current?.nativeName ?: stringResource(R.string.system_default)
-    Box {
-        OutlinedButton(onClick = { query = ""; expanded = true }, modifier = Modifier.testTag("language.menu")) {
-            Text("${stringResource(R.string.language)}: $label")
-        }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }, modifier = Modifier.heightIn(max = 360.dp).testTag("language.options")) {
-            OutlinedTextField(value = query, onValueChange = { query = it }, singleLine = true,
-                label = { Text(stringResource(R.string.language)) }, modifier = Modifier.padding(8.dp).testTag("language.search"))
-            DropdownMenuItem(text = { Text(stringResource(R.string.system_default)) },
-                onClick = { expanded = false; onSelect("") },
-                modifier = Modifier.testTag("language.option.default").semantics { selected = current == null })
-            SupportedLanguages.options
-                .filter { needle.isEmpty() || it.tag.contains(needle, ignoreCase = true) || it.nativeName.contains(needle, ignoreCase = true) }
-                .forEach { option ->
-                    DropdownMenuItem(text = { Text(option.nativeName) }, onClick = { expanded = false; onSelect(option.tag) },
-                        modifier = Modifier.testTag("language.option.${option.tag}").semantics { selected = current?.tag == option.tag })
-                }
-        }
     }
 }
 

@@ -360,7 +360,9 @@
     <string name="display_financial_current">Atualmente: %1$s</string>
     <string name="display_financial_green_short" formatted="false">verde alta / vermelho baixa</string>
     <string name="display_financial_red_short" formatted="false">vermelho alta / verde baixa</string>
-    <string name="display_country" formatted="false">País / região</string>
+    <string name="locale_switcher_trigger">Mudar idioma</string>
+    <string name="locale_switcher_flag">Mudar para %1$s</string>
+    <string name="locale_switcher_current">Idioma atual: %1$s</string>
     <string name="market_context_last" formatted="false">Último preço</string>
     <string name="market_context_change" formatted="false">Variação 24h</string>
     <string name="market_context_high" formatted="false">Máxima</string>

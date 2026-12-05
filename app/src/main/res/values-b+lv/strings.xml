@@ -360,7 +360,9 @@
     <string name="display_financial_current">Pašlaik: %1$s</string>
     <string name="display_financial_green_short" formatted="false">zaļš kāpums / sarkans kritums</string>
     <string name="display_financial_red_short" formatted="false">sarkans kāpums / zaļš kritums</string>
-    <string name="display_country" formatted="false">Valsts / reģions</string>
+    <string name="locale_switcher_trigger">Mainīt valodu</string>
+    <string name="locale_switcher_flag">Pārslēgt uz %1$s</string>
+    <string name="locale_switcher_current">Pašreizējā valoda: %1$s</string>
     <string name="market_context_last" formatted="false">Pēdējā cena</string>
     <string name="market_context_change" formatted="false">24h izmaiņas</string>
     <string name="market_context_high" formatted="false">Augstākā cena</string>

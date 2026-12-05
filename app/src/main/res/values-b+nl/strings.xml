@@ -360,7 +360,9 @@
     <string name="display_financial_current">Momenteel: %1$s</string>
     <string name="display_financial_green_short" formatted="false">groen omhoog / rood omlaag</string>
     <string name="display_financial_red_short" formatted="false">rood omhoog / groen omlaag</string>
-    <string name="display_country" formatted="false">Land / regio</string>
+    <string name="locale_switcher_trigger">Taal wijzigen</string>
+    <string name="locale_switcher_flag">Overschakelen naar %1$s</string>
+    <string name="locale_switcher_current">Huidige taal: %1$s</string>
     <string name="market_context_last" formatted="false">Laatste prijs</string>
     <string name="market_context_change" formatted="false">24u-verandering</string>
     <string name="market_context_high" formatted="false">Hoog</string>

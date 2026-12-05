@@ -360,7 +360,9 @@
     <string name="display_financial_current">Tällä hetkellä: %1$s</string>
     <string name="display_financial_green_short" formatted="false">vihreä ylös / punainen alas</string>
     <string name="display_financial_red_short" formatted="false">punainen ylös / vihreä alas</string>
-    <string name="display_country" formatted="false">Maa / alue</string>
+    <string name="locale_switcher_trigger">Vaihda kieli</string>
+    <string name="locale_switcher_flag">Vaihda kieleksi %1$s</string>
+    <string name="locale_switcher_current">Nykyinen kieli: %1$s</string>
     <string name="market_context_last" formatted="false">Viimeisin hinta</string>
     <string name="market_context_change" formatted="false">24 h:n muutos</string>
     <string name="market_context_high" formatted="false">Korkein</string>

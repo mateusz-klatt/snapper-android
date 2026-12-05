@@ -99,7 +99,8 @@ data class AppActions(
     val selectWallet: (String?) -> Unit,
     val logout: () -> Unit,
     val saveBackend: (String) -> Unit,
-    val selectLanguage: (String) -> Unit,
+    /** The combined locale: a country code, or "" for the system default. */
+    val selectLocale: (String) -> Unit,
     val clearError: () -> Unit,
     val loadMarket: (String, String, String) -> Unit,
     val orders: OrderActions = OrderActions(),
@@ -119,7 +120,6 @@ data class AppActions(
     val loadProcesses: () -> Unit = {},
     val loadAiReviews: () -> Unit = {},
     val openPositionAction: (PositionDto, PositionActionKind) -> Unit = { _, _ -> },
-    val selectCountry: (String) -> Unit = {},
     val selectFinancialColor: (FinancialColorPreference) -> Unit = {},
     val marketVisible: (Boolean) -> Unit = {},
     val selectMarket: (String, String, String) -> Unit = { _, _, _ -> },

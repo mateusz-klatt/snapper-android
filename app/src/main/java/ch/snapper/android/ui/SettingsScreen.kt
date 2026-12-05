@@ -40,8 +40,7 @@ internal fun SettingsScreen(state: AppUiState, actions: AppActions, open: (Route
     var confirmation by remember(state.backendUrl, sessionScope) { mutableStateOf<AccountConfirmation?>(null) }
     var pendingBackend by remember(state.backendUrl, state.user?.publicId) { mutableStateOf("") }
     SettingsSection(R.string.settings_section_language, "language") {
-        LanguagePicker(state.language, actions.selectLanguage)
-        CountryPreference(state.displayPreferences.countryCode, actions.selectCountry)
+        LocaleSwitcher(state.displayPreferences.countryCode, actions.selectLocale)
         AccountLanguageStatusContent(state.accountLanguage, actions.retryAccountLanguage)
     }
     SettingsSection(R.string.settings_section_financial_color, "financialColor") {

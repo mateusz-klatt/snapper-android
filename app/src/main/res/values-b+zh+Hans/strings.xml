@@ -360,7 +360,9 @@
     <string name="display_financial_current">当前：%1$s</string>
     <string name="display_financial_green_short" formatted="false">绿涨 / 红跌</string>
     <string name="display_financial_red_short" formatted="false">红涨 / 绿跌</string>
-    <string name="display_country" formatted="false">国家 / 地区</string>
+    <string name="locale_switcher_trigger">切换语言</string>
+    <string name="locale_switcher_flag">切换到 %1$s</string>
+    <string name="locale_switcher_current">当前语言：%1$s</string>
     <string name="market_context_last" formatted="false">最新价</string>
     <string name="market_context_change" formatted="false">24小时涨跌</string>
     <string name="market_context_high" formatted="false">最高价</string>

@@ -360,7 +360,9 @@
     <string name="display_financial_current">Semasa: %1$s</string>
     <string name="display_financial_green_short" formatted="false">hijau naik / merah turun</string>
     <string name="display_financial_red_short" formatted="false">merah naik / hijau turun</string>
-    <string name="display_country" formatted="false">Negara / rantau</string>
+    <string name="locale_switcher_trigger">Tukar bahasa</string>
+    <string name="locale_switcher_flag">Tukar kepada %1$s</string>
+    <string name="locale_switcher_current">Bahasa semasa: %1$s</string>
     <string name="market_context_last" formatted="false">Harga terakhir</string>
     <string name="market_context_change" formatted="false">Perubahan 24j</string>
     <string name="market_context_high" formatted="false">Tertinggi</string>

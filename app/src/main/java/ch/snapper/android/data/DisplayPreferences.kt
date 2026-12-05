@@ -48,6 +48,8 @@ class DisplayCountry internal constructor(val code: String, val catalogLanguage:
     val nativeLocale: Locale get() = Locale.Builder().setLanguageTag(catalogLanguage).setRegion(code.uppercase(Locale.ROOT)).build()
     val nativeName: String get() = nativeLocale.getDisplayCountry(nativeLocale).ifBlank { code.uppercase(Locale.ROOT) }
     fun localizedName(displayLanguage: Locale): String = nativeLocale.getDisplayCountry(displayLanguage).ifBlank { code.uppercase(Locale.ROOT) }
+    /** Two regional-indicator code points built from the uppercase ISO code, as iOS `AppLocale.flagEmoji`. */
+    val flagEmoji: String get() = code.uppercase(Locale.ROOT).map { String(Character.toChars(0x1F1E6 + (it - 'A'))) }.joinToString("")
 }
 
 /** Exact country order from iOS AppLocale.swift (three rows of15); not the language-code catalogue. */

@@ -360,7 +360,9 @@
     <string name="display_financial_current">Kwa sasa: %1$s</string>
     <string name="display_financial_green_short" formatted="false">kijani juu / nyekundu chini</string>
     <string name="display_financial_red_short" formatted="false">nyekundu juu / kijani chini</string>
-    <string name="display_country" formatted="false">Nchi / eneo</string>
+    <string name="locale_switcher_trigger">Badili lugha</string>
+    <string name="locale_switcher_flag">Badili kwenda %1$s</string>
+    <string name="locale_switcher_current">Lugha ya sasa: %1$s</string>
     <string name="market_context_last" formatted="false">Bei ya mwisho</string>
     <string name="market_context_change" formatted="false">Mabadiliko ya saa 24</string>
     <string name="market_context_high" formatted="false">Juu</string>

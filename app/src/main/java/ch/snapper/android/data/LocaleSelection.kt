@@ -1,0 +1,54 @@
+package ch.snapper.android.data
+
+import java.util.Locale
+
+/**
+ * One combined locale choice, following iOS `AppLocale`: a country code from [DisplayCountries] selects both the
+ * translation catalog ([DisplayCountry.catalogLanguage]) and the formatting region. The empty code is Android's
+ * "System default", which keeps following the device for both. Every [SupportedLanguages] tag belongs to exactly one
+ * country, so no language Android offered before is lost by choosing countries.
+ */
+object LocaleSelection {
+    /** Rows of the iOS `LocaleSwitcherFocus` grid: 15 rows of 3, the columns being AppLocale's row1, row2 and row3. */
+    val grid: List<List<DisplayCountry>> = DisplayCountries.all.chunked(ROW_COUNT).let { columns ->
+        List(ROW_COUNT) { row -> columns.map { it[row] } }
+    }
+
+    /** Every option in the order the grid shows it, row by row. */
+    val gridOrder: List<DisplayCountry> = grid.flatten()
+
+    fun isValid(code: String): Boolean = code.isEmpty() || DisplayCountries.find(code) != null
+
+    /** Catalog language of [code], or "" (follow the device) for the system default. */
+    fun languageOf(code: String): String = DisplayCountries.find(code)?.catalogLanguage.orEmpty()
+
+    /** The single country whose catalog is [language]. */
+    fun countryFor(language: String): DisplayCountry? = DisplayCountries.all.firstOrNull { it.catalogLanguage == language }
+
+    /**
+     * Folds the former independent Language and Country choices into one code without changing the language the user
+     * sees. An explicit language wins: its stored country survives only when it uses that language (as iOS
+     * `LocaleResolver` keeps a region only with its own language); otherwise the language's own country is chosen. A
+     * country without a language survives only when its language is the device's ([deviceLanguage]); otherwise the
+     * choice stays the system default, because selecting it would switch the app's language.
+     */
+    fun migrate(language: String, country: String, deviceLanguage: String): String {
+        val explicit = SupportedLanguages.find(language)?.tag
+        val stored = DisplayCountries.find(country)
+        val effective = explicit ?: deviceLanguage
+        if (stored != null && stored.catalogLanguage == effective) return stored.code
+        return explicit?.let(::countryFor)?.code.orEmpty()
+    }
+
+    /** Search by code, catalog tag, native name, or the name in [displayLanguage], in grid order. */
+    fun filter(query: String, displayLanguage: Locale): List<DisplayCountry> {
+        val needle = query.trim()
+        if (needle.isEmpty()) return gridOrder
+        return gridOrder.filter { country ->
+            listOf(country.code, country.catalogLanguage, country.nativeName, country.localizedName(displayLanguage))
+                .any { it.contains(needle, ignoreCase = true) }
+        }
+    }
+
+    private const val ROW_COUNT = 15
+}

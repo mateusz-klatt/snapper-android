@@ -242,7 +242,7 @@ class SnapperViewModel(
         selectWallet = ::selectWallet,
         logout = ::logout,
         saveBackend = ::saveBackend,
-        selectLanguage = ::selectLanguage,
+        selectLocale = ::selectLocale,
         retryAccountLanguage = accountLanguage::retry,
         push = push?.actions ?: PushActions(),
         loadHome = { loadHome(force = true) },
@@ -265,7 +265,6 @@ class SnapperViewModel(
         loadProcesses = privileged::loadProcesses,
         loadAiReviews = privileged::loadAiReviews,
         openPositionAction = privileged::openPosition,
-        selectCountry = ::selectCountry,
         selectFinancialColor = ::selectFinancialColor,
         marketContext = features.marketContextActions,
         marketDiagnostics = features.marketDiagnosticsActions,
@@ -707,24 +706,21 @@ class SnapperViewModel(
         }
     }
 
-    fun selectLanguage(language: String) {
-        if (language.isNotEmpty() && ch.snapper.android.data.SupportedLanguages.find(language) == null) return
+    /** One combined locale (iOS `LocaleSwitcher`): a country code sets both the catalog language and the region. */
+    fun selectLocale(code: String) {
+        if (!ch.snapper.android.data.LocaleSelection.isValid(code)) return
         viewModelScope.launch {
             languagePreferenceMutex.withLock {
                 try {
-                    settings.setLanguage(language)
-                    mutableState.update { it.copy(language = language) }
+                    settings.setLocale(code)
+                    val language = ch.snapper.android.data.LocaleSelection.languageOf(code)
+                    mutableState.update { it.copy(language = language, displayPreferences = it.displayPreferences.copy(countryCode = code)) }
                     AccountLanguageResolver.resolve(language, deviceLanguages())?.let(::chooseAccountLanguage)
                 } catch (_: IOException) {
                     mutableState.update { it.copy(error = UiError.SERVICE) }
                 }
             }
         }
-    }
-
-    fun selectCountry(country: String) {
-        if (country.isNotEmpty() && ch.snapper.android.data.DisplayCountries.find(country) == null) return
-        updateDisplayPreferences { it.copy(countryCode = country) }
     }
 
     fun selectFinancialColor(preference: ch.snapper.android.data.FinancialColorPreference) {

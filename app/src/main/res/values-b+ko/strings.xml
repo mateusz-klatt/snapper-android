@@ -360,7 +360,9 @@
     <string name="display_financial_current">현재: %1$s</string>
     <string name="display_financial_green_short" formatted="false">초록 상승 / 빨강 하락</string>
     <string name="display_financial_red_short" formatted="false">빨강 상승 / 초록 하락</string>
-    <string name="display_country" formatted="false">국가 / 지역</string>
+    <string name="locale_switcher_trigger">언어 전환</string>
+    <string name="locale_switcher_flag">%1$s(으)로 전환</string>
+    <string name="locale_switcher_current">현재 언어: %1$s</string>
     <string name="market_context_last" formatted="false">최신 가격</string>
     <string name="market_context_change" formatted="false">24시간 변동</string>
     <string name="market_context_high" formatted="false">고가</string>

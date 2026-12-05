@@ -314,7 +314,7 @@ class SnapperViewModelPushTest {
 
 private class PushSettings : SettingsStore {
     override val preferences = MutableStateFlow(ClientPreferences(null, "en"))
-    override suspend fun setLanguage(language: String) { preferences.value = preferences.value.copy(language = language) }
+    override suspend fun setLocale(code: String) { preferences.value = preferences.value.withLocale(code) }
     override suspend fun setBackendUrl(origin: String) { preferences.value = preferences.value.copy(backendUrl = origin) }
     override suspend fun updateDisplayPreferences(transform: (DisplayPreferences) -> DisplayPreferences): DisplayPreferences =
         transform(preferences.value.displayPreferences).also { preferences.value = preferences.value.copy(displayPreferences = it) }

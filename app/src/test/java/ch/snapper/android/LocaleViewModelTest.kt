@@ -17,8 +17,29 @@ import org.junit.Assert.*
 import org.junit.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class DisplayPreferencesViewModelTest {
-    @Test fun restoreAndQueuedCountryColorChangesPreserveLanguageAndEachOther() = runTest {
+class LocaleViewModelTest {
+    @Test fun oneSelectionSetsLanguageAndRegionAndInvalidCodesAreIgnored() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        val models = ViewModelStore()
+        try {
+            val settings = Settings()
+            val model = SnapperViewModel(settings, { error("No backend should be created") }, "", false)
+            models.put("locale", model)
+            advanceUntilIdle()
+            for ((code, language) in listOf("fr" to "fr", "ae" to "ar", "hk" to "zh-Hant", "" to "")) {
+                model.selectLocale(code); advanceUntilIdle()
+                assertEquals(language, model.state.value.language)
+                assertEquals(code, model.state.value.displayPreferences.countryCode)
+            }
+            val writes = settings.writes
+            listOf("en", "zh-Hant", "PL").forEach { model.selectLocale(it) }
+            advanceUntilIdle()
+            assertEquals(writes, settings.writes)
+            assertEquals("", model.state.value.language)
+        } finally { models.clear(); Dispatchers.resetMain() }
+    }
+
+    @Test fun queuedLocaleAndFinancialColorChangesPreserveEachOther() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val models = ViewModelStore()
         try {
@@ -29,7 +50,7 @@ class DisplayPreferencesViewModelTest {
             assertEquals(DisplayPreferences("pl"), model.state.value.displayPreferences)
             val gate = CompletableDeferred<Unit>()
             settings.gate = gate
-            model.selectCountry("jp")
+            model.selectLocale("jp")
             runCurrent()
             model.selectFinancialColor(FinancialColorPreference.RISING_GREEN)
             runCurrent()
@@ -37,14 +58,11 @@ class DisplayPreferencesViewModelTest {
             gate.complete(Unit)
             advanceUntilIdle()
             assertEquals(DisplayPreferences("jp", FinancialColorPreference.RISING_GREEN), model.state.value.displayPreferences)
-            assertEquals("fr", model.state.value.language)
-            model.selectCountry("en")
-            advanceUntilIdle()
-            assertEquals(2, settings.writes)
+            assertEquals("ja", model.state.value.language)
         } finally { models.clear(); Dispatchers.resetMain() }
     }
 
-    @Test fun failedPersistenceDoesNotPublishAnUncommittedPreference() = runTest {
+    @Test fun failedPersistenceDoesNotPublishAnUncommittedLocale() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val models = ViewModelStore()
         try {
@@ -52,29 +70,35 @@ class DisplayPreferencesViewModelTest {
             val model = SnapperViewModel(settings, { error("No session expected") }, "", false)
             models.put("display", model)
             advanceUntilIdle()
-            model.selectCountry("jp")
+            model.selectLocale("jp")
             advanceUntilIdle()
             assertEquals(DisplayPreferences("pl"), model.state.value.displayPreferences)
+            assertEquals("pl", model.state.value.language)
             assertEquals(UiError.SERVICE, model.state.value.error)
             settings.fail = false
-            model.selectCountry("")
+            model.selectLocale("")
             advanceUntilIdle()
             assertEquals(DisplayPreferences(), model.state.value.displayPreferences)
+            assertEquals("", model.state.value.language)
         } finally { models.clear(); Dispatchers.resetMain() }
     }
 
     private class Settings : SettingsStore {
-        override val preferences = MutableStateFlow(ClientPreferences(null, "fr", DisplayPreferences("pl")))
+        override val preferences = MutableStateFlow(ClientPreferences(null).withLocale("pl"))
         var gate: CompletableDeferred<Unit>? = null
         var writes = 0
         var fail = false
         override suspend fun setBackendUrl(origin: String) { error("Unexpected backend change") }
-        override suspend fun setLanguage(language: String) { error("Unexpected language change") }
-        override suspend fun updateDisplayPreferences(transform: (DisplayPreferences) -> DisplayPreferences): DisplayPreferences {
+        override suspend fun setLocale(code: String) {
             gate?.await()
             if (fail) throw IOException("Unavailable")
             writes++
-            val updated = transform(preferences.value.displayPreferences)
+            preferences.value = preferences.value.withLocale(code)
+        }
+        override suspend fun updateDisplayPreferences(transform: (DisplayPreferences) -> DisplayPreferences): DisplayPreferences {
+            gate?.await()
+            if (fail) throw IOException("Unavailable")
+            val updated = transform(preferences.value.displayPreferences).copy(countryCode = preferences.value.displayPreferences.countryCode)
             preferences.value = preferences.value.copy(displayPreferences = updated)
             return updated
         }
