@@ -27,11 +27,13 @@ import ch.snapper.android.OrderOutcome
 import ch.snapper.android.OrderReview
 import ch.snapper.android.R
 import ch.snapper.android.UnresolvedCreate
+import ch.snapper.android.CancelPhase
+import ch.snapper.android.PendingCancel
+import ch.snapper.android.UnknownCancel
 import ch.snapper.android.data.PendingOutcome
 import java.time.Duration
 import java.time.Instant
 import java.util.Locale
-import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.OrderScope
 import ch.snapper.android.data.WalletDto
 
@@ -65,8 +67,34 @@ internal fun OrderControls(state: AppUiState, actions: OrderActions) {
             }
             if (!canReadCatalogue) Text(stringResource(R.string.order_forbidden))
         }
-        if (state.orders.isDismissed || (state.orders.draft == null && state.orders.pendingCancel == null)) {
-            OrderFeedback(state.orders, actions, state.isLoading)
+        if (state.orders.isDismissed || (state.orders.draft == null && state.orders.cancel == null)) {
+            OrderFeedback(state.orders, actions)
+        }
+        state.orders.unknownCancels.forEach { UnknownCancelNotice(it, actions, state.isLoading) }
+    }
+}
+
+/**
+ * A cancel whose outcome is unknown: the order it was sent for, the warning that it may have been applied, Check status
+ * (a refresh that clears it once the order is terminal or gone) and Acknowledge, so it is never a dead end.
+ */
+@Composable
+private fun UnknownCancelNotice(unknown: UnknownCancel, actions: OrderActions, checking: Boolean) {
+    val order = unknown.order
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("order.cancelUnknown.${order.publicId}")) {
+        Text(stringResource(R.string.order_unknown_outcome))
+        Metric(R.string.instrument, order.instrument)
+        Metric(R.string.side, stringResource(sideLabel(order.side)))
+        Metric(R.string.size, order.size.display())
+        Text(stringResource(R.string.order_cancel_unknown_warning), color = MaterialTheme.colorScheme.error,
+            modifier = Modifier.testTag("order.cancelUnknown.warning"))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedButton(onClick = actions.checkStatus, enabled = !checking, modifier = Modifier.testTag("order.cancelUnknown.check")) {
+                Text(stringResource(R.string.order_check_status))
+            }
+            TextButton(onClick = { actions.acknowledgeCancel(unknown.key) }, modifier = Modifier.testTag("order.cancelUnknown.acknowledge")) {
+                Text(stringResource(R.string.order_unknown_acknowledge))
+            }
         }
     }
 }
@@ -81,11 +109,12 @@ internal fun OrderDialogs(state: AppUiState, actions: OrderActions) {
     key(state.backendUrl, scope) {
         if (flow.draft != null && wallet != null && Capabilities.of(user).let { it.allows(Capability.ORDER_CREATE) && it.allows(Surface.MARKET) } &&
             (flow.review == null || flow.review.scope == scope)) {
-            NewOrderDialog(flow, wallet, actions, state.isLoading)
+            NewOrderDialog(flow, wallet, actions)
         }
-        flow.pendingCancel?.let { order ->
-            if (OrderForm.canCancel(order, user) && flow.cancelScope == scope) {
-                CancelOrderDialog(order, state, actions)
+        flow.cancel?.let { pending ->
+            if (pending.key.scope == scope && pending.key.backendUrl == state.backendUrl && pending.key.generation == state.sessionGeneration &&
+                (pending.phase == CancelPhase.FAILED || OrderForm.canCancel(pending.order, user))) {
+                CancelOrderDialog(pending, state, actions)
             }
         }
     }
@@ -104,19 +133,17 @@ private fun OrderDialog(title: Int, dismiss: () -> Unit, busy: Boolean, content:
 }
 
 @Composable
-private fun NewOrderDialog(flow: OrderFlowState, wallet: WalletDto, actions: OrderActions, checking: Boolean) {
+private fun NewOrderDialog(flow: OrderFlowState, wallet: WalletDto, actions: OrderActions) {
     OrderDialog(if (flow.review == null) R.string.order_entry else R.string.order_confirm, actions.dismiss, flow.isSubmitting) {
         if (flow.review == null) {
             WalletSummary(wallet)
             OrderEntry(flow, actions)
         } else {
-            if (flow.outcome != OrderOutcome.UNKNOWN) ConfirmButton(flow, actions)
+            ConfirmButton(flow, actions)
             ReviewSummary(flow.review)
         }
-        OrderFeedback(flow, actions, checking)
-        if (flow.outcome != OrderOutcome.UNKNOWN) {
-            NewOrderButtons(flow, actions)
-        }
+        OrderFeedback(flow, actions)
+        NewOrderButtons(flow, actions)
         TextButton(onClick = actions.dismiss, enabled = !flow.isSubmitting, modifier = Modifier.testTag("order.dismiss")) {
             Text(stringResource(R.string.dismiss))
         }
@@ -202,6 +229,17 @@ internal fun UnresolvedCreateNotice(unresolved: UnresolvedCreate, flow: OrderFlo
     }
 }
 
+/** The shell-level notice that an unknown cancel was cleared by a scope change, logout or expiry; it stays until dismissed. */
+@Composable
+internal fun CancelClearedNotice(actions: OrderActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(16.dp).testTag("order.cleared")) {
+        Text(stringResource(R.string.order_cancel_unknown_cleared), color = MaterialTheme.colorScheme.error)
+        TextButton(onClick = actions.dismissCancelCleared, modifier = Modifier.testTag("order.cleared.dismiss")) {
+            Text(stringResource(R.string.dismiss))
+        }
+    }
+}
+
 /** "3 hours ago" in the app locale, through ICU. */
 internal fun relativeAge(at: Instant, now: Instant, locale: Locale): String {
     val formatter = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale))
@@ -236,10 +274,17 @@ private fun ReviewSummary(review: OrderReview) {
     Metric(R.string.order_reduce_only, stringResource(if (body.reduceOnly) R.string.order_enabled else R.string.order_disabled))
 }
 
+/**
+ * The cancel confirmation for the order the binding resolved to (iOS `orders.cancel.confirmTitle` alert: Cancel order and
+ * Keep open). Confirm carries the dialog's token, is disabled while a refresh is in flight (I10) and is gone once the
+ * token is spent or the cancel failed, which leaves only Dismiss.
+ */
 @Composable
-private fun CancelOrderDialog(order: OrderDto, state: AppUiState, actions: OrderActions) {
+private fun CancelOrderDialog(pending: PendingCancel, state: AppUiState, actions: OrderActions) {
     val flow = state.orders
-    OrderDialog(R.string.order_cancel_title, actions.dismissCancel, flow.isSubmitting) {
+    val order = pending.order
+    val submitting = pending.phase == CancelPhase.SUBMITTING
+    OrderDialog(R.string.order_cancel_title, actions.dismissCancel, submitting) {
         Metric(R.string.instrument, order.instrument)
         Metric(R.string.exchange, order.exchange)
         Metric(R.string.side, stringResource(sideLabel(order.side)))
@@ -247,39 +292,33 @@ private fun CancelOrderDialog(order: OrderDto, state: AppUiState, actions: Order
         Metric(R.string.price, order.price.display())
         Metric(R.string.wallet, state.snapshot?.wallets?.firstOrNull { it.publicId == order.walletPublicId }?.label
             ?: order.walletPublicId.orEmpty())
-        OrderFeedback(flow, actions, state.isLoading)
-        if (flow.outcome != OrderOutcome.UNKNOWN) {
-            Button(onClick = actions.confirmCancel, enabled = !flow.isSubmitting, modifier = Modifier.testTag("order.cancel.confirm")) {
+        if (state.isLoading && pending.phase == CancelPhase.CONFIRMING) {
+            LinearProgressIndicator(Modifier.fillMaxWidth().testTag("order.cancel.refreshing"))
+        }
+        flow.issue?.let { Text(stringResource(issueLabel(it)), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("order.issue")) }
+        if (pending.phase != CancelPhase.FAILED) {
+            Button(onClick = { actions.confirmCancel(pending.token) }, enabled = pending.phase == CancelPhase.CONFIRMING && !state.isLoading &&
+                !flow.isSubmitting, modifier = Modifier.testTag("order.cancel.confirm")) {
                 Text(stringResource(R.string.order_cancel_confirm))
             }
         }
-        TextButton(onClick = actions.dismissCancel, enabled = !flow.isSubmitting, modifier = Modifier.testTag("order.cancel.dismiss")) {
-            Text(stringResource(if (flow.outcome == OrderOutcome.UNKNOWN) R.string.dismiss else R.string.order_keep_open))
+        TextButton(onClick = actions.dismissCancel, enabled = !submitting, modifier = Modifier.testTag("order.cancel.dismiss")) {
+            Text(stringResource(if (pending.phase == CancelPhase.FAILED) R.string.dismiss else R.string.order_keep_open))
         }
     }
 }
 
 @Composable
-private fun OrderFeedback(flow: OrderFlowState, actions: OrderActions, checking: Boolean) {
+private fun OrderFeedback(flow: OrderFlowState, actions: OrderActions) {
     flow.issue?.let { Text(stringResource(issueLabel(it)), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("order.issue")) }
     flow.outcome?.let { outcome ->
         val label = when (outcome) {
             OrderOutcome.CREATED -> R.string.order_created
             OrderOutcome.CANCEL_REQUESTED -> R.string.order_cancel_requested
-            OrderOutcome.UNKNOWN -> R.string.order_unknown_outcome
         }
         Text(stringResource(label), modifier = Modifier.testTag("order.outcome"))
         if (flow.snapshotRefreshFailed) Text(stringResource(R.string.order_refresh_failed))
-        if (outcome == OrderOutcome.UNKNOWN) {
-            OutlinedButton(onClick = actions.checkStatus, enabled = !checking && !flow.isSubmitting,
-                modifier = Modifier.testTag("order.checkStatus")) { Text(stringResource(R.string.order_check_status)) }
-            if (flow.review != null) {
-                OutlinedButton(onClick = actions.retry, enabled = !flow.isSubmitting && !checking,
-                    modifier = Modifier.testTag("order.retry")) { Text(stringResource(R.string.order_retry_intent)) }
-            }
-        } else {
-            TextButton(onClick = actions.clearResult, modifier = Modifier.testTag("order.result.dismiss")) { Text(stringResource(R.string.dismiss)) }
-        }
+        TextButton(onClick = actions.clearResult, modifier = Modifier.testTag("order.result.dismiss")) { Text(stringResource(R.string.dismiss)) }
     }
 }
 
@@ -294,6 +333,8 @@ private fun issueLabel(issue: OrderIssue): Int = when (issue) {
     OrderIssue.OBSERVATION_ONLY -> R.string.order_observation_only
     OrderIssue.CAPS_VIOLATION -> R.string.order_caps_violation
     OrderIssue.SAVE_FAILED -> R.string.order_save_failed
+    OrderIssue.STALE_CANCEL -> R.string.order_cancel_stale
+    OrderIssue.CANCEL_FAILED -> R.string.orders_error_cancelfailed
 }
 
 internal fun sideLabel(side: String): Int = if (side == "sell") R.string.order_sell else R.string.order_buy

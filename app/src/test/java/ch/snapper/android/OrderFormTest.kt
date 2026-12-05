@@ -75,7 +75,6 @@ class OrderFormTest {
         assertTrue(flow.canReview)
         assertFalse(flow.copy(loadingCatalog = true).canReview)
         assertFalse(flow.copy(isSubmitting = true).canReview)
-        assertFalse(flow.copy(outcome = OrderOutcome.UNKNOWN).canReview)
         assertFalse(flow.copy(draft = null).canReview)
     }
 

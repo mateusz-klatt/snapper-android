@@ -84,6 +84,13 @@ data class AppUiState(
     val accountLanguageReady: Boolean = true,
     val push: ch.snapper.android.features.push.PushState = ch.snapper.android.features.push.PushState(),
     val home: HomeState = HomeState(),
+    /** The session generation; a cancel offered under another generation is refused (I8). */
+    val sessionGeneration: Long = 0,
+    /**
+     * A scope change, logout or expiry cleared a cancel whose outcome was unknown (I14). Kept outside the order flow, so no
+     * order action, reset or sign-out overwrites it; shown at shell level until dismissed.
+     */
+    val cancelCleared: Boolean = false,
 )
 
 data class AppActions(

@@ -67,6 +67,14 @@ interface SessionClient {
     /** Sends a persisted request body [wire] byte for byte. */
     suspend fun createOrderWire(scope: OrderScope, wire: String): ExecutionPlanDto = createOrder(scope, decodeOrderWire(wire))
     suspend fun cancelOrder(scope: OrderScope, order: OrderDto): ExecutionPlanDto
+    /**
+     * [cancelOrder] that calls [dispatched] right before the POST can leave, so a failure without that call sent
+     * nothing. The default cannot tell, so it reports every attempt as dispatched.
+     */
+    suspend fun cancelOrderTracked(scope: OrderScope, order: OrderDto, dispatched: () -> Unit): ExecutionPlanDto {
+        dispatched()
+        return cancelOrder(scope, order)
+    }
     fun close()
 }
 
@@ -849,12 +857,17 @@ class SessionRepository private constructor(
         dispatchOrder(generation) { mutationApi.createOrderRaw(body).payload }
     }
 
-    override suspend fun cancelOrder(scope: OrderScope, order: OrderDto): ExecutionPlanDto = operation.withLock {
+    override suspend fun cancelOrder(scope: OrderScope, order: OrderDto): ExecutionPlanDto = cancelOrderTracked(scope, order) {}
+
+    override suspend fun cancelOrderTracked(scope: OrderScope, order: OrderDto, dispatched: () -> Unit): ExecutionPlanDto = operation.withLock {
         val plan = requireNotNull(order.planPublicId?.takeIf { it.isNotBlank() })
         require(order.walletPublicId == scope.activeWalletPublicId && order.walletPublicId != null)
         require(order.status in setOf("new", "submitted", "open", "partially_filled"))
         val generation = orderPreflight(scope, "cancel:orders")
         val command = envelope("cancel_order_command", CancelOrderPayload())
+        ensureCurrent(generation)
+        dispatched()
+        currentCoroutineContext().ensureActive()
         dispatchOrder(generation) { mutationApi.cancelOrder(plan, command).payload }
     }
 

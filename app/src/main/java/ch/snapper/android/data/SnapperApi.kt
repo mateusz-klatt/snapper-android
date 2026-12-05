@@ -10,6 +10,12 @@ import retrofit2.http.PATCH
 import retrofit2.http.Query
 import retrofit2.http.Path
 
+/**
+ * The page the dashboard snapshot asks `GET /api/orders` for: the backend's default `limit` (newest orders first, no
+ * total count). A page this full may be truncated; see `ordersComplete`.
+ */
+const val ORDERS_PAGE_LIMIT = 100
+
 internal interface SnapperApi {
     @GET("api/devices/android/config") suspend fun pushConfiguration(): Envelope<PushConfigurationInfo>
     @GET("api/devices/android/registration-state") suspend fun pushRegistrationState(@Query("configuration_id") configurationId: String, @Query("installation_id") installationId: String): Envelope<PushRegistrationState>
@@ -83,7 +89,7 @@ internal interface SnapperApi {
     @GET("api/auth/me") suspend fun me(): Envelope<UserDto>
     @GET("api/wallets") suspend fun wallets(): Envelope<List<WalletDto>>
     @GET("api/positions") suspend fun positions(@Query("wallet_public_id") walletPublicId: String?): Envelope<List<PositionDto>>
-    @GET("api/orders") suspend fun orders(@Query("wallet_public_id") walletPublicId: String?): Envelope<List<OrderDto>>
+    @GET("api/orders") suspend fun orders(@Query("wallet_public_id") walletPublicId: String?, @Query("limit") limit: Int = ORDERS_PAGE_LIMIT): Envelope<List<OrderDto>>
     @GET("api/alerts/history") suspend fun alerts(@Query("limit") limit: Int = 100): Envelope<List<AlertDto>>
     @GET("api/candles") suspend fun candles(
         @Query("exchange") exchange: String,

@@ -196,7 +196,7 @@ class SessionRepositoryTest {
         server.takeRequest()
         server.takeRequest()
         assertEquals("/api/positions?wallet_public_id=$walletId", server.takeRequest().path)
-        assertEquals("/api/orders?wallet_public_id=$walletId", server.takeRequest().path)
+        assertEquals("/api/orders?wallet_public_id=$walletId&limit=100", server.takeRequest().path)
     }
     @Test fun allWalletScopeOmitsPositionAndOrderQuery() = runBlocking {
         val allWallets = """{"username":"reader","role":"viewer","public_id":"user-1","active_wallet_public_id":null,"effective_permissions":["read:positions","read:orders"]}"""
@@ -206,7 +206,7 @@ class SessionRepositoryTest {
         server.takeRequest()
         server.takeRequest()
         assertEquals("/api/positions", server.takeRequest().path)
-        assertEquals("/api/orders", server.takeRequest().path)
+        assertEquals("/api/orders?limit=100", server.takeRequest().path)
     }
     @Test fun networkResourceFailureDoesNotBecomeEmptyDashboard() = runBlocking {
         server.enqueue(response(profile))

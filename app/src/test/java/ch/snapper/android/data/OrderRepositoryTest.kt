@@ -1,6 +1,8 @@
 package ch.snapper.android.data
 
+import ch.snapper.android.CancelResult
 import ch.snapper.android.CreateResult
+import ch.snapper.android.classifyCancel
 import ch.snapper.android.classifyCreate
 import java.math.BigDecimal
 import java.util.concurrent.TimeUnit
@@ -162,6 +164,48 @@ class OrderRepositoryTest {
             val error = runCatching { repository.createOrder(scope(), payload()) }.exceptionOrNull() as Exception?
             assertEquals("$reply", expected, listOf(false, true).map { classifyCreate(error, it) })
         }
+    }
+    @Test fun cancelResultMatrixOverHttp() = runBlocking {
+        val cases = listOf(
+            response(plan.replace("active", "cancel_requested")) to CancelResult.REQUESTED,
+            MockResponse().setResponseCode(404).setBody("""{"detail":"Execution plan not found"}""") to CancelResult.REJECTED,
+            MockResponse().setResponseCode(409).setBody("""{"detail":"Plan already in terminal status: filled"}""") to CancelResult.REJECTED,
+            MockResponse().setResponseCode(409).setBody("""{"detail":"Plan status changed concurrently"}""") to CancelResult.REJECTED,
+            MockResponse().setResponseCode(403).setBody("""{"detail":"Wallet not accessible"}""") to CancelResult.REJECTED,
+            MockResponse().setResponseCode(422).setBody("""{"detail":{"error_code":"caps_violation"}}""") to CancelResult.REJECTED,
+            MockResponse().setResponseCode(408) to CancelResult.UNKNOWN,
+            MockResponse().setResponseCode(425) to CancelResult.UNKNOWN,
+            MockResponse().setResponseCode(500).setBody("""{"detail":"Failed to emit cancel command"}""") to CancelResult.UNKNOWN,
+            MockResponse().setResponseCode(502) to CancelResult.UNKNOWN,
+            MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST) to CancelResult.UNKNOWN,
+            response("{}") to CancelResult.UNKNOWN,
+            MockResponse().setResponseCode(401) to CancelResult.UNKNOWN,
+        )
+        for ((reply, expected) in cases) {
+            server.enqueue(response(profile))
+            server.enqueue(reply)
+            val error = runCatching { repository.cancelOrder(scope(), order()) }.exceptionOrNull() as Exception?
+            assertEquals("$reply", expected, classifyCancel(error))
+        }
+        val posts = List(server.requestCount - 1) { server.takeRequest() }.filter { it.method == "POST" && it.path!!.endsWith("/cancel") }
+        assertEquals(cases.size, posts.size)
+        posts.forEach { assertEquals("/api/orders/p1/cancel", it.path) }
+    }
+    @Test fun cancelReportsDispatchOnlyWhenThePostCanLeave() = runBlocking {
+        var dispatched = false
+        val expected = scope()
+        server.enqueue(response(profile))
+        server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST))
+        val dropped = runCatching { repository.cancelOrderTracked(expected, order()) { dispatched = true } }.exceptionOrNull() as Exception?
+        assertTrue(dispatched)
+        assertEquals(CancelResult.UNKNOWN, classifyCancel(dropped, dispatched))
+        dispatched = false
+        server.enqueue(response(profile.replace("w1", "w2")))
+        val error = runCatching { repository.cancelOrderTracked(expected, order()) { dispatched = true } }.exceptionOrNull() as Exception?
+        assertFalse(dispatched)
+        assertEquals(CancelResult.NOT_SENT, classifyCancel(error, dispatched))
+        assertEquals("w2", repository.user.value?.activeWalletPublicId)
+        assertEquals(4, server.requestCount)
     }
     @Test fun retryReplaysThePersistedRequestBytesExactly() = runBlocking {
         val wire = repository.orderWire(payload())

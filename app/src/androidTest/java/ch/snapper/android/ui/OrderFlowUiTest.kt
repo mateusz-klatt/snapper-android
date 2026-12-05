@@ -5,6 +5,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
@@ -28,7 +30,13 @@ import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
+import ch.snapper.android.CancelPhase
 import ch.snapper.android.OrderActions
+import ch.snapper.android.OrderCancelKey
+import ch.snapper.android.OrderIssue
+import ch.snapper.android.PendingCancel
+import ch.snapper.android.UnknownCancel
+import ch.snapper.android.orderCancelKey
 import ch.snapper.android.OrderDraft
 import ch.snapper.android.OrderFlowState
 import ch.snapper.android.OrderForm
@@ -90,6 +98,10 @@ class OrderFlowUiTest {
         Rect(it.positionInRoot.x, it.positionInRoot.y, it.positionInRoot.x + it.size.width, it.positionInRoot.y + it.size.height)
     }
 
+    private fun key(order: OrderDto = this.order, current: AppUiState = state()): OrderCancelKey = requireNotNull(orderCancelKey(order, current))
+
+    private fun pending(token: Long = 7, phase: CancelPhase = CancelPhase.CONFIRMING) = PendingCancel(order, key(), token, phase)
+
     private fun draftFlow(): OrderFlowState = OrderFlowState(draft = OrderDraft(exchange = "kraken"),
         exchanges = listOf("kraken"), instruments = listOf(instrument))
 
@@ -141,43 +153,40 @@ class OrderFlowUiTest {
     }
 
     @Test
-    fun swipeCallsMastersCancelEntryPointWithTheRowAndOnlyOpensTheConfirmation() {
+    fun swipeHandsTheRowKeyAndConfirmCarriesTheDialogToken() {
         val current = mutableStateOf(state())
-        var calls = 0
-        val requested = mutableListOf<OrderDto>()
+        val tokens = mutableListOf<Long>()
+        val requested = mutableListOf<OrderCancelKey>()
         val callbacks = OrderActions(requestCancel = { selected ->
             requested.add(selected)
-            current.value = current.value.copy(orders = OrderFlowState(pendingCancel = selected, cancelScope = OrderScope.from(user)))
-        }, confirmCancel = {
-            calls++
-            current.value = current.value.copy(orders = current.value.orders.copy(isSubmitting = true))
+            current.value = current.value.copy(orders = OrderFlowState(cancel = PendingCancel(order, selected, 7)))
+        }, confirmCancel = { token ->
+            tokens.add(token)
+            current.value = current.value.copy(orders = current.value.orders.copy(isSubmitting = true,
+                cancel = current.value.orders.cancel?.copy(phase = CancelPhase.SUBMITTING)))
         })
         compose.setContent { SnapperTheme { SnapperApp(current.value, actions(callbacks)) } }
         tap("nav.orders")
         compose.onNodeWithTag("order.cancel.order-one").assertDoesNotExist()
         swipe("order-one")
-        compose.runOnIdle { assertEquals(listOf(order), requested); assertEquals(0, calls) }
+        compose.runOnIdle { assertEquals(listOf(key()), requested); assertTrue(tokens.isEmpty()) }
         compose.onNodeWithText(text(R.string.order_cancel_title)).assertExists()
         compose.onNodeWithText("Practice").assertExists()
         compose.onNodeWithTag("order.cancel.confirm").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("order.cancel.confirm").assertIsNotEnabled()
-        compose.runOnIdle { assertEquals(1, calls) }
+        compose.onNodeWithTag("order.cancel.dismiss").assertIsNotEnabled()
+        compose.runOnIdle { assertEquals(listOf(7L), tokens) }
     }
 
     @Test
-    fun deleteOnAFocusedOpenRowCallsMastersCancelEntryPoint() {
-        val current = mutableStateOf(state())
-        val requested = mutableListOf<OrderDto>()
-        val callbacks = OrderActions(requestCancel = { selected ->
-            requested.add(selected)
-            current.value = current.value.copy(orders = OrderFlowState(pendingCancel = selected, cancelScope = OrderScope.from(user)))
-        })
-        compose.setContent { SnapperTheme { SnapperApp(current.value, actions(callbacks)) } }
+    fun deleteKeyAndTheAccessibilityActionHandTheSameKeyAsTheSwipe() {
+        val requested = mutableListOf<OrderCancelKey>()
+        compose.setContent { SnapperTheme { SnapperApp(state(), actions(OrderActions(requestCancel = { requested.add(it) }))) } }
         tap("nav.orders")
         compose.onNodeWithTag("orders.row.order-one").requestFocus().assertIsFocused().performKeyInput { pressKey(Key.Delete) }
-        compose.runOnIdle { assertEquals(listOf(order), requested) }
-        compose.onNodeWithText(text(R.string.order_cancel_title)).assertExists()
-        compose.onNodeWithTag("order.cancel.confirm").assertExists()
+        val custom = compose.onNodeWithTag("orders.row.order-one").fetchSemanticsNode().config[SemanticsActions.CustomActions]
+        compose.runOnIdle { custom.single { it.label == text(R.string.order_cancel_confirm) }.action() }
+        compose.runOnIdle { assertEquals(listOf(key(), key()), requested) }
     }
 
     @Test
@@ -234,9 +243,11 @@ class OrderFlowUiTest {
         compose.onNodeWithTag("order.confirm").assertExists()
         compose.runOnIdle { current.value = current.value.copy(user = user.copy(publicId = "person-two")) }
         compose.onNodeWithTag("order.confirm").assertDoesNotExist()
-        compose.runOnIdle { current.value = state(OrderFlowState(pendingCancel = order, cancelScope = OrderScope.from(user))) }
+        compose.runOnIdle { current.value = state(OrderFlowState(cancel = pending())) }
         compose.onNodeWithTag("order.cancel.confirm").assertExists()
         compose.runOnIdle { current.value = current.value.copy(user = user.copy(activeWalletPublicId = "another-wallet")) }
+        compose.onNodeWithTag("order.cancel.confirm").assertDoesNotExist()
+        compose.runOnIdle { current.value = state(OrderFlowState(cancel = pending())).copy(sessionGeneration = 1) }
         compose.onNodeWithTag("order.cancel.confirm").assertDoesNotExist()
     }
 
@@ -320,9 +331,9 @@ class OrderFlowUiTest {
         compose.setContent { SnapperTheme { SnapperApp(current.value, actions(OrderActions(requestCancel = { requests++ }))) } }
         tap("nav.orders")
         swipe("order-one")
-        compose.runOnIdle { current.value = state(OrderFlowState(outcome = OrderOutcome.UNKNOWN, isDismissed = true)) }
+        compose.runOnIdle { current.value = state(OrderFlowState(unknownCancels = listOf(UnknownCancel(order, key())))) }
         swipe("order-one")
-        compose.onNodeWithTag("order.checkStatus").performScrollTo().assertIsEnabled()
+        compose.onNodeWithTag("order.cancelUnknown.check").performScrollTo().assertIsEnabled()
         compose.runOnIdle { current.value = state(draftFlow().copy(isDismissed = true)) }
         swipe("order-one")
         compose.runOnIdle { current.value = state(OrderFlowState(isSubmitting = true)) }
@@ -330,6 +341,58 @@ class OrderFlowUiTest {
         compose.runOnIdle { assertEquals(0, requests); current.value = state() }
         swipe("order-one")
         compose.runOnIdle { assertEquals(1, requests) }
+    }
+
+    @Test
+    fun cancelConfirmIsDisabledDuringARefreshAndAStaleDialogOffersOnlyDismiss() {
+        val current = mutableStateOf(state(OrderFlowState(cancel = pending())).copy(isLoading = true))
+        val tokens = mutableListOf<Long>()
+        var dismissed = 0
+        compose.setContent { SnapperTheme { SnapperApp(current.value, actions(OrderActions(confirmCancel = { tokens.add(it) },
+            dismissCancel = { dismissed++ }))) } }
+        compose.onNodeWithTag("order.cancel.refreshing").assertExists()
+        compose.onNodeWithTag("order.cancel.confirm").performScrollTo().assertIsNotEnabled()
+        compose.runOnIdle { current.value = current.value.copy(isLoading = false) }
+        compose.onNodeWithTag("order.cancel.refreshing").assertDoesNotExist()
+        compose.onNodeWithTag("order.cancel.confirm").performScrollTo().assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle {
+            assertEquals(listOf(7L), tokens)
+            current.value = state(OrderFlowState(cancel = pending(phase = CancelPhase.FAILED), issue = OrderIssue.STALE_CANCEL))
+        }
+        compose.onNodeWithTag("order.cancel.confirm").assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.order_cancel_stale)).assertExists()
+        compose.onNodeWithTag("order.cancel.dismiss").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(1, dismissed) }
+    }
+
+    @Test
+    fun unknownCancelBlocksOnlyItsRowAndAClearedOneShowsAtShellLevelEvenSignedOutUntilDismissed() {
+        val other = order.copy(publicId = "order-two", planPublicId = "plan-two")
+        val unknown = UnknownCancel(order, key())
+        val current = mutableStateOf(state(OrderFlowState(unknownCancels = listOf(unknown)), records = listOf(order, other)))
+        val requested = mutableListOf<OrderCancelKey>()
+        val acknowledged = mutableListOf<OrderCancelKey>()
+        var cleared = 0
+        compose.setContent { SnapperTheme { SnapperApp(current.value, actions(OrderActions(requestCancel = { requested.add(it) },
+            acknowledgeCancel = { acknowledged.add(it) }, dismissCancelCleared = { cleared++ }))) } }
+        tap("nav.orders")
+        compose.onNodeWithTag("order.cancelUnknown.warning").performScrollTo().assertExists()
+        compose.onNodeWithTag("orders.row.order-one").assert(SemanticsMatcher.keyNotDefined(SemanticsActions.CustomActions))
+        swipe("order-one")
+        swipe("order-two")
+        compose.onNodeWithTag("order.cancelUnknown.acknowledge").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle {
+            assertEquals(listOf(key(other, current.value)), requested)
+            assertEquals(listOf(unknown.key), acknowledged)
+            current.value = state().copy(cancelCleared = true)
+        }
+        compose.onNodeWithText(text(R.string.order_cancel_unknown_cleared)).assertExists()
+        tap("nav.home")
+        compose.onNodeWithTag("order.cleared").assertExists()
+        compose.runOnIdle { current.value = AppUiState(isRestoring = false, cancelCleared = true) }
+        compose.onNodeWithTag("order.cleared").assertExists()
+        tap("order.cleared.dismiss")
+        compose.runOnIdle { assertEquals(1, cleared) }
     }
 
     @Test

@@ -32,10 +32,19 @@ private val NavSessionSaver = Saver<NavSession, List<String>>(save = { ArrayList
 @Composable
 fun SnapperApp(state: AppUiState, actions: AppActions) {
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
-        when {
-            state.isRestoring -> Column(Modifier.padding(32.dp)) { CircularProgressIndicator(); Text(stringResource(R.string.loading)) }
-            state.user == null -> LoginScreen(state, actions)
-            else -> AuthenticatedSession(state, actions)
+        Column(Modifier.fillMaxSize()) {
+            val top = WindowInsets.safeDrawing.only(WindowInsetsSides.Top)
+            if (state.cancelCleared) {
+                Surface(Modifier.fillMaxWidth().windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal)),
+                    tonalElevation = 2.dp) { CancelClearedNotice(actions.orders) }
+            }
+            Box(Modifier.weight(1f).then(if (state.cancelCleared) Modifier.consumeWindowInsets(top) else Modifier)) {
+                when {
+                    state.isRestoring -> Column(Modifier.padding(32.dp)) { CircularProgressIndicator(); Text(stringResource(R.string.loading)) }
+                    state.user == null -> LoginScreen(state, actions)
+                    else -> AuthenticatedSession(state, actions)
+                }
+            }
         }
     }
 }
