@@ -594,4 +594,11 @@
     <string name="positions_row_avgprice">Meán %1$s</string>
     <string name="strategies_status_stopped">Stoptha</string>
     <string name="login_advanced">Casta (backend saincheaptha)</string>
+    <string name="order_already_submitted">This order was already submitted. Check Orders.</string>
+    <string name="order_submitted_age">Submitted %1$s</string>
+    <string name="order_unknown_other_scope">Retry is available only from the account, desk and wallet the order was submitted from.</string>
+    <string name="order_unknown_warning">This order may have been placed. Check Orders before placing it again.</string>
+    <string name="order_unknown_acknowledge">Acknowledge</string>
+    <string name="order_save_failed">The order could not be saved on this device, so it was not sent.</string>
+    <string name="settings_logout_order_warning">An order outcome is unknown. It will show again when you sign in to this account on this backend.</string>
 </resources>

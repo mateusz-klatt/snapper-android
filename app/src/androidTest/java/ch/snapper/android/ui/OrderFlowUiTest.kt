@@ -3,7 +3,11 @@ package ch.snapper.android.ui
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
@@ -20,6 +24,9 @@ import ch.snapper.android.OrderForm
 import ch.snapper.android.OrderOutcome
 import ch.snapper.android.OrderReview
 import ch.snapper.android.R
+import ch.snapper.android.UnresolvedCreate
+import java.time.Instant
+import org.junit.Assert.assertTrue
 import ch.snapper.android.data.CreateOrderPayload
 import ch.snapper.android.data.DashboardSnapshot
 import ch.snapper.android.data.InstrumentDto
@@ -89,7 +96,9 @@ class OrderFlowUiTest {
         compose.onNodeWithTag("order.review").performScrollTo().assertIsEnabled().performClick()
         compose.onNodeWithText("Practice").assertExists()
         compose.onNodeWithText("Paper").assertExists()
-        compose.onNodeWithTag("order.confirm").performScrollTo().performClick()
+        compose.onNodeWithTag("order.back").assertExists()
+        compose.waitUntil(5_000) { compose.onAllNodesWithTag("order.confirm").fetchSemanticsNodes().any { SemanticsProperties.Disabled !in it.config } }
+        compose.onNodeWithTag("order.confirm").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("order.confirm").assertIsNotEnabled()
         compose.runOnIdle {
             assertEquals(1, submissions.size)
@@ -159,16 +168,42 @@ class OrderFlowUiTest {
     }
 
     @Test
-    fun unknownOutcomeOffersStatusAndSameIntentRetryWithoutFreshConfirmation() {
+    fun confirmIsInADifferentRegionAndArmsOnlyAfterTheReviewSettles() {
+        compose.mainClock.autoAdvance = false
+        compose.setContent { SnapperTheme { SnapperApp(state(draftFlow().copy(review = review())), actions()) } }
+        compose.mainClock.advanceTimeByFrame()
+        compose.onNodeWithTag("order.review").assertDoesNotExist()
+        compose.onNodeWithTag("order.confirm").assertIsNotEnabled()
+        val confirm = compose.onNodeWithTag("order.confirm").fetchSemanticsNode().boundsInRoot
+        val back = compose.onNodeWithTag("order.back").fetchSemanticsNode().boundsInRoot
+        assertTrue(confirm.bottom <= back.top)
+        compose.mainClock.advanceTimeBy(CONFIRM_ARM_MILLIS - 100)
+        compose.onNodeWithTag("order.confirm").assertIsNotEnabled()
+        compose.mainClock.advanceTimeBy(200)
+        compose.onNodeWithTag("order.confirm").assertIsEnabled()
+    }
+
+    @Test
+    fun unknownCreateOffersStatusRetryAndAcknowledgeButNoNewOrder() {
         var checks = 0
         var retries = 0
-        val flow = draftFlow().copy(review = review(), outcome = OrderOutcome.UNKNOWN)
-        compose.setContent { SnapperTheme { SnapperApp(state(flow), actions(OrderActions(checkStatus = { checks++ }, retry = { retries++ }))) } }
-        compose.onNodeWithTag("order.confirm").assertDoesNotExist()
-        compose.onNodeWithTag("order.back").assertDoesNotExist()
-        compose.onNodeWithTag("order.checkStatus").performScrollTo().performClick()
-        compose.onNodeWithTag("order.retry").performScrollTo().performClick()
-        compose.runOnIdle { assertEquals(1, checks); assertEquals(1, retries) }
+        var acknowledged = 0
+        val unknown = UnresolvedCreate(review().body, wallet.label, Instant.now().minusSeconds(3 * 3600), canRetry = true)
+        val current = mutableStateOf(state(OrderFlowState(unresolved = unknown)))
+        compose.setContent { SnapperTheme { SnapperApp(current.value, actions(OrderActions(checkStatus = { checks++ }, retry = { retries++ },
+            acknowledgeUnknown = { acknowledged++ }))) } }
+        compose.onNodeWithTag("nav.orders").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("order.new").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithText("Submitted 3 hours ago").performScrollTo().assertExists()
+        compose.onNodeWithTag("order.checkStatus").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("order.retry").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("order.unknown.warning").performScrollTo().assertExists()
+        compose.onNodeWithTag("order.unknown.acknowledge").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(listOf(1, 1, 1), listOf(checks, retries, acknowledged)) }
+        compose.runOnIdle { current.value = state(OrderFlowState(unresolved = unknown.copy(canRetry = false))) }
+        compose.onNodeWithTag("order.retry").assertDoesNotExist()
+        compose.onNodeWithTag("order.unresolved.parked").performScrollTo().assertExists()
+        compose.onNodeWithTag("order.unknown.acknowledge").performScrollTo().assertIsEnabled()
     }
 
     @Test
@@ -179,25 +214,6 @@ class OrderFlowUiTest {
         compose.onNodeWithTag("order.outcome").assertExists()
         compose.onNodeWithText("Cancellation requested. Refresh to check the order status.").assertExists()
         compose.onNodeWithTag("order.cancel.confirm").assertDoesNotExist()
-    }
-
-    @Test
-    fun dismissedUnknownOrderReopensTheFrozenIntent() {
-        val frozenReview = review()
-        val current = mutableStateOf(state(draftFlow().copy(review = frozenReview, outcome = OrderOutcome.UNKNOWN)))
-        val callbacks = OrderActions(
-            dismiss = { current.value = current.value.copy(orders = current.value.orders.copy(isDismissed = true)) },
-            open = { current.value = current.value.copy(orders = current.value.orders.copy(isDismissed = false)) },
-        )
-        compose.setContent { SnapperTheme { SnapperApp(current.value, actions(callbacks)) } }
-        compose.onNodeWithTag("order.dismiss").performScrollTo().performClick()
-        compose.onNodeWithTag("order.dismiss").assertDoesNotExist()
-        compose.onNodeWithTag("nav.orders").performClick()
-        compose.onNodeWithTag("order.outcome").assertExists()
-        compose.onNodeWithTag("order.new").performScrollTo().performClick()
-        compose.onNodeWithTag("order.dismiss").assertExists()
-        compose.onNodeWithTag("order.confirm").assertDoesNotExist()
-        compose.runOnIdle { assertEquals(frozenReview, current.value.orders.review) }
     }
 
     @Test
