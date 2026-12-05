@@ -169,6 +169,23 @@ class MarketStreamTest {
         assertEquals(LIVE, stream.state.value)
     }
 
+    @Test fun crossingTheWatermarkCapNeverForgetsAPairSoItsReplayStaysStale() = runTest {
+        val stream = monitor()
+        val ticks = "market.venue.BTC.ticks"
+        stream.connection(SUBSCRIBED, true, true)
+        stream.message("p0", ticks, 7)
+        (1..MarketStreamMonitor.MAX_PUBLISHERS + 5).forEach { stream.message("p$it", ticks, 1) }
+        advanceTimeBy(stale); runCurrent()
+        assertEquals(STALE, stream.state.value)
+        stream.message("p0", ticks, 7)
+        assertEquals(STALE, stream.state.value)
+        // A pair beyond the cap is not tracked, so it never counts as liveness either.
+        stream.message("p${MarketStreamMonitor.MAX_PUBLISHERS + 50}", ticks, 1)
+        assertEquals(STALE, stream.state.value)
+        stream.message("p0", ticks, 8)
+        assertEquals(LIVE, stream.state.value)
+    }
+
     @Test fun eventOnlyRetriesNeverShowTheMarketReconnecting() = runTest {
         val stream = monitor()
         listOf(CONNECTING, AUTHENTICATING, SUBSCRIBED, RECONNECTING, CONNECTING).forEach { status ->

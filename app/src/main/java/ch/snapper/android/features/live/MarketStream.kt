@@ -64,8 +64,11 @@ class MarketStreamMonitor(
     private var stale = false
     private var lastMessageAt = 0L
     private var messages = 0L
-    /** Insertion-ordered by last update, bounded like the reducer's watermarks. */
-    private val watermarks = LinkedHashMap<Pair<String, String>, Long>()
+    /**
+     * Never evicted within a subscription, so a replay can never look new. Once [MAX_PUBLISHERS] pairs are tracked, frames
+     * from further pairs do not count as liveness (conservative: the dot can only go stale, never falsely green).
+     */
+    private val watermarks = HashMap<Pair<String, String>, Long>()
     private var watchdog: Job? = null
 
     fun connection(status: LiveConnectionStatus, marketRequested: Boolean, marketSubscribed: Boolean) {
@@ -91,10 +94,10 @@ class MarketStreamMonitor(
     fun message(publisher: String, topic: String, sequence: Long) {
         if (!subscribed) return
         val key = publisher to topic
-        if (sequence <= (watermarks[key] ?: -1L)) return
-        watermarks.remove(key)
+        val known = watermarks[key]
+        if (known == null && watermarks.size >= MAX_PUBLISHERS) return
+        if (sequence <= (known ?: -1L)) return
         watermarks[key] = sequence
-        if (watermarks.size > MAX_PUBLISHERS) watermarks.remove(watermarks.keys.first())
         lastMessageAt = elapsedMillis()
         messages++
         if (stale || !delivered) {
@@ -120,7 +123,7 @@ class MarketStreamMonitor(
     private fun effectiveStatus(): LiveConnectionStatus =
         if (status == LiveConnectionStatus.AUTHENTICATING && acknowledged) LiveConnectionStatus.SUBSCRIBED else status
 
-    private companion object {
+    internal companion object {
         const val MAX_PUBLISHERS = 100
     }
 
