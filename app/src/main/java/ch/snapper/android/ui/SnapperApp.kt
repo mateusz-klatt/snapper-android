@@ -140,7 +140,7 @@ private fun AuthenticatedApp(
             val listState = rememberLazyListState()
             LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) { if (focusedAlert != null) listState.scrollToItem(0) }
             LazyColumn(Modifier.fillMaxSize().padding(16.dp).testTag("nav.list"), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                if (state.isLoading || state.error != null) {
+                if ((state.isLoading || state.error != null) && !(current == Route.POSITIONS && !timeline)) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -149,7 +149,7 @@ private fun AuthenticatedApp(
                     }
                 }
                 routeContent(current, state, actions, RouteContext(Route.overflow(visible), timeline, focusedAlert) { onNav(nav.push(it)) })
-                if (current == Route.HOME || current == Route.ORDERS || (current == Route.POSITIONS && !timeline) ||
+                if (current == Route.HOME || current == Route.ORDERS ||
                     (current == Route.ALERTS && focusedAlert == null)
                 ) {
                     item { OutlinedButton(onClick = actions.refresh, enabled = !state.isLoading, modifier = Modifier.testTag("dashboard.refresh")) {

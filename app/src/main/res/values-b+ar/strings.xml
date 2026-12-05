@@ -582,6 +582,17 @@
     <string name="users_empty_message">سيظهر مستخدمو المنصة هنا.</string>
     <string name="delegates_empty_title">لا يوجد وكلاء AI</string>
     <string name="delegates_empty_message">ستظهر وكلاء AI هنا.</string>
+    <string name="positions_loading">جارٍ تحميل المراكز…</string>
+    <string name="positions_error_loadfailed_title">تعذر تحميل المراكز</string>
+    <string name="positions_empty_title">لا توجد مراكز مفتوحة</string>
+    <string name="positions_empty_message">ستظهر المراكز هنا عندما تكون لديك أوامر مفتوحة.</string>
+    <string name="positions_row_actions_close">إغلاق</string>
+    <string name="positions_row_actions_reduce">خفض</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s على %2$s</string>
+    <string name="positions_direction_long">شراء</string>
+    <string name="positions_direction_short">بيع</string>
+    <string name="positions_direction_flat">دون مركز</string>
+    <string name="positions_row_avgprice">متوسط %1$s</string>
     <string name="strategies_status_stopped">متوقف</string>
     <string name="login_advanced">متقدم (خادم خلفي مخصص)</string>
 </resources>

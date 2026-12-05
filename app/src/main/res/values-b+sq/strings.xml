@@ -578,6 +578,17 @@
     <string name="users_empty_message">Përdoruesit e platformës do të shfaqen këtu.</string>
     <string name="delegates_empty_title">Nuk ka delegatë AI</string>
     <string name="delegates_empty_message">Delegatët AI do të shfaqen këtu.</string>
+    <string name="positions_loading">Po ngarkohen pozicionet…</string>
+    <string name="positions_error_loadfailed_title">Pozicionet nuk u ngarkuan dot</string>
+    <string name="positions_empty_title">Nuk ka pozicione të hapura</string>
+    <string name="positions_empty_message">Pozicionet do të shfaqen këtu kur të kesh porosi të hapura.</string>
+    <string name="positions_row_actions_close">Mbylle</string>
+    <string name="positions_row_actions_reduce">Reduktoje</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s në %2$s</string>
+    <string name="positions_direction_long">I gjatë</string>
+    <string name="positions_direction_short">I shkurtër</string>
+    <string name="positions_direction_flat">Pa pozicion</string>
+    <string name="positions_row_avgprice">Mes. %1$s</string>
     <string name="strategies_status_stopped">Ndaluar</string>
     <string name="login_advanced">Të avancuara (backend i personalizuar)</string>
 </resources>

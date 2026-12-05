@@ -36,6 +36,7 @@ fun PositionActionDialogs(state: PositionActionState, actions: PositionActionAct
 @Composable
 fun PositionActionFeedback(state: PositionActionState, actions: PositionActionActions, checkStatus: () -> Unit) {
     if (state.accepted != null) Text(stringResource(R.string.position_action_accepted), Modifier.testTag("position.accepted"))
+    if (state.dismissed && state.issue == PositionActionIssue.STALE) Text(stringResource(R.string.error_unknown), Modifier.testTag("position.stale"))
     if (state.dismissed && state.issue == PositionActionIssue.UNKNOWN) {
         Text(stringResource(R.string.order_unknown_outcome))
         TextButton(checkStatus) { Text(stringResource(R.string.order_check_status)) }

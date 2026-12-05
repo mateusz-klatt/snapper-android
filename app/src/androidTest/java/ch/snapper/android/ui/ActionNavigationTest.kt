@@ -5,7 +5,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.performClick
+import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performScrollTo
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
@@ -56,13 +59,15 @@ class ActionNavigationTest {
             SnapperTheme { SnapperApp(state.value, actions().copy(openPositionAction = { _, kind -> selected += kind })) }
         }
         compose.openTab("positions")
-        compose.onNodeWithTag("position.p.mark-staleness").performScrollTo().assertTextEquals(staleMarkLabel)
-        compose.onNodeWithTag("position.p.close").performScrollTo().performClick()
+        compose.onNodeWithTag("positions.row.p").performScrollTo()
+        compose.onNodeWithTag("position.p.mark-staleness", useUnmergedTree = true).assertTextEquals(staleMarkLabel)
+        compose.onNodeWithTag("positions.row.p").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("positions.sheet.reduce").assertExists()
+        compose.onNodeWithTag("positions.sheet.bracket").assertDoesNotExist()
+        compose.onNodeWithTag("positions.sheet.trailing").assertDoesNotExist()
+        compose.onNodeWithTag("positions.sheet.close").performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle { assertEquals(listOf(PositionActionKind.CLOSE), selected) }
-        compose.onNodeWithTag("position.p.reduce").assertExists()
-        compose.onNodeWithTag("position.p.bracket").assertDoesNotExist()
-        compose.onNodeWithTag("position.p.trailing").assertDoesNotExist()
         compose.runOnIdle { state.value = state.value.copy(snapshot = state.value.snapshot?.copy(wallets = listOf(wallet.copy(isPaper = false)))) }
-        compose.onNodeWithTag("position.p.close").assertDoesNotExist()
+        compose.onNodeWithTag("positions.row.p").assert(SemanticsMatcher.keyNotDefined(SemanticsActions.OnClick))
     }
 }

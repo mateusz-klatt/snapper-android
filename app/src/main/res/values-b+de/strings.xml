@@ -578,6 +578,17 @@
     <string name="users_empty_message">Plattformbenutzer werden hier angezeigt.</string>
     <string name="delegates_empty_title">Keine KI-Delegierten</string>
     <string name="delegates_empty_message">KI-Delegierte werden hier angezeigt.</string>
+    <string name="positions_loading">Positionen werden geladen…</string>
+    <string name="positions_error_loadfailed_title">Positionen konnten nicht geladen werden</string>
+    <string name="positions_empty_title">Keine offenen Positionen</string>
+    <string name="positions_empty_message">Positionen erscheinen hier, sobald du offene Positionen hast.</string>
+    <string name="positions_row_actions_close">Schließen</string>
+    <string name="positions_row_actions_reduce">Reduzieren</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s auf %2$s</string>
+    <string name="positions_direction_long">Long</string>
+    <string name="positions_direction_short">Short</string>
+    <string name="positions_direction_flat">Glattgestellt</string>
+    <string name="positions_row_avgprice">Ø %1$s</string>
     <string name="strategies_status_stopped">Gestoppt</string>
     <string name="login_advanced">Erweitert (eigenes Backend)</string>
 </resources>

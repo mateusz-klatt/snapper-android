@@ -16,9 +16,7 @@ private const val MAX_PRICE_DECIMALS = 12
 
 @Composable
 internal fun PositionMark(position: PositionDto) {
-    val precision = position.priceDecimals?.takeIf { it in 0..MAX_PRICE_DECIMALS } ?: 0
-    val price = DisplayNumbers.format(position.markPrice, LocalNumberLocale.current, precision)
-    Metric(R.string.mark_price, price)
+    Metric(R.string.mark_price, markPriceText(position))
     if (position.hasStaleMark) {
         val asOf = position.markAsOf
         val status = if (asOf == null) {
@@ -33,6 +31,13 @@ internal fun PositionMark(position: PositionDto) {
             modifier = Modifier.testTag("position.${position.publicId}.mark-staleness"),
         )
     }
+}
+
+/** The mark price at the instrument's tick precision, never rounded. */
+@Composable
+internal fun markPriceText(position: PositionDto): String {
+    val precision = position.priceDecimals?.takeIf { it in 0..MAX_PRICE_DECIMALS } ?: 0
+    return DisplayNumbers.format(position.markPrice, LocalNumberLocale.current, precision)
 }
 
 @Composable

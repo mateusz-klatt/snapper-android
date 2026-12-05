@@ -577,6 +577,17 @@
     <string name="users_empty_message">ပလက်ဖောင်း အသုံးပြုသူများ ဤနေရာတွင် ပေါ်လာပါမည်။</string>
     <string name="delegates_empty_title">AI ကိုယ်စားလှယ်များ မရှိပါ</string>
     <string name="delegates_empty_message">AI ကိုယ်စားလှယ်များ ဤနေရာတွင် ပေါ်လာပါမည်။</string>
+    <string name="positions_loading">ပိုဇစ်ရှင်များ ဖွင့်နေသည်…</string>
+    <string name="positions_error_loadfailed_title">ပိုဇစ်ရှင်များ ဖွင့်၍မရပါ</string>
+    <string name="positions_empty_title">ဖွင့်ထားသော ပိုဇစ်ရှင် မရှိ</string>
+    <string name="positions_empty_message">သင့်ဖွင့်ထားသော ပိုဇစ်ရှင်များ ဤနေရာတွင် ပေါ်လာမည်။</string>
+    <string name="positions_row_actions_close">ပိတ်ပါ</string>
+    <string name="positions_row_actions_reduce">လျှော့ပါ</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s၊ လဲလှယ်ဈေးကွက် - %2$s</string>
+    <string name="positions_direction_long">အဝယ်အနေအထား</string>
+    <string name="positions_direction_short">အရောင်းအနေအထား</string>
+    <string name="positions_direction_flat">အနေအထားမရှိ</string>
+    <string name="positions_row_avgprice">ပျမ်းမျှ %1$s</string>
     <string name="strategies_status_stopped">ရပ်တန့်ထားသည်</string>
     <string name="login_advanced">အဆင့်မြင့် (စိတ်ကြိုက် ဆာဗာ)</string>
 </resources>

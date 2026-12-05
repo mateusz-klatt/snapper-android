@@ -581,6 +581,17 @@
     <string name="users_empty_message">Platform users will appear here.</string>
     <string name="delegates_empty_title">No AI delegates</string>
     <string name="delegates_empty_message">AI delegates will appear here.</string>
+    <string name="positions_loading">Loading positions…</string>
+    <string name="positions_error_loadfailed_title">Couldn\'t load positions</string>
+    <string name="positions_empty_title">No open positions</string>
+    <string name="positions_empty_message">Your open positions will appear here.</string>
+    <string name="positions_row_actions_close">Close</string>
+    <string name="positions_row_actions_reduce">Reduce</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s on %2$s</string>
+    <string name="positions_direction_long">Long</string>
+    <string name="positions_direction_short">Short</string>
+    <string name="positions_direction_flat">Flat</string>
+    <string name="positions_row_avgprice">Avg %1$s</string>
     <string name="strategies_status_stopped">Stopped</string>
     <string name="login_advanced">Advanced (custom backend)</string>
 </resources>

@@ -149,12 +149,20 @@ internal class ActionsCoordinator(
         }
     }
 
-    fun openPosition(position: PositionDto, kind: PositionActionKind) {
+    /**
+     * Opens the review dialog for [kind] on the position [offered] by the UI. The row is re-resolved from the current
+     * wallet-scoped snapshot and re-checked, and the dialog acts on that current position. A row that is gone, changed or
+     * no longer eligible opens nothing and leaves the stale-action feedback instead.
+     */
+    fun openPosition(offered: PositionDto, kind: PositionActionKind) {
         val captured = context() ?: return
-        val wallet = state().snapshot?.wallets?.firstOrNull { it.publicId == captured.auth.activeWalletPublicId } ?: return
-        if (position.walletPublicId != wallet.publicId || position.mode != if (wallet.isPaper) "paper" else "live") return
-        val target = positionActionTarget(position)
-        positionController()?.open(wallet, target, kind)
+        val current = resolvePositionAction(offered, kind, state())
+        val wallet = state().snapshot?.wallets?.firstOrNull { it.publicId == captured.auth.activeWalletPublicId }
+        if (current == null || wallet == null) {
+            positionController()?.stale()
+            return
+        }
+        positionController()?.open(wallet, positionActionTarget(current), kind)
     }
 
     companion object {

@@ -577,6 +577,17 @@
     <string name="users_empty_message">플랫폼 사용자가 여기에 표시됩니다.</string>
     <string name="delegates_empty_title">AI 대리인 없음</string>
     <string name="delegates_empty_message">AI 대리인이 여기에 표시됩니다.</string>
+    <string name="positions_loading">포지션 불러오는 중…</string>
+    <string name="positions_error_loadfailed_title">포지션을 불러오지 못했습니다</string>
+    <string name="positions_empty_title">오픈 포지션 없음</string>
+    <string name="positions_empty_message">미체결 주문이 있으면 포지션이 여기에 표시됩니다.</string>
+    <string name="positions_row_actions_close">청산</string>
+    <string name="positions_row_actions_reduce">축소</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s — %2$s</string>
+    <string name="positions_direction_long">롱</string>
+    <string name="positions_direction_short">숏</string>
+    <string name="positions_direction_flat">포지션 없음</string>
+    <string name="positions_row_avgprice">평단 %1$s</string>
     <string name="strategies_status_stopped">중지됨</string>
     <string name="login_advanced">고급 (사용자 지정 백엔드)</string>
 </resources>

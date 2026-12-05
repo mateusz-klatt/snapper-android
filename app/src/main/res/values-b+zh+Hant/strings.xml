@@ -577,6 +577,17 @@
     <string name="users_empty_message">平台使用者將顯示於此。</string>
     <string name="delegates_empty_title">尚無 AI 代理帳戶</string>
     <string name="delegates_empty_message">AI 代理帳戶將顯示於此。</string>
+    <string name="positions_loading">正在載入倉位…</string>
+    <string name="positions_error_loadfailed_title">無法載入倉位</string>
+    <string name="positions_empty_title">沒有倉位</string>
+    <string name="positions_empty_message">當你有未完成訂單時，倉位會顯示在此。</string>
+    <string name="positions_row_actions_close">平倉</string>
+    <string name="positions_row_actions_reduce">減倉</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s，交易所：%2$s</string>
+    <string name="positions_direction_long">多頭</string>
+    <string name="positions_direction_short">空頭</string>
+    <string name="positions_direction_flat">空倉</string>
+    <string name="positions_row_avgprice">均價 %1$s</string>
     <string name="strategies_status_stopped">已停止</string>
     <string name="login_advanced">進階（自訂後端）</string>
 </resources>

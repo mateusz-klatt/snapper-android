@@ -577,6 +577,17 @@
     <string name="users_empty_message">平台用户将显示在此处。</string>
     <string name="delegates_empty_title">暂无 AI 代理账户</string>
     <string name="delegates_empty_message">AI 代理账户将显示在此处。</string>
+    <string name="positions_loading">正在加载持仓…</string>
+    <string name="positions_error_loadfailed_title">无法加载持仓</string>
+    <string name="positions_empty_title">暂无持仓</string>
+    <string name="positions_empty_message">当你有未平仓持仓时，持仓会显示在这里。</string>
+    <string name="positions_row_actions_close">平仓</string>
+    <string name="positions_row_actions_reduce">减仓</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s，交易所：%2$s</string>
+    <string name="positions_direction_long">多头</string>
+    <string name="positions_direction_short">空头</string>
+    <string name="positions_direction_flat">空仓</string>
+    <string name="positions_row_avgprice">均价 %1$s</string>
     <string name="strategies_status_stopped">已停止</string>
     <string name="login_advanced">高级（自定义后端）</string>
 </resources>

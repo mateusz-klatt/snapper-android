@@ -4,6 +4,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
@@ -18,6 +19,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.lifecycle.ViewModelStore
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
@@ -155,7 +157,8 @@ class WalletSelectorNavigationTest {
         // Open Positions directly and submit a Close position action
         compose.openTab("positions")
         compose.tapNav("positions.segment.current")
-        compose.onNodeWithTag("position.pos-w1.close").performScrollTo().performClick()
+        compose.onNodeWithTag("positions.row.pos-w1").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("positions.sheet.close").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("position.confirm").performClick()
         compose.onNodeWithTag("position.confirm").performClick()
         compose.waitUntil(timeoutMillis = 5_000) {

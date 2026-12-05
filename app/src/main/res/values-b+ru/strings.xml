@@ -580,6 +580,17 @@
     <string name="users_empty_message">Пользователи платформы появятся здесь.</string>
     <string name="delegates_empty_title">Нет ИИ-делегатов</string>
     <string name="delegates_empty_message">ИИ-делегаты появятся здесь.</string>
+    <string name="positions_loading">Загрузка позиций…</string>
+    <string name="positions_error_loadfailed_title">Не удалось загрузить позиции</string>
+    <string name="positions_empty_title">Нет открытых позиций</string>
+    <string name="positions_empty_message">Позиции появятся здесь, когда у вас будут открытые ордера.</string>
+    <string name="positions_row_actions_close">Закрыть</string>
+    <string name="positions_row_actions_reduce">Уменьшить</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s на %2$s</string>
+    <string name="positions_direction_long">Длинная</string>
+    <string name="positions_direction_short">Короткая</string>
+    <string name="positions_direction_flat">Без позиции</string>
+    <string name="positions_row_avgprice">Ср. %1$s</string>
     <string name="strategies_status_stopped">Остановлен</string>
     <string name="login_advanced">Дополнительно (свой бэкенд)</string>
 </resources>

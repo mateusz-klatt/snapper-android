@@ -176,6 +176,9 @@ class SnapperViewModelWalletTest {
             mode = "live",
             positionCyclePublicId = "cycle-two",
         )
+        client.positions = listOf(walletTwoPosition)
+        model.refresh()
+        advanceUntilIdle()
         model.actions.openPositionAction(walletTwoPosition, PositionActionKind.CLOSE)
         model.actions.positionActions.review()
         model.actions.positionActions.confirm()
@@ -409,6 +412,7 @@ private class WalletFakeSessionClient :
     val pnlWalletRequests = mutableListOf<String>()
     val executionWalletRequests = mutableListOf<String?>()
     val submittedPositionActionWallets = mutableListOf<String>()
+    var positions: List<PositionDto> = emptyList()
     var snapshotCalls = 0
     var conditionalSelectCalls = 0
     var snapshotAction: suspend (Int) -> Unit = {}
@@ -444,7 +448,7 @@ private class WalletFakeSessionClient :
         snapshotCalls++
         snapshotAction(snapshotCalls)
         val current = requireNotNull(user.value)
-        return DashboardSnapshot(current, wallets, emptyList(), emptyList(), emptyList())
+        return DashboardSnapshot(current, wallets, positions, emptyList(), emptyList())
     }
 
     override suspend fun candles(exchange: String, instrument: String, timeframe: String, limit: Int): List<CandleDto> =
