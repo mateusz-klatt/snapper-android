@@ -553,7 +553,7 @@
     <string name="alert_title_order_unknown" formatted="false">Стан ордера невідомий</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Стоп-лос спрацював</string>
     <string name="wallet_picker_loading" formatted="false">Завантаження гаманців…</string>
-    <string name="wallet_picker_paper_label">%1$s (демо)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Виберіть гаманець</string>
     <string name="wallet_error_load_failed" formatted="false">Не вдалося завантажити гаманці</string>
     <string name="nav_more">Більше</string>
@@ -594,4 +594,5 @@
     <string name="orders_execution_filledatprice">Виконано %1$s @ %2$s</string>
     <string name="orders_execution_feewithasset">Комісія: %1$s %2$s</string>
     <string name="orders_row_swipecancel">Скасувати</string>
+    <string name="login_advanced">Розширені налаштування (власний бекенд)</string>
 </resources>

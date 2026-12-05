@@ -553,7 +553,7 @@
     <string name="alert_title_order_unknown" formatted="false">Pavedimo būsena nežinoma</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Suveikė stop-loss</string>
     <string name="wallet_picker_loading" formatted="false">Įkeliamos piniginės…</string>
-    <string name="wallet_picker_paper_label">%1$s (demonstracinė)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Pasirinkite piniginę</string>
     <string name="wallet_error_load_failed" formatted="false">Nepavyko įkelti piniginių</string>
     <string name="nav_more">Daugiau</string>
@@ -594,4 +594,5 @@
     <string name="orders_execution_filledatprice">Įvykdyta %1$s po %2$s</string>
     <string name="orders_execution_feewithasset">Mokestis: %1$s %2$s</string>
     <string name="orders_row_swipecancel">Atšaukti</string>
+    <string name="login_advanced">Išplėstiniai (tinkintas serveris)</string>
 </resources>

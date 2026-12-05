@@ -551,7 +551,7 @@
     <string name="alert_title_order_unknown" formatted="false">ऑर्डर की स्थिति अज्ञात</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">स्टॉप-लॉस ट्रिगर हुआ</string>
     <string name="wallet_picker_loading" formatted="false">वॉलेट लोड हो रहे हैं…</string>
-    <string name="wallet_picker_paper_label">%1$s (पेपर)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">वॉलेट चुनें</string>
     <string name="wallet_error_load_failed" formatted="false">वॉलेट लोड नहीं हो सके</string>
     <string name="nav_more">और</string>
@@ -592,4 +592,5 @@
     <string name="orders_execution_filledatprice">%1$s @ %2$s पर निष्पादित</string>
     <string name="orders_execution_feewithasset">शुल्क: %1$s %2$s</string>
     <string name="orders_row_swipecancel">रद्द करें</string>
+    <string name="login_advanced">उन्नत (कस्टम बैकएंड)</string>
 </resources>

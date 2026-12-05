@@ -551,7 +551,7 @@
     <string name="alert_title_order_unknown" formatted="false">অর্ডারের অবস্থা অজানা</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">স্টপ-লস ট্রিগার হয়েছে</string>
     <string name="wallet_picker_loading" formatted="false">ওয়ালেট লোড হচ্ছে…</string>
-    <string name="wallet_picker_paper_label">%1$s (পেপার ট্রেডিং)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">ওয়ালেট নির্বাচন করুন</string>
     <string name="wallet_error_load_failed" formatted="false">ওয়ালেট লোড করা যায়নি</string>
     <string name="nav_more">আরও</string>
@@ -592,4 +592,5 @@
     <string name="orders_execution_filledatprice">%1$s নির্বাহিত, মূল্য %2$s</string>
     <string name="orders_execution_feewithasset">ফি: %1$s %2$s</string>
     <string name="orders_row_swipecancel">বাতিল</string>
+    <string name="login_advanced">উন্নত (কাস্টম ব্যাকএন্ড)</string>
 </resources>

@@ -553,7 +553,7 @@
     <string name="alert_title_order_unknown" formatted="false">Stan zlecenia nieznany</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop loss aktywowany</string>
     <string name="wallet_picker_loading" formatted="false">Ładowanie portfeli…</string>
-    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Wybierz portfel</string>
     <string name="wallet_error_load_failed" formatted="false">Nie udało się załadować portfeli</string>
     <string name="nav_more">Więcej</string>
@@ -594,4 +594,5 @@
     <string name="orders_execution_filledatprice">Zrealizowano %1$s @ %2$s</string>
     <string name="orders_execution_feewithasset">Opłata: %1$s %2$s</string>
     <string name="orders_row_swipecancel">Anuluj</string>
+    <string name="login_advanced">Zaawansowane (własny backend)</string>
 </resources>

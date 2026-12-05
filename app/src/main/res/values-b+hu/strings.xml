@@ -551,7 +551,7 @@
     <string name="alert_title_order_unknown" formatted="false">A megbízás állapota ismeretlen</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss aktiválódott</string>
     <string name="wallet_picker_loading" formatted="false">Pénztárcák betöltése…</string>
-    <string name="wallet_picker_paper_label">%1$s (demó)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Pénztárca kiválasztása</string>
     <string name="wallet_error_load_failed" formatted="false">A pénztárcákat nem sikerült betölteni</string>
     <string name="nav_more">Továbbiak</string>
@@ -592,4 +592,5 @@
     <string name="orders_execution_filledatprice">Teljesült %1$s @ %2$s</string>
     <string name="orders_execution_feewithasset">Díj: %1$s %2$s</string>
     <string name="orders_row_swipecancel">Mégse</string>
+    <string name="login_advanced">Speciális (egyéni backend)</string>
 </resources>

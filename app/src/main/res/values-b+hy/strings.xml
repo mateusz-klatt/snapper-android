@@ -551,7 +551,7 @@
     <string name="alert_title_order_unknown" formatted="false">Հանձնարարականի կարգավիճակն անհայտ է</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Կորստի սահմանափակումը գործարկվեց</string>
     <string name="wallet_picker_loading" formatted="false">Դրամապանակները բեռնվում են…</string>
-    <string name="wallet_picker_paper_label">%1$s (փորձնական)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Ընտրեք դրամապանակ</string>
     <string name="wallet_error_load_failed" formatted="false">Չհաջողվեց բեռնել դրամապանակները</string>
     <string name="nav_more">Ավելին</string>
@@ -592,4 +592,5 @@
     <string name="orders_execution_filledatprice">Կատարված %1$s @ %2$s</string>
     <string name="orders_execution_feewithasset">Միջնորդավճար՝ %1$s %2$s</string>
     <string name="orders_row_swipecancel">Չեղարկել</string>
+    <string name="login_advanced">Ընդլայնված (սեփական սերվերային մաս)</string>
 </resources>

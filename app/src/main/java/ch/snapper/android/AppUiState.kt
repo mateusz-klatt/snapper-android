@@ -45,7 +45,7 @@ enum class UiError {
 data class MarketState(
     val exchange: String = "kraken",
     val instrument: String = "BTC-USD",
-    val timeframe: String = "1h",
+    val timeframe: String = "1m",
     val candles: List<CandleDto> = emptyList(),
     val isLoading: Boolean = false,
     val error: UiError? = null,
