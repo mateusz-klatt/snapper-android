@@ -56,6 +56,7 @@ internal fun WalletSelector(state: AppUiState, actions: AppActions) {
     Box(Modifier.padding(end = 8.dp)) {
         FilledTonalButton(
             onClick = { expanded = true },
+            enabled = !state.orders.isSubmitting,
             shape = CircleShape,
             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
             colors = ButtonDefaults.filledTonalButtonColors(

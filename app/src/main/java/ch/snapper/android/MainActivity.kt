@@ -44,6 +44,7 @@ class MainActivity : ComponentActivity() {
                     allowLocalHttp = BuildConfig.DEBUG,
                     deviceLanguages = { applicationLanguages(appContext) },
                     pushPlatform = (application as SnapperApplication).push,
+                    pendingOrders = (application as SnapperApplication).pendingOrders,
                 )
             }
         }

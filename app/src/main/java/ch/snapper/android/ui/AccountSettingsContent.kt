@@ -22,12 +22,18 @@ enum class AccountConfirmation { LOGOUT, CHANGE_BACKEND }
 
 /** The owner clears confirmation when the authenticated scope changes. */
 @Composable
-fun AccountSettingsConfirmation(kind: AccountConfirmation, busy: Boolean, onDismiss: () -> Unit, onConfirm: () -> Unit) {
+fun AccountSettingsConfirmation(kind: AccountConfirmation, busy: Boolean, onDismiss: () -> Unit, orderUnresolved: Boolean = false,
+    onConfirm: () -> Unit) {
     val logout = kind == AccountConfirmation.LOGOUT
     AlertDialog(
         onDismissRequest = { if (!busy) onDismiss() },
         title = { Text(stringResource(if (logout) R.string.settings_logout_confirm_title else R.string.settings_connection_change_backend_title)) },
-        text = { Text(stringResource(if (logout) R.string.settings_logout_confirm_message else R.string.settings_connection_change_backend_message)) },
+        text = {
+            androidx.compose.foundation.layout.Column {
+                Text(stringResource(if (logout) R.string.settings_logout_confirm_message else R.string.settings_connection_change_backend_message))
+                if (orderUnresolved) Text(stringResource(R.string.settings_logout_order_warning), modifier = Modifier.testTag("settings.orderWarning"))
+            }
+        },
         confirmButton = { TextButton(onConfirm, enabled = !busy, modifier = Modifier.testTag("settings.confirm")) { Text(stringResource(if (logout) R.string.logout else R.string.common_continue)) } },
         dismissButton = { TextButton(onDismiss, enabled = !busy, modifier = Modifier.testTag("settings.dismiss")) { Text(stringResource(R.string.backend_url_cancel)) } },
     )
