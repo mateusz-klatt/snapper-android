@@ -578,4 +578,5 @@
     <string name="users_empty_message">Plattformbenutzer werden hier angezeigt.</string>
     <string name="delegates_empty_title">Keine KI-Delegierten</string>
     <string name="delegates_empty_message">KI-Delegierte werden hier angezeigt.</string>
+    <string name="strategies_status_stopped">Gestoppt</string>
 </resources>

@@ -269,7 +269,7 @@ private fun StrategyRow(row: SystemStrategyProcessDto) {
     Column(Modifier.padding(vertical = 4.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(strategyDisplayName(row.name), Modifier.weight(1f), style = MaterialTheme.typography.titleSmall)
-            Capsule(stringResource(if (row.running) R.string.system_running else R.string.system_status_not_running),
+            Capsule(stringResource(if (row.running) R.string.system_running else R.string.strategies_status_stopped),
                 if (row.running) risingColor() else MaterialTheme.colorScheme.onSurfaceVariant)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -295,7 +295,7 @@ private fun UserRow(row: SystemUserProfileDto) {
                     Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
-            row.isActive?.let { ActiveCapsule(it, if (it) R.string.system_active else R.string.system_inactive) }
+            ActiveCapsule(row.isActive == true, if (row.isActive == true) R.string.system_active else R.string.system_inactive)
         }
         Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             Capsule(userRoleLabel(row.role), roleColor(row.role))

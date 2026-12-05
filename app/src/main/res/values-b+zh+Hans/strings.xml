@@ -577,4 +577,5 @@
     <string name="users_empty_message">平台用户将显示在此处。</string>
     <string name="delegates_empty_title">暂无 AI 代理账户</string>
     <string name="delegates_empty_message">AI 代理账户将显示在此处。</string>
+    <string name="strategies_status_stopped">已停止</string>
 </resources>

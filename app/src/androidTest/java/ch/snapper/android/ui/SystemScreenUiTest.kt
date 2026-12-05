@@ -174,9 +174,9 @@ class SystemScreenUiTest {
         inRow("system.strategies.row.s2", text(R.string.system_autostart)).assertExists()
         inRow("system.strategies.row.s2", text(R.string.paper)).assertExists()
         inRow("system.strategies.row.s1", "ZETA ETH").assertExists()
-        inRow("system.strategies.row.s1", text(R.string.system_status_not_running)).assertExists()
+        inRow("system.strategies.row.s1", text(R.string.strategies_status_stopped)).assertExists()
         inRow("system.strategies.row.s1", text(R.string.system_autostart)).assertDoesNotExist()
-        compose.onNodeWithText(text(R.string.system_stopped)).assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.system_status_not_running)).assertDoesNotExist()
         compose.onNodeWithText("Fixture coordinator").assertDoesNotExist()
     }
 
@@ -200,7 +200,7 @@ class SystemScreenUiTest {
         inRow("system.users.row.u3", text(R.string.system_inactive)).assertExists()
         inRow("system.users.row.u2", text(R.string.settings_role_operator)).assertExists()
         inRow("system.users.row.u2", text(R.string.system_active)).assertDoesNotExist()
-        inRow("system.users.row.u2", text(R.string.system_inactive)).assertDoesNotExist()
+        inRow("system.users.row.u2", text(R.string.system_inactive)).assertExists()
     }
 
     @Test fun usersAcceptTheLegacyManageGrantAndDisappearWhenRevoked() {

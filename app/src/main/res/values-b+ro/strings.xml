@@ -579,4 +579,5 @@
     <string name="users_empty_message">Utilizatorii platformei vor apărea aici.</string>
     <string name="delegates_empty_title">Niciun delegat AI</string>
     <string name="delegates_empty_message">Delegații AI vor apărea aici.</string>
+    <string name="strategies_status_stopped">Oprit</string>
 </resources>

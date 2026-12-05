@@ -577,4 +577,5 @@
     <string name="users_empty_message">Người dùng nền tảng sẽ xuất hiện ở đây.</string>
     <string name="delegates_empty_title">Không có đại diện AI</string>
     <string name="delegates_empty_message">Đại diện AI sẽ xuất hiện ở đây.</string>
+    <string name="strategies_status_stopped">Đã dừng</string>
 </resources>

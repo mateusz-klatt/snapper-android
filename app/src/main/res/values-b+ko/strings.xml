@@ -577,4 +577,5 @@
     <string name="users_empty_message">플랫폼 사용자가 여기에 표시됩니다.</string>
     <string name="delegates_empty_title">AI 대리인 없음</string>
     <string name="delegates_empty_message">AI 대리인이 여기에 표시됩니다.</string>
+    <string name="strategies_status_stopped">중지됨</string>
 </resources>

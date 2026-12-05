@@ -577,4 +577,5 @@
     <string name="users_empty_message">Pengguna platform akan muncul di sini.</string>
     <string name="delegates_empty_title">Tidak ada delegat AI</string>
     <string name="delegates_empty_message">Delegat AI akan muncul di sini.</string>
+    <string name="strategies_status_stopped">Dihentikan</string>
 </resources>

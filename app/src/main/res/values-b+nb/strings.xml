@@ -578,4 +578,5 @@
     <string name="users_empty_message">Brukere på plattformen vises her.</string>
     <string name="delegates_empty_title">Ingen AI-delegater</string>
     <string name="delegates_empty_message">AI-delegater vises her.</string>
+    <string name="strategies_status_stopped">Stoppet</string>
 </resources>

@@ -580,4 +580,5 @@
     <string name="users_empty_message">Користувачі платформи з\'являться тут.</string>
     <string name="delegates_empty_title">Немає AI-делегатів</string>
     <string name="delegates_empty_message">AI-делегати з’являться тут.</string>
+    <string name="strategies_status_stopped">Зупинено</string>
 </resources>

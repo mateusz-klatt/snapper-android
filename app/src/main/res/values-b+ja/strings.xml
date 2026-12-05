@@ -577,4 +577,5 @@
     <string name="users_empty_message">プラットフォームのユーザーがここに表示されます。</string>
     <string name="delegates_empty_title">AI デリゲートがありません</string>
     <string name="delegates_empty_message">AI デリゲートがここに表示されます。</string>
+    <string name="strategies_status_stopped">停止</string>
 </resources>
