@@ -2,6 +2,7 @@ package ch.snapper.android.ui
 
 import ch.snapper.android.AppUiState
 import ch.snapper.android.R
+import ch.snapper.android.eligiblePositionActions
 import ch.snapper.android.data.DashboardSnapshot
 import ch.snapper.android.data.PositionDto
 import ch.snapper.android.data.UserDto
@@ -25,24 +26,24 @@ class PositionRowActionsTest {
 
     @Test fun eligibleActionsFollowTheIosSheetOrder() {
         assertEquals(listOf(PositionActionKind.CLOSE, PositionActionKind.REDUCE, PositionActionKind.BRACKET, PositionActionKind.TRAILING),
-            positionRowActions(full, state()))
+            eligiblePositionActions(full, state()))
     }
 
     @Test fun plansNeedACycleAndAnEntryPrice() {
         val bare = full.copy(positionCyclePublicId = null)
-        assertEquals(listOf(PositionActionKind.CLOSE, PositionActionKind.REDUCE), positionRowActions(bare, state(position = bare)))
+        assertEquals(listOf(PositionActionKind.CLOSE, PositionActionKind.REDUCE), eligiblePositionActions(bare, state(position = bare)))
         val unpriced = full.copy(averagePrice = null)
-        assertEquals(listOf(PositionActionKind.CLOSE, PositionActionKind.REDUCE), positionRowActions(unpriced, state(position = unpriced)))
+        assertEquals(listOf(PositionActionKind.CLOSE, PositionActionKind.REDUCE), eligiblePositionActions(unpriced, state(position = unpriced)))
     }
 
     @Test fun everyGateHidesAllActions() {
-        assertEquals(emptyList<PositionActionKind>(), positionRowActions(full, AppUiState(isRestoring = false)))
-        assertEquals(emptyList<PositionActionKind>(), positionRowActions(full, state(permissions = trader - "read:market_data")))
-        assertEquals(emptyList<PositionActionKind>(), positionRowActions(full, state(permissions = trader - "create:orders")))
-        assertEquals(emptyList<PositionActionKind>(), positionRowActions(full, state(wallets = listOf(wallet.copy(isPaper = false)))))
-        assertEquals(emptyList<PositionActionKind>(), positionRowActions(full, state(active = "other")))
+        assertEquals(emptyList<PositionActionKind>(), eligiblePositionActions(full, AppUiState(isRestoring = false)))
+        assertEquals(emptyList<PositionActionKind>(), eligiblePositionActions(full, state(permissions = trader - "read:market_data")))
+        assertEquals(emptyList<PositionActionKind>(), eligiblePositionActions(full, state(permissions = trader - "create:orders")))
+        assertEquals(emptyList<PositionActionKind>(), eligiblePositionActions(full, state(wallets = listOf(wallet.copy(isPaper = false)))))
+        assertEquals(emptyList<PositionActionKind>(), eligiblePositionActions(full, state(active = "other")))
         val flat = full.copy(quantity = BigDecimal.ZERO)
-        assertEquals(emptyList<PositionActionKind>(), positionRowActions(flat, state(position = flat)))
+        assertEquals(emptyList<PositionActionKind>(), eligiblePositionActions(flat, state(position = flat)))
     }
 
     @Test fun directionFollowsTheQuantitySign() {

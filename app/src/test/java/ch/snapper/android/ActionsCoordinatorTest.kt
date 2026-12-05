@@ -1,6 +1,7 @@
 package ch.snapper.android
 
 import ch.snapper.android.data.*
+import ch.snapper.android.features.positionactions.PositionActionIssue
 import ch.snapper.android.features.positionactions.PositionActionKind
 import ch.snapper.android.features.operations.ProcessAction
 import ch.snapper.android.features.operations.ProcessOutcome
@@ -19,7 +20,7 @@ import kotlin.coroutines.suspendCoroutine
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ActionsCoordinatorTest {
-    private val user = UserDto("operator", "operator", "u", activeWalletPublicId = "w", effectivePermissions = listOf("create:orders"))
+    private val user = UserDto("operator", "operator", "u", activeWalletPublicId = "w", effectivePermissions = listOf("read:market_data", "create:orders"))
     private val wallet = WalletDto("w", "Paper", isPaper = true)
     private val position = PositionDto("p", "BTC-USD", "venue", BigDecimal.ONE, BigDecimal.ZERO,
         averagePrice = BigDecimal.TEN, walletPublicId = "w", instrumentPublicId = "i", mode = "paper", positionCyclePublicId = "cycle")
@@ -43,6 +44,34 @@ class ActionsCoordinatorTest {
         assertEquals(1, accepted)
         coordinator.invalidate()
         assertNull(state.positionActions.accepted)
+    }
+
+    @Test fun handoffActsOnTheReResolvedPositionAndRefusesAChangedCycle() = runTest {
+        val client = ActionClient(user)
+        val moved = position.copy(unrealizedPnl = BigDecimal("-4"), markPrice = BigDecimal("9"))
+        var state = initial().let { it.copy(snapshot = it.snapshot?.copy(positions = listOf(moved))) }
+        val coordinator = ActionsCoordinator(backgroundScope, { client }, { state }, { state = it(state) })
+        coordinator.openPosition(position, PositionActionKind.REDUCE)
+        runCurrent()
+        assertEquals(positionActionTarget(moved), state.positionActions.target)
+        coordinator.positionActions.dismiss()
+        runCurrent()
+        state = state.copy(snapshot = state.snapshot?.copy(positions = listOf(position.copy(positionCyclePublicId = "cycle-2"))))
+        coordinator.openPosition(position, PositionActionKind.CLOSE)
+        runCurrent()
+        assertNull(state.positionActions.draft)
+        assertEquals(PositionActionIssue.STALE, state.positionActions.issue)
+        assertTrue(state.positionActions.dismissed)
+        state = state.copy(snapshot = state.snapshot?.copy(positions = emptyList()))
+        coordinator.openPosition(position, PositionActionKind.CLOSE)
+        runCurrent()
+        assertNull(state.positionActions.draft)
+        state = initial().copy(user = user.copy(effectivePermissions = listOf("create:orders")))
+        coordinator.openPosition(position, PositionActionKind.CLOSE)
+        runCurrent()
+        assertNull(state.positionActions.draft)
+        assertEquals(0, client.submissions)
+        coordinator.invalidate()
     }
 
     @Test fun modeMismatchAndMissingPermissionDoNotOpenAction() = runTest {

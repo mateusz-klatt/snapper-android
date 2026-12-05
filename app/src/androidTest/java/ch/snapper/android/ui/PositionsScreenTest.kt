@@ -22,6 +22,7 @@ import ch.snapper.android.data.PositionDto
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.data.WalletDto
 import ch.snapper.android.features.positionactions.PositionActionDraft
+import ch.snapper.android.features.positionactions.PositionActionIssue
 import ch.snapper.android.features.positionactions.PositionActionKind
 import ch.snapper.android.features.positionactions.PositionActionState
 import ch.snapper.android.positionActionTarget
@@ -41,6 +42,7 @@ class PositionsScreenTest {
         mode = "paper", positionCyclePublicId = "cycle", markStale = true, priceDecimals = 2)
     private val state = mutableStateOf(AppUiState())
     private val opened = mutableListOf<PositionActionKind>()
+    private val handed = mutableListOf<PositionDto>()
     private var refreshes = 0
 
     private fun text(id: Int, vararg args: Any) = InstrumentationRegistry.getInstrumentation().targetContext.getString(id, *args)
@@ -55,6 +57,7 @@ class PositionsScreenTest {
             snapshot = DashboardSnapshot(user, listOf(wallet), positions, emptyList(), emptyList()))
         val actions = AppActions({ _, _ -> }, { refreshes++ }, {}, {}, {}, {}, {}, { _, _, _ -> }).copy(openPositionAction = { row, kind ->
             opened += kind
+            handed += row
             state.value = state.value.copy(positionActions = PositionActionState(target = positionActionTarget(row), wallet = wallet,
                 draft = PositionActionDraft(kind)))
         })
@@ -105,6 +108,49 @@ class PositionsScreenTest {
         compose.onNodeWithTag("positions.sheet").assertDoesNotExist()
         compose.onNodeWithTag("position.confirm").assertExists()
         compose.onNodeWithText(text(R.string.positions_reduce_sizelabel)).assertExists()
+    }
+
+    @Test fun aNewCycleUnderTheSameIdClosesTheSheetAndAReTapTargetsTheNewCycle() {
+        show()
+        compose.onNodeWithTag("positions.row.p").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("positions.sheet.close").assertExists()
+        compose.runOnIdle { state.value = state.value.copy(snapshot = state.value.snapshot?.copy(positions = listOf(position.copy(positionCyclePublicId = "cycle-2")))) }
+        compose.onNodeWithTag("positions.sheet").assertDoesNotExist()
+        compose.onNodeWithTag("position.confirm").assertDoesNotExist()
+        compose.runOnIdle { assertTrue(opened.isEmpty()) }
+        compose.runOnIdle { state.value = state.value.copy(snapshot = state.value.snapshot?.copy(positions = listOf(position))) }
+        compose.onNodeWithTag("positions.sheet").assertDoesNotExist()
+        compose.runOnIdle { state.value = state.value.copy(snapshot = state.value.snapshot?.copy(positions = listOf(position.copy(positionCyclePublicId = "cycle-2")))) }
+        compose.onNodeWithTag("positions.row.p").performSemanticsAction(SemanticsActions.OnClick)
+        tap("positions.sheet.close")
+        compose.runOnIdle { assertEquals(listOf("cycle-2"), handed.map { it.positionCyclePublicId }) }
+    }
+
+    @Test fun liveValueUpdatesKeepTheSheetOpen() {
+        show()
+        compose.onNodeWithTag("positions.row.p").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { state.value = state.value.copy(snapshot = state.value.snapshot?.copy(positions = listOf(position.copy(unrealizedPnl = BigDecimal("3"))))) }
+        compose.onNodeWithTag("positions.sheet.close").assertExists()
+    }
+
+    @Test fun aWalletSwitchWhileTheSheetIsOpenClosesIt() {
+        show()
+        compose.onNodeWithTag("positions.row.p").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("positions.sheet.reduce").assertExists()
+        compose.runOnIdle {
+            val switched = state.value.user?.copy(activeWalletPublicId = "w2")
+            state.value = state.value.copy(user = switched, snapshot = state.value.snapshot?.copy(wallets = listOf(wallet, WalletDto("w2", "Other", isPaper = true))))
+        }
+        compose.onNodeWithTag("positions.sheet").assertDoesNotExist()
+        compose.runOnIdle { state.value = state.value.copy(user = state.value.user?.copy(activeWalletPublicId = "w")) }
+        compose.onNodeWithTag("positions.sheet").assertDoesNotExist()
+        compose.runOnIdle { assertTrue(opened.isEmpty()) }
+    }
+
+    @Test fun aStaleHandoffShowsTheFeedback() {
+        show()
+        compose.runOnIdle { state.value = state.value.copy(positionActions = PositionActionState(dismissed = true, issue = PositionActionIssue.STALE)) }
+        compose.onNodeWithTag("position.stale").assertTextEquals(text(R.string.error_unknown))
     }
 
     @Test fun withoutTradePermissionTheRowHasNoTapTarget() {

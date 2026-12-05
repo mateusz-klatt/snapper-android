@@ -20,13 +20,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
+import ch.snapper.android.PositionSheetKey
 import ch.snapper.android.R
-import ch.snapper.android.data.OrderScope
+import ch.snapper.android.eligiblePositionActions
+import ch.snapper.android.positionSheetKey
 import ch.snapper.android.data.PositionDto
-import ch.snapper.android.features.positionactions.PositionActionForm
 import ch.snapper.android.features.positionactions.PositionActionKind
 import ch.snapper.android.features.records.RecordFilters
-import ch.snapper.android.positionActionTarget
 import java.math.BigDecimal
 import java.math.RoundingMode
 import java.text.NumberFormat
@@ -63,29 +63,14 @@ internal fun LazyListScope.positionsScreen(state: AppUiState, actions: AppAction
     }
     item(key = "positions.feedback") { PositionActionFeedback(state.positionActions, actions.positionActions, actions.refresh) }
     items(records, key = { it.publicId }) { position ->
-        val kinds = positionRowActions(position, state)
-        PositionRow(position, kinds, !state.positionActions.submitting) { kind -> actions.openPositionAction(position, kind) }
+        PositionRow(position, positionSheetKey(position, state), eligiblePositionActions(position, state), !state.positionActions.submitting,
+            actions.openPositionAction)
     }
     if (records.isNotEmpty() || (!state.isLoading && error == null)) item(key = "positions.refresh") {
         OutlinedButton(onClick = actions.refresh, enabled = !state.isLoading, modifier = Modifier.testTag("dashboard.refresh")) {
             Text(stringResource(R.string.refresh))
         }
     }
-}
-
-/**
- * The position actions offered for [position], in the iOS action-sheet order: Close, Reduce, Attach SL / TP and Attach
- * trailing stop. Each stays gated as before: market-data access, a position in the selected wallet's mode, and
- * [PositionActionForm.eligible] for the signed-in scope. An empty list leaves the row without a tap target.
- */
-internal fun positionRowActions(position: PositionDto, state: AppUiState): List<PositionActionKind> {
-    val user = state.user ?: return emptyList()
-    if (!user.hasPermission("read:market_data")) return emptyList()
-    val wallet = state.snapshot?.wallets?.firstOrNull { it.publicId == user.activeWalletPublicId } ?: return emptyList()
-    if (position.mode != if (wallet.isPaper) "paper" else "live") return emptyList()
-    val scope = OrderScope.from(user)
-    val target = positionActionTarget(position)
-    return PositionActionKind.entries.filter { PositionActionForm.eligible(scope, wallet, target, it) }
 }
 
 /** iOS `PositionCard.direction(for:)`. */
@@ -124,12 +109,23 @@ private fun PositionsLoading() {
  * iOS `PositionCard`: the instrument over "Long · qty" in the direction colour on the left; the unrealized P&L in USD
  * (monospaced, in the financial colour), "Avg price" and, for a stale mark, the mark price with a Stale capsule on the
  * right. A row with eligible [kinds] opens the iOS action sheet on tap.
+ *
+ * The sheet is bound to the [key] it was opened under and the row it offered. When the key changes (a new cycle, size or
+ * entry under the same ID, another wallet, scope, identity or backend) the sheet closes for good and the user must tap
+ * again. An action hands over the offered row, which [AppActions.openPositionAction] re-resolves before any dialog opens.
  */
 @Composable
-internal fun PositionRow(position: PositionDto, kinds: List<PositionActionKind>, enabled: Boolean, onAction: (PositionActionKind) -> Unit) {
-    var sheet by remember(position.publicId) { mutableStateOf(false) }
+internal fun PositionRow(
+    position: PositionDto,
+    key: PositionSheetKey,
+    kinds: List<PositionActionKind>,
+    enabled: Boolean,
+    onAction: (PositionDto, PositionActionKind) -> Unit,
+) {
+    var opened by remember { mutableStateOf<Pair<PositionSheetKey, PositionDto>?>(null) }
+    LaunchedEffect(key, kinds.isEmpty()) { if (opened?.first != key || kinds.isEmpty()) opened = null }
     val id = position.publicId
-    val tap = if (kinds.isEmpty()) Modifier.semantics(mergeDescendants = true) {} else Modifier.clickable { sheet = true }
+    val tap = if (kinds.isEmpty()) Modifier.semantics(mergeDescendants = true) {} else Modifier.clickable { opened = key to position }
     val quantity = position.quantity.display()
     Card(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().then(tap).testTag("positions.row.$id").padding(horizontal = 16.dp, vertical = 12.dp), horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -149,7 +145,11 @@ internal fun PositionRow(position: PositionDto, kinds: List<PositionActionKind>,
             }
         }
     }
-    if (sheet) PositionActionSheet(position, kinds, enabled, { sheet = false }) { kind -> sheet = false; onAction(kind) }
+    val sheet = opened?.takeIf { it.first == key && kinds.isNotEmpty() }
+    if (sheet != null) PositionActionSheet(sheet.second, kinds, enabled, { opened = null }) { kind ->
+        opened = null
+        onAction(sheet.second, kind)
+    }
 }
 
 /** iOS `StalePositionMark`: "Mark price X" with a Stale capsule that reads out the mark time. */
