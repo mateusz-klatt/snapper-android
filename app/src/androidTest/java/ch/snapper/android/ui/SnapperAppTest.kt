@@ -82,7 +82,8 @@ class SnapperAppTest {
         compose.onNodeWithTag("login.advanced").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("settings.backend").performScrollTo().assertTextContains("https://snapper.example")
         compose.onNodeWithTag("settings.backend").performTextReplacement(" https://other.example ")
-        compose.onNodeWithText(context.getString(R.string.save)).performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithText(context.getString(R.string.save)).assertIsEnabled().performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle { assertEquals("https://other.example", saved) }
         compose.onNodeWithTag("login.advanced").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("settings.backend").assertDoesNotExist()
