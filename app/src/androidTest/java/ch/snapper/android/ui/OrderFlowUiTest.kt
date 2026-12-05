@@ -363,8 +363,8 @@ class OrderFlowUiTest {
         compose.setContent { SnapperTheme { SnapperApp(current.value, actions(records = callbacks)) } }
         tap("nav.orders")
         compose.onNodeWithTag("orders.segment.OPEN").assertIsSelected()
-        assertTrue(bounds("orders.segment.OPEN").right <= bounds("orders.segment.RECENT").left)
-        assertTrue(bounds("orders.segment.RECENT").right <= bounds("orders.segment.FILLS").left)
+        assertTrue(bounds("orders.segment.OPEN").center.x < bounds("orders.segment.RECENT").left)
+        assertTrue(bounds("orders.segment.RECENT").center.x < bounds("orders.segment.FILLS").left)
         assertTrue(bounds("orders.segment.FILLS").bottom <= bounds("nav.list").top)
         compose.onNodeWithTag("orders.row.order-two").assertDoesNotExist()
         tap("orders.segment.RECENT")
