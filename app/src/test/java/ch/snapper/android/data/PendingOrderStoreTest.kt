@@ -23,15 +23,16 @@ class PendingOrderStoreTest {
         PendingOrderRecord.create("https://a.example", scope, "Practice", it, encodeOrderWire(Envelope(it, type = "create_order_command")), 42L)
     }
     private val record = record()
-    private val synced = mutableListOf<Boolean>()
-    private fun slots(directory: File = folder.root) = FilePendingSlots(directory, AesGcmPendingCipher { key }) { dir ->
-        synced.add(dir.listFiles().orEmpty().none { it.name.endsWith(".tmp") })
+    private val synced = mutableListOf<File>()
+    private fun slots(directory: File = folder.root) = FilePendingSlots({ directory }, AesGcmPendingCipher { key }) { dir ->
+        assertTrue(dir.listFiles().orEmpty().none { it.name.endsWith(".tmp") })
+        synced.add(dir)
     }
     private fun files() = folder.root.listFiles().orEmpty().filter { it.name.endsWith(".bin") }
 
     @Test fun roundTripIsEncryptedVerifiesTheWireBytesAndSyncsTheDirectoryAfterTheRename() {
         slots().write(record)
-        assertEquals(listOf(true), synced)
+        assertEquals(listOf(folder.root), synced)
         val bytes = files().single().readBytes().decodeToString(throwOnInvalidSequence = false)
         assertFalse(bytes.contains("secret-key") || bytes.contains("BTC/USD") || bytes.contains("person-a"))
         val loaded = requireNotNull(slots().read(record.namespace).record)
@@ -41,6 +42,29 @@ class PendingOrderStoreTest {
         slots().remove(record.namespace)
         assertTrue(files().isEmpty())
         assertEquals(PendingLoad(null), slots().read(record.namespace))
+    }
+
+    @Test fun aNewOrdersDirectoryHasItsParentEntrySynced() {
+        val orders = File(folder.root, "orders")
+        slots(orders).write(record)
+        assertEquals(listOf(folder.root, orders), synced)
+        slots(orders).write(record)
+        assertEquals(listOf(folder.root, orders, orders), synced)
+    }
+
+    @Test fun aReservedKeyIsInFlightAndCannotBeClaimedUntilReleased() = runBlocking {
+        val store = PendingOrderStore(MemoryPendingSlots(), Dispatchers.IO)
+        assertNull(store.reserveIfEmpty(record))
+        assertEquals(PendingLoad(record), store.state.value.slots[record.namespace])
+        assertTrue(record.idempotencyKey in store.state.value.inFlight)
+        assertFalse(store.claim(record.idempotencyKey))
+        store.release(record.idempotencyKey)
+        assertTrue(store.claim(record.idempotencyKey))
+        assertFalse(store.claim(record.idempotencyKey))
+        store.release(record.idempotencyKey)
+        store.remember(record.idempotencyKey, PendingOutcome.CREATED)
+        assertTrue(store.delete(record.namespace, record.idempotencyKey))
+        assertEquals(PendingSnapshot(mapOf(record.namespace to PendingLoad(null))), store.state.value)
     }
 
     @Test fun reserveIsAtomicAndAStaleKeyNeverSettlesAnotherRecord() = runBlocking {
@@ -55,6 +79,7 @@ class PendingOrderStoreTest {
         assertTrue(store.replace(record.copy(phase = PendingPhase.UNKNOWN, attempts = 1)))
         assertEquals(1, store.load(record.namespace).record?.attempts)
         assertTrue(store.delete(record.namespace, record.idempotencyKey))
+        store.release(record.idempotencyKey)
         assertNull(store.reserveIfEmpty(other))
     }
 

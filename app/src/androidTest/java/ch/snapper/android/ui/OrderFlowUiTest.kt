@@ -25,6 +25,7 @@ import ch.snapper.android.OrderOutcome
 import ch.snapper.android.OrderReview
 import ch.snapper.android.R
 import ch.snapper.android.UnresolvedCreate
+import ch.snapper.android.data.PendingOutcome
 import java.time.Instant
 import org.junit.Assert.assertTrue
 import ch.snapper.android.data.CreateOrderPayload
@@ -205,6 +206,14 @@ class OrderFlowUiTest {
         compose.onNodeWithTag("order.retry").assertDoesNotExist()
         compose.onNodeWithTag("order.unresolved.parked").performScrollTo().assertExists()
         compose.onNodeWithTag("order.unknown.acknowledge").performScrollTo().assertIsEnabled()
+        compose.runOnIdle { current.value = state(OrderFlowState(unresolved = unknown.copy(canRetry = false, busy = true))) }
+        compose.onNodeWithTag("order.unresolved.busy").performScrollTo().assertExists()
+        compose.onNodeWithTag("order.unknown.acknowledge").assertDoesNotExist()
+        compose.runOnIdle { current.value = state(OrderFlowState(unresolved = unknown.copy(canRetry = false, knownOutcome = PendingOutcome.CREATED))) }
+        compose.onNodeWithTag("order.unresolved.created").performScrollTo().assertExists()
+        compose.onNodeWithTag("order.unknown.acknowledge").assertDoesNotExist()
+        compose.onNodeWithTag("order.clearLocalRecord").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.runOnIdle { assertEquals(2, acknowledged) }
         compose.runOnIdle { current.value = state(OrderFlowState(unresolved = unknown, isSubmitting = true)) }
         compose.onNodeWithTag("nav.orders").assertIsNotEnabled()
         compose.onNodeWithTag("order.retry").performScrollTo().assertIsNotEnabled()

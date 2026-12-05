@@ -6,6 +6,7 @@ import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.OrderRejectedException
 import ch.snapper.android.data.OrderScope
 import ch.snapper.android.data.OrderScopeChangedException
+import ch.snapper.android.data.PendingOutcome
 import java.time.Instant
 
 enum class OrderOutcome { CREATED, CANCEL_REQUESTED, UNKNOWN }
@@ -21,7 +22,9 @@ enum class OrderIssue {
 /**
  * A persisted create whose outcome is not known. [canRetry] holds only in the exact scope it was reviewed in and with a
  * verified payload. [alreadySubmitted] means the backend reported the key as used: the order exists, so it is never
- * retried, only acknowledged. [body] is null when the record could not be read.
+ * retried, only acknowledged. [body] is null when the record could not be read. [busy] means some activity is sending
+ * or claiming it right now, so it offers no action. [knownOutcome] is a server outcome whose local record could not
+ * be settled: the slot stays gated until "Clear local record" succeeds.
  */
 data class UnresolvedCreate(
     val body: CreateOrderPayload?,
@@ -29,6 +32,8 @@ data class UnresolvedCreate(
     val submittedAt: Instant?,
     val canRetry: Boolean,
     val alreadySubmitted: Boolean = false,
+    val busy: Boolean = false,
+    val knownOutcome: PendingOutcome? = null,
 )
 
 enum class CreateResult { CREATED, ALREADY_SUBMITTED, REJECTED, UNKNOWN }

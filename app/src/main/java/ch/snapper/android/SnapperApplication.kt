@@ -10,6 +10,6 @@ class SnapperApplication : Application() {
     /** The one create-intent store of the process, shared by every activity and view model. */
     val pendingOrders by lazy {
         ch.snapper.android.data.PendingOrderStore(ch.snapper.android.data.FilePendingSlots(
-            java.io.File(noBackupFilesDir, "orders"), ch.snapper.android.data.AndroidKeystorePendingCipher()))
+            { java.io.File(noBackupFilesDir, "orders") }, ch.snapper.android.data.AndroidKeystorePendingCipher()))
     }
 }

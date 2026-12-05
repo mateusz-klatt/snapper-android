@@ -22,6 +22,7 @@ import ch.snapper.android.data.PendingOrderStore
 import ch.snapper.android.data.PendingSlots
 import ch.snapper.android.data.encodeOrderWire
 import ch.snapper.android.data.PendingPhase
+import ch.snapper.android.data.PendingOutcome
 import kotlinx.serialization.SerializationException
 import java.io.IOException
 import java.math.BigDecimal
@@ -571,6 +572,81 @@ class SnapperViewModelTest {
         assertEquals(sent, second.state.value.orders.unresolved?.body)
     }
 
+    private fun secondModel(): SnapperViewModel = SnapperViewModel(settings, { client }, "https://snapper.example", false, pendingOrders = store)
+        .also { models.put("second-${models.keys().size}", it) }
+
+    @Test
+    fun anotherInstanceCannotRetryOrAcknowledgeALiveSend() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val first = model()
+        val second = secondModel()
+        advanceUntilIdle()
+        val body = unknownOrder(first)
+        assertTrue(requireNotNull(second.state.value.orders.unresolved).canRetry)
+        client.createAction = { delay(100); plan() }
+        first.submitOrder(retry = true)
+        runCurrent()
+        val seen = requireNotNull(second.state.value.orders.unresolved)
+        assertTrue(seen.busy)
+        assertFalse(seen.canRetry)
+        second.submitOrder(retry = true)
+        second.actions.orders.acknowledgeUnknown()
+        runCurrent()
+        assertEquals(body.idempotencyKey, slots.read(namespace).record?.idempotencyKey)
+        advanceUntilIdle()
+        assertEquals(listOf(body, body), client.created)
+        assertNull(slots.read(namespace).record)
+        assertNull(second.state.value.orders.unresolved)
+    }
+
+    @Test
+    fun sharedSlotFlowUpdatesTheOtherInstanceLive() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val first = model()
+        val second = secondModel()
+        advanceUntilIdle()
+        assertNull(second.state.value.orders.unresolved)
+        readyOrder(first)
+        client.createAction = { delay(100); throw OrderOutcomeUnknownException(IOException("Lost")) }
+        first.submitOrder()
+        runCurrent()
+        assertTrue(requireNotNull(second.state.value.orders.unresolved).busy)
+        second.openOrder()
+        assertNull(second.state.value.orders.draft)
+        advanceUntilIdle()
+        assertTrue(requireNotNull(second.state.value.orders.unresolved).canRetry)
+        first.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertNull(second.state.value.orders.unresolved)
+    }
+
+    @Test
+    fun settleStorageFailureKeepsTheSlotGatedAndClearLocalRecordRetries() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        slots.failRemove = true
+        model.submitOrder()
+        advanceUntilIdle()
+        assertEquals(OrderOutcome.CREATED, model.state.value.orders.outcome)
+        val stuck = requireNotNull(model.state.value.orders.unresolved)
+        assertEquals(PendingOutcome.CREATED, stuck.knownOutcome)
+        assertFalse(stuck.canRetry)
+        model.openOrder()
+        assertNull(model.state.value.orders.draft)
+        model.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertEquals(OrderIssue.SAVE_FAILED, model.state.value.orders.issue)
+        assertTrue(slots.read(namespace).record != null)
+        slots.failRemove = false
+        model.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertNull(slots.read(namespace).record)
+        assertNull(model.state.value.orders.unresolved)
+        assertEquals(1, client.created.size)
+    }
+
     @Test
     fun retryCannotDoubleFireAndTheGateCoversCancelWalletAndLogout() = runTest(dispatcher) {
         client.restoredUser = tradingProfile()
@@ -937,6 +1013,7 @@ private fun candle(instrument: String) = CandleDto(
 private class TestSlots : PendingSlots {
     private val inner = MemoryPendingSlots()
     var failSave = false
+    var failRemove = false
     var unreadable = false
     val deleted = mutableListOf<String>()
     override fun read(namespace: String): PendingLoad = if (unreadable) PendingLoad(null, true) else inner.read(namespace)
@@ -945,6 +1022,7 @@ private class TestSlots : PendingSlots {
         inner.write(record)
     }
     override fun remove(namespace: String) {
+        if (failRemove) throw IOException("Disk full")
         deleted.add(namespace)
         unreadable = false
         inner.remove(namespace)

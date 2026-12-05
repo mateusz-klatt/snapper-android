@@ -23,6 +23,7 @@ import ch.snapper.android.OrderOutcome
 import ch.snapper.android.OrderReview
 import ch.snapper.android.R
 import ch.snapper.android.UnresolvedCreate
+import ch.snapper.android.data.PendingOutcome
 import java.time.Duration
 import java.time.Instant
 import java.util.Locale
@@ -140,8 +141,13 @@ internal const val CONFIRM_ARM_MILLIS = 600L
 internal fun UnresolvedCreateNotice(unresolved: UnresolvedCreate, flow: OrderFlowState, actions: OrderActions, checking: Boolean) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp),
         modifier = Modifier.heightIn(max = 280.dp).verticalScroll(rememberScrollState()).padding(16.dp).testTag("order.unresolved")) {
-        Text(stringResource(if (unresolved.alreadySubmitted) R.string.order_already_submitted else R.string.order_unknown_outcome),
-            modifier = Modifier.testTag(if (unresolved.alreadySubmitted) "order.unresolved.alreadySubmitted" else "order.unresolved.unknown"))
+        val (title, tag) = when {
+            unresolved.knownOutcome == PendingOutcome.CREATED -> R.string.order_created to "order.unresolved.created"
+            unresolved.knownOutcome == PendingOutcome.REJECTED -> R.string.order_rejected to "order.unresolved.rejected"
+            unresolved.alreadySubmitted -> R.string.order_already_submitted to "order.unresolved.alreadySubmitted"
+            else -> R.string.order_unknown_outcome to "order.unresolved.unknown"
+        }
+        Text(stringResource(title), modifier = Modifier.testTag(tag))
         unresolved.submittedAt?.let {
             Text(stringResource(R.string.order_submitted_age, relativeAge(it, Instant.now(), LocalConfiguration.current.locales[0])),
                 modifier = Modifier.testTag("order.unresolved.age"))
@@ -155,6 +161,16 @@ internal fun UnresolvedCreateNotice(unresolved: UnresolvedCreate, flow: OrderFlo
         flow.issue?.let { Text(stringResource(issueLabel(it)), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("order.issue")) }
         OutlinedButton(onClick = actions.checkStatus, enabled = !checking && !flow.isSubmitting,
             modifier = Modifier.testTag("order.checkStatus")) { Text(stringResource(R.string.order_check_status)) }
+        if (unresolved.busy) {
+            Text(stringResource(R.string.order_submitting), modifier = Modifier.testTag("order.unresolved.busy"))
+            return@Column
+        }
+        if (unresolved.knownOutcome == PendingOutcome.CREATED || unresolved.knownOutcome == PendingOutcome.REJECTED) {
+            Text(stringResource(R.string.order_local_record_stuck), color = MaterialTheme.colorScheme.error)
+            TextButton(onClick = actions.acknowledgeUnknown, enabled = !flow.isSubmitting,
+                modifier = Modifier.testTag("order.clearLocalRecord")) { Text(stringResource(R.string.order_clear_local_record)) }
+            return@Column
+        }
         if (unresolved.canRetry) {
             OutlinedButton(onClick = actions.retry, enabled = !flow.isSubmitting && !checking,
                 modifier = Modifier.testTag("order.retry")) { Text(stringResource(R.string.order_retry_intent)) }

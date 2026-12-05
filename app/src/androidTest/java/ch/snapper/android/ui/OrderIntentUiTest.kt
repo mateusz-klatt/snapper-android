@@ -52,7 +52,8 @@ import org.junit.Test
 class OrderIntentUiTest {
     @get:Rule val compose = createComposeRule()
     private val models = ViewModelStore()
-    private val store = PendingOrderStore(MemoryPendingSlots())
+    private val memory = MemoryPendingSlots()
+    private val store = PendingOrderStore(memory)
     private val wallet = WalletDto("wallet-one", "Practice", isPaper = true)
     private val user = UserDto("trader", "operator", publicId = "person-one", activeWalletPublicId = wallet.publicId,
         effectivePermissions = listOf("read:orders", "read:market_data", "create:orders"))
@@ -67,7 +68,7 @@ class OrderIntentUiTest {
             instrument, wallet, "intent-one"))
         val wire = encodeOrderWire(Envelope(body, type = "create_order_command"))
         val record = PendingOrderRecord.create(origin, OrderScope.from(user), wallet.label, body, wire, Instant.now().minusSeconds(age).toEpochMilli())
-        runBlocking { assertEquals(null, store.reserveIfEmpty(record.copy(phase = phase))) }
+        memory.write(record.copy(phase = phase))
     }
 
     private fun show(client: IntentFakeClient): SnapperViewModel {
