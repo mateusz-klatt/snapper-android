@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Izvēlieties instrumentu</string>
     <string name="market_status_delayed" formatted="false">Aizkavēts</string>
     <string name="market_status_live" formatted="false">Reāllaikā</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Sveču diagramma, %1$d sveces, no %2$s līdz %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Atvasinātie instrumenti</string>
     <string name="market_related_type_exact" formatted="false">Tas pats bāzes aktīvs</string>

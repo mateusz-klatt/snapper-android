@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Chọn sản phẩm giao dịch</string>
     <string name="market_status_delayed" formatted="false">Có độ trễ</string>
     <string name="market_status_live" formatted="false">Theo thời gian thực</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Biểu đồ nến, %1$d nến, %2$s đến %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Phái sinh</string>
     <string name="market_related_type_exact" formatted="false">Cùng tài sản cơ sở</string>

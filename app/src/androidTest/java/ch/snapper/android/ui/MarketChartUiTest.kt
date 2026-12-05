@@ -20,6 +20,7 @@ import ch.snapper.android.MarketState
 import ch.snapper.android.R
 import ch.snapper.android.UiError
 import ch.snapper.android.data.*
+import ch.snapper.android.features.live.MarketStreamState
 import ch.snapper.android.features.market.MarketCatalogActions
 import ch.snapper.android.features.market.MarketCatalogState
 import ch.snapper.android.features.market.MarketSelection
@@ -102,7 +103,8 @@ class MarketChartUiTest {
         val diagnostics = MarketDiagnosticsState(permitted = true, selection = MarketDiagnosticsSelection("kraken", "BTC-USD", "1h"),
             pairs = listOf(MarketPairStatsDto("kraken:BTC-USD", "kraken:ETH-USD", BigDecimal("0.9"), 25, null, BigDecimal("0.01"), null, null, 25, true)),
             pairsLoaded = true)
-        showScreen({ MarketState("kraken", "BTC-USD", "1h", candles(), tick = tick(delayed = false), loaded = true) },
+        showScreen({ MarketState("kraken", "BTC-USD", "1h", candles(), tick = tick(delayed = false),
+            stream = MarketStreamState.LIVE) },
             contextState = { context.copy(related = related) }, diagnostics = diagnostics)
         fun top(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().positionInRoot
         val last = top("marketContext.metric.last")
@@ -117,7 +119,7 @@ class MarketChartUiTest {
         // iOS MarketDataView order: selector, related instruments, pair stats, KPI grid, chart card, status.
         val order = listOf(
             "market.instrument", "marketContext.related.peer", "marketDiagnostics.peer.kraken.ETH-USD",
-            "marketContext.metric.last", "market.chart", "market.live",
+            "marketContext.metric.last", "market.chart", "market.stream",
         ).map { it to top(it).y }
         assertEquals(order.toString(), order.sortedBy { it.second }.map { it.first }, order.map { it.first })
         assertTrue(order.zipWithNext().all { (above, below) -> above.second < below.second })

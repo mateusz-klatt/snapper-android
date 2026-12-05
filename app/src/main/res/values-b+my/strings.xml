@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">ကုန်သွယ်ပစ္စည်း ရွေးပါ</string>
     <string name="market_status_delayed" formatted="false">နှောင့်နှေးနေသည်</string>
     <string name="market_status_live" formatted="false">တိုက်ရိုက်</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">မီးတိုင်ဇယား၊ %1$d တိုင်၊ %2$s မှ %3$s အထိ</string>
     <string name="market_related_type_derivative" formatted="false">Derivative များ</string>
     <string name="market_related_type_exact" formatted="false">တူညီသော Underlying</string>

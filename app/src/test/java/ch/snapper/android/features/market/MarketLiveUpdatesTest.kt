@@ -7,6 +7,7 @@ import ch.snapper.android.data.LiveMarketFrame
 import ch.snapper.android.data.LiveSelection
 import ch.snapper.android.data.LiveStamp
 import ch.snapper.android.features.live.LiveConnectionStatus
+import ch.snapper.android.features.live.MarketStreamState
 import ch.snapper.android.features.marketcontext.MarketContextSelection
 import ch.snapper.android.features.marketcontext.MarketContextState
 import ch.snapper.android.features.marketcontext.MarketMetrics
@@ -39,7 +40,7 @@ class MarketLiveUpdatesTest {
 
     @Test fun marketOfAnotherSelectionIsReplacedByAnEmptyPlaceholder() {
         val market = MarketState("kraken", "BTC-USD", "1m", listOf(candle()), isLoading = true, error = UiError.NETWORK,
-            tick = tick(delayed = true), liveStatus = LiveConnectionStatus.SUBSCRIBED)
+            tick = tick(delayed = true), liveStatus = LiveConnectionStatus.SUBSCRIBED, stream = MarketStreamState.LIVE)
         listOf(
             MarketCatalogState(exchange = "coinbase", instrument = ""), // exchange switch whose catalog is empty or failed
             MarketCatalogState(exchange = "kraken", instrument = "ETH-USD", timeframe = "1m"),
@@ -55,6 +56,8 @@ class MarketLiveUpdatesTest {
             assertEquals(catalog.instrument, shown.instrument)
             assertEquals(catalog.timeframe, shown.timeframe)
             assertEquals(LiveConnectionStatus.SUBSCRIBED, shown.liveStatus)
+            // The old subscription keeps feeding its own market; the placeholder's dot must not inherit it.
+            assertEquals(MarketStreamState.DISCONNECTED, shown.stream)
         }
     }
 

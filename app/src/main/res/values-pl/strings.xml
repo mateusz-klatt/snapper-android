@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Wybierz instrument</string>
     <string name="market_status_delayed" formatted="false">Opóźnione</string>
     <string name="market_status_live" formatted="false">Na żywo</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Wykres świecowy, liczba świec: %1$d, od %2$s do %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Instrumenty pochodne</string>
     <string name="market_related_type_exact" formatted="false">Ten sam instrument bazowy</string>

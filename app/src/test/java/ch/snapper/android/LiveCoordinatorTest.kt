@@ -50,6 +50,192 @@ class LiveCoordinatorTest {
         coordinator.invalidate()
     }
 
+    @Test fun marketStreamFollowsTheSocketNotTheSnapshot() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val snapshots = mutableListOf<MarketLoadTicket>()
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, snapshots::add, {}, {}) { testScheduler.currentTime }
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        runCurrent()
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        val first = establish(transport)
+        // The acknowledgement is not data: no green dot until the first accepted market frame.
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        // Frames for other topics are not market data for the selection.
+        first.event("order_event", "orders.events.venue.BTC.accepted"); runCurrent()
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        first.tick(seq = 2); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        // The snapshot is still outstanding, and its failure does not change the stream.
+        coordinator.snapshotFailed(snapshots.single())
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+
+        advanceTimeBy(20_000); first.tick(seq = 3); runCurrent()
+        advanceTimeBy(29_999); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        advanceTimeBy(1); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        // A duplicate (same publisher and sequence) fails sequence validation and is no sign of life.
+        first.tick(seq = 3); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        first.tick(seq = 4); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+
+        first.observer.closed(); runCurrent()
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        advanceTimeBy(500); runCurrent()
+        assertEquals(2, transport.sockets.size)
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        val second = establish(transport)
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        second.tick(seq = 5); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+
+        coordinator.setMarketVisible(false)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        runCurrent()
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.setMarketVisible(true); runCurrent()
+        val third = establish(transport)
+        third.tick(seq = 6); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        coordinator.setForeground(false)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
+    @Test fun aReplayedNoOpCandleCannotRefreshAStaleStream() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, {}, {}, {}) { testScheduler.currentTime }
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        val socket = establish(transport)
+        socket.candle(seq = 10, complete = true); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        // A provisional update for a bar that is already final changes nothing but is accepted (and watermarked).
+        val before = coordinator.state.market.candles to coordinator.state.market.pending
+        socket.candle(seq = 11, complete = false); runCurrent()
+        assertEquals(before, coordinator.state.market.candles to coordinator.state.market.pending)
+        advanceTimeBy(MarketStream.STALE_AFTER_MILLIS); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        socket.candle(seq = 11, complete = false); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        socket.candle(seq = 12, complete = false); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
+    @Test fun aSnapshotRetryKeepsTheMonitorsReplayWatermarks() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val snapshots = mutableListOf<MarketLoadTicket>()
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, snapshots::add, {}, {}) { testScheduler.currentTime }
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        val socket = establish(transport)
+        socket.tick(seq = 2); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        coordinator.snapshotFailed(snapshots.single())
+        assertTrue(coordinator.state.market.snapshotFailed)
+        // Retry: a REST-only refresh of the same selection on the same socket.
+        coordinator.selectMarket(selection, forceRefresh = true); runCurrent()
+        assertEquals(2, snapshots.size)
+        assertEquals(1, transport.sockets.size)
+        advanceTimeBy(MarketStream.STALE_AFTER_MILLIS); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        socket.tick(seq = 2); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        socket.tick(seq = 3); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        // A replaced socket starts from fresh watermarks.
+        socket.observer.closed(); runCurrent(); advanceTimeBy(500); runCurrent()
+        establish(transport).tick(seq = 1); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
+    @Test fun aRetryWithAReplayedOldTickRestoresTheChartAsOnMasterWhileTheDotStaysStale() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val snapshots = mutableListOf<MarketLoadTicket>()
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, snapshots::add, {}, {}) { testScheduler.currentTime }
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        val socket = establish(transport)
+        socket.candle(seq = 10, complete = false); socket.tick(seq = 2); runCurrent()
+        coordinator.snapshotFailed(snapshots.single())
+        val candle = coordinator.state.market.candles.single()
+        val tick = requireNotNull(coordinator.state.market.tick)
+        advanceTimeBy(MarketStream.STALE_AFTER_MILLIS); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+
+        // Retry resets the chart state exactly like master.
+        coordinator.selectMarket(selection, forceRefresh = true); runCurrent()
+        assertEquals(2, snapshots.size)
+        assertTrue(coordinator.state.market.candles.isEmpty())
+        assertNull(coordinator.state.market.tick)
+        // The socket retransmits: the chart takes the data back, as master allows, but it is no sign of life.
+        socket.candle(seq = 10, complete = false); socket.tick(seq = 2); runCurrent()
+        assertEquals(tick, coordinator.state.market.tick)
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        coordinator.snapshotCompleted(snapshots.last(), emptyList())
+        assertEquals(listOf(candle), coordinator.state.market.candles)
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        socket.tick(seq = 3); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
+    @Test fun aSelectionSwitchNeedsTheNewMarketsFirstFrame() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, {}, {}, {}) { testScheduler.currentTime }
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        val first = establish(transport)
+        first.tick(seq = 2); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        listOf(selection.copy(instrument = "ETH"), selection.copy(instrument = "ETH", timeframe = "5m"),
+            selection.copy(exchange = "other", instrument = "ETH", timeframe = "5m")).forEachIndexed { index, next ->
+            val previous = transport.sockets.last()
+            coordinator.selectMarket(next)
+            assertNotEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+            runCurrent()
+            assertTrue(previous.cancelled)
+            val socket = establish(transport)
+            assertTrue(next.candleTopic in socket.subscriptions() && next.tickTopic in socket.subscriptions())
+            assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+            // The previous market's frames are not the new market's data.
+            socket.tick(seq = 10 + index); runCurrent()
+            assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+            socket.tick(seq = 1, exchange = next.exchange, instrument = next.instrument); runCurrent()
+            assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        }
+        coordinator.invalidate()
+    }
+
+    @Test fun anEventOnlySocketRetryIsNotAMarketReconnect() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, {}, {}, {}) { testScheduler.currentTime }
+        coordinator.setForeground(true); runCurrent()
+        val socket = establish(transport)
+        assertTrue(socket.subscriptions().none { it.startsWith("market.") })
+        assertEquals(LiveConnectionStatus.SUBSCRIBED, coordinator.state.status)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        socket.observer.closed(); runCurrent()
+        assertEquals(LiveConnectionStatus.RECONNECTING, coordinator.state.status)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        advanceTimeBy(500); runCurrent()
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        // The market screen is open but nothing is selected yet: still not the market's reconnect.
+        coordinator.setMarketVisible(true); runCurrent()
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
+    @Test fun deniedMarketTopicsLeaveTheStreamDisconnected() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, {}, {}, {}) { testScheduler.currentTime }
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        establish(transport, denyMarket = true)
+        assertEquals(LiveConnectionStatus.SUBSCRIBED, coordinator.state.status)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
     @Test fun delayedAcknowledgementDoesNotStartRestAndFailedHandshakeRecoversAfterFallback() = runTest {
         val transport = Transport(); val bound = binding(transport)
         val snapshots = mutableListOf<MarketLoadTicket>()
@@ -303,6 +489,17 @@ class LiveCoordinatorTest {
             .getValue("topics").jsonArray.map { it.jsonPrimitive.content }.toSet()
         fun control(type: String, extra: String = "") {
             observer.frame("""{"type":"$type","session_id":"server","sequence_id":${++sequence},"public_id":"control-$sequence","timestamp":"2026-10-16T12:00:00Z"$extra}""".toByteArray())
+        }
+        fun tick(seq: Int = 2, exchange: String = "venue", instrument: String = "BTC") {
+            observer.frame("""{"type":"tick","topic":"market.$exchange.$instrument.ticks","session_id":"publisher","sequence_id":$seq,
+                "public_id":"tick-$seq","timestamp":"2026-10-16T12:00:00Z","exchange":"$exchange","instrument":"$instrument",
+                "last":"1","volume":"1"}""".toByteArray())
+        }
+        fun candle(seq: Int, complete: Boolean, close: String = "1") {
+            observer.frame("""{"type":"candle","topic":"market.venue.BTC.candles.1m","session_id":"publisher",
+                "sequence_id":$seq,"public_id":"candle-$seq","timestamp":"2026-10-16T12:00:00Z","exchange":"venue",
+                "instrument":"BTC","timeframe":"1m","open_at":"2026-10-16T11:59:00Z","complete":$complete,
+                "open":"$close","high":"$close","low":"$close","close":"$close","volume":"1"}""".toByteArray())
         }
         fun event(type: String, topic: String, seq: Int = 1, wallet: String = "w") {
             observer.frame("""{"type":"$type","topic":"$topic","session_id":"publisher","sequence_id":$seq,"public_id":"event-$seq","timestamp":"2026-10-16T12:00:00Z","wallet_public_id":"$wallet"}""".toByteArray())

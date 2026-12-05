@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Instrumentum választása</string>
     <string name="market_status_delayed" formatted="false">Késleltetett</string>
     <string name="market_status_live" formatted="false">Élő</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Gyertyagrafikon, %1$d gyertya, %2$s és %3$s között</string>
     <string name="market_related_type_derivative" formatted="false">Derivatívák</string>
     <string name="market_related_type_exact" formatted="false">Azonos alaptermék</string>

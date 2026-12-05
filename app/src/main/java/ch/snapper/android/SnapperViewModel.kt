@@ -31,12 +31,14 @@ import ch.snapper.android.data.LiveSessionClient
 import ch.snapper.android.data.LiveTransportClient
 import ch.snapper.android.features.live.LiveConnectionStatus
 import ch.snapper.android.features.live.LiveRefreshTarget
+import ch.snapper.android.features.live.MarketStreamState
 import java.time.Clock
 import java.io.IOException
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
@@ -103,6 +105,9 @@ class SnapperViewModel(
     private val privileged = ActionsCoordinator(viewModelScope, { session }, { state.value },
         { change -> mutableState.update(change) }, ::refresh)
     private val live = LiveCoordinator(viewModelScope, ::liveBinding, ::requestLiveSnapshot, ::refreshLiveFeature, ::publishLive)
+
+    /** The market WebSocket stream state behind the Market screen's Live dot (decision D3); mirrored into [MarketState.stream]. */
+    val marketStream: StateFlow<MarketStreamState> get() = live.marketStream
 
     private val accountLanguage = AccountLanguageController(viewModelScope, ::languageBinding, ::languageAccepted)
 
@@ -279,6 +284,7 @@ class SnapperViewModel(
     init {
         push?.let { controller -> viewModelScope.launch { controller.state.collect { value -> mutableState.update { it.copy(push = value) } } } }
         viewModelScope.launch { accountLanguage.state.collect { value -> mutableState.update { it.copy(accountLanguage = value) } } }
+        viewModelScope.launch { live.marketStream.collect { value -> mutableState.update { it.copy(market = it.market.copy(stream = value)) } } }
         viewModelScope.launch {
             state.map { it.backendUrl to it.user?.let(OrderScope::from) }.distinctUntilChanged().collect { syncIntent() }
         }
@@ -1122,7 +1128,7 @@ class SnapperViewModel(
                 liveStatus = if (value.status == LiveConnectionStatus.SUBSCRIBED && selection.candleTopic !in value.acceptedTopics)
                     LiveConnectionStatus.STOPPED else value.status,
                 tick = value.market.tick,
-                loaded = value.market.snapshotLoaded,
+                stream = previous.market.stream,
             )
             previous.copy(
                 market = market,
@@ -1185,7 +1191,7 @@ class SnapperViewModel(
         val request = ++marketRevision
         val epoch = sessionEpoch
         val query = MarketState(selection.exchange, selection.instrument, selection.timeframe, isLoading = true)
-        if (ticket == null) mutableState.update { it.copy(market = query) }
+        if (ticket == null) mutableState.update { it.copy(market = query.copy(stream = it.market.stream)) }
         marketRequest = viewModelScope.launch { fetchMarketSnapshot(client, epoch, request, query, ticket) }
     }
 
@@ -1199,13 +1205,13 @@ class SnapperViewModel(
             val candles = client.candles(query.exchange, query.instrument, query.timeframe)
             if (!marketSnapshotCurrent(client, epoch, request)) return
             if (ticket != null) live.snapshotCompleted(ticket, candles)
-            else mutableState.update { it.copy(market = query.copy(candles = candles, isLoading = false, loaded = true)) }
+            else mutableState.update { it.copy(market = query.copy(candles = candles, isLoading = false, stream = it.market.stream)) }
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {
             if (!marketSnapshotCurrent(client, epoch, request)) return
             if (ticket != null) live.snapshotFailed(ticket)
-            else mutableState.update { it.copy(market = query.copy(isLoading = false, error = classify(error))) }
+            else mutableState.update { it.copy(market = query.copy(isLoading = false, error = classify(error), stream = it.market.stream)) }
         }
     }
 

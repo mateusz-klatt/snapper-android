@@ -62,12 +62,9 @@ class LiveMarketTest {
         assertEquals(live.value.close, state.candles.single().close)
         assertTrue(state.pending.isEmpty())
         var empty = LiveMarketReducer.select(state, selection)
-        // A new selection is not ready until its own snapshot succeeds (iOS isReady), even if it then has no rows.
-        assertFalse(empty.snapshotLoaded)
         empty = LiveMarketReducer.receive(empty, empty.generation, live)
         empty = LiveMarketReducer.snapshot(empty, empty.generation, emptyList(), now)
         assertEquals(1, empty.candles.size)
-        assertTrue(empty.snapshotLoaded)
     }
 
     @Test fun generationRejectsFirstAAfterAToBToAAndLogout() {
@@ -115,7 +112,6 @@ class LiveMarketTest {
         val older = complete.copy(stamp = complete.stamp.copy(sequenceId = 0, publicId = "old"))
         assertEquals(state, LiveMarketReducer.receive(state, state.generation, older))
         state = LiveMarketReducer.snapshotFailed(state, state.generation, now)
-        assertFalse(state.snapshotLoaded)
         assertTrue(state.snapshotFailed); assertEquals(1, state.candles.size)
         assertFalse(state.loading)
     }
