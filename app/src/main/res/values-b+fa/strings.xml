@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">حساب شما به هیچ میزی متصل نیست.</string>
     <string name="desk_load_error" formatted="false">میزها بارگیری نشدند. دوباره تلاش کنید.</string>
     <string name="settings_account_email" formatted="false">ایمیل</string>
+    <string name="settings_section_language">زبان</string>
+    <string name="settings_section_financial_color">قرارداد رنگ‌های مالی</string>
+    <string name="settings_section_account">حساب</string>
+    <string name="settings_section_connection">اتصال</string>
+    <string name="settings_section_notifications">اعلان‌ها</string>
+    <string name="settings_section_app_info">درباره</string>
+    <string name="settings_account_username">نام کاربری</string>
+    <string name="settings_connection_backend">بک‌اند</string>
     <string name="settings_account_role">نقش: %1$s</string>
     <string name="settings_app_info_version" formatted="false">نسخه</string>
     <string name="settings_app_info_build" formatted="false">ساخت</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">حداقل سود تثبیت‌شده (%)</string>
     <string name="position_action_cycle" formatted="false">چرخهٔ موقعیت</string>
     <string name="position_action_invalid" formatted="false">پیش از ادامه، مقادیر واردشده را بررسی کنید.</string>
-    <string name="display_financial_title" formatted="false">قرارداد رنگ‌های مالی</string>
     <string name="display_financial_auto" formatted="false">مطابق با منطقه من (خودکار)</string>
     <string name="display_financial_green" formatted="false">سبز = صعود، قرمز = نزول (غربی)</string>
     <string name="display_financial_red" formatted="false">قرمز = صعود، سبز = نزول (رسم شرق آسیا)</string>

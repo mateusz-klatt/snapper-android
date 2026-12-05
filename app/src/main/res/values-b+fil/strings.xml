@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Hindi naka-attach ang account mo sa anumang desk.</string>
     <string name="desk_load_error" formatted="false">Hindi ma-load ang mga desk. Subukan muli.</string>
     <string name="settings_account_email" formatted="false">Email</string>
+    <string name="settings_section_language">Wika</string>
+    <string name="settings_section_financial_color">Kumbensyon ng kulay sa pananalapi</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_section_connection">Koneksyon</string>
+    <string name="settings_section_notifications">Mga notification</string>
+    <string name="settings_section_app_info">Tungkol sa</string>
+    <string name="settings_account_username">Pangalan ng gumagamit</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Tungkulin: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Bersyon</string>
     <string name="settings_app_info_build" formatted="false">Build</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Minimum na naka-lock na kita (%)</string>
     <string name="position_action_cycle" formatted="false">Siklo ng posisyon</string>
     <string name="position_action_invalid" formatted="false">Suriin ang mga inilagay na halaga bago magpatuloy.</string>
-    <string name="display_financial_title" formatted="false">Kumbensyon ng kulay sa pananalapi</string>
     <string name="display_financial_auto" formatted="false">Itugma sa rehiyon ko (auto)</string>
     <string name="display_financial_green" formatted="false">Berde = taas, pula = baba (Kanluranin)</string>
     <string name="display_financial_red" formatted="false">Pula = taas, berde = baba (kumbensyon sa Silangang Asya)</string>

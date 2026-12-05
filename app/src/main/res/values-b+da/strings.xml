@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Din konto er ikke knyttet til nogen desk.</string>
     <string name="desk_load_error" formatted="false">Deske kunne ikke indlæses. Prøv igen.</string>
     <string name="settings_account_email" formatted="false">E-mail</string>
+    <string name="settings_section_language">Sprog</string>
+    <string name="settings_section_financial_color">Finansiel farvekonvention</string>
+    <string name="settings_section_account">Konto</string>
+    <string name="settings_section_connection">Forbindelse</string>
+    <string name="settings_section_notifications">Notifikationer</string>
+    <string name="settings_section_app_info">Om</string>
+    <string name="settings_account_username">Brugernavn</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Rolle: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Version</string>
     <string name="settings_app_info_build" formatted="false">Build</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Mindste sikrede fortjeneste (%)</string>
     <string name="position_action_cycle" formatted="false">Positionscyklus</string>
     <string name="position_action_invalid" formatted="false">Gennemgå de indtastede værdier, før du fortsætter.</string>
-    <string name="display_financial_title" formatted="false">Finansiel farvekonvention</string>
     <string name="display_financial_auto" formatted="false">Match min region (auto)</string>
     <string name="display_financial_green" formatted="false">Grøn = op, rød = ned (vestlig)</string>
     <string name="display_financial_red" formatted="false">Rød = op, grøn = ned (østasiatisk konvention)</string>

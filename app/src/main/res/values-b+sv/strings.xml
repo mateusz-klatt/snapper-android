@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Ditt konto är inte kopplat till någon desk.</string>
     <string name="desk_load_error" formatted="false">Det gick inte att läsa in deskar. Försök igen.</string>
     <string name="settings_account_email" formatted="false">E-post</string>
+    <string name="settings_section_language">Språk</string>
+    <string name="settings_section_financial_color">Finansiell färgkonvention</string>
+    <string name="settings_section_account">Konto</string>
+    <string name="settings_section_connection">Anslutning</string>
+    <string name="settings_section_notifications">Aviseringar</string>
+    <string name="settings_section_app_info">Om</string>
+    <string name="settings_account_username">Användarnamn</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Roll: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Version</string>
     <string name="settings_app_info_build" formatted="false">Build</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Minsta säkrade vinst (%)</string>
     <string name="position_action_cycle" formatted="false">Positionscykel</string>
     <string name="position_action_invalid" formatted="false">Granska de angivna värdena innan du fortsätter.</string>
-    <string name="display_financial_title" formatted="false">Finansiell färgkonvention</string>
     <string name="display_financial_auto" formatted="false">Matcha min region (auto)</string>
     <string name="display_financial_green" formatted="false">Grönt = upp, rött = ned (västerländsk)</string>
     <string name="display_financial_red" formatted="false">Rött = upp, grönt = ned (östasiatisk konvention)</string>

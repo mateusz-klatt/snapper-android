@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">บัญชีของคุณไม่ได้เชื่อมกับโต๊ะซื้อขายใด</string>
     <string name="desk_load_error" formatted="false">ไม่สามารถโหลดโต๊ะซื้อขายได้ โปรดลองอีกครั้ง</string>
     <string name="settings_account_email" formatted="false">อีเมล</string>
+    <string name="settings_section_language">ภาษา</string>
+    <string name="settings_section_financial_color">รูปแบบสีทางการเงิน</string>
+    <string name="settings_section_account">บัญชี</string>
+    <string name="settings_section_connection">การเชื่อมต่อ</string>
+    <string name="settings_section_notifications">การแจ้งเตือน</string>
+    <string name="settings_section_app_info">เกี่ยวกับ</string>
+    <string name="settings_account_username">ชื่อผู้ใช้</string>
+    <string name="settings_connection_backend">แบ็กเอนด์</string>
     <string name="settings_account_role">บทบาท: %1$s</string>
     <string name="settings_app_info_version" formatted="false">เวอร์ชัน</string>
     <string name="settings_app_info_build" formatted="false">บิลด์</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">กำไรที่ล็อกไว้ขั้นต่ำ (%)</string>
     <string name="position_action_cycle" formatted="false">รอบของสถานะ</string>
     <string name="position_action_invalid" formatted="false">ตรวจสอบค่าที่ป้อนก่อนดำเนินการต่อ</string>
-    <string name="display_financial_title" formatted="false">รูปแบบสีทางการเงิน</string>
     <string name="display_financial_auto" formatted="false">ตรงกับภูมิภาคของฉัน (อัตโนมัติ)</string>
     <string name="display_financial_green" formatted="false">สีเขียว = ขึ้น, สีแดง = ลง (ตะวันตก)</string>
     <string name="display_financial_red" formatted="false">สีแดง = ขึ้น, สีเขียว = ลง (ธรรมเนียมเอเชียตะวันออก)</string>

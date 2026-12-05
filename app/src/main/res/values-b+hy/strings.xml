@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Ձեր հաշիվը կցված չէ որևէ առևտրային բաժնի։</string>
     <string name="desk_load_error" formatted="false">Չհաջողվեց բեռնել առևտրային բաժինները։ Կրկին փորձեք։</string>
     <string name="settings_account_email" formatted="false">Էլ. փոստ</string>
+    <string name="settings_section_language">Լեզու</string>
+    <string name="settings_section_financial_color">Ֆինանսական գույների պայմանականություն</string>
+    <string name="settings_section_account">Հաշիվ</string>
+    <string name="settings_section_connection">Միացում</string>
+    <string name="settings_section_notifications">Ծանուցումներ</string>
+    <string name="settings_section_app_info">Հավելվածի մասին</string>
+    <string name="settings_account_username">Օգտանուն</string>
+    <string name="settings_connection_backend">Սերվերային մաս</string>
     <string name="settings_account_role">Դեր՝ %1$s</string>
     <string name="settings_app_info_version" formatted="false">Տարբերակ</string>
     <string name="settings_app_info_build" formatted="false">Կառուցում</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Նվազագույն ամրագրված շահույթ (%)</string>
     <string name="position_action_cycle" formatted="false">Դիրքի ցիկլ</string>
     <string name="position_action_invalid" formatted="false">Շարունակելուց առաջ ստուգեք մուտքագրված արժեքները։</string>
-    <string name="display_financial_title" formatted="false">Ֆինանսական գույների պայմանականություն</string>
     <string name="display_financial_auto" formatted="false">Համապատասխանեցնել իմ տարածաշրջանին (ավտոմատ)</string>
     <string name="display_financial_green" formatted="false">Կանաչ = աճ, կարմիր = անկում (արևմտյան)</string>
     <string name="display_financial_red" formatted="false">Կարմիր = աճ, կանաչ = անկում (արևելաասիական պայմանականություն)</string>

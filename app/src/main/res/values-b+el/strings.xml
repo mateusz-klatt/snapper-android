@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Ο λογαριασμός σας δεν είναι συνδεδεμένος με κανένα γραφείο.</string>
     <string name="desk_load_error" formatted="false">Δεν ήταν δυνατή η φόρτωση των γραφείων. Δοκιμάστε ξανά.</string>
     <string name="settings_account_email" formatted="false">Ηλ. διεύθυνση</string>
+    <string name="settings_section_language">Γλώσσα</string>
+    <string name="settings_section_financial_color">Σύμβαση χρωμάτων χρηματοοικονομικών</string>
+    <string name="settings_section_account">Λογαριασμός</string>
+    <string name="settings_section_connection">Σύνδεση</string>
+    <string name="settings_section_notifications">Ειδοποιήσεις</string>
+    <string name="settings_section_app_info">Σχετικά</string>
+    <string name="settings_account_username">Όνομα χρήστη</string>
+    <string name="settings_connection_backend">Διακομιστής</string>
     <string name="settings_account_role">Ρόλος: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Έκδοση</string>
     <string name="settings_app_info_build" formatted="false">Αριθμός κατασκευής</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Ελάχιστο κατοχυρωμένο κέρδος (%)</string>
     <string name="position_action_cycle" formatted="false">Κύκλος θέσης</string>
     <string name="position_action_invalid" formatted="false">Ελέγξτε τις τιμές που εισαγάγατε πριν συνεχίσετε.</string>
-    <string name="display_financial_title" formatted="false">Σύμβαση χρωμάτων χρηματοοικονομικών</string>
     <string name="display_financial_auto" formatted="false">Ταίριασμα με την περιοχή μου (αυτόματο)</string>
     <string name="display_financial_green" formatted="false">Πράσινο = άνοδος, κόκκινο = πτώση (δυτική)</string>
     <string name="display_financial_red" formatted="false">Κόκκινο = άνοδος, πράσινο = πτώση (σύμβαση Ανατολικής Ασίας)</string>

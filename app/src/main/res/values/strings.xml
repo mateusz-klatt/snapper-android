@@ -104,6 +104,14 @@
     <string name="desk_empty_message">Your account is not attached to any desk.</string>
     <string name="desk_load_error">Desks could not be loaded. Try again.</string>
     <string name="settings_account_email">Email</string>
+    <string name="settings_section_language">Language</string>
+    <string name="settings_section_financial_color">Financial color convention</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_section_connection">Connection</string>
+    <string name="settings_section_notifications">Notifications</string>
+    <string name="settings_section_app_info">About</string>
+    <string name="settings_account_username">Username</string>
+    <string name="settings_connection_backend">Backend</string>
     <string name="settings_account_role">Role: %1$s</string>
     <string name="settings_app_info_version">Version</string>
     <string name="settings_app_info_build">Build</string>
@@ -352,7 +360,6 @@
     <string name="position_action_minimum_lock">Minimum locked profit (%)</string>
     <string name="position_action_cycle">Position cycle</string>
     <string name="position_action_invalid">Review the entered values before continuing.</string>
-    <string name="display_financial_title" formatted="false">Financial color convention</string>
     <string name="display_financial_auto" formatted="false">Match my locale (auto)</string>
     <string name="display_financial_green" formatted="false">Green = up, red = down (Western)</string>
     <string name="display_financial_red" formatted="false">Red = up, green = down (East Asian convention)</string>

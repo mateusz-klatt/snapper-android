@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Jūsų paskyra nepriskirta jokiam prekybos skyriui.</string>
     <string name="desk_load_error" formatted="false">Nepavyko įkelti prekybos skyrių. Bandykite dar kartą.</string>
     <string name="settings_account_email" formatted="false">El. paštas</string>
+    <string name="settings_section_language">Kalba</string>
+    <string name="settings_section_financial_color">Finansinių spalvų schema</string>
+    <string name="settings_section_account">Paskyra</string>
+    <string name="settings_section_connection">Ryšys</string>
+    <string name="settings_section_notifications">Pranešimai</string>
+    <string name="settings_section_app_info">Apie</string>
+    <string name="settings_account_username">Naudotojo vardas</string>
+    <string name="settings_connection_backend">Serveris</string>
     <string name="settings_account_role">Vaidmuo: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Versija</string>
     <string name="settings_app_info_build" formatted="false">Komponuotė</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Mažiausias užfiksuotas pelnas (%)</string>
     <string name="position_action_cycle" formatted="false">Pozicijos ciklas</string>
     <string name="position_action_invalid" formatted="false">Prieš tęsdami peržiūrėkite įvestas reikšmes.</string>
-    <string name="display_financial_title" formatted="false">Finansinių spalvų schema</string>
     <string name="display_financial_auto" formatted="false">Derinti prie mano regiono (automatiškai)</string>
     <string name="display_financial_green" formatted="false">Žalia = kilimas, raudona = kritimas (vakarietiška)</string>
     <string name="display_financial_red" formatted="false">Raudona = kilimas, žalia = kritimas (Rytų Azijos konvencija)</string>

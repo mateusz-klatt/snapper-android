@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Dein Konto ist keinem Desk zugeordnet.</string>
     <string name="desk_load_error" formatted="false">Desks konnten nicht geladen werden. Versuche es erneut.</string>
     <string name="settings_account_email" formatted="false">E-Mail</string>
+    <string name="settings_section_language">Sprache</string>
+    <string name="settings_section_financial_color">Finanz-Farbschema</string>
+    <string name="settings_section_account">Konto</string>
+    <string name="settings_section_connection">Verbindung</string>
+    <string name="settings_section_notifications">Benachrichtigungen</string>
+    <string name="settings_section_app_info">Über</string>
+    <string name="settings_account_username">Benutzername</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Rolle: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Version</string>
     <string name="settings_app_info_build" formatted="false">Build</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Gesicherter Mindestgewinn (%)</string>
     <string name="position_action_cycle" formatted="false">Positionszyklus</string>
     <string name="position_action_invalid" formatted="false">Prüfe die eingegebenen Werte, bevor du fortfährst.</string>
-    <string name="display_financial_title" formatted="false">Finanz-Farbschema</string>
     <string name="display_financial_auto" formatted="false">An meine Region anpassen (auto)</string>
     <string name="display_financial_green" formatted="false">Grün = aufwärts, Rot = abwärts (westlich)</string>
     <string name="display_financial_red" formatted="false">Rot = aufwärts, Grün = abwärts (ostasiatische Konvention)</string>

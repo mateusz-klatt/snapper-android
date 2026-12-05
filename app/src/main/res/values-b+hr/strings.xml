@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Vaš račun nije pridružen nijednom desku.</string>
     <string name="desk_load_error" formatted="false">Deskove nije moguće učitati. Pokušajte ponovno.</string>
     <string name="settings_account_email" formatted="false">E-pošta</string>
+    <string name="settings_section_language">Jezik</string>
+    <string name="settings_section_financial_color">Financijska konvencija boja</string>
+    <string name="settings_section_account">Račun</string>
+    <string name="settings_section_connection">Veza</string>
+    <string name="settings_section_notifications">Obavijesti</string>
+    <string name="settings_section_app_info">O aplikaciji</string>
+    <string name="settings_account_username">Korisničko ime</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Uloga: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Verzija</string>
     <string name="settings_app_info_build" formatted="false">Izdanje</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Minimalna osigurana dobit (%)</string>
     <string name="position_action_cycle" formatted="false">Ciklus pozicije</string>
     <string name="position_action_invalid" formatted="false">Pregledajte unesene vrijednosti prije nastavka.</string>
-    <string name="display_financial_title" formatted="false">Financijska konvencija boja</string>
     <string name="display_financial_auto" formatted="false">Uskladi s mojom regijom (auto)</string>
     <string name="display_financial_green" formatted="false">Zelena = rast, crvena = pad (zapadno)</string>
     <string name="display_financial_red" formatted="false">Crvena = rast, zelena = pad (istočnoazijska konvencija)</string>

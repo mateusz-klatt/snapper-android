@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Je account is niet aan een desk gekoppeld.</string>
     <string name="desk_load_error" formatted="false">Desks konden niet worden geladen. Probeer het opnieuw.</string>
     <string name="settings_account_email" formatted="false">E-mail</string>
+    <string name="settings_section_language">Taal</string>
+    <string name="settings_section_financial_color">Financiële kleurconventie</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_section_connection">Verbinding</string>
+    <string name="settings_section_notifications">Meldingen</string>
+    <string name="settings_section_app_info">Info</string>
+    <string name="settings_account_username">Gebruikersnaam</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Rol: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Versie</string>
     <string name="settings_app_info_build" formatted="false">Build</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Minimaal vastgelegde winst (%)</string>
     <string name="position_action_cycle" formatted="false">Positiecyclus</string>
     <string name="position_action_invalid" formatted="false">Controleer de ingevoerde waarden voordat je doorgaat.</string>
-    <string name="display_financial_title" formatted="false">Financiële kleurconventie</string>
     <string name="display_financial_auto" formatted="false">Afstemmen op mijn regio (auto)</string>
     <string name="display_financial_green" formatted="false">Groen = omhoog, rood = omlaag (westers)</string>
     <string name="display_financial_red" formatted="false">Rood = omhoog, groen = omlaag (Oost-Aziatische conventie)</string>

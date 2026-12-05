@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">החשבון שלך אינו משויך לאף דסק.</string>
     <string name="desk_load_error" formatted="false">לא ניתן לטעון את הדסקים. נסו שוב.</string>
     <string name="settings_account_email" formatted="false">אימייל</string>
+    <string name="settings_section_language">שפה</string>
+    <string name="settings_section_financial_color">מוסכמת צבעים פיננסית</string>
+    <string name="settings_section_account">חשבון</string>
+    <string name="settings_section_connection">חיבור</string>
+    <string name="settings_section_notifications">התראות</string>
+    <string name="settings_section_app_info">אודות</string>
+    <string name="settings_account_username">שם משתמש</string>
+    <string name="settings_connection_backend">בקאנד</string>
     <string name="settings_account_role">תפקיד: %1$s</string>
     <string name="settings_app_info_version" formatted="false">גרסה</string>
     <string name="settings_app_info_build" formatted="false">מספר בנייה</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">רווח נעול מזערי (%)</string>
     <string name="position_action_cycle" formatted="false">מחזור פוזיציה</string>
     <string name="position_action_invalid" formatted="false">יש לבדוק את הערכים שהוזנו לפני ההמשך.</string>
-    <string name="display_financial_title" formatted="false">מוסכמת צבעים פיננסית</string>
     <string name="display_financial_auto" formatted="false">התאמה לאזור שלי (אוטומטי)</string>
     <string name="display_financial_green" formatted="false">ירוק = עלייה, אדום = ירידה (מערבי)</string>
     <string name="display_financial_red" formatted="false">אדום = עלייה, ירוק = ירידה (מוסכמה מזרח-אסייתית)</string>

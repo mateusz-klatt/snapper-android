@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Níl do chuntas ceangailte le deasc ar bith.</string>
     <string name="desk_load_error" formatted="false">Níorbh fhéidir na deasca a lódáil. Bain triail eile as.</string>
     <string name="settings_account_email" formatted="false">Ríomhphost</string>
+    <string name="settings_section_language">Teanga</string>
+    <string name="settings_section_financial_color">Coinbhinsiún dathanna airgeadais</string>
+    <string name="settings_section_account">Cuntas</string>
+    <string name="settings_section_connection">Ceangal</string>
+    <string name="settings_section_notifications">Fógraí</string>
+    <string name="settings_section_app_info">Maidir leis</string>
+    <string name="settings_account_username">Ainm úsáideora</string>
+    <string name="settings_connection_backend">Freastalaí</string>
     <string name="settings_account_role">Ról: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Leagan</string>
     <string name="settings_app_info_build" formatted="false">Tógáil</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Íosbhrabús daingnithe (%)</string>
     <string name="position_action_cycle" formatted="false">Timthriall suímh</string>
     <string name="position_action_invalid" formatted="false">Athbhreithnigh na luachanna a cuireadh isteach sula leanann tú ar aghaidh.</string>
-    <string name="display_financial_title" formatted="false">Coinbhinsiún dathanna airgeadais</string>
     <string name="display_financial_auto" formatted="false">Meaitseáil le mo réigiún (uathoibríoch)</string>
     <string name="display_financial_green" formatted="false">Glas = suas, dearg = síos (Iartharach)</string>
     <string name="display_financial_red" formatted="false">Dearg = suas, glas = síos (coinbhinsiún Oirthear na hÁise)</string>

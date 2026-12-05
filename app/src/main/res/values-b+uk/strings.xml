@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Ваш обліковий запис не приєднано до жодного торгового підрозділу.</string>
     <string name="desk_load_error" formatted="false">Не вдалося завантажити торгові підрозділи. Спробуйте ще раз.</string>
     <string name="settings_account_email" formatted="false">Електронна пошта</string>
+    <string name="settings_section_language">Мова</string>
+    <string name="settings_section_financial_color">Фінансова колірна схема</string>
+    <string name="settings_section_account">Обліковий запис</string>
+    <string name="settings_section_connection">Зʼєднання</string>
+    <string name="settings_section_notifications">Сповіщення</string>
+    <string name="settings_section_app_info">Про застосунок</string>
+    <string name="settings_account_username">Імʼя користувача</string>
+    <string name="settings_connection_backend">Сервер</string>
     <string name="settings_account_role">Роль: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Версія</string>
     <string name="settings_app_info_build" formatted="false">Збірка</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Мінімальний захищений прибуток (%)</string>
     <string name="position_action_cycle" formatted="false">Цикл позиції</string>
     <string name="position_action_invalid" formatted="false">Перевірте введені значення, перш ніж продовжити.</string>
-    <string name="display_financial_title" formatted="false">Фінансова колірна схема</string>
     <string name="display_financial_auto" formatted="false">За моїм регіоном (авто)</string>
     <string name="display_financial_green" formatted="false">Зелений = зростання, червоний = падіння (західна)</string>
     <string name="display_financial_red" formatted="false">Червоний = зростання, зелений = падіння (східноазійська конвенція)</string>
