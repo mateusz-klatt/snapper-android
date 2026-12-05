@@ -115,6 +115,7 @@ class LiveMarketTest {
         val older = complete.copy(stamp = complete.stamp.copy(sequenceId = 0, publicId = "old"))
         assertEquals(state, LiveMarketReducer.receive(state, state.generation, older))
         state = LiveMarketReducer.snapshotFailed(state, state.generation, now)
+        assertFalse(state.snapshotLoaded)
         assertTrue(state.snapshotFailed); assertEquals(1, state.candles.size)
         assertFalse(state.loading)
     }

@@ -56,7 +56,7 @@ object LiveMarketReducer {
     /** Streaming continues if REST fails; preserve the failure independently of usable live candles. */
     fun snapshotFailed(state: LiveMarketState, generation: Long, now: Instant): LiveMarketState {
         if (generation != state.generation || !state.loading) return state
-        return snapshot(state, generation, emptyList(), now).copy(snapshotFailed = true)
+        return snapshot(state, generation, emptyList(), now).copy(snapshotFailed = true, snapshotLoaded = false)
     }
 
     private fun snapshotRow(row: CandleDto, selection: LiveSelection, now: Instant): Pair<Instant, CandleDto>? {
