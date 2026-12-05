@@ -140,4 +140,18 @@ class NavStacksTest {
         assertTrue(Route.AI_REVIEWS.isAllowed(user("read:signals", delegate = "d")))
         assertFalse(Route.AI_REVIEWS.isAllowed(user("read:signals")))
     }
+
+    @Test fun navIdentityChangesWithUserOperatorDelegateAndBackend() {
+        val base = UserDto("u", "trader", "user-1", primaryOperatorPublicId = "op-1", delegatePublicId = "del-1")
+        val id = navIdentity(base, "https://a")
+        assertEquals(id, navIdentity(base.copy(activeWalletPublicId = "w-2", username = "renamed"), "https://a"))
+        listOf(
+            navIdentity(base.copy(publicId = "user-2"), "https://a"),
+            navIdentity(base.copy(primaryOperatorPublicId = "op-2"), "https://a"),
+            navIdentity(base.copy(primaryOperatorPublicId = null), "https://a"),
+            navIdentity(base.copy(delegatePublicId = "del-2"), "https://a"),
+            navIdentity(base.copy(delegatePublicId = null), "https://a"),
+            navIdentity(base, "https://b"),
+        ).forEach { assertTrue(it != id) }
+    }
 }

@@ -175,3 +175,10 @@ internal data class NavSession(val identity: String, val nav: NavStacks = NavSta
         fun decode(saved: List<String>): NavSession = NavSession(saved[0], NavStacks.decode(saved[1]), saved[2].toBoolean())
     }
 }
+
+/**
+ * The acting identity that saved navigation belongs to: the user, the primary operator and the delegate it acts as,
+ * on one backend. A change in any of them starts navigation from fresh roots.
+ */
+internal fun navIdentity(user: UserDto?, backendUrl: String): String =
+    listOf(user?.publicId, user?.primaryOperatorPublicId, user?.delegatePublicId, backendUrl).joinToString("|") { it.orEmpty() }

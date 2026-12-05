@@ -49,7 +49,7 @@ fun SnapperApp(state: AppUiState, actions: AppActions) {
  */
 @Composable
 private fun AuthenticatedSession(state: AppUiState, actions: AppActions) {
-    val identity = "${state.user?.publicId}|${state.backendUrl}"
+    val identity = navIdentity(state.user, state.backendUrl)
     var saved by rememberSaveable(stateSaver = NavSessionSaver) { mutableStateOf(NavSession(identity)) }
     val visible = Route.TABS.filter { it.isAllowed(state.user) }
     val session = saved.forIdentity(identity).normalized(visible, Route.entries.filter { it.isAllowed(state.user) }.toSet())
