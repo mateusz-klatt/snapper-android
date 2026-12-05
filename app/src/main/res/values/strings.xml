@@ -24,7 +24,6 @@
     <string name="pnl">Unrealized PnL</string>
     <string name="instrument">Instrument</string>
     <string name="price">Price</string>
-    <string name="filled">Filled</string>
     <string name="status">Status</string>
     <string name="side">Side</string>
     <string name="timeframe">Timeframe</string>
@@ -52,7 +51,6 @@
     <string name="local_network_explanation">For a backend on your local network, allow local network access before signing in. Public internet backends do not need this permission.</string>
     <string name="local_network_allow">Allow local network</string>
     <string name="local_network_settings">Open app settings</string>
-    <string name="order_new">New Order</string>
     <string name="order_entry">New Manual Order</string>
     <string name="order_confirm">Confirm Order</string>
     <string name="order_quantity">Quantity</string>
@@ -171,8 +169,6 @@
     <string name="records_open">Open</string>
     <string name="records_recent">Recent</string>
     <string name="records_fills">Fills</string>
-    <string name="records_refresh">Refresh</string>
-    <string name="records_fee">Fee</string>
     <string name="notification_defaults_title">User defaults</string>
     <string name="notification_preferences_nav_title">Notification preferences</string>
     <string name="notification_defaults_footer">Defaults apply when no per-device override matches an inbound alert.</string>
@@ -589,6 +585,12 @@
     <string name="positions_direction_flat">Flat</string>
     <string name="positions_row_avgprice">Avg %1$s</string>
     <string name="strategies_status_stopped">Stopped</string>
+    <string name="orders_neworder_button">New order</string>
+    <string name="orders_row_size">Size: %1$s</string>
+    <string name="orders_row_price">Price: %1$s</string>
+    <string name="orders_execution_filledatprice">Filled %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Fee: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Cancel</string>
     <string name="alerts_loading">Loading alerts…</string>
     <string name="alerts_error_loadfailed">Couldn\'t load alerts</string>
     <string name="alerts_empty_title">No alerts</string>

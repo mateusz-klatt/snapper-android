@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Orealiserad PnL</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Pris</string>
-    <string name="filled" formatted="false">Utförd</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Köp/sälj</string>
     <string name="timeframe" formatted="false">Tidsintervall</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">För en backend på ditt lokala nätverk måste du tillåta åtkomst till det lokala nätverket innan du loggar in. Backends på det offentliga internet behöver inte den här behörigheten.</string>
     <string name="local_network_allow" formatted="false">Tillåt lokalt nätverk</string>
     <string name="local_network_settings" formatted="false">Öppna appinställningar</string>
-    <string name="order_new" formatted="false">Ny order</string>
     <string name="order_entry" formatted="false">Ny manuell order</string>
     <string name="order_confirm" formatted="false">Bekräfta order</string>
     <string name="order_quantity" formatted="false">Antal</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Öppna</string>
     <string name="records_recent" formatted="false">Senaste</string>
     <string name="records_fills" formatted="false">Utföranden</string>
-    <string name="records_refresh" formatted="false">Uppdatera</string>
-    <string name="records_fee" formatted="false">Avgift</string>
     <string name="notification_defaults_title" formatted="false">Användarens standardinställningar</string>
     <string name="notification_preferences_nav_title" formatted="false">Aviseringsinställningar</string>
     <string name="notification_defaults_footer" formatted="false">Standardvärden gäller när inget enhetsspecifikt åsidosättande matchar ett inkommande larm.</string>
@@ -586,6 +582,12 @@
     <string name="positions_direction_flat">Ingen position</string>
     <string name="positions_row_avgprice">Snitt %1$s</string>
     <string name="strategies_status_stopped">Stoppad</string>
+    <string name="orders_neworder_button">Ny order</string>
+    <string name="orders_row_size">Storlek: %1$s</string>
+    <string name="orders_row_price">Pris: %1$s</string>
+    <string name="orders_execution_filledatprice">Utfört %1$s till %2$s</string>
+    <string name="orders_execution_feewithasset">Avgift: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Makulera</string>
     <string name="alerts_loading">Laddar larm…</string>
     <string name="alerts_error_loadfailed">Kunde inte ladda larm</string>
     <string name="alerts_empty_title">Inga larm</string>

@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Hindi pa na-realize na P&amp;L</string>
     <string name="instrument" formatted="false">Instrumento</string>
     <string name="price" formatted="false">Presyo</string>
-    <string name="filled" formatted="false">Naisagawa</string>
     <string name="status" formatted="false">Katayuan</string>
     <string name="side" formatted="false">Panig</string>
     <string name="timeframe" formatted="false">Yugto ng panahon</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Para sa server sa lokal mong network, payagan ang access sa lokal na network bago mag-login. Hindi kailangan ng mga server sa pampublikong internet ang pahintulot na ito.</string>
     <string name="local_network_allow" formatted="false">Payagan ang lokal na network</string>
     <string name="local_network_settings" formatted="false">Buksan ang mga setting ng app</string>
-    <string name="order_new" formatted="false">Bagong order</string>
     <string name="order_entry" formatted="false">Bagong manwal na order</string>
     <string name="order_confirm" formatted="false">Kumpirmahin ang order</string>
     <string name="order_quantity" formatted="false">Dami</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Bukas</string>
     <string name="records_recent" formatted="false">Kamakailan</string>
     <string name="records_fills" formatted="false">Mga execution</string>
-    <string name="records_refresh" formatted="false">I-refresh</string>
-    <string name="records_fee" formatted="false">Bayarin</string>
     <string name="notification_defaults_title" formatted="false">Mga paunang itinakda ng gumagamit</string>
     <string name="notification_preferences_nav_title" formatted="false">Mga kagustuhan sa notification</string>
     <string name="notification_defaults_footer" formatted="false">Nalalapat ang mga paunang itinakda kapag walang tanging tuntunin sa aparato na tumutugma sa papasok na alerto.</string>
@@ -586,6 +582,12 @@
     <string name="positions_direction_flat">Walang posisyon</string>
     <string name="positions_row_avgprice">Karaniwan %1$s</string>
     <string name="strategies_status_stopped">Nakahinto</string>
+    <string name="orders_neworder_button">Bagong order</string>
+    <string name="orders_row_size">Sukat: %1$s</string>
+    <string name="orders_row_price">Presyo: %1$s</string>
+    <string name="orders_execution_filledatprice">Naisagawa ang %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Bayarin: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Kanselahin</string>
     <string name="alerts_loading">Kinukuha ang mga alerto…</string>
     <string name="alerts_error_loadfailed">Hindi makuha ang mga alerto</string>
     <string name="alerts_empty_title">Walang alerto</string>

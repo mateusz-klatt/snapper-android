@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">PnL nerealizat</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Preț</string>
-    <string name="filled" formatted="false">Executat</string>
     <string name="status" formatted="false">Stare</string>
     <string name="side" formatted="false">Direcție</string>
     <string name="timeframe" formatted="false">Interval</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Pentru un backend din rețeaua locală, permite accesul la rețeaua locală înainte de conectare. Backendurile de pe internetul public nu au nevoie de această permisiune.</string>
     <string name="local_network_allow" formatted="false">Permite rețeaua locală</string>
     <string name="local_network_settings" formatted="false">Deschide setările aplicației</string>
-    <string name="order_new" formatted="false">Ordin nou</string>
     <string name="order_entry" formatted="false">Ordin manual nou</string>
     <string name="order_confirm" formatted="false">Confirmă ordinul</string>
     <string name="order_quantity" formatted="false">Cantitate</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Deschise</string>
     <string name="records_recent" formatted="false">Recente</string>
     <string name="records_fills" formatted="false">Execuții</string>
-    <string name="records_refresh" formatted="false">Reîmprospătează</string>
-    <string name="records_fee" formatted="false">Comision</string>
     <string name="notification_defaults_title" formatted="false">Setări implicite ale utilizatorului</string>
     <string name="notification_preferences_nav_title" formatted="false">Preferințe notificări</string>
     <string name="notification_defaults_footer" formatted="false">Setările implicite se aplică atunci când nicio excepție pentru dispozitiv nu se potrivește cu o alertă primită.</string>
@@ -587,6 +583,12 @@
     <string name="positions_direction_flat">Fără poziție</string>
     <string name="positions_row_avgprice">Med. %1$s</string>
     <string name="strategies_status_stopped">Oprit</string>
+    <string name="orders_neworder_button">Ordin nou</string>
+    <string name="orders_row_size">Dimensiune: %1$s</string>
+    <string name="orders_row_price">Preț: %1$s</string>
+    <string name="orders_execution_filledatprice">Executat %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Comision: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Anulează</string>
     <string name="alerts_loading">Se încarcă alertele…</string>
     <string name="alerts_error_loadfailed">Nu s-au putut încărca alertele</string>
     <string name="alerts_empty_title">Nicio alertă</string>

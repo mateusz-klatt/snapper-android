@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Ongerealiseerde P&amp;L</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Prijs</string>
-    <string name="filled" formatted="false">Uitgevoerd</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Kant</string>
     <string name="timeframe" formatted="false">Tijdsinterval</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Sta toegang tot het lokale netwerk toe voordat je je aanmeldt bij een backend op je lokale netwerk. Backends op het openbare internet hebben deze toestemming niet nodig.</string>
     <string name="local_network_allow" formatted="false">Lokaal netwerk toestaan</string>
     <string name="local_network_settings" formatted="false">App-instellingen openen</string>
-    <string name="order_new" formatted="false">Nieuwe order</string>
     <string name="order_entry" formatted="false">Nieuwe handmatige order</string>
     <string name="order_confirm" formatted="false">Order bevestigen</string>
     <string name="order_quantity" formatted="false">Aantal</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Open</string>
     <string name="records_recent" formatted="false">Recent</string>
     <string name="records_fills" formatted="false">Uitvoeringen</string>
-    <string name="records_refresh" formatted="false">Vernieuwen</string>
-    <string name="records_fee" formatted="false">Kosten</string>
     <string name="notification_defaults_title" formatted="false">Standaardinstellingen gebruiker</string>
     <string name="notification_preferences_nav_title" formatted="false">Meldingsvoorkeuren</string>
     <string name="notification_defaults_footer" formatted="false">Standaardwaarden gelden wanneer geen apparaatspecifieke uitzondering overeenkomt met een binnenkomende alert.</string>
@@ -586,6 +582,12 @@
     <string name="positions_direction_flat">Geen positie</string>
     <string name="positions_row_avgprice">Gem. prijs %1$s</string>
     <string name="strategies_status_stopped">Gestopt</string>
+    <string name="orders_neworder_button">Nieuwe order</string>
+    <string name="orders_row_size">Grootte: %1$s</string>
+    <string name="orders_row_price">Prijs: %1$s</string>
+    <string name="orders_execution_filledatprice">%1$s uitgevoerd tegen %2$s</string>
+    <string name="orders_execution_feewithasset">Kosten: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Annuleren</string>
     <string name="alerts_loading">Alerts laden…</string>
     <string name="alerts_error_loadfailed">Kan alerts niet laden</string>
     <string name="alerts_empty_title">Geen alerts</string>

@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Unrealisierter PnL</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Preis</string>
-    <string name="filled" formatted="false">Ausgeführt</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Richtung</string>
     <string name="timeframe" formatted="false">Zeitrahmen</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Erlaube vor der Anmeldung den Zugriff auf das lokale Netzwerk, wenn sich dein Backend dort befindet. Backends im öffentlichen Internet benötigen diese Berechtigung nicht.</string>
     <string name="local_network_allow" formatted="false">Lokales Netzwerk erlauben</string>
     <string name="local_network_settings" formatted="false">App-Einstellungen öffnen</string>
-    <string name="order_new" formatted="false">Neue Order</string>
     <string name="order_entry" formatted="false">Neue manuelle Order</string>
     <string name="order_confirm" formatted="false">Order bestätigen</string>
     <string name="order_quantity" formatted="false">Menge</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Offen</string>
     <string name="records_recent" formatted="false">Aktuell</string>
     <string name="records_fills" formatted="false">Ausführungen</string>
-    <string name="records_refresh" formatted="false">Aktualisieren</string>
-    <string name="records_fee" formatted="false">Gebühr</string>
     <string name="notification_defaults_title" formatted="false">Benutzerstandards</string>
     <string name="notification_preferences_nav_title" formatted="false">Benachrichtigungseinstellungen</string>
     <string name="notification_defaults_footer" formatted="false">Standardeinstellungen greifen, wenn keine geräteindividuelle Überschreibung auf einen eingehenden Alarm passt.</string>
@@ -586,6 +582,12 @@
     <string name="positions_direction_flat">Glattgestellt</string>
     <string name="positions_row_avgprice">Ø %1$s</string>
     <string name="strategies_status_stopped">Gestoppt</string>
+    <string name="orders_neworder_button">Neue Order</string>
+    <string name="orders_row_size">Menge: %1$s</string>
+    <string name="orders_row_price">Preis: %1$s</string>
+    <string name="orders_execution_filledatprice">Ausgeführt %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Gebühr: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Stornieren</string>
     <string name="alerts_loading">Alarme werden geladen…</string>
     <string name="alerts_error_loadfailed">Alarme konnten nicht geladen werden</string>
     <string name="alerts_empty_title">Keine Alarme</string>

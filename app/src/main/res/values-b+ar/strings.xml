@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">الربح/الخسارة غير المحقق</string>
     <string name="instrument" formatted="false">الأداة</string>
     <string name="price" formatted="false">السعر</string>
-    <string name="filled" formatted="false">الكمية المنفذة</string>
     <string name="status" formatted="false">الحالة</string>
     <string name="side" formatted="false">الاتجاه</string>
     <string name="timeframe" formatted="false">الإطار الزمني</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">للخادم الخلفي الموجود على شبكتك المحلية، اسمح بالوصول إلى الشبكة المحلية قبل تسجيل الدخول. لا تحتاج الخوادم الخلفية على الإنترنت العام إلى هذا الإذن.</string>
     <string name="local_network_allow" formatted="false">السماح بالشبكة المحلية</string>
     <string name="local_network_settings" formatted="false">فتح إعدادات التطبيق</string>
-    <string name="order_new" formatted="false">أمر جديد</string>
     <string name="order_entry" formatted="false">أمر يدوي جديد</string>
     <string name="order_confirm" formatted="false">تأكيد الأمر</string>
     <string name="order_quantity" formatted="false">الكمية</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">المفتوحة</string>
     <string name="records_recent" formatted="false">حديثة</string>
     <string name="records_fills" formatted="false">تنفيذات</string>
-    <string name="records_refresh" formatted="false">تحديث</string>
-    <string name="records_fee" formatted="false">الرسوم</string>
     <string name="notification_defaults_title" formatted="false">افتراضيات المستخدم</string>
     <string name="notification_preferences_nav_title" formatted="false">تفضيلات الإشعارات</string>
     <string name="notification_defaults_footer" formatted="false">تُطبق الافتراضيات عندما لا يطابق أي تجاوز خاص بالجهاز تنبيهًا واردًا.</string>
@@ -590,6 +586,12 @@
     <string name="positions_direction_flat">دون مركز</string>
     <string name="positions_row_avgprice">متوسط %1$s</string>
     <string name="strategies_status_stopped">متوقف</string>
+    <string name="orders_neworder_button">أمر جديد</string>
+    <string name="orders_row_size">الحجم: %1$s</string>
+    <string name="orders_row_price">السعر: %1$s</string>
+    <string name="orders_execution_filledatprice">تم تنفيذ %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">الرسوم: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">إلغاء</string>
     <string name="alerts_loading">جارٍ تحميل التنبيهات…</string>
     <string name="alerts_error_loadfailed">تعذر تحميل التنبيهات</string>
     <string name="alerts_empty_title">لا توجد تنبيهات</string>

@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">PnL לא ממומש</string>
     <string name="instrument" formatted="false">מכשיר פיננסי</string>
     <string name="price" formatted="false">מחיר</string>
-    <string name="filled" formatted="false">כמות שבוצעה</string>
     <string name="status" formatted="false">סטטוס</string>
     <string name="side" formatted="false">צד</string>
     <string name="timeframe" formatted="false">טווח זמן</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">עבור בקאנד ברשת המקומית, יש לאפשר גישה לרשת המקומית לפני הכניסה. בקאנדים באינטרנט הציבורי אינם זקוקים להרשאה זו.</string>
     <string name="local_network_allow" formatted="false">מתן גישה לרשת המקומית</string>
     <string name="local_network_settings" formatted="false">פתיחת הגדרות האפליקציה</string>
-    <string name="order_new" formatted="false">פקודה חדשה</string>
     <string name="order_entry" formatted="false">פקודה ידנית חדשה</string>
     <string name="order_confirm" formatted="false">אישור פקודה</string>
     <string name="order_quantity" formatted="false">כמות</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">פתוחות</string>
     <string name="records_recent" formatted="false">אחרונות</string>
     <string name="records_fills" formatted="false">ביצועים</string>
-    <string name="records_refresh" formatted="false">רענון</string>
-    <string name="records_fee" formatted="false">עמלה</string>
     <string name="notification_defaults_title" formatted="false">ברירות מחדל למשתמש</string>
     <string name="notification_preferences_nav_title" formatted="false">העדפות התראות</string>
     <string name="notification_defaults_footer" formatted="false">ברירות המחדל חלות כשאין עקיפה לפי מכשיר שמתאימה להתראה נכנסת.</string>
@@ -587,6 +583,12 @@
     <string name="positions_direction_flat">ללא פוזיציה</string>
     <string name="positions_row_avgprice">ממוצע %1$s</string>
     <string name="strategies_status_stopped">מופסק</string>
+    <string name="orders_neworder_button">פקודה חדשה</string>
+    <string name="orders_row_size">גודל: %1$s</string>
+    <string name="orders_row_price">מחיר: %1$s</string>
+    <string name="orders_execution_filledatprice">בוצע %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">עמלה: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">ביטול</string>
     <string name="alerts_loading">טוען התראות…</string>
     <string name="alerts_error_loadfailed">לא ניתן לטעון התראות</string>
     <string name="alerts_empty_title">אין התראות</string>

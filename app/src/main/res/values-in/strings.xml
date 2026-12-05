@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">P&amp;L Belum Terealisasi</string>
     <string name="instrument" formatted="false">Instrumen</string>
     <string name="price" formatted="false">Harga</string>
-    <string name="filled" formatted="false">Terisi</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Arah</string>
     <string name="timeframe" formatted="false">Kerangka waktu</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Untuk backend di jaringan lokal, izinkan akses jaringan lokal sebelum masuk. Backend internet publik tidak memerlukan izin ini.</string>
     <string name="local_network_allow" formatted="false">Izinkan jaringan lokal</string>
     <string name="local_network_settings" formatted="false">Buka pengaturan aplikasi</string>
-    <string name="order_new" formatted="false">Order baru</string>
     <string name="order_entry" formatted="false">Order manual baru</string>
     <string name="order_confirm" formatted="false">Konfirmasi order</string>
     <string name="order_quantity" formatted="false">Jumlah</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Terbuka</string>
     <string name="records_recent" formatted="false">Terbaru</string>
     <string name="records_fills" formatted="false">Eksekusi</string>
-    <string name="records_refresh" formatted="false">Segarkan</string>
-    <string name="records_fee" formatted="false">Biaya</string>
     <string name="notification_defaults_title" formatted="false">Default pengguna</string>
     <string name="notification_preferences_nav_title" formatted="false">Preferensi notifikasi</string>
     <string name="notification_defaults_footer" formatted="false">Pengaturan bawaan berlaku jika tidak ada pengaturan khusus perangkat yang cocok dengan peringatan masuk.</string>
@@ -585,6 +581,12 @@
     <string name="positions_direction_flat">Tanpa posisi</string>
     <string name="positions_row_avgprice">Rata-rata %1$s</string>
     <string name="strategies_status_stopped">Dihentikan</string>
+    <string name="orders_neworder_button">Pesanan baru</string>
+    <string name="orders_row_size">Ukuran: %1$s</string>
+    <string name="orders_row_price">Harga: %1$s</string>
+    <string name="orders_execution_filledatprice">Terisi %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Biaya: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Batal</string>
     <string name="alerts_loading">Memuat peringatan…</string>
     <string name="alerts_error_loadfailed">Gagal memuat peringatan</string>
     <string name="alerts_empty_title">Tidak ada peringatan</string>

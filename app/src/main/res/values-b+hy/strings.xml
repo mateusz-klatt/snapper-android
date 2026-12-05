@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Չիրացված PnL</string>
     <string name="instrument" formatted="false">Գործիք</string>
     <string name="price" formatted="false">Գին</string>
-    <string name="filled" formatted="false">Կատարված</string>
     <string name="status" formatted="false">Կարգավիճակ</string>
     <string name="side" formatted="false">Ուղղություն</string>
     <string name="timeframe" formatted="false">Ժամանակային միջակայք</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Տեղային ցանցում գտնվող սերվերային մասի դեպքում մուտք գործելուց առաջ թույլատրեք տեղային ցանցի հասանելիությունը։ Հանրային ինտերնետում գտնվող սերվերային մասերին այս թույլտվությունը պետք չէ։</string>
     <string name="local_network_allow" formatted="false">Թույլատրել տեղային ցանցը</string>
     <string name="local_network_settings" formatted="false">Բացել հավելվածի կարգավորումները</string>
-    <string name="order_new" formatted="false">Նոր հանձնարարական</string>
     <string name="order_entry" formatted="false">Նոր ձեռքով հանձնարարական</string>
     <string name="order_confirm" formatted="false">Հաստատել հանձնարարականը</string>
     <string name="order_quantity" formatted="false">Քանակ</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Բաց</string>
     <string name="records_recent" formatted="false">Վերջին</string>
     <string name="records_fills" formatted="false">Կատարումներ</string>
-    <string name="records_refresh" formatted="false">Թարմացնել</string>
-    <string name="records_fee" formatted="false">Միջնորդավճար</string>
     <string name="notification_defaults_title" formatted="false">Օգտատիրոջ լռելյայն կարգավորումներ</string>
     <string name="notification_preferences_nav_title" formatted="false">Ծանուցումների նախապատվություններ</string>
     <string name="notification_defaults_footer" formatted="false">Լռելյայնները կիրառվում են, երբ սարքի որևէ վերագրում չի համապատասխանում մուտքային ազդանշանին։</string>
@@ -586,6 +582,12 @@
     <string name="positions_direction_flat">Առանց դիրքի</string>
     <string name="positions_row_avgprice">Միջին %1$s</string>
     <string name="strategies_status_stopped">Կանգնեցված</string>
+    <string name="orders_neworder_button">Նոր հանձնարարական</string>
+    <string name="orders_row_size">Չափ՝ %1$s</string>
+    <string name="orders_row_price">Գին՝ %1$s</string>
+    <string name="orders_execution_filledatprice">Կատարված %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Միջնորդավճար՝ %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Չեղարկել</string>
     <string name="alerts_loading">Ազդանշանները բեռնվում են…</string>
     <string name="alerts_error_loadfailed">Չհաջողվեց բեռնել ազդանշանները</string>
     <string name="alerts_empty_title">Ազդանշաններ չկան</string>

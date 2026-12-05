@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Μη πραγματοποιημένα κέρδη/ζημίες</string>
     <string name="instrument" formatted="false">Μέσο</string>
     <string name="price" formatted="false">Τιμή</string>
-    <string name="filled" formatted="false">Εκτελεσμένη ποσότητα</string>
     <string name="status" formatted="false">Κατάσταση</string>
     <string name="side" formatted="false">Κατεύθυνση</string>
     <string name="timeframe" formatted="false">Χρονικό πλαίσιο</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Για διακομιστή στο τοπικό σας δίκτυο, επιτρέψτε την πρόσβαση στο τοπικό δίκτυο πριν συνδεθείτε. Οι διακομιστές στο δημόσιο διαδίκτυο δεν χρειάζονται αυτή την άδεια.</string>
     <string name="local_network_allow" formatted="false">Να επιτρέπεται το τοπικό δίκτυο</string>
     <string name="local_network_settings" formatted="false">Άνοιγμα ρυθμίσεων εφαρμογής</string>
-    <string name="order_new" formatted="false">Νέα εντολή</string>
     <string name="order_entry" formatted="false">Νέα χειροκίνητη εντολή</string>
     <string name="order_confirm" formatted="false">Επιβεβαίωση εντολής</string>
     <string name="order_quantity" formatted="false">Ποσότητα</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Ανοιχτές</string>
     <string name="records_recent" formatted="false">Πρόσφατες</string>
     <string name="records_fills" formatted="false">Εκτελέσεις</string>
-    <string name="records_refresh" formatted="false">Ανανέωση</string>
-    <string name="records_fee" formatted="false">Προμήθεια</string>
     <string name="notification_defaults_title" formatted="false">Προεπιλογές χρήστη</string>
     <string name="notification_preferences_nav_title" formatted="false">Προτιμήσεις ειδοποιήσεων</string>
     <string name="notification_defaults_footer" formatted="false">Οι προεπιλογές ισχύουν όταν καμία παράκαμψη ανά συσκευή δεν ταιριάζει σε εισερχόμενη ειδοποίηση.</string>
@@ -586,6 +582,12 @@
     <string name="positions_direction_flat">Χωρίς θέση</string>
     <string name="positions_row_avgprice">Μέσ. %1$s</string>
     <string name="strategies_status_stopped">Διακόπηκε</string>
+    <string name="orders_neworder_button">Νέα εντολή</string>
+    <string name="orders_row_size">Μέγεθος: %1$s</string>
+    <string name="orders_row_price">Τιμή: %1$s</string>
+    <string name="orders_execution_filledatprice">Εκτελέστηκε %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Προμήθεια: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Ακύρωση</string>
     <string name="alerts_loading">Φόρτωση ειδοποιήσεων…</string>
     <string name="alerts_error_loadfailed">Δεν ήταν δυνατή η φόρτωση ειδοποιήσεων</string>
     <string name="alerts_empty_title">Καμία ειδοποίηση</string>

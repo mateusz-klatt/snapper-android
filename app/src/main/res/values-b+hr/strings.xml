@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Nerealizirani PnL</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Cijena</string>
-    <string name="filled" formatted="false">Izvršeno</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Smjer</string>
     <string name="timeframe" formatted="false">Interval</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Za backend na lokalnoj mreži dopustite pristup lokalnoj mreži prije prijave. Backendima na javnom internetu ova dozvola nije potrebna.</string>
     <string name="local_network_allow" formatted="false">Dopusti lokalnu mrežu</string>
     <string name="local_network_settings" formatted="false">Otvori postavke aplikacije</string>
-    <string name="order_new" formatted="false">Novi nalog</string>
     <string name="order_entry" formatted="false">Novi ručni nalog</string>
     <string name="order_confirm" formatted="false">Potvrdi nalog</string>
     <string name="order_quantity" formatted="false">Količina</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Otvoreni</string>
     <string name="records_recent" formatted="false">Nedavni</string>
     <string name="records_fills" formatted="false">Izvršenja</string>
-    <string name="records_refresh" formatted="false">Osvježi</string>
-    <string name="records_fee" formatted="false">Naknada</string>
     <string name="notification_defaults_title" formatted="false">Zadane postavke korisnika</string>
     <string name="notification_preferences_nav_title" formatted="false">Postavke obavijesti</string>
     <string name="notification_defaults_footer" formatted="false">Zadane postavke primjenjuju se kad nijedna iznimka uređaja ne odgovara dolaznom upozorenju.</string>
@@ -587,6 +583,12 @@
     <string name="positions_direction_flat">Bez pozicije</string>
     <string name="positions_row_avgprice">Pros. %1$s</string>
     <string name="strategies_status_stopped">Zaustavljeno</string>
+    <string name="orders_neworder_button">Novi nalog</string>
+    <string name="orders_row_size">Veličina: %1$s</string>
+    <string name="orders_row_price">Cijena: %1$s</string>
+    <string name="orders_execution_filledatprice">Izvršeno %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Naknada: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Otkaži</string>
     <string name="alerts_loading">Učitavanje upozorenja…</string>
     <string name="alerts_error_loadfailed">Nije moguće učitati upozorenja</string>
     <string name="alerts_empty_title">Nema upozorenja</string>

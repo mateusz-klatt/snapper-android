@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Nerealizovaný PnL</string>
     <string name="instrument" formatted="false">Inštrument</string>
     <string name="price" formatted="false">Cena</string>
-    <string name="filled" formatted="false">Splnené</string>
     <string name="status" formatted="false">Stav</string>
     <string name="side" formatted="false">Smer</string>
     <string name="timeframe" formatted="false">Interval</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Pri backende v miestnej sieti povoľte pred prihlásením prístup k miestnej sieti. Backendy na verejnom internete toto povolenie nepotrebujú.</string>
     <string name="local_network_allow" formatted="false">Povoliť miestnu sieť</string>
     <string name="local_network_settings" formatted="false">Otvoriť nastavenia aplikácie</string>
-    <string name="order_new" formatted="false">Nový pokyn</string>
     <string name="order_entry" formatted="false">Nový ručný pokyn</string>
     <string name="order_confirm" formatted="false">Potvrdiť pokyn</string>
     <string name="order_quantity" formatted="false">Množstvo</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Otvorené</string>
     <string name="records_recent" formatted="false">Nedávne</string>
     <string name="records_fills" formatted="false">Plnenia</string>
-    <string name="records_refresh" formatted="false">Obnoviť</string>
-    <string name="records_fee" formatted="false">Poplatok</string>
     <string name="notification_defaults_title" formatted="false">Predvolené pre používateľa</string>
     <string name="notification_preferences_nav_title" formatted="false">Predvoľby upozornení</string>
     <string name="notification_defaults_footer" formatted="false">Predvolené nastavenia sa použijú, keď prichádzajúcemu upozorneniu nezodpovedá žiadna výnimka pre zariadenie.</string>
@@ -588,6 +584,12 @@
     <string name="positions_direction_flat">Bez pozície</string>
     <string name="positions_row_avgprice">Priem. %1$s</string>
     <string name="strategies_status_stopped">Zastavené</string>
+    <string name="orders_neworder_button">Nový pokyn</string>
+    <string name="orders_row_size">Veľkosť: %1$s</string>
+    <string name="orders_row_price">Cena: %1$s</string>
+    <string name="orders_execution_filledatprice">Splnené %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Poplatok: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Zrušiť</string>
     <string name="alerts_loading">Načítavanie upozornení…</string>
     <string name="alerts_error_loadfailed">Nepodarilo sa načítať upozornenia</string>
     <string name="alerts_empty_title">Žiadne upozornenia</string>

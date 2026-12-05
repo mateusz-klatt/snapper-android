@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Urealiseret PnL</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Pris</string>
-    <string name="filled" formatted="false">Udført</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Side</string>
     <string name="timeframe" formatted="false">Tidsramme</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Hvis din backend er på dit lokale netværk, skal du tillade adgang til det lokale netværk, før du logger ind. Backends på det offentlige internet behøver ikke denne tilladelse.</string>
     <string name="local_network_allow" formatted="false">Tillad lokalt netværk</string>
     <string name="local_network_settings" formatted="false">Åbn appindstillinger</string>
-    <string name="order_new" formatted="false">Ny ordre</string>
     <string name="order_entry" formatted="false">Ny manuel ordre</string>
     <string name="order_confirm" formatted="false">Bekræft ordre</string>
     <string name="order_quantity" formatted="false">Antal</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Åbne</string>
     <string name="records_recent" formatted="false">Seneste</string>
     <string name="records_fills" formatted="false">Udførelser</string>
-    <string name="records_refresh" formatted="false">Opdatér</string>
-    <string name="records_fee" formatted="false">Gebyr</string>
     <string name="notification_defaults_title" formatted="false">Brugerstandarder</string>
     <string name="notification_preferences_nav_title" formatted="false">Meddelelsesindstillinger</string>
     <string name="notification_defaults_footer" formatted="false">Standarder gælder, når ingen enheds-tilsidesættelse matcher en indkommende alarm.</string>
@@ -586,6 +582,12 @@
     <string name="positions_direction_flat">Ingen position</string>
     <string name="positions_row_avgprice">Gns. %1$s</string>
     <string name="strategies_status_stopped">Stoppet</string>
+    <string name="orders_neworder_button">Ny ordre</string>
+    <string name="orders_row_size">Størrelse: %1$s</string>
+    <string name="orders_row_price">Pris: %1$s</string>
+    <string name="orders_execution_filledatprice">Udført %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Gebyr: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Annullér</string>
     <string name="alerts_loading">Indlæser alarmer…</string>
     <string name="alerts_error_loadfailed">Kunne ikke indlæse alarmer</string>
     <string name="alerts_empty_title">Ingen alarmer</string>

@@ -24,7 +24,6 @@
     <string name="pnl">Niezrealizowany PnL</string>
     <string name="instrument">Instrument</string>
     <string name="price">Cena</string>
-    <string name="filled">Zrealizowane</string>
     <string name="status">Status</string>
     <string name="side">Kierunek</string>
     <string name="timeframe">Interwał</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation">Jeśli backend znajduje się w sieci lokalnej, zezwól na dostęp do sieci lokalnej przed zalogowaniem. Backend dostępny przez publiczny internet nie wymaga tego uprawnienia.</string>
     <string name="local_network_allow">Zezwól na dostęp do sieci lokalnej</string>
     <string name="local_network_settings">Otwórz ustawienia aplikacji</string>
-    <string name="order_new">Nowe zlecenie</string>
     <string name="order_entry">Nowe zlecenie ręczne</string>
     <string name="order_confirm">Potwierdź zlecenie</string>
     <string name="order_quantity">Ilość</string>
@@ -184,8 +182,6 @@
     <string name="notification_defaults_margin">Ostrzeżenie o depozycie zabezpieczającym</string>
     <string name="notification_defaults_system">Błąd systemu</string>
     <string name="notification_defaults_saved">OK</string>
-    <string name="records_fee">Opłata</string>
-    <string name="records_refresh">@string/refresh</string>
     <string name="market_no_matches">@string/empty</string>
     <string name="market_catalog_error">@string/error_unknown</string>
     <string name="signals_title">Sygnały</string>
@@ -588,6 +584,12 @@
     <string name="positions_direction_flat">Zerowa</string>
     <string name="positions_row_avgprice">Śr. %1$s</string>
     <string name="strategies_status_stopped">Zatrzymany</string>
+    <string name="orders_neworder_button">Nowe zlecenie</string>
+    <string name="orders_row_size">Wielkość: %1$s</string>
+    <string name="orders_row_price">Cena: %1$s</string>
+    <string name="orders_execution_filledatprice">Zrealizowano %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Opłata: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Anuluj</string>
     <string name="alerts_loading">Ładowanie alertów…</string>
     <string name="alerts_error_loadfailed">Nie udało się załadować alertów</string>
     <string name="alerts_empty_title">Brak alertów</string>

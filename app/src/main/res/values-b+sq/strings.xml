@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">PnL i parealizuar</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Çmim</string>
-    <string name="filled" formatted="false">E ekzekutuar</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Anë</string>
     <string name="timeframe" formatted="false">Interval kohor</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Për një backend në rrjetin lokal, lejo qasjen në rrjetin lokal para identifikimit. Backend-et në internetin publik nuk kanë nevojë për këtë leje.</string>
     <string name="local_network_allow" formatted="false">Lejo rrjetin lokal</string>
     <string name="local_network_settings" formatted="false">Hap cilësimet e aplikacionit</string>
-    <string name="order_new" formatted="false">Urdhër i ri</string>
     <string name="order_entry" formatted="false">Urdhër i ri manual</string>
     <string name="order_confirm" formatted="false">Konfirmo urdhrin</string>
     <string name="order_quantity" formatted="false">Sasi</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Të hapura</string>
     <string name="records_recent" formatted="false">Të fundit</string>
     <string name="records_fills" formatted="false">Ekzekutime</string>
-    <string name="records_refresh" formatted="false">Rifresko</string>
-    <string name="records_fee" formatted="false">Tarifa</string>
     <string name="notification_defaults_title" formatted="false">Parazgjedhjet e përdoruesit</string>
     <string name="notification_preferences_nav_title" formatted="false">Preferencat e njoftimeve</string>
     <string name="notification_defaults_footer" formatted="false">Parazgjedhjet zbatohen kur asnjë mbivendosje për pajisje nuk përputhet me një sinjalizim hyrës.</string>
@@ -586,6 +582,12 @@
     <string name="positions_direction_flat">Pa pozicion</string>
     <string name="positions_row_avgprice">Mes. %1$s</string>
     <string name="strategies_status_stopped">Ndaluar</string>
+    <string name="orders_neworder_button">Urdhër i ri</string>
+    <string name="orders_row_size">Madhësi: %1$s</string>
+    <string name="orders_row_price">Çmim: %1$s</string>
+    <string name="orders_execution_filledatprice">U ekzekutua %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Tarifë: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Anulo</string>
     <string name="alerts_loading">Po ngarkohen sinjalizimet…</string>
     <string name="alerts_error_loadfailed">Nuk u ngarkuan dot sinjalizimet</string>
     <string name="alerts_empty_title">Nuk ka sinjalizime</string>
