@@ -1,6 +1,7 @@
 package ch.snapper.android.ui
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -32,6 +33,8 @@ class FeatureNavigationTest {
         compose.onNodeWithTag("settings.logout").performScrollTo().performClick()
         compose.runOnIdle { state.value = state.value.copy(user = viewer.copy(publicId = "other")) }
         compose.onNodeWithTag("settings.confirm").assertDoesNotExist()
+        compose.onNodeWithTag("nav.home").assertIsSelected()
+        compose.openTab("settings")
         compose.onNodeWithTag("settings.logout").performScrollTo().performClick()
         compose.onNodeWithTag("settings.confirm").performClick()
         compose.runOnIdle { assertEquals(1, logouts) }

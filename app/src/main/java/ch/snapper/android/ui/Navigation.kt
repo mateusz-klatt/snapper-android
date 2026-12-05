@@ -177,8 +177,9 @@ internal data class NavSession(val identity: String, val nav: NavStacks = NavSta
 }
 
 /**
- * The acting identity that saved navigation belongs to: the user, the primary operator and the delegate it acts as,
- * on one backend. A change in any of them starts navigation from fresh roots.
+ * The acting identity that saved navigation belongs to: the user and the delegate it acts as, on one backend. A change
+ * in any of them starts navigation from fresh roots. Switching desk (primary operator) or wallet is a scope change
+ * within the same identity: like on master, the open screen stays and reloads for the new scope.
  */
 internal fun navIdentity(user: UserDto?, backendUrl: String): String =
-    listOf(user?.publicId, user?.primaryOperatorPublicId, user?.delegatePublicId, backendUrl).joinToString("|") { it.orEmpty() }
+    listOf(user?.publicId, user?.delegatePublicId, backendUrl).joinToString("|") { it.orEmpty() }
