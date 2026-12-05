@@ -107,7 +107,7 @@ class NavigationShellTest {
         ))
         compose.openTab("settings")
         compose.onNodeWithTag("settings.notificationPreferences").performScrollTo().performClick()
-        compose.onNodeWithTag("nav.title").assertTextEquals(context.getString(R.string.notification_defaults_title))
+        compose.onNodeWithTag("nav.title").assertTextEquals(context.getString(R.string.notification_preferences_nav_title))
         compose.runOnIdle { assertEquals(1, defaultsRefreshes) }
         compose.onNodeWithTag("nav.back").performClick()
         val before = compose.runOnIdle { deskReloads }

@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Đăng xuất</string>
     <string name="positions" formatted="false">Vị thế</string>
     <string name="orders" formatted="false">Lệnh</string>
+    <string name="orders_nav_title" formatted="false">Lệnh</string>
     <string name="market" formatted="false">Dữ liệu thị trường</string>
     <string name="wallet" formatted="false">Ví</string>
     <string name="retry" formatted="false">Thử lại</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Đổi backend sẽ đăng xuất bạn và xóa trạng thái ứng dụng cục bộ. Bạn cần đăng nhập lại tại URL mới.</string>
     <string name="home" formatted="false">Trang chủ</string>
     <string name="alerts" formatted="false">Cảnh báo</string>
+    <string name="alerts_nav_title" formatted="false">Cảnh báo</string>
     <string name="settings" formatted="false">Cài đặt</string>
     <string name="save" formatted="false">Lưu</string>
     <string name="refresh" formatted="false">Làm mới</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Luồng</string>
     <string name="records_source_topic" formatted="false">Chủ đề nguồn</string>
     <string name="notification_defaults_title" formatted="false">Mặc định người dùng</string>
+    <string name="notification_preferences_nav_title" formatted="false">Tùy chọn thông báo</string>
     <string name="notification_defaults_footer" formatted="false">Mặc định được áp dụng khi không có ghi đè thiết bị nào khớp với cảnh báo đến.</string>
     <string name="notification_defaults_enabled" formatted="false">Đã bật</string>
     <string name="notification_defaults_priority" formatted="false">Mức ưu tiên tối thiểu</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">Không có tín hiệu giao dịch nào khớp với bộ lọc hiện tại của bạn.</string>
     <string name="signals_export" formatted="false">Xuất</string>
     <string name="signals_export_failed" formatted="false">Gửi thất bại</string>
-    <string name="venue_accounts_title" formatted="false">Tài khoản nền tảng</string>
+    <string name="venue_accounts_title" formatted="false">Tài khoản Nền tảng giao dịch</string>
     <string name="venue_accounts_refresh" formatted="false">Làm mới</string>
     <string name="venue_accounts_failed" formatted="false">Không thể tải trạng thái tài khoản nền tảng giao dịch. Tài khoản không trống; dữ liệu chỉ đang tạm thời không khả dụng.</string>
     <string name="venue_accounts_authoritative" formatted="false">Sự thật trực tiếp của nền tảng, được ghi nhận trong khung thời gian hợp lệ.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Tắt</string>
     <string name="ai_reviews_pending_title" formatted="false">Duyệt xét đang chờ</string>
     <string name="ai_reviews_decisions_title" formatted="false">Quyết định AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Đánh giá AI</string>
     <string name="ai_reviews_deadline" formatted="false">Hạn chót</string>
     <string name="ai_reviews_expired" formatted="false">Đã hết hạn</string>
     <string name="ai_reviews_rationale" formatted="false">Lý do</string>

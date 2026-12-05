@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Odhlásiť sa</string>
     <string name="positions" formatted="false">Pozície</string>
     <string name="orders" formatted="false">Pokyny</string>
+    <string name="orders_nav_title" formatted="false">Pokyny</string>
     <string name="market" formatted="false">Trhové údaje</string>
     <string name="wallet" formatted="false">Peňaženka</string>
     <string name="retry" formatted="false">Skúsiť znova</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Zmena backendu vás odhlási a vymaže lokálny stav aplikácie. Budete sa musieť znova prihlásiť na novej URL.</string>
     <string name="home" formatted="false">Domov</string>
     <string name="alerts" formatted="false">Upozornenia</string>
+    <string name="alerts_nav_title" formatted="false">Upozornenia</string>
     <string name="settings" formatted="false">Nastavenia</string>
     <string name="save" formatted="false">Uložiť</string>
     <string name="refresh" formatted="false">Obnoviť</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Vlákno</string>
     <string name="records_source_topic" formatted="false">Zdrojová téma</string>
     <string name="notification_defaults_title" formatted="false">Predvolené pre používateľa</string>
+    <string name="notification_preferences_nav_title" formatted="false">Predvoľby upozornení</string>
     <string name="notification_defaults_footer" formatted="false">Predvolené nastavenia sa použijú, keď prichádzajúcemu upozorneniu nezodpovedá žiadna výnimka pre zariadenie.</string>
     <string name="notification_defaults_enabled" formatted="false">Zapnuté</string>
     <string name="notification_defaults_priority" formatted="false">Minimálna priorita</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Zakázať</string>
     <string name="ai_reviews_pending_title" formatted="false">Čakajúce kontroly</string>
     <string name="ai_reviews_decisions_title" formatted="false">Rozhodnutia AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Hodnotenia AI</string>
     <string name="ai_reviews_deadline" formatted="false">Termín</string>
     <string name="ai_reviews_expired" formatted="false">Vypršala</string>
     <string name="ai_reviews_rationale" formatted="false">Odôvodnenie</string>

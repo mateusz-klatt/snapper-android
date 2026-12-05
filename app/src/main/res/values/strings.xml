@@ -11,6 +11,7 @@
     <string name="logout">Log out</string>
     <string name="positions">Positions</string>
     <string name="orders">Orders</string>
+    <string name="orders_nav_title">Orders</string>
     <string name="market">Market data</string>
     <string name="wallet">Wallet</string>
     <string name="retry">Retry</string>
@@ -32,6 +33,7 @@
     <string name="app_name" translatable="false">Snapper</string>
     <string name="home">Home</string>
     <string name="alerts">Alerts</string>
+    <string name="alerts_nav_title">Alerts</string>
     <string name="settings">Settings</string>
     <string name="save">Save</string>
     <string name="refresh">Refresh</string>
@@ -168,6 +170,7 @@
     <string name="records_thread">Thread</string>
     <string name="records_source_topic">Source topic</string>
     <string name="notification_defaults_title">User defaults</string>
+    <string name="notification_preferences_nav_title">Notification preferences</string>
     <string name="notification_defaults_footer">Defaults apply when no per-device override matches an inbound alert.</string>
     <string name="notification_defaults_enabled">Enabled</string>
     <string name="notification_defaults_priority">Minimum priority</string>
@@ -309,6 +312,7 @@
     <string name="process_disable">Disable</string>
     <string name="ai_reviews_pending_title">Pending reviews</string>
     <string name="ai_reviews_decisions_title">AI Decisions</string>
+    <string name="ai_reviews_nav_title">AI Reviews</string>
     <string name="ai_reviews_deadline">Deadline</string>
     <string name="ai_reviews_expired">Expired</string>
     <string name="ai_reviews_rationale">Rationale</string>

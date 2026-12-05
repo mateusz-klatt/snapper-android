@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Logáil amach</string>
     <string name="positions" formatted="false">Suíomhanna</string>
     <string name="orders" formatted="false">Orduithe</string>
+    <string name="orders_nav_title" formatted="false">Orduithe</string>
     <string name="market" formatted="false">Sonraí margaidh</string>
     <string name="wallet" formatted="false">Sparán</string>
     <string name="retry" formatted="false">Bain triail eile as</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Síneoidh athrú backend amach thú agus glanfaidh sé staid áitiúil na haipe. Beidh ort síniú isteach arís ag an URL nua.</string>
     <string name="home" formatted="false">Baile</string>
     <string name="alerts" formatted="false">Foláirimh</string>
+    <string name="alerts_nav_title" formatted="false">Foláirimh</string>
     <string name="settings" formatted="false">Socruithe</string>
     <string name="save" formatted="false">Sábháil</string>
     <string name="refresh" formatted="false">Athnuaigh</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Snáithe</string>
     <string name="records_source_topic" formatted="false">Topaic foinse</string>
     <string name="notification_defaults_title" formatted="false">Réamhshocruithe úsáideora</string>
+    <string name="notification_preferences_nav_title" formatted="false">Roghanna fógraí</string>
     <string name="notification_defaults_footer" formatted="false">Cuirtear réamhshocruithe i bhfeidhm nuair nach meaitseálann aon sárú in aghaidh an ghléis foláireamh isteach.</string>
     <string name="notification_defaults_enabled" formatted="false">Cumasaithe</string>
     <string name="notification_defaults_priority" formatted="false">Tosaíocht íosta</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Díchumasaigh</string>
     <string name="ai_reviews_pending_title" formatted="false">Athbhreithnithe ar feitheamh</string>
     <string name="ai_reviews_decisions_title" formatted="false">Cinntí AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Léirmheasanna AI</string>
     <string name="ai_reviews_deadline" formatted="false">Sprioc-am</string>
     <string name="ai_reviews_expired" formatted="false">Imithe in éag</string>
     <string name="ai_reviews_rationale" formatted="false">Réasúnaíocht</string>

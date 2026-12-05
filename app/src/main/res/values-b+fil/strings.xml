@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Mag-logout</string>
     <string name="positions" formatted="false">Mga posisyon</string>
     <string name="orders" formatted="false">Mga order</string>
+    <string name="orders_nav_title" formatted="false">Mga order</string>
     <string name="market" formatted="false">Datos ng merkado</string>
     <string name="wallet" formatted="false">Pitaka</string>
     <string name="retry" formatted="false">Subukan muli</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Kapag pinalitan ang server, mala-logout ka at lilinisin ang lokal na estado ng app. Kakailanganin mong mag-login muli sa bagong URL.</string>
     <string name="home" formatted="false">Pangunahin</string>
     <string name="alerts" formatted="false">Mga alerto</string>
+    <string name="alerts_nav_title" formatted="false">Mga Alerto</string>
     <string name="settings" formatted="false">Mga setting</string>
     <string name="save" formatted="false">I-save</string>
     <string name="refresh" formatted="false">I-refresh</string>
@@ -127,7 +129,7 @@
     <string name="market_no_matches" formatted="false">\@string/empty</string>
     <string name="market_catalog_error" formatted="false">\@string/error_unknown</string>
     <string name="system_health" formatted="false">Kalusugan ng System</string>
-    <string name="system_strategies" formatted="false">Mga Strategy</string>
+    <string name="system_strategies" formatted="false">Mga Estratehiya</string>
     <string name="system_backtests" formatted="false">Mga Backtest</string>
     <string name="system_users" formatted="false">Mga User</string>
     <string name="system_delegates" formatted="false">Mga AI Delegate</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Talakayan</string>
     <string name="records_source_topic" formatted="false">Paksa ng pinagmulan</string>
     <string name="notification_defaults_title" formatted="false">Mga paunang itinakda ng gumagamit</string>
+    <string name="notification_preferences_nav_title" formatted="false">Mga kagustuhan sa notification</string>
     <string name="notification_defaults_footer" formatted="false">Nalalapat ang mga paunang itinakda kapag walang tanging tuntunin sa aparato na tumutugma sa papasok na alerto.</string>
     <string name="notification_defaults_enabled" formatted="false">Naka-enable</string>
     <string name="notification_defaults_priority" formatted="false">Pinakamababang priyoridad</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Huwag paganahin</string>
     <string name="ai_reviews_pending_title" formatted="false">Naka-pending na reviews</string>
     <string name="ai_reviews_decisions_title" formatted="false">Mga Desisyon ng AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Mga Review ng AI</string>
     <string name="ai_reviews_deadline" formatted="false">Takdang oras</string>
     <string name="ai_reviews_expired" formatted="false">Nag-expire</string>
     <string name="ai_reviews_rationale" formatted="false">Katwiran</string>

@@ -8,7 +8,8 @@ import ch.snapper.android.features.system.SystemFeed
 
 /**
  * Every screen the shell can show. The first seven are the iOS tab order (`MainTabView.swift`); [MORE] is the overflow
- * list; the rest are pushed onto a tab's stack. [title] names the top bar, [navLabel] the bottom item or row.
+ * list; the rest are pushed onto a tab's stack. [title] names the top bar and the Home entry card, with the iOS
+ * `navigationTitle` wording; [navLabel] names the bottom item or More row, with the iOS `tabs.*` wording.
  * A [walletScoped] screen shows the wallet picker in its top bar, except [HOME], which shows it inline like iOS.
  */
 internal enum class Route(
@@ -21,8 +22,8 @@ internal enum class Route(
 ) {
     HOME(R.string.home, R.drawable.ic_nav_home, walletScoped = true),
     POSITIONS(R.string.positions, R.drawable.ic_nav_positions, "read:positions", walletScoped = true),
-    ORDERS(R.string.orders, R.drawable.ic_nav_orders, "read:orders", walletScoped = true),
-    ALERTS(R.string.alerts, R.drawable.ic_nav_alerts, "read:notifications"),
+    ORDERS(R.string.orders_nav_title, R.drawable.ic_nav_orders, "read:orders", walletScoped = true, navLabel = R.string.orders),
+    ALERTS(R.string.alerts_nav_title, R.drawable.ic_nav_alerts, "read:notifications", navLabel = R.string.alerts),
     ACCOUNTS(R.string.venue_accounts_title, R.drawable.ic_nav_accounts, "read:account_state", walletScoped = true, navLabel = R.string.nav_accounts),
     SIGNALS(R.string.signals_title, R.drawable.ic_nav_signals, "read:signals", walletScoped = true),
     SETTINGS(R.string.settings, R.drawable.ic_nav_settings),
@@ -31,12 +32,12 @@ internal enum class Route(
     HEALTH(R.string.system_health, feeds = listOf(SystemFeed.STATUS, SystemFeed.HEALTH)),
     BACKTESTS(R.string.system_backtests, feeds = listOf(SystemFeed.BACKTESTS)),
     PROCESSES(R.string.process_title),
-    AI_REVIEWS(R.string.ai_reviews_decisions_title),
+    AI_REVIEWS(R.string.ai_reviews_nav_title),
     STRATEGIES(R.string.system_strategies, feeds = listOf(SystemFeed.STRATEGIES)),
     USERS(R.string.system_users, feeds = listOf(SystemFeed.USERS)),
     DELEGATES(R.string.system_delegates, feeds = listOf(SystemFeed.DELEGATES)),
     DESKS(R.string.desk_nav_title),
-    NOTIFICATIONS(R.string.notification_defaults_title);
+    NOTIFICATIONS(R.string.notification_preferences_nav_title);
 
     val tag: String get() = name.lowercase()
 

@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">로그아웃</string>
     <string name="positions" formatted="false">포지션</string>
     <string name="orders" formatted="false">주문</string>
+    <string name="orders_nav_title" formatted="false">주문</string>
     <string name="market" formatted="false">시장 데이터</string>
     <string name="wallet" formatted="false">지갑</string>
     <string name="retry" formatted="false">재시도</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">백엔드를 변경하면 로그아웃되며 로컬 앱 상태가 삭제됩니다. 새 URL에서 다시 로그인해야 합니다.</string>
     <string name="home" formatted="false">홈</string>
     <string name="alerts" formatted="false">알림</string>
+    <string name="alerts_nav_title" formatted="false">알림</string>
     <string name="settings" formatted="false">설정</string>
     <string name="save" formatted="false">저장</string>
     <string name="refresh" formatted="false">새로고침</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">스레드</string>
     <string name="records_source_topic" formatted="false">소스 토픽</string>
     <string name="notification_defaults_title" formatted="false">사용자 기본 설정</string>
+    <string name="notification_preferences_nav_title" formatted="false">알림 환경설정</string>
     <string name="notification_defaults_footer" formatted="false">수신 알림과 일치하는 기기별 예외 설정이 없을 때 기본 설정이 적용됩니다.</string>
     <string name="notification_defaults_enabled" formatted="false">사용 중</string>
     <string name="notification_defaults_priority" formatted="false">최소 우선순위</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">비활성화</string>
     <string name="ai_reviews_pending_title" formatted="false">대기 중인 리뷰</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI 결정</string>
+    <string name="ai_reviews_nav_title" formatted="false">AI 검토</string>
     <string name="ai_reviews_deadline" formatted="false">마감</string>
     <string name="ai_reviews_expired" formatted="false">만료됨</string>
     <string name="ai_reviews_rationale" formatted="false">근거</string>

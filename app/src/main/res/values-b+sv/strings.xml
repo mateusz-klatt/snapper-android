@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Logga ut</string>
     <string name="positions" formatted="false">Positioner</string>
     <string name="orders" formatted="false">Ordrar</string>
+    <string name="orders_nav_title" formatted="false">Ordrar</string>
     <string name="market" formatted="false">Marknadsdata</string>
     <string name="wallet" formatted="false">Plånbok</string>
     <string name="retry" formatted="false">Försök igen</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Att byta backend loggar ut dig och rensar lokala appdata. Du måste logga in igen på den nya URL:en.</string>
     <string name="home" formatted="false">Hem</string>
     <string name="alerts" formatted="false">Larm</string>
+    <string name="alerts_nav_title" formatted="false">Larm</string>
     <string name="settings" formatted="false">Inställningar</string>
     <string name="save" formatted="false">Spara</string>
     <string name="refresh" formatted="false">Uppdatera</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Tråd</string>
     <string name="records_source_topic" formatted="false">Källämne</string>
     <string name="notification_defaults_title" formatted="false">Användarens standardinställningar</string>
+    <string name="notification_preferences_nav_title" formatted="false">Aviseringsinställningar</string>
     <string name="notification_defaults_footer" formatted="false">Standardvärden gäller när inget enhetsspecifikt åsidosättande matchar ett inkommande larm.</string>
     <string name="notification_defaults_enabled" formatted="false">Aktiverad</string>
     <string name="notification_defaults_priority" formatted="false">Lägsta prioritet</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">Inga handelssignaler matchar dina nuvarande filter.</string>
     <string name="signals_export" formatted="false">Exportera</string>
     <string name="signals_export_failed" formatted="false">Det gick inte att skicka</string>
-    <string name="venue_accounts_title" formatted="false">Plattformskonton</string>
+    <string name="venue_accounts_title" formatted="false">Konton på handelsplattformen</string>
     <string name="venue_accounts_refresh" formatted="false">Uppdatera</string>
     <string name="venue_accounts_failed" formatted="false">Plattformskontots status kunde inte läsas in. Kontot är inte tomt; uppgifterna är bara otillgängliga just nu.</string>
     <string name="venue_accounts_authoritative" formatted="false">Tillförlitliga data från handelsplattformen i realtid, registrerade inom giltighetsperioden.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Inaktivera</string>
     <string name="ai_reviews_pending_title" formatted="false">Väntande granskningar</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI-beslut</string>
+    <string name="ai_reviews_nav_title" formatted="false">AI-granskningar</string>
     <string name="ai_reviews_deadline" formatted="false">Tidsfrist</string>
     <string name="ai_reviews_expired" formatted="false">Utgången</string>
     <string name="ai_reviews_rationale" formatted="false">Motivering</string>

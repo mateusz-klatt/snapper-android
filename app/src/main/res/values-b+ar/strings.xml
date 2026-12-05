@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">تسجيل الخروج</string>
     <string name="positions" formatted="false">المراكز</string>
     <string name="orders" formatted="false">الأوامر</string>
+    <string name="orders_nav_title" formatted="false">الأوامر</string>
     <string name="market" formatted="false">بيانات السوق</string>
     <string name="wallet" formatted="false">المحفظة</string>
     <string name="retry" formatted="false">إعادة المحاولة</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">سيؤدي تغيير الخادم الخلفي إلى تسجيل خروجك ومسح حالة التطبيق المحلية. ستحتاج إلى تسجيل الدخول مرة أخرى على الرابط الجديد.</string>
     <string name="home" formatted="false">الرئيسية</string>
     <string name="alerts" formatted="false">التنبيهات</string>
+    <string name="alerts_nav_title" formatted="false">التنبيهات</string>
     <string name="settings" formatted="false">الإعدادات</string>
     <string name="save" formatted="false">حفظ</string>
     <string name="refresh" formatted="false">تحديث</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">السلسلة</string>
     <string name="records_source_topic" formatted="false">الموضوع المصدر</string>
     <string name="notification_defaults_title" formatted="false">افتراضيات المستخدم</string>
+    <string name="notification_preferences_nav_title" formatted="false">تفضيلات الإشعارات</string>
     <string name="notification_defaults_footer" formatted="false">تُطبق الافتراضيات عندما لا يطابق أي تجاوز خاص بالجهاز تنبيهًا واردًا.</string>
     <string name="notification_defaults_enabled" formatted="false">مفعّل</string>
     <string name="notification_defaults_priority" formatted="false">الحد الأدنى للأولوية</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">تعطيل</string>
     <string name="ai_reviews_pending_title" formatted="false">المراجعات المعلقة</string>
     <string name="ai_reviews_decisions_title" formatted="false">قرارات AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">مراجعات الذكاء الاصطناعي</string>
     <string name="ai_reviews_deadline" formatted="false">الموعد النهائي</string>
     <string name="ai_reviews_expired" formatted="false">منتهية الصلاحية</string>
     <string name="ai_reviews_rationale" formatted="false">المبرر</string>

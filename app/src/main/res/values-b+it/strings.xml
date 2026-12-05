@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Disconnetti</string>
     <string name="positions" formatted="false">Posizioni</string>
     <string name="orders" formatted="false">Ordini</string>
+    <string name="orders_nav_title" formatted="false">Ordini</string>
     <string name="market" formatted="false">Dati di mercato</string>
     <string name="wallet" formatted="false">Wallet</string>
     <string name="retry" formatted="false">Riprova</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Cambiare backend ti disconnetterà e azzererà lo stato locale dell\'app. Dovrai accedere di nuovo al nuovo URL.</string>
     <string name="home" formatted="false">Home</string>
     <string name="alerts" formatted="false">Avvisi</string>
+    <string name="alerts_nav_title" formatted="false">Avvisi</string>
     <string name="settings" formatted="false">Impostazioni</string>
     <string name="save" formatted="false">Salva</string>
     <string name="refresh" formatted="false">Aggiorna</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Thread</string>
     <string name="records_source_topic" formatted="false">Argomento di origine</string>
     <string name="notification_defaults_title" formatted="false">Impostazioni predefinite utente</string>
+    <string name="notification_preferences_nav_title" formatted="false">Preferenze di notifica</string>
     <string name="notification_defaults_footer" formatted="false">I valori predefiniti si applicano quando nessun override del dispositivo corrisponde a un\'allerta in arrivo.</string>
     <string name="notification_defaults_enabled" formatted="false">Abilitato</string>
     <string name="notification_defaults_priority" formatted="false">Priorità minima</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Disabilita</string>
     <string name="ai_reviews_pending_title" formatted="false">Revisioni in attesa</string>
     <string name="ai_reviews_decisions_title" formatted="false">Decisioni AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Revisioni AI</string>
     <string name="ai_reviews_deadline" formatted="false">Scadenza</string>
     <string name="ai_reviews_expired" formatted="false">Scaduta</string>
     <string name="ai_reviews_rationale" formatted="false">Motivazione</string>

@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Αποσύνδεση</string>
     <string name="positions" formatted="false">Θέσεις</string>
     <string name="orders" formatted="false">Εντολές</string>
+    <string name="orders_nav_title" formatted="false">Εντολές</string>
     <string name="market" formatted="false">Δεδομένα αγοράς</string>
     <string name="wallet" formatted="false">Πορτοφόλι</string>
     <string name="retry" formatted="false">Επανάληψη</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Η αλλαγή διακομιστή σάς αποσυνδέει και διαγράφει την τοπική κατάσταση της εφαρμογής. Θα χρειαστεί να συνδεθείτε ξανά στη νέα διεύθυνση URL.</string>
     <string name="home" formatted="false">Αρχική</string>
     <string name="alerts" formatted="false">Ειδοποιήσεις</string>
+    <string name="alerts_nav_title" formatted="false">Ειδοποιήσεις</string>
     <string name="settings" formatted="false">Ρυθμίσεις</string>
     <string name="save" formatted="false">Αποθήκευση</string>
     <string name="refresh" formatted="false">Ανανέωση</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Νήμα</string>
     <string name="records_source_topic" formatted="false">Θέμα προέλευσης</string>
     <string name="notification_defaults_title" formatted="false">Προεπιλογές χρήστη</string>
+    <string name="notification_preferences_nav_title" formatted="false">Προτιμήσεις ειδοποιήσεων</string>
     <string name="notification_defaults_footer" formatted="false">Οι προεπιλογές ισχύουν όταν καμία παράκαμψη ανά συσκευή δεν ταιριάζει σε εισερχόμενη ειδοποίηση.</string>
     <string name="notification_defaults_enabled" formatted="false">Ενεργοποιημένο</string>
     <string name="notification_defaults_priority" formatted="false">Ελάχιστη προτεραιότητα</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Απενεργοποίηση</string>
     <string name="ai_reviews_pending_title" formatted="false">Εκκρεμείς αξιολογήσεις</string>
     <string name="ai_reviews_decisions_title" formatted="false">Αποφάσεις AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Αξιολογήσεις AI</string>
     <string name="ai_reviews_deadline" formatted="false">Προθεσμία</string>
     <string name="ai_reviews_expired" formatted="false">Έληξε</string>
     <string name="ai_reviews_rationale" formatted="false">Αιτιολόγηση</string>

@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Log ud</string>
     <string name="positions" formatted="false">Positioner</string>
     <string name="orders" formatted="false">Ordrer</string>
+    <string name="orders_nav_title" formatted="false">Ordrer</string>
     <string name="market" formatted="false">Markedsdata</string>
     <string name="wallet" formatted="false">Wallet</string>
     <string name="retry" formatted="false">Prøv igen</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Ved skift af backend bliver du logget ud, og den lokale apptilstand ryddes. Du skal logge ind igen på den nye URL.</string>
     <string name="home" formatted="false">Hjem</string>
     <string name="alerts" formatted="false">Alarmer</string>
+    <string name="alerts_nav_title" formatted="false">Alarmer</string>
     <string name="settings" formatted="false">Indstillinger</string>
     <string name="save" formatted="false">Gem</string>
     <string name="refresh" formatted="false">Opdatér</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Tråd</string>
     <string name="records_source_topic" formatted="false">Kildeemne</string>
     <string name="notification_defaults_title" formatted="false">Brugerstandarder</string>
+    <string name="notification_preferences_nav_title" formatted="false">Meddelelsesindstillinger</string>
     <string name="notification_defaults_footer" formatted="false">Standarder gælder, når ingen enheds-tilsidesættelse matcher en indkommende alarm.</string>
     <string name="notification_defaults_enabled" formatted="false">Aktiveret</string>
     <string name="notification_defaults_priority" formatted="false">Minimumsprioritet</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">Ingen handelssignaler matcher dine nuværende filtre.</string>
     <string name="signals_export" formatted="false">Eksportér</string>
     <string name="signals_export_failed" formatted="false">Indsendelse mislykkedes</string>
-    <string name="venue_accounts_title" formatted="false">Platformkonti</string>
+    <string name="venue_accounts_title" formatted="false">Konti på handelsplatformen</string>
     <string name="venue_accounts_refresh" formatted="false">Opdatér</string>
     <string name="venue_accounts_failed" formatted="false">Platformkontoens tilstand kunne ikke indlæses. Kontoen er ikke tom; dataene er blot utilgængelige lige nu.</string>
     <string name="venue_accounts_authoritative" formatted="false">Autoritative data fra handelsplatformen i realtid, registreret inden for gyldighedsperioden.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Deaktivér</string>
     <string name="ai_reviews_pending_title" formatted="false">Ventende reviews</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI-beslutninger</string>
+    <string name="ai_reviews_nav_title" formatted="false">AI-vurderinger</string>
     <string name="ai_reviews_deadline" formatted="false">Deadline</string>
     <string name="ai_reviews_expired" formatted="false">Udløbet</string>
     <string name="ai_reviews_rationale" formatted="false">Begrundelse</string>

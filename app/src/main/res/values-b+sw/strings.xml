@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Toka</string>
     <string name="positions" formatted="false">Nafasi</string>
     <string name="orders" formatted="false">Oda</string>
+    <string name="orders_nav_title" formatted="false">Oda</string>
     <string name="market" formatted="false">Data ya soko</string>
     <string name="wallet" formatted="false">Pochi</string>
     <string name="retry" formatted="false">Jaribu tena</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Kubadilisha seva kutakuondoa kwenye akaunti na kufuta hali ya ndani ya programu. Utahitaji kuingia tena kwenye URL mpya.</string>
     <string name="home" formatted="false">Nyumbani</string>
     <string name="alerts" formatted="false">Arifa</string>
+    <string name="alerts_nav_title" formatted="false">Arifa</string>
     <string name="settings" formatted="false">Mipangilio</string>
     <string name="save" formatted="false">Hifadhi</string>
     <string name="refresh" formatted="false">Onyesha upya</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Mfululizo</string>
     <string name="records_source_topic" formatted="false">Mada ya chanzo</string>
     <string name="notification_defaults_title" formatted="false">Mipangilio chaguomsingi ya mtumiaji</string>
+    <string name="notification_preferences_nav_title" formatted="false">Mapendeleo ya arifa</string>
     <string name="notification_defaults_footer" formatted="false">Mipangilio chaguomsingi hutumika wakati hakuna mpangilio mbadala wa kifaa unaolingana na arifa inayoingia.</string>
     <string name="notification_defaults_enabled" formatted="false">Imewashwa</string>
     <string name="notification_defaults_priority" formatted="false">Kipaumbele cha chini</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Zima</string>
     <string name="ai_reviews_pending_title" formatted="false">Mapitio yanayosubiri</string>
     <string name="ai_reviews_decisions_title" formatted="false">Maamuzi ya AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Mapitio ya AI</string>
     <string name="ai_reviews_deadline" formatted="false">Mwisho</string>
     <string name="ai_reviews_expired" formatted="false">Muda umeisha</string>
     <string name="ai_reviews_rationale" formatted="false">Sababu</string>

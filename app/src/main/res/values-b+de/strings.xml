@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Abmelden</string>
     <string name="positions" formatted="false">Positionen</string>
     <string name="orders" formatted="false">Order</string>
+    <string name="orders_nav_title" formatted="false">Order</string>
     <string name="market" formatted="false">Marktdaten</string>
     <string name="wallet" formatted="false">Wallet</string>
     <string name="retry" formatted="false">Erneut versuchen</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Beim Wechsel des Backends wirst du abgemeldet und der lokale App-Zustand wird gelöscht. Du musst dich unter der neuen URL erneut anmelden.</string>
     <string name="home" formatted="false">Start</string>
     <string name="alerts" formatted="false">Alarme</string>
+    <string name="alerts_nav_title" formatted="false">Alarme</string>
     <string name="settings" formatted="false">Einstellungen</string>
     <string name="save" formatted="false">Speichern</string>
     <string name="refresh" formatted="false">Aktualisieren</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Thread</string>
     <string name="records_source_topic" formatted="false">Quellthema</string>
     <string name="notification_defaults_title" formatted="false">Benutzerstandards</string>
+    <string name="notification_preferences_nav_title" formatted="false">Benachrichtigungseinstellungen</string>
     <string name="notification_defaults_footer" formatted="false">Standardeinstellungen greifen, wenn keine geräteindividuelle Überschreibung auf einen eingehenden Alarm passt.</string>
     <string name="notification_defaults_enabled" formatted="false">Aktiviert</string>
     <string name="notification_defaults_priority" formatted="false">Mindestpriorität</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">Keine Handelssignale entsprechen deinen aktuellen Filtern.</string>
     <string name="signals_export" formatted="false">Exportieren</string>
     <string name="signals_export_failed" formatted="false">Übermittlung fehlgeschlagen</string>
-    <string name="venue_accounts_title" formatted="false">Plattformkonten</string>
+    <string name="venue_accounts_title" formatted="false">Konten der Handelsplattform</string>
     <string name="venue_accounts_refresh" formatted="false">Aktualisieren</string>
     <string name="venue_accounts_failed" formatted="false">Der Zustand des Plattformkontos konnte nicht geladen werden. Das Konto ist nicht leer; die Daten sind derzeit lediglich nicht verfügbar.</string>
     <string name="venue_accounts_authoritative" formatted="false">Verbindliche Daten der Handelsplattform in Echtzeit, innerhalb des Gültigkeitszeitraums erfasst.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Deaktivieren</string>
     <string name="ai_reviews_pending_title" formatted="false">Ausstehende Reviews</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI-Entscheidungen</string>
+    <string name="ai_reviews_nav_title" formatted="false">KI-Prüfungen</string>
     <string name="ai_reviews_deadline" formatted="false">Frist</string>
     <string name="ai_reviews_expired" formatted="false">Abgelaufen</string>
     <string name="ai_reviews_rationale" formatted="false">Begründung</string>

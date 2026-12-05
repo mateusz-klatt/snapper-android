@@ -11,6 +11,7 @@
     <string name="logout">Wyloguj</string>
     <string name="positions">Pozycje</string>
     <string name="orders">Zlecenia</string>
+    <string name="orders_nav_title" formatted="false">Zlecenia</string>
     <string name="market">Dane rynkowe</string>
     <string name="wallet">Portfel</string>
     <string name="retry">Spróbuj ponownie</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning">Zmiana backendu wyloguje cię i wyczyści lokalny stan aplikacji. Musisz zalogować się ponownie pod nowym adresem URL.</string>
     <string name="home">Główna</string>
     <string name="alerts">Alerty</string>
+    <string name="alerts_nav_title" formatted="false">Alerty</string>
     <string name="settings">Ustawienia</string>
     <string name="save">Zapisz</string>
     <string name="refresh">Odśwież</string>
@@ -161,6 +163,7 @@
     <string name="records_thread">Wątek</string>
     <string name="records_source_topic">Temat źródłowy</string>
     <string name="notification_defaults_title">Domyślne dla użytkownika</string>
+    <string name="notification_preferences_nav_title" formatted="false">Preferencje powiadomień</string>
     <string name="notification_defaults_footer">Ustawienia domyślne mają zastosowanie, gdy żadne nadpisanie dla urządzenia nie pasuje do przychodzącego alertu.</string>
     <string name="notification_defaults_enabled">Włączone</string>
     <string name="notification_defaults_priority">Minimalny priorytet</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty">Żadne sygnały transakcyjne nie pasują do bieżących filtrów.</string>
     <string name="signals_export">Eksportuj</string>
     <string name="signals_export_failed">Wysłanie nie powiodło się</string>
-    <string name="venue_accounts_title">Konta na platformie</string>
+    <string name="venue_accounts_title">Konta na Platformie</string>
     <string name="venue_accounts_refresh">Odśwież</string>
     <string name="venue_accounts_failed">Nie udało się wczytać stanu konta na platformie. Konto nie jest puste; dane są obecnie po prostu niedostępne.</string>
     <string name="venue_accounts_authoritative">Prawda na żywo, zaobserwowana w oknie autorytetu.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable">Wyłącz</string>
     <string name="ai_reviews_pending_title">Oczekujące przeglądy</string>
     <string name="ai_reviews_decisions_title">Decyzje AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Oceny AI</string>
     <string name="ai_reviews_deadline">Termin</string>
     <string name="ai_reviews_expired">Wygasł</string>
     <string name="ai_reviews_rationale">Uzasadnienie</string>

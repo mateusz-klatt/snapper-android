@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">ログアウト</string>
     <string name="positions" formatted="false">ポジション</string>
     <string name="orders" formatted="false">注文</string>
+    <string name="orders_nav_title" formatted="false">注文</string>
     <string name="market" formatted="false">市場データ</string>
     <string name="wallet" formatted="false">ウォレット</string>
     <string name="retry" formatted="false">再試行</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">バックエンドを切り替えるとサインアウトされ、ローカルのアプリ状態がクリアされます。新しいURLで再度サインインする必要があります。</string>
     <string name="home" formatted="false">ホーム</string>
     <string name="alerts" formatted="false">アラート</string>
+    <string name="alerts_nav_title" formatted="false">アラート</string>
     <string name="settings" formatted="false">設定</string>
     <string name="save" formatted="false">保存</string>
     <string name="refresh" formatted="false">更新</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">スレッド</string>
     <string name="records_source_topic" formatted="false">送信元トピック</string>
     <string name="notification_defaults_title" formatted="false">ユーザー既定設定</string>
+    <string name="notification_preferences_nav_title" formatted="false">通知設定</string>
     <string name="notification_defaults_footer" formatted="false">受信アラートに一致するデバイス別上書きがない場合、既定値が適用されます。</string>
     <string name="notification_defaults_enabled" formatted="false">有効</string>
     <string name="notification_defaults_priority" formatted="false">最低優先度</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">現在のフィルターに一致する取引シグナルはありません。</string>
     <string name="signals_export" formatted="false">エクスポート</string>
     <string name="signals_export_failed" formatted="false">送信に失敗しました</string>
-    <string name="venue_accounts_title" formatted="false">プラットフォームのアカウント</string>
+    <string name="venue_accounts_title" formatted="false">取引プラットフォームアカウント</string>
     <string name="venue_accounts_refresh" formatted="false">更新</string>
     <string name="venue_accounts_failed" formatted="false">取引プラットフォームのアカウントの状態を読み込めませんでした。アカウントが空なのではなく、現在データを取得できない状態です。</string>
     <string name="venue_accounts_authoritative" formatted="false">権限ウィンドウ内で確認された、ライブの取引プラットフォームデータ。</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">無効にする</string>
     <string name="ai_reviews_pending_title" formatted="false">保留中のレビュー</string>
     <string name="ai_reviews_decisions_title" formatted="false">AIの決定</string>
+    <string name="ai_reviews_nav_title" formatted="false">AIレビュー</string>
     <string name="ai_reviews_deadline" formatted="false">期限</string>
     <string name="ai_reviews_expired" formatted="false">期限切れ</string>
     <string name="ai_reviews_rationale" formatted="false">根拠</string>

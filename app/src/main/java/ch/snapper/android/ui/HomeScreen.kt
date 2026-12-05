@@ -61,7 +61,8 @@ private fun HomeEntryCard(route: Route, glance: HomeGlanceModel, onOpen: (Route)
         Route.AI_REVIEWS -> R.drawable.ic_entry_ai_reviews to R.string.home_entry_ai_reviews_subtitle
         Route.STRATEGIES -> R.drawable.ic_entry_strategies to R.string.home_entry_strategies_subtitle
         Route.USERS -> R.drawable.ic_entry_users to R.string.home_entry_users_subtitle
-        else -> R.drawable.ic_entry_delegates to R.string.home_entry_delegates_subtitle
+        Route.DELEGATES -> R.drawable.ic_entry_delegates to R.string.home_entry_delegates_subtitle
+        else -> error("$route is not a Home entry")
     }
     val pending = glance.pendingAiReviewCount.takeIf { route == Route.AI_REVIEWS && glance.showPendingAiCount && it > 0 }
     EntryCard(

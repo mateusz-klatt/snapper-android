@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Skrá út</string>
     <string name="positions" formatted="false">Stöður</string>
     <string name="orders" formatted="false">Fyrirmæli</string>
+    <string name="orders_nav_title" formatted="false">Fyrirmæli</string>
     <string name="market" formatted="false">Markaðsgögn</string>
     <string name="wallet" formatted="false">Veski</string>
     <string name="retry" formatted="false">Reyna aftur</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Að skipta um bakenda skráir þig út og hreinsar staðbundin gögn appsins. Þú þarft að skrá þig inn aftur á nýju slóðinni.</string>
     <string name="home" formatted="false">Heim</string>
     <string name="alerts" formatted="false">Viðvaranir</string>
+    <string name="alerts_nav_title" formatted="false">Viðvaranir</string>
     <string name="settings" formatted="false">Stillingar</string>
     <string name="save" formatted="false">Vista</string>
     <string name="refresh" formatted="false">Endurhlaða</string>
@@ -91,7 +93,7 @@
     <string name="order_disabled" formatted="false">Óvirkt</string>
     <string name="desk_attach_button" formatted="false">Bæta við skoðanda</string>
     <string name="desk_attach_desk_label" formatted="false">Viðskiptaborð</string>
-    <string name="desk_nav_title" formatted="false">Viðskiptaborðin mín</string>
+    <string name="desk_nav_title" formatted="false">Borðin mín</string>
     <string name="desk_primary_badge" formatted="false">Aðal</string>
     <string name="desk_attach_username_placeholder" formatted="false">Nákvæmt notandanafn skoðanda</string>
     <string name="desk_attach_validation_username" formatted="false">Sláðu inn notandanafn skoðanda.</string>
@@ -127,7 +129,7 @@
     <string name="market_no_matches" formatted="false">\@string/empty</string>
     <string name="market_catalog_error" formatted="false">\@string/error_unknown</string>
     <string name="system_health" formatted="false">Staða kerfis</string>
-    <string name="system_strategies" formatted="false">Stefnur</string>
+    <string name="system_strategies" formatted="false">Aðferðir</string>
     <string name="system_backtests" formatted="false">Bakprófanir</string>
     <string name="system_users" formatted="false">Notendur</string>
     <string name="system_delegates" formatted="false">AI-fulltrúar</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Þráður</string>
     <string name="records_source_topic" formatted="false">Upprunarás</string>
     <string name="notification_defaults_title" formatted="false">Sjálfgefnar notandastillingar</string>
+    <string name="notification_preferences_nav_title" formatted="false">Tilkynningastillingar</string>
     <string name="notification_defaults_footer" formatted="false">Sjálfgefnar stillingar gilda þegar engin tækissérstilling passar við innkomandi viðvörun.</string>
     <string name="notification_defaults_enabled" formatted="false">Virkt</string>
     <string name="notification_defaults_priority" formatted="false">Lágmarksforgangur</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Óvirkja</string>
     <string name="ai_reviews_pending_title" formatted="false">Biðliggjandi yfirferðir</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI-ákvarðanir</string>
+    <string name="ai_reviews_nav_title" formatted="false">Gervigreindarmat</string>
     <string name="ai_reviews_deadline" formatted="false">Frestur</string>
     <string name="ai_reviews_expired" formatted="false">Útrunnin</string>
     <string name="ai_reviews_rationale" formatted="false">Rökstuðningur</string>
