@@ -22,14 +22,19 @@ object LiveMarketReducer {
     const val MAX_SNAPSHOT_ROWS = 1_000
 
     /**
-     * Starts a new generation for [selection]. [keepWatermarks] carries the replay watermarks into a REST-only refresh of
-     * the same selection on the same subscription, so a frame the socket already delivered cannot count again; a new
-     * selection or a replaced socket/subscription starts from none.
+     * Starts a new generation for [selection]. [keepWatermarks] marks a REST-only refresh of the same selection on the same
+     * subscription: it carries the replay watermarks, so a frame the socket already delivered cannot count again, and with
+     * them the data those frames delivered: the last tick, and the live candles as the refresh's pending candles, which
+     * the snapshot merges like buffered frames whether it returns rows, none, or fails. A new selection or a replaced
+     * socket/subscription starts from nothing.
      */
-    fun select(state: LiveMarketState, selection: LiveSelection, keepWatermarks: Boolean = false): LiveMarketState =
-        if (LiveFrameDecoder.validSelection(selection)) LiveMarketState(state.generation + 1, selection, loading = true,
-            watermarks = if (keepWatermarks && selection == state.selection) state.watermarks else emptyMap())
-        else reset(state)
+    fun select(state: LiveMarketState, selection: LiveSelection, keepWatermarks: Boolean = false): LiveMarketState {
+        if (!LiveFrameDecoder.validSelection(selection)) return reset(state)
+        val fresh = LiveMarketState(state.generation + 1, selection, loading = true)
+        if (!keepWatermarks || selection != state.selection) return fresh
+        return fresh.copy(watermarks = state.watermarks, tick = state.tick,
+            pending = bounded(state.live + state.pending, MAX_PENDING))
+    }
 
     fun reset(state: LiveMarketState): LiveMarketState = LiveMarketState(generation = state.generation + 1)
 

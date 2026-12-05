@@ -151,6 +151,44 @@ class LiveCoordinatorTest {
         coordinator.invalidate()
     }
 
+    @Test fun aSameSocketRetryKeepsTheLastPriceAndLiveCandleWhenRestHasNothing() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val snapshots = mutableListOf<MarketLoadTicket>()
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, snapshots::add, {}, {}) { testScheduler.currentTime }
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        val socket = establish(transport)
+        socket.candle(seq = 10, complete = false); socket.tick(seq = 2); runCurrent()
+        coordinator.snapshotFailed(snapshots.single())
+        val candle = coordinator.state.market.candles.single()
+        val tick = requireNotNull(coordinator.state.market.tick)
+        advanceTimeBy(MarketStream.STALE_AFTER_MILLIS); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+
+        // Retry, REST returns no matching candle: the retained live candle and last price stay on screen.
+        coordinator.selectMarket(selection, forceRefresh = true); runCurrent()
+        assertEquals(tick, coordinator.state.market.tick)
+        coordinator.snapshotCompleted(snapshots.last(), emptyList())
+        assertEquals(listOf(candle), coordinator.state.market.candles)
+        assertEquals(tick, coordinator.state.market.tick)
+        // Seeding the retry is not a sign of life.
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+
+        // Retry, REST fails again: the same.
+        coordinator.selectMarket(selection, forceRefresh = true); runCurrent()
+        coordinator.snapshotFailed(snapshots.last())
+        assertEquals(3, snapshots.size)
+        assertEquals(listOf(candle), coordinator.state.market.candles)
+        assertEquals(tick, coordinator.state.market.tick)
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+
+        // Retransmissions are still replays; a newer frame is data again.
+        socket.candle(seq = 10, complete = false); socket.tick(seq = 2); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        socket.tick(seq = 3); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
     @Test fun anEventOnlySocketRetryIsNotAMarketReconnect() = runTest {
         val transport = Transport(); val bound = binding(transport)
         val coordinator = LiveCoordinator(backgroundScope, { bound }, {}, {}, {}) { testScheduler.currentTime }
