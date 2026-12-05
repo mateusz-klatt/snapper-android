@@ -4,11 +4,14 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasAnyDescendant
+import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -18,6 +21,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.ViewModelStore
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
@@ -60,10 +64,14 @@ import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
+import org.junit.rules.Timeout
 
 class WalletSelectorNavigationTest {
-    @get:Rule
+    @get:Rule(order = 0)
     val compose = createComposeRule()
+
+    @get:Rule(order = 1)
+    val timeout: Timeout = Timeout.seconds(60)
 
     private val models = ViewModelStore()
 
@@ -97,7 +105,8 @@ class WalletSelectorNavigationTest {
             "nav.pnl",
         )
         scopedTabs.forEach { tag ->
-            compose.onNodeWithTag(tag).performScrollTo().performClick()
+            selectTab(tag)
+            compose.onNodeWithTag(tag).assertIsSelected()
             compose.onNodeWithTag("wallet.picker")
                 .assertIsDisplayed()
                 .assert(hasText("Practice (paper)"))
@@ -114,7 +123,8 @@ class WalletSelectorNavigationTest {
             "nav.settings",
         )
         unscopedTabs.forEach { tag ->
-            compose.onNodeWithTag(tag).performScrollTo().performClick()
+            selectTab(tag)
+            compose.onNodeWithTag(tag).assertIsSelected()
             compose.onNodeWithTag("wallet.picker").assertDoesNotExist()
         }
     }
@@ -352,6 +362,32 @@ class WalletSelectorNavigationTest {
         compose.onNodeWithTag("wallet.picker").performClick()
         compose.onNodeWithTag("wallet.retry").assertExists().performClick()
         compose.runOnIdle { assertEquals(1, refreshes) }
+    }
+
+    private fun selectTab(tag: String) {
+        val tabMatcher = hasTestTag(tag)
+        // Material 3 ScrollableTabRowImpl accumulates dp-to-px rounding across many tabs when edgePadding is 0,
+        // placing the rightmost tab a few pixels past maxValue; performScrollTo() spins forever once clamped.
+        for (attempt in 0 until 8) {
+            val tabBounds = compose.onNode(tabMatcher).fetchSemanticsNode("Tab $tag not found").boundsInRoot
+            val scroller = compose.onNode(hasScrollAction() and hasAnyDescendant(tabMatcher))
+                .fetchSemanticsNode("Scrollable tab bar for $tag not found")
+            val viewport = scroller.boundsInRoot
+            val rawDx = when {
+                tabBounds.left < viewport.left -> tabBounds.left - viewport.left
+                tabBounds.right > viewport.right -> tabBounds.right - viewport.right
+                else -> 0f
+            }
+            if (rawDx == 0f) break
+            val scrollBy = scroller.config[SemanticsActions.ScrollBy].action
+                ?: error("Scrollable tab bar does not expose ScrollBy")
+            val dx = if (scroller.layoutInfo.layoutDirection == LayoutDirection.Rtl) -rawDx else rawDx
+            compose.runOnUiThread { scrollBy(dx, 0f) }
+            compose.waitForIdle()
+            val updatedBounds = compose.onNode(tabMatcher).fetchSemanticsNode("Tab $tag not found").boundsInRoot
+            if (updatedBounds.left == tabBounds.left) break
+        }
+        compose.onNode(tabMatcher).performClick()
     }
 
     private fun selectWalletFromBar(publicId: String, expectedLabel: String) {
