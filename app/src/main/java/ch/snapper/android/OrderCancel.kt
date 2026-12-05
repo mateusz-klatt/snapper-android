@@ -30,6 +30,8 @@ data class OrderCancelBinding(
     /** The server-side target: an unknown cancel blocks and resolves on this, never on [publicId] alone. */
     fun sameTarget(order: OrderDto): Boolean = order.publicId == publicId && order.planPublicId == planPublicId
 
+    fun sameTarget(other: OrderCancelBinding): Boolean = other.publicId == publicId && other.planPublicId == planPublicId
+
     companion object {
         fun of(order: OrderDto) = OrderCancelBinding(order.publicId, order.planPublicId, order.walletPublicId, order.instrument,
             order.exchange, order.side, order.orderType, order.size.stripTrailingZeros(), order.price?.stripTrailingZeros())
@@ -62,6 +64,10 @@ data class PendingCancel(val order: OrderDto, val key: OrderCancelKey, val token
 
 /** A cancel whose outcome is unknown. It blocks only a new cancel of the same target, never cancels of other orders. */
 data class UnknownCancel(val order: OrderDto, val key: OrderCancelKey)
+
+/** Whether a new cancel of [binding] is blocked by an unknown or an accepted-but-unrefreshed cancel of the same target. */
+internal fun cancelBlocked(flow: OrderFlowState, binding: OrderCancelBinding): Boolean =
+    flow.unknownCancels.any { it.key.order.sameTarget(binding) } || flow.requestedCancels.any { it.order.sameTarget(binding) }
 
 /** Statuses after which nothing is left to cancel, so an unknown cancel of that order is resolved. */
 private val terminalOrderStatuses = setOf("filled", "cancelled", "canceled", "rejected", "expired", "closed")
@@ -102,7 +108,9 @@ internal fun cancelResolved(binding: OrderCancelBinding, snapshot: DashboardSnap
 /**
  * Applies a fresh [snapshot] published under [backendUrl] and session [generation] to the cancel state. A confirming
  * dialog follows its row or, when the binding no longer resolves, fails with [OrderIssue.STALE_CANCEL] and sends nothing.
- * An unknown cancel clears only under its own backend, scope and generation, per [cancelResolved].
+ * An unknown cancel clears only under its own backend, scope and generation, per [cancelResolved]. An accepted cancel's
+ * block ([OrderFlowState.requestedCancels]) lifts on any snapshot of its backend, scope and generation, since one is
+ * published only after the reload that followed the acceptance.
  */
 internal fun reconcileCancels(flow: OrderFlowState, snapshot: DashboardSnapshot, backendUrl: String, generation: Long): OrderFlowState {
     val scope = OrderScope.from(snapshot.user)
@@ -115,8 +123,9 @@ internal fun reconcileCancels(flow: OrderFlowState, snapshot: DashboardSnapshot,
             .takeIf { pending.key.scope == scope && pending.key.generation == generation && pending.key.backendUrl == backendUrl }
         if (current == null) pending.copy(phase = CancelPhase.FAILED) else pending.copy(order = current)
     }
-    if (cancel == null) return flow.copy(unknownCancels = unknown)
-    return flow.copy(unknownCancels = unknown, cancel = cancel,
+    val requested = flow.requestedCancels.filterNot { it.backendUrl == backendUrl && it.scope == scope && it.generation == generation }
+    if (cancel == null) return flow.copy(unknownCancels = unknown, requestedCancels = requested)
+    return flow.copy(unknownCancels = unknown, requestedCancels = requested, cancel = cancel,
         issue = if (cancel.phase == CancelPhase.FAILED) OrderIssue.STALE_CANCEL else flow.issue)
 }
 

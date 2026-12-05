@@ -81,6 +81,12 @@ data class OrderFlowState(
     val review: OrderReview? = null,
     val cancel: PendingCancel? = null,
     val unknownCancels: List<UnknownCancel> = emptyList(),
+    /**
+     * Cancels the backend accepted whose effect no published snapshot has shown yet. Their targets stay non-cancellable,
+     * whatever happens to the success notice, until a fresh snapshot of the same backend, scope and generation is
+     * published, so a failed or pending reload can never let the cached row POST the same plan again.
+     */
+    val requestedCancels: List<OrderCancelKey> = emptyList(),
     val isSubmitting: Boolean = false,
     val outcome: OrderOutcome? = null,
     val issue: OrderIssue? = null,

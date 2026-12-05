@@ -270,7 +270,7 @@ class SnapperViewModel(
             selectExchange = ::selectOrderExchange, review = ::reviewOrder, back = ::editOrder,
             confirm = { token -> submitOrder(false, token) }, retry = { submitOrder(true) },
             requestCancel = ::requestOrderCancel, dismissCancel = ::dismissOrderCancel,
-            confirmCancel = ::confirmOrderCancel, acknowledgeCancel = ::acknowledgeOrderCancel, clearResult = ::dismissOrder,
+            confirmCancel = ::confirmOrderCancel, acknowledgeCancel = ::acknowledgeOrderCancel, clearResult = ::clearOrderFeedback,
             dismissCancelCleared = { mutableState.update { it.copy(cancelCleared = false) } },
             checkStatus = { refresh(); syncIntent(force = true) },
             retryCatalog = ::retryOrderCatalog, acknowledgeUnknown = ::acknowledgeUnknownOrder,
@@ -492,10 +492,15 @@ class SnapperViewModel(
      */
     private fun confirmUnknownCancelScope() {
         val unknown = state.value.orders.unknownCancels
-        if (unknown.isEmpty()) return
+        val requested = state.value.orders.requestedCancels
+        if (unknown.isEmpty() && requested.isEmpty()) return
         val scope = orderScope()
-        val (kept, dropped) = unknown.partition { scope != null && it.key.scope == scope && it.key.backendUrl == state.value.backendUrl }
-        updateOrders { flow -> flow.copy(unknownCancels = kept.map { it.copy(key = it.key.copy(generation = sessionEpoch)) }) }
+        val current = { key: OrderCancelKey -> scope != null && key.scope == scope && key.backendUrl == state.value.backendUrl }
+        val (kept, dropped) = unknown.partition { current(it.key) }
+        updateOrders { flow ->
+            flow.copy(unknownCancels = kept.map { it.copy(key = it.key.copy(generation = sessionEpoch)) },
+                requestedCancels = requested.filter(current).map { it.copy(generation = sessionEpoch) })
+        }
         if (dropped.isNotEmpty()) mutableState.update { it.copy(cancelCleared = true) }
     }
 
@@ -753,7 +758,8 @@ class SnapperViewModel(
         reviewedKey = null
         mutableState.update {
             it.copy(orders = OrderFlowState(unresolved = it.orders.unresolved, isSubmitting = createJob?.isActive == true,
-                unknownCancels = if (scopeChanged) emptyList() else unknown), cancelCleared = it.cancelCleared || cleared)
+                unknownCancels = if (scopeChanged) emptyList() else unknown,
+                requestedCancels = if (scopeChanged) emptyList() else it.orders.requestedCancels), cancelCleared = it.cancelCleared || cleared)
         }
         publishIntent()
     }
@@ -834,6 +840,12 @@ class SnapperViewModel(
     private fun dismissOrder() {
         if (state.value.orders.isSubmitting) return
         resetOrderFlow()
+    }
+
+    /** Dismisses only the result notice; it never bumps the flow revision, so a pending reload still publishes. */
+    private fun clearOrderFeedback() {
+        if (state.value.orders.isSubmitting) return
+        updateOrders { it.copy(outcome = null, issue = null, snapshotRefreshFailed = false) }
     }
 
     private fun orderWallet(): WalletDto? = state.value.snapshot?.wallets
@@ -1048,7 +1060,7 @@ class SnapperViewModel(
                 updateOrders { it.copy(isSubmitting = false, issue = issue) }
             }
             else -> updateOrders {
-                OrderFlowState(unresolved = it.unresolved, unknownCancels = it.unknownCancels,
+                OrderFlowState(unresolved = it.unresolved, unknownCancels = it.unknownCancels, requestedCancels = it.requestedCancels,
                     issue = (error as? OrderRejectedException)?.takeIf { retry }?.let(::orderRejection))
             }
         }
@@ -1067,7 +1079,7 @@ class SnapperViewModel(
         val flow = state.value.orders
         val scope = orderScope() ?: return
         if (orderBusy() || flow.draft != null || flow.cancel != null || state.value.isLoading ||
-            flow.unknownCancels.any { it.key.order.planPublicId == offered.order.planPublicId && it.key.order.publicId == offered.order.publicId }) return
+            cancelBlocked(flow, offered.order)) return
         val sameSession = offered.backendUrl == state.value.backendUrl && offered.scope == scope && offered.generation == sessionEpoch &&
             client.user.value?.let(OrderScope::from) == scope
         val current = if (sameSession) resolveOrderCancel(offered.order, state.value.snapshot?.orders.orEmpty(), state.value.user) else null
@@ -1134,7 +1146,10 @@ class SnapperViewModel(
         val key = sent.key
         if (!orderCurrent(client, key.scope, request) || key.generation != sessionEpoch || state.value.orders.cancel?.token != sent.token) return
         when (classifyCancel(error, dispatchedCancel == sent.token)) {
-            CancelResult.REQUESTED -> orderAccepted(client, key.scope, request, OrderOutcome.CANCEL_REQUESTED)
+            CancelResult.REQUESTED -> {
+                updateOrders { it.copy(requestedCancels = it.requestedCancels + key) }
+                orderAccepted(client, key.scope, request, OrderOutcome.CANCEL_REQUESTED)
+            }
             CancelResult.REJECTED -> updateOrders {
                 it.copy(isSubmitting = false, cancel = sent.copy(phase = CancelPhase.FAILED), issue = cancelRejection(error))
             }
@@ -1160,13 +1175,20 @@ class SnapperViewModel(
     private fun orderAccepted(client: SessionClient, scope: OrderScope, request: Long, outcome: OrderOutcome) {
         if (!orderCurrent(client, scope, request)) return
         runOperation { operation -> reloadAfterOrder(client, scope, request, operation) }
-        updateOrders { OrderFlowState(outcome = outcome, unresolved = it.unresolved, unknownCancels = it.unknownCancels) }
+        updateOrders {
+            OrderFlowState(outcome = outcome, unresolved = it.unresolved, unknownCancels = it.unknownCancels, requestedCancels = it.requestedCancels)
+        }
     }
 
+    /**
+     * Publishes the reload under its own guards (its operation revision, the session and the scope it was accepted in),
+     * not the order flow's revision, so dismissing the success notice never voids a valid snapshot. A failure only marks
+     * the notice; the accepted target stays blocked until a later snapshot is published.
+     */
     private suspend fun reloadAfterOrder(client: SessionClient, scope: OrderScope, request: Long, operation: Long) {
         try {
             val snapshot = client.snapshot()
-            if (orderCurrent(client, scope, request) && OrderScope.from(snapshot.user) == scope) publishSnapshot(client, operation, snapshot)
+            if (session === client && orderScope() == scope && OrderScope.from(snapshot.user) == scope) publishSnapshot(client, operation, snapshot)
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {

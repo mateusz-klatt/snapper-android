@@ -514,6 +514,58 @@ class SnapperViewModelCancelTest {
     }
 
     @Test
+    fun i10AcceptedTargetStaysBlockedWhenThePostSuccessReloadFailsUntilAFreshSnapshotIsPublished() = runTest(dispatcher) {
+        val model = ready()
+        val pending = model.open()
+        client.cancelAction = { client.snapshotError = IOException("Reload failed"); plan() }
+        model.confirmOrderCancel(pending.token)
+        advanceUntilIdle()
+        assertEquals(OrderOutcome.CANCEL_REQUESTED, model.state.value.orders.outcome)
+        assertTrue(model.state.value.orders.snapshotRefreshFailed)
+        assertFalse(model.state.value.isLoading)
+        assertEquals("plan-a", model.state.value.snapshot?.orders?.single()?.planPublicId)
+        model.requestOrderCancel(model.key())
+        assertNull(model.state.value.orders.cancel)
+        model.actions.orders.clearResult()
+        model.actions.orders.dismiss()
+        model.requestOrderCancel(model.key())
+        assertNull(model.state.value.orders.cancel)
+        advanceUntilIdle()
+        assertEquals(1, client.cancelled.size)
+        assertEquals(1, model.state.value.orders.requestedCancels.size)
+        model.reload()
+        assertTrue(model.state.value.orders.requestedCancels.isEmpty())
+        model.requestOrderCancel(model.key())
+        assertEquals("plan-a", model.state.value.orders.cancel?.order?.planPublicId)
+    }
+
+    @Test
+    fun i10DismissingTheSuccessNoticeMidReloadStillPublishesTheFreshSnapshotAndNeverRepostsTheOldPlan() = runTest(dispatcher) {
+        val model = ready()
+        val pending = model.open()
+        val gate = CompletableDeferred<Unit>()
+        client.cancelAction = { client.snapshotGate = gate; plan() }
+        model.confirmOrderCancel(pending.token)
+        runCurrent()
+        val stale = model.key()
+        model.actions.orders.clearResult()
+        assertNull(model.state.value.orders.outcome)
+        model.actions.orders.dismiss()
+        assertTrue(model.state.value.isLoading)
+        client.orders = listOf(row("order-a", "plan-b"))
+        gate.complete(Unit)
+        advanceUntilIdle()
+        assertFalse(model.state.value.isLoading)
+        assertEquals("plan-b", model.state.value.snapshot?.orders?.single()?.planPublicId)
+        assertTrue(model.state.value.orders.requestedCancels.isEmpty())
+        model.requestOrderCancel(stale)
+        assertNull(model.state.value.orders.cancel)
+        model.confirmOrderCancel(pending.token)
+        advanceUntilIdle()
+        assertEquals(listOf("plan-a"), client.cancelled.map { it.planPublicId })
+    }
+
+    @Test
     fun preflightThatPublishesAScopeChangeAndThrowsIsNotSentAndRaisesNoClearedNotice() = runTest(dispatcher) {
         val model = ready()
         for (failure in listOf<Exception>(OrderScopeChangedException(), SessionExpiredException(), IOException("me failed"))) {
@@ -598,6 +650,7 @@ private class CancelSessionClient : SessionClient {
     var restoredUser: UserDto? = null
     var orders = listOf(row("order-a", "plan-a"))
     var snapshotGate: CompletableDeferred<Unit>? = null
+    var snapshotError: Exception? = null
     var cancelAction: suspend () -> ExecutionPlanDto = { plan() }
     val cancelled = mutableListOf<OrderDto>()
 
@@ -610,6 +663,7 @@ private class CancelSessionClient : SessionClient {
     }
     override suspend fun snapshot(): DashboardSnapshot {
         snapshotGate?.let { snapshotGate = null; it.await() }
+        snapshotError?.let { snapshotError = null; throw it }
         val current = requireNotNull(user.value)
         val selected = requireNotNull(current.activeWalletPublicId)
         return DashboardSnapshot(current, listOf(wallet(), wallet("wallet-b")), emptyList(),

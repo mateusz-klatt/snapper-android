@@ -26,7 +26,9 @@ import androidx.compose.ui.unit.dp
 import ch.snapper.android.AppUiState
 import ch.snapper.android.OrderActions
 import ch.snapper.android.OrderForm
+import ch.snapper.android.OrderCancelBinding
 import ch.snapper.android.OrderCancelKey
+import ch.snapper.android.cancelBlocked
 import ch.snapper.android.orderCancelKey
 import ch.snapper.android.R
 import ch.snapper.android.UiError
@@ -41,7 +43,8 @@ import kotlinx.coroutines.launch
  * iOS `OrdersView` below its segmented control (see [OrdersSegments]): order notices, then per segment a loading row, a
  * "Couldn't load" row with Retry, an empty state, or the iOS rows. Open rows the user may cancel reveal Cancel on an
  * end-to-start swipe, which hands the row's [OrderCancelKey] to [OrderActions.requestCancel], so it only opens the
- * confirmation dialog. A row whose earlier cancel is unknown offers no cancel until that resolves. A Refresh button stands in for
+ * confirmation dialog. A row whose earlier cancel is unknown, or accepted but not yet shown by a fresh snapshot, offers
+ * no cancel until that settles. A Refresh button stands in for
  * the iOS pull-to-refresh; on Fills it reloads the snapshot and the fills, as iOS `OrdersViewModel.load()` reloads both.
  */
 internal fun LazyListScope.ordersScreen(
@@ -63,7 +66,7 @@ internal fun LazyListScope.ordersScreen(
         val enabled = !state.isLoading && !state.orders.isSubmitting && state.orders.draft == null && state.orders.cancel == null
         items(orders, key = { "order.${it.publicId}" }) { order ->
             val cancelKey = orderCancelKey(order, state)?.takeIf { records.segment == OrderSegment.OPEN && OrderForm.canCancel(order, state.user) }
-            val blocked = state.orders.unknownCancels.any { it.key.order.sameTarget(order) }
+            val blocked = cancelBlocked(state.orders, OrderCancelBinding.of(order))
             SwipeableOrderRow(order, cancelKey, enabled && !blocked, actions.requestCancel)
         }
         orderRefresh(orders.isEmpty(), state.isLoading, state.error, refresh)
