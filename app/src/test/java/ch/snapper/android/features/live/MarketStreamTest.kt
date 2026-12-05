@@ -1,6 +1,5 @@
 package ch.snapper.android.features.live
 
-import java.time.Instant
 import ch.snapper.android.features.live.LiveConnectionStatus.AUTHENTICATING
 import ch.snapper.android.features.live.LiveConnectionStatus.CONNECTING
 import ch.snapper.android.features.live.LiveConnectionStatus.FAILED
@@ -26,14 +25,12 @@ class MarketStreamTest {
     private var sequence = 0L
 
     /** A fresh (never seen) frame from one publisher on one topic. */
-    private fun MarketStreamMonitor.frame() = message("publisher", "market.venue.BTC.ticks", ++sequence, Instant.ofEpochSecond(sequence))
+    private fun MarketStreamMonitor.frame() = message("publisher", "market.venue.BTC.ticks", ++sequence)
 
     private fun TestScope.monitor() = MarketStreamMonitor(backgroundScope, elapsedMillis = { testScheduler.currentTime })
 
     private fun derive(status: LiveConnectionStatus, requested: Boolean = true, subscribed: Boolean = false,
         delivered: Boolean = false, stale: Boolean = false) = MarketStream.derive(status, requested, subscribed, delivered, stale)
-
-    private fun at(second: Long): Instant = Instant.ofEpochSecond(second)
 
     @Test fun derivationCoversEveryConnectionStatus() {
         assertEquals(LIVE, derive(SUBSCRIBED, subscribed = true, delivered = true))
@@ -148,47 +145,41 @@ class MarketStreamTest {
         val stream = monitor()
         val ticks = "market.venue.BTC.ticks"; val candles = "market.venue.BTC.candles.1m"
         stream.connection(SUBSCRIBED, true, true)
-        stream.message("a", ticks, 5, at(5))
+        stream.message("a", ticks, 5)
         assertEquals(LIVE, stream.state.value)
         advanceTimeBy(stale); runCurrent()
         assertEquals(STALE, stream.state.value)
-        stream.message("a", ticks, 5, at(5)); stream.message("a", ticks, 4, at(4))
+        stream.message("a", ticks, 5); stream.message("a", ticks, 4)
         assertEquals(STALE, stream.state.value)
         // Watermarks are per (publisher, topic): the same sequence on another topic or from another publisher is new.
-        stream.message("a", candles, 5, at(5))
+        stream.message("a", candles, 5)
         assertEquals(LIVE, stream.state.value)
         advanceTimeBy(stale); runCurrent()
-        stream.message("b", ticks, 1, at(1))
+        stream.message("b", ticks, 1)
         assertEquals(LIVE, stream.state.value)
         advanceTimeBy(stale); runCurrent()
         // A re-authentication keeps the subscription and its watermarks.
         stream.connection(AUTHENTICATING, true, true); stream.connection(SUBSCRIBED, true, true)
-        stream.message("b", ticks, 1, at(1))
+        stream.message("b", ticks, 1)
         assertEquals(STALE, stream.state.value)
         // A replaced subscription starts from none: its first frame counts even with an old sequence.
         stream.connection(RECONNECTING, true, false); stream.connection(SUBSCRIBED, true, true)
         assertEquals(waiting, stream.state.value)
-        stream.message("a", ticks, 1, at(1))
+        stream.message("a", ticks, 1)
         assertEquals(LIVE, stream.state.value)
     }
 
-    @Test fun pastTheCapAnEvictedPairsReplayStaysStaleButANewPublisherRevivesTheDot() = runTest {
+    @Test fun manyPublishersNeverEvictAWatermarkSoReplaysStayStaleAndNewPublishersCount() = runTest {
         val stream = monitor()
         val ticks = "market.venue.BTC.ticks"
-        val cap = MarketStreamMonitor.MAX_PUBLISHERS
         stream.connection(SUBSCRIBED, true, true)
-        stream.message("p0", ticks, 7, at(100))
-        (1..cap).forEach { stream.message("p$it", ticks, 1, at(200L + it)) }
+        stream.message("p0", ticks, 7)
+        (1..500).forEach { stream.message("p$it", ticks, 1) }
         advanceTimeBy(stale); runCurrent()
         assertEquals(STALE, stream.state.value)
-        stream.message("p0", ticks, 7, at(100))
+        stream.message("p0", ticks, 7); stream.message("p250", ticks, 1)
         assertEquals(STALE, stream.state.value)
-        stream.message("fresh", ticks, 1, at(10_000))
-        assertEquals(LIVE, stream.state.value)
-        advanceTimeBy(stale); runCurrent()
-        stream.message("p1", ticks, 1, at(201))
-        assertEquals(STALE, stream.state.value)
-        stream.message("fresh", ticks, 2, at(10_001))
+        stream.message("fresh", ticks, 1)
         assertEquals(LIVE, stream.state.value)
     }
 

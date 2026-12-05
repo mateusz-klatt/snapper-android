@@ -1,6 +1,5 @@
 package ch.snapper.android.features.live
 
-import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
@@ -66,13 +65,11 @@ class MarketStreamMonitor(
     private var lastMessageAt = 0L
     private var messages = 0L
     /**
-     * Highest sequence and newest frame time per (publisher, topic) for the current subscription. Past [MAX_PUBLISHERS]
-     * pairs the pair with the oldest frame time is evicted and [evictedFloor] rises to that time, so a frame from an
-     * untracked pair counts only if it is newer than every evicted pair's last frame: an evicted pair's replay can never
-     * look new, and a genuinely new publisher still revives the dot.
+     * Highest sequence per (publisher, topic) for the current subscription, never evicted: publishers are backend
+     * sessions, so one subscription only ever sees a handful, and the map is cleared whenever the subscription is replaced.
+     * Without eviction a replay can never look new and a new publisher always counts.
      */
-    private val watermarks = HashMap<Pair<String, String>, Pair<Long, Instant>>()
-    private var evictedFloor: Instant = Instant.MIN
+    private val watermarks = HashMap<Pair<String, String>, Long>()
     private var watchdog: Job? = null
 
     fun connection(status: LiveConnectionStatus, marketRequested: Boolean, marketSubscribed: Boolean) {
@@ -89,28 +86,17 @@ class MarketStreamMonitor(
             delivered = false
             stale = false
             watermarks.clear()
-            evictedFloor = Instant.MIN
         }
         subscribed = marketSubscribed
         publish()
     }
 
-    /**
-     * A decoded frame for the selected market from [publisher] on [topic], stamped [at]; replays of a seen [sequence] are
-     * ignored, and so is a frame from an untracked pair that is not newer than [evictedFloor].
-     */
-    fun message(publisher: String, topic: String, sequence: Long, at: Instant) {
+    /** A decoded frame for the selected market from [publisher] on [topic]; replays of a seen [sequence] are ignored. */
+    fun message(publisher: String, topic: String, sequence: Long) {
         if (!subscribed) return
         val key = publisher to topic
-        val known = watermarks[key]
-        if (known == null && !at.isAfter(evictedFloor)) return
-        if (sequence <= (known?.first ?: -1L)) return
-        watermarks[key] = sequence to maxOf(at, known?.second ?: at)
-        if (watermarks.size > MAX_PUBLISHERS) {
-            val oldest = watermarks.entries.filter { it.key != key }.minBy { it.value.second }
-            watermarks.remove(oldest.key)
-            evictedFloor = maxOf(evictedFloor, oldest.value.second)
-        }
+        if (sequence <= (watermarks[key] ?: -1L)) return
+        watermarks[key] = sequence
         lastMessageAt = elapsedMillis()
         messages++
         if (stale || !delivered) {
@@ -135,10 +121,6 @@ class MarketStreamMonitor(
      */
     private fun effectiveStatus(): LiveConnectionStatus =
         if (status == LiveConnectionStatus.AUTHENTICATING && acknowledged) LiveConnectionStatus.SUBSCRIBED else status
-
-    internal companion object {
-        const val MAX_PUBLISHERS = 100
-    }
 
     private fun watch(after: Long) {
         if (watchdog?.isActive == true) return
