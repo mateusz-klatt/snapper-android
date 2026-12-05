@@ -1,9 +1,14 @@
 package ch.snapper.android.features.market
 
+import ch.snapper.android.MarketState
+import ch.snapper.android.UiError
 import ch.snapper.android.data.CandleDto
 import ch.snapper.android.data.LiveMarketFrame
 import ch.snapper.android.data.LiveSelection
 import ch.snapper.android.data.LiveStamp
+import ch.snapper.android.features.live.LiveConnectionStatus
+import ch.snapper.android.features.marketcontext.MarketContextSelection
+import ch.snapper.android.features.marketcontext.MarketContextState
 import ch.snapper.android.features.marketcontext.MarketMetrics
 import java.math.BigDecimal
 import java.time.Instant
@@ -25,67 +30,44 @@ class MarketLiveUpdatesTest {
     ) = LiveMarketFrame.Tick(sel, LiveStamp("s", 1, "t", Instant.parse(at)), last?.let(::BigDecimal), null, null,
         BigDecimal.ZERO, delayed, null)
 
-    @Test fun tickMovesCloseAndWidensHigh() {
-        val updated = MarketLiveUpdates.applyTick(listOf(candle()), tick("13"), "1m").single()
-        assertEquals(BigDecimal("13"), updated.close)
-        assertEquals(BigDecimal("13"), updated.high)
-        assertEquals(BigDecimal("9"), updated.low)
-        assertEquals(BigDecimal("10"), updated.open)
+    @Test fun marketOfTheCurrentSelectionIsShownUnchanged() {
+        val market = MarketState("kraken", "BTC-USD", "1m", listOf(candle()), tick = tick(delayed = true), liveStatus = LiveConnectionStatus.SUBSCRIBED)
+        val catalog = MarketCatalogState(exchange = "kraken", instrument = "BTC-USD", timeframe = "1m")
+        assertSame(market, MarketLiveUpdates.forSelection(market, catalog))
+        assertTrue(MarketLiveUpdates.isCurrent(market, catalog))
     }
 
-    @Test fun tickBelowTheLowWidensLow() {
-        val updated = MarketLiveUpdates.applyTick(listOf(candle()), tick("8.5"), "1m").single()
-        assertEquals(BigDecimal("8.5"), updated.low)
-        assertEquals(BigDecimal("12"), updated.high)
+    @Test fun marketOfAnotherSelectionIsReplacedByAnEmptyPlaceholder() {
+        val market = MarketState("kraken", "BTC-USD", "1m", listOf(candle()), isLoading = true, error = UiError.NETWORK,
+            tick = tick(delayed = true), liveStatus = LiveConnectionStatus.SUBSCRIBED)
+        listOf(
+            MarketCatalogState(exchange = "coinbase", instrument = ""), // exchange switch whose catalog is empty or failed
+            MarketCatalogState(exchange = "kraken", instrument = "ETH-USD", timeframe = "1m"),
+            MarketCatalogState(exchange = "kraken", instrument = "BTC-USD", timeframe = "1h"),
+        ).forEach { catalog ->
+            val shown = MarketLiveUpdates.forSelection(market, catalog)
+            assertTrue(shown.candles.isEmpty())
+            assertNull(shown.tick)
+            assertNull(shown.error)
+            assertFalse(shown.isLoading)
+            assertFalse(MarketLiveUpdates.isDelayed(shown.tick, shown.exchange, shown.instrument))
+            assertEquals(catalog.exchange, shown.exchange)
+            assertEquals(catalog.instrument, shown.instrument)
+            assertEquals(catalog.timeframe, shown.timeframe)
+            assertEquals(LiveConnectionStatus.SUBSCRIBED, shown.liveStatus)
+        }
     }
 
-    @Test fun tickInsideTheRangeOnlyMovesClose() {
-        val updated = MarketLiveUpdates.applyTick(listOf(candle()), tick("10.5"), "1m").single()
-        assertEquals(BigDecimal("10.5"), updated.close)
-        assertEquals(BigDecimal("12"), updated.high)
-        assertEquals(BigDecimal("9"), updated.low)
-    }
-
-    @Test fun onlyTheLatestCandleChanges() {
-        val first = candle("2026-07-01T09:59:00Z")
-        val result = MarketLiveUpdates.applyTick(listOf(first, candle()), tick("13"), "1m")
-        assertSame(first, result.first())
-        assertEquals(BigDecimal("13"), result.last().close)
-    }
-
-    @Test fun nothingChangesWithoutAPriceOrCandles() {
-        val candles = listOf(candle())
-        assertSame(candles, MarketLiveUpdates.applyTick(candles, tick(last = null), "1m"))
-        assertSame(candles, MarketLiveUpdates.applyTick(candles, null, "1m"))
-        val none = emptyList<CandleDto>()
-        assertSame(none, MarketLiveUpdates.applyTick(none, tick(), "1m"))
-    }
-
-    @Test fun completeCandlesAreNeverRewritten() {
-        val candles = listOf(candle(complete = true))
-        assertSame(candles, MarketLiveUpdates.applyTick(candles, tick(), "1m"))
-    }
-
-    @Test fun ticksOfAnotherMarketAreIgnored() {
-        val candles = listOf(candle())
-        assertSame(candles, MarketLiveUpdates.applyTick(candles, tick(sel = selection.copy(instrument = "ETH-USD")), "1m"))
-    }
-
-    @Test fun ticksOutsideTheCandleIntervalAreIgnored() {
-        val candles = listOf(candle())
-        assertSame(candles, MarketLiveUpdates.applyTick(candles, tick(at = "2026-07-01T10:01:00Z"), "1m"))
-        assertSame(candles, MarketLiveUpdates.applyTick(candles, tick(at = "2026-07-01T09:59:59Z"), "1m"))
-        assertSame(candles, MarketLiveUpdates.applyTick(candles, tick(), "unknown"))
-    }
-
-    @Test fun ticksOlderThanTheCandleStampAreIgnored() {
-        val candles = listOf(candle(timestamp = "2026-07-01T10:00:45Z"))
-        assertSame(candles, MarketLiveUpdates.applyTick(candles, tick(at = "2026-07-01T10:00:30Z"), "1m"))
-    }
-
-    @Test fun unchangedPriceKeepsTheSameList() {
-        val candles = listOf(candle())
-        assertSame(candles, MarketLiveUpdates.applyTick(candles, tick("11"), "1m"))
+    @Test fun kpiMetricsAreHiddenUnlessTheyBelongToTheSelection() {
+        val context = MarketContextState(MarketContextSelection("kraken", "BTC-USD"), permitted = true, metricsLoading = true,
+            metricsFailed = true, metrics = metrics)
+        val own = MarketCatalogState(exchange = "kraken", instrument = "BTC-USD")
+        assertSame(context, MarketLiveUpdates.forSelection(context, own))
+        val shown = MarketLiveUpdates.forSelection(context, own.copy(exchange = "coinbase", instrument = ""))
+        assertNull(shown.metrics)
+        assertFalse(shown.metricsLoading)
+        assertFalse(shown.metricsFailed)
+        assertEquals(context.selection, shown.selection)
     }
 
     @Test fun delayedBadgeFollowsTheDisplayedMarketOnly() {

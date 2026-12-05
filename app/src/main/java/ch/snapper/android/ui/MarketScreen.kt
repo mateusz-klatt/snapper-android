@@ -34,6 +34,7 @@ import ch.snapper.android.features.market.MarketSelectorBar
 import ch.snapper.android.features.marketcontext.MarketContextActions
 import ch.snapper.android.features.marketcontext.MarketContextState
 import ch.snapper.android.features.marketdiagnostics.MarketDiagnosticsActions
+import ch.snapper.android.features.marketdiagnostics.MarketDiagnosticsSelection
 import ch.snapper.android.features.marketdiagnostics.MarketDiagnosticsState
 import kotlinx.coroutines.delay
 
@@ -52,20 +53,21 @@ internal fun LazyListScope.marketScreen(
     diagnosticsActions: MarketDiagnosticsActions = NoDiagnosticsActions,
 ) {
     item {
-        val market = rememberThrottledMarket(state)
-        val candles = remember(market.candles, market.tick, market.timeframe) {
-            MarketLiveUpdates.applyTick(market.candles, market.tick, market.timeframe)
-        }
+        val market = MarketLiveUpdates.forSelection(rememberThrottledMarket(state), catalog)
+        val kpiContext = MarketLiveUpdates.forSelection(context, catalog)
+        // A cache probe describes the chart it was made for, so it hides together with a stale chart.
+        val chartDiagnostics = if (diagnostics.selection == MarketDiagnosticsSelection(catalog.exchange, catalog.instrument, catalog.timeframe))
+            diagnostics else diagnostics.copy(cache = null, cacheLoading = false, cacheFailed = false)
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             MarketSelectorBar(catalog, catalogActions)
             RelatedInstrumentsRow(context, contextActions)
             PairStatsRow(diagnostics, diagnosticsActions)
-            MarketMetricGrid(context, contextActions, market.tick)
+            MarketMetricGrid(kpiContext, contextActions, market.tick)
             Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 1.dp) {
                 Column {
-                    Column(Modifier.padding(horizontal = 12.dp)) { MarketCacheBanner(diagnostics, diagnosticsActions) }
-                    CandlestickChart(candles, market.timeframe)
+                    Column(Modifier.padding(horizontal = 12.dp)) { MarketCacheBanner(chartDiagnostics, diagnosticsActions) }
+                    CandlestickChart(market.candles, market.timeframe)
                 }
             }
             MarketStatusRow(market) { load(catalog.exchange, catalog.instrument, catalog.timeframe) }

@@ -37,10 +37,11 @@ import ch.snapper.android.R
 import ch.snapper.android.data.CandleDto
 import ch.snapper.android.features.market.CandleAxisLabels
 import ch.snapper.android.features.market.CandlestickGeometry
+import ch.snapper.android.features.market.ChartBar
 import ch.snapper.android.features.market.ChartEdge
 import ch.snapper.android.features.market.ChartRtlBehavior
+import ch.snapper.android.features.market.ChartSeries
 import ch.snapper.android.features.market.NiceAxis
-import ch.snapper.android.features.market.niceAxis
 import java.math.BigDecimal
 
 private const val MAX_VISIBLE_CANDLES = 100
@@ -48,8 +49,6 @@ private val ChartHeight = 280.dp
 private val YAxisGutter = 56.dp
 private val XAxisLabelHeight = 20.dp
 private val ChartPadding = 12.dp
-
-private class ChartCandle(val open: Double, val high: Double, val low: Double, val close: Double)
 
 private class ChartLabels(val y: List<Pair<Double, String>>, val x: List<Pair<Int, String>>)
 
@@ -71,8 +70,8 @@ internal fun CandlestickChart(candles: List<CandleDto>, timeframe: String, modif
         android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton)
     } }
     val geometry = remember(visible) {
-        val rows = visible.map { ChartCandle(it.open.toDouble(), it.high.toDouble(), it.low.toDouble(), it.close.toDouble()) }
-        rows to niceAxis(rows.minOf { it.low }, rows.maxOf { it.high }, CandleAxisLabels.Y_TICK_COUNT)
+        val series = ChartSeries.from(visible, CandleAxisLabels.Y_TICK_COUNT)
+        series.bars to series.axis
     }
     val (rows, domain) = geometry
     val labels = remember(visible, domain, timeframe, locale, zone) {
@@ -116,12 +115,12 @@ private fun DrawScope.drawGrid(domain: NiceAxis, plot: Rect, color: androidx.com
 }
 
 private fun DrawScope.drawCandles(
-    rows: List<ChartCandle>, domain: NiceAxis, plot: Rect,
+    rows: List<ChartBar>, domain: NiceAxis, plot: Rect,
     rising: androidx.compose.ui.graphics.Color, falling: androidx.compose.ui.graphics.Color,
 ) {
     val bodyWidth = CandlestickGeometry.bodyWidth(plot.width / density, rows.size).dp.toPx()
     rows.forEachIndexed { index, candle ->
-        val color = if (candle.close >= candle.open) rising else falling
+        val color = if (candle.rising) rising else falling
         val (top, bottom) = CandlestickGeometry.wickEndpoints(index, rows.size, candle.high, candle.low, domain, plot)
         drawLine(color.copy(alpha = 0.7f), top, bottom, 1.5.dp.toPx())
         val body = CandlestickGeometry.bodyRect(index, rows.size, candle.open, candle.close, domain, plot, bodyWidth)

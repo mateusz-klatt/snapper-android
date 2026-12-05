@@ -1,5 +1,6 @@
 package ch.snapper.android.features.market
 
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.floor
 import kotlin.math.log10
@@ -17,7 +18,7 @@ data class NiceAxis(val lowerBound: Double, val upperBound: Double, val step: Do
             val limit = upperBound + step * TICK_SLACK
             return generateSequence(0) { it + 1 }
                 .map { lowerBound + it * step }
-                .takeWhile { it <= limit }
+                .takeWhile { it.isFinite() && it <= limit }
                 .take(MAX_TICKS)
                 .toList()
         }
@@ -52,19 +53,47 @@ private fun niceNumber(x: Double, round: Boolean): Double {
 
 /**
  * Axis layout containing `[min, max]` with roughly [tickCount] round ticks. A flat or inverted range falls
- * back to a unit span centred on [min] so a degenerate market renders at the plot's vertical midpoint.
+ * back to a span centred on [min] (a unit span, or 1e-6 of the magnitude where a unit would be lost to
+ * floating-point rounding) so a degenerate market renders at the plot's vertical midpoint. Inputs or results
+ * that are not finite, overflow, or collapse into repeated ticks also fall back to that centred span, so the
+ * returned axis always has finite bounds, a positive step and `upperBound > lowerBound`.
  * [tickCount] is clamped to at least 2, where the step formula would otherwise divide by zero.
  */
 fun niceAxis(min: Double, max: Double, tickCount: Int): NiceAxis {
     if (!(max > min) || !min.isFinite() || !max.isFinite()) {
-        return NiceAxis(lowerBound = min - 0.5, upperBound = min + 0.5, step = 1.0)
+        return flatAxis(if (min.isFinite()) min else if (max.isFinite()) max else 0.0)
     }
     val safeTickCount = tickCount.coerceAtLeast(2)
+    return layout(min, max, safeTickCount)
+        ?: halvedLayout(min, max, safeTickCount) // the nice span or a bound overflowed: lay out half the range, then double it
+        ?: flatAxis(min / 2 + max / 2)
+}
+
+private fun layout(min: Double, max: Double, tickCount: Int): NiceAxis? {
     val range = niceNumber(max - min, round = false)
-    val step = niceNumber(range / (safeTickCount - 1), round = true)
-    return NiceAxis(
-        lowerBound = floor(min / step) * step,
-        upperBound = ceil(max / step) * step,
+    val step = niceNumber(range / (tickCount - 1), round = true)
+    val axis = NiceAxis(
+        lowerBound = minOf(floor(min / step) * step, min), // floating-point drift must never cut the range off
+        upperBound = maxOf(ceil(max / step) * step, max),
         step = step,
     )
+    return axis.takeIf { it.isUsable() }
 }
+
+private fun halvedLayout(min: Double, max: Double, tickCount: Int): NiceAxis? {
+    val half = layout(min / 2, max / 2, tickCount) ?: return null
+    return NiceAxis(half.lowerBound * 2, half.upperBound * 2, half.step * 2).takeIf { it.isUsable() }
+}
+
+private fun NiceAxis.isUsable(): Boolean =
+    lowerBound.isFinite() && upperBound.isFinite() && step.isFinite() && step > 0.0 &&
+        upperBound > lowerBound && lowerBound + step > lowerBound
+
+private fun flatAxis(center: Double): NiceAxis {
+    val half = maxOf(FLAT_HALF_SPAN, abs(center) * FLAT_RELATIVE_PADDING)
+    val axis = NiceAxis(lowerBound = center - half, upperBound = center + half, step = 2 * half)
+    return if (axis.isUsable()) axis else NiceAxis(lowerBound = -FLAT_HALF_SPAN, upperBound = FLAT_HALF_SPAN, step = 1.0)
+}
+
+private const val FLAT_HALF_SPAN = 0.5
+private const val FLAT_RELATIVE_PADDING = 1e-6

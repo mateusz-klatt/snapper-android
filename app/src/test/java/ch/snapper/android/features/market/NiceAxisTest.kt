@@ -57,4 +57,58 @@ class NiceAxisTest {
         assertEquals(listOf(0.0, 20.0, 40.0, 60.0, 80.0, 100.0), niceAxis(0.0, 100.0, 5).ticks)
         assertEquals(listOf(41.5, 42.5), niceAxis(42.0, 42.0, 5).ticks)
     }
+
+    private fun assertSane(axis: NiceAxis) {
+        assertTrue("bounds must be finite: $axis", axis.lowerBound.isFinite() && axis.upperBound.isFinite())
+        assertTrue("step must be finite and positive: $axis", axis.step.isFinite() && axis.step > 0.0)
+        assertTrue("span must be positive: $axis", axis.upperBound > axis.lowerBound)
+        val ticks = axis.ticks
+        assertTrue("ticks must be distinct and ascending: $ticks", ticks.zipWithNext().all { (a, b) -> b > a })
+        assertTrue(ticks.isNotEmpty() && ticks.all { it.isFinite() })
+    }
+
+    @Test fun flatRangeAtOneE20KeepsAPositiveSpanAndDistinctTicks() {
+        val axis = niceAxis(1e20, 1e20, 5)
+        assertSane(axis)
+        assertTrue(axis.lowerBound < 1e20 && axis.upperBound > 1e20)
+        assertEquals(2, axis.ticks.size)
+    }
+
+    @Test fun flatRangeKeepsTheUnitSpanWhereItIsRepresentable() = assertAxis(niceAxis(70_000.0, 70_000.0, 5), 69_999.5, 70_000.5, 1.0)
+
+    @Test fun nonFiniteInputsFallBackToAFiniteAxis() {
+        listOf(
+            Double.NaN to Double.NaN, Double.NaN to 5.0, 5.0 to Double.NaN,
+            Double.POSITIVE_INFINITY to Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY to Double.POSITIVE_INFINITY,
+            0.0 to Double.POSITIVE_INFINITY, Double.NEGATIVE_INFINITY to 0.0,
+        ).forEach { (min, max) -> assertSane(niceAxis(min, max, 5)) }
+    }
+
+    @Test fun hugeSpansStayFiniteAndContainTheRange() {
+        listOf(0.0 to 1e300, -1e300 to 1e300, 1e307 to 1.2e308).forEach { (min, max) ->
+            val axis = niceAxis(min, max, 5)
+            assertSane(axis)
+            assertTrue("$axis must contain $min..$max", axis.lowerBound <= min && axis.upperBound >= max)
+        }
+    }
+
+    @Test fun overflowingSpanIsLaidOutOnTheHalvedRange() {
+        val axis = niceAxis(-1e308, 1e308, 5)
+        assertSane(axis)
+        assertTrue(axis.lowerBound <= -1e308 && axis.upperBound >= 1e308)
+        assertSane(niceAxis(-Double.MAX_VALUE, Double.MAX_VALUE, 5))
+    }
+
+    @Test fun largestFiniteFlatValueFallsBackToAUnitDomain() {
+        assertSane(niceAxis(Double.MAX_VALUE, Double.MAX_VALUE, 5))
+    }
+
+    @Test fun adjacentLargeDoublesNeverRepeatTicks() {
+        val low = 1e20
+        assertSane(niceAxis(low, Math.nextUp(low), 5))
+    }
+
+    @Test fun subnormalSpansStayUsable() {
+        assertSane(niceAxis(0.0, java.lang.Double.MIN_VALUE, 5))
+    }
 }

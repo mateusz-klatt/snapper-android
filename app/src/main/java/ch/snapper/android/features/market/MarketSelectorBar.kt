@@ -28,9 +28,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -82,14 +84,19 @@ fun MarketSelectorBar(state: MarketCatalogState, actions: MarketCatalogActions) 
         }
     }
     if (instrumentPicker) {
-        InstrumentPickerSheet(state, actions, onDismiss = { instrumentPicker = false; actions.search("") })
+        InstrumentPickerSheet(state, actions, onDismiss = { instrumentPicker = false })
     }
 }
 
-/** Searchable bottom sheet mirroring iOS `InstrumentPickerSheet`; the query is reset by the caller on dismissal. */
+/** Searchable bottom sheet mirroring iOS `InstrumentPickerSheet`; the query is cleared when the sheet opens and when it leaves composition. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 internal fun InstrumentPickerSheet(state: MarketCatalogState, actions: MarketCatalogActions, onDismiss: () -> Unit) {
+    val currentActions by rememberUpdatedState(actions)
+    DisposableEffect(Unit) {
+        currentActions.search("")
+        onDispose { currentActions.search("") }
+    }
     ModalBottomSheet(onDismissRequest = onDismiss, modifier = Modifier.testTag("market.picker")) {
         Column(Modifier.navigationBarsPadding().padding(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {

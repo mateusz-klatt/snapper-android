@@ -18,6 +18,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ch.snapper.android.MarketState
 import ch.snapper.android.R
+import ch.snapper.android.UiError
 import ch.snapper.android.data.*
 import ch.snapper.android.features.market.MarketCatalogActions
 import ch.snapper.android.features.market.MarketCatalogState
@@ -25,6 +26,8 @@ import ch.snapper.android.features.market.MarketSelection
 import ch.snapper.android.features.marketcontext.MarketContextSelection
 import ch.snapper.android.features.marketcontext.MarketContextState
 import ch.snapper.android.features.marketcontext.MarketMetrics
+import ch.snapper.android.features.marketdiagnostics.MarketDiagnosticsSelection
+import ch.snapper.android.features.marketdiagnostics.MarketDiagnosticsState
 import java.math.BigDecimal
 import java.time.Instant
 import java.util.Locale
@@ -56,10 +59,13 @@ class MarketChartUiTest {
         metrics = MarketMetrics(BigDecimal("101"), BigDecimal("-1.5"), BigDecimal("110"), BigDecimal("95")))
 
     private fun showScreen(state: () -> MarketState, catalogState: () -> MarketCatalogState = { catalog },
-        actions: MarketCatalogActions = MarketCatalogActions()) {
+        actions: MarketCatalogActions = MarketCatalogActions(), contextState: () -> MarketContextState = { context },
+        diagnostics: MarketDiagnosticsState = MarketDiagnosticsState()) {
         compose.setContent {
             CompositionLocalProvider(LocalNumberLocale provides Locale.US) {
-                MaterialTheme { LazyColumn { marketScreen(state(), { _, _, _ -> }, catalogState(), actions, context) } }
+                MaterialTheme { LazyColumn {
+                    marketScreen(state(), { _, _, _ -> }, catalogState(), actions, contextState(), diagnostics = diagnostics)
+                } }
             }
         }
     }
@@ -89,7 +95,15 @@ class MarketChartUiTest {
     }
 
     @Test fun sectionsFollowTheIosOrderAndKpisFormATwoByTwoGrid() {
-        showScreen({ MarketState("kraken", "BTC-USD", "1h", candles(), tick = tick(delayed = false)) })
+        val peer = RelatedMarketInstrumentDto("peer", "ETH-USD", "kraken", "crypto", "proxy", isSelected = false)
+        val related = RelatedMarketPayloadDto(RelatedMarketSelectionDto("kraken", "BTC-USD"),
+            RelatedMarketUnderlyingDto("underlying", "BTC", "Bitcoin", "crypto"),
+            listOf(RelatedMarketGroupDto("proxy", "Proxies", listOf(peer))))
+        val diagnostics = MarketDiagnosticsState(permitted = true, selection = MarketDiagnosticsSelection("kraken", "BTC-USD", "1h"),
+            pairs = listOf(MarketPairStatsDto("kraken:BTC-USD", "kraken:ETH-USD", BigDecimal("0.9"), 25, null, BigDecimal("0.01"), null, null, 25, true)),
+            pairsLoaded = true)
+        showScreen({ MarketState("kraken", "BTC-USD", "1h", candles(), tick = tick(delayed = false)) },
+            contextState = { context.copy(related = related) }, diagnostics = diagnostics)
         fun top(tag: String) = compose.onNodeWithTag(tag).fetchSemanticsNode().positionInRoot
         val last = top("marketContext.metric.last")
         val change = top("marketContext.metric.change")
@@ -100,9 +114,34 @@ class MarketChartUiTest {
         assertEquals(last.x, high.x, 1f)
         assertEquals(change.x, low.x, 1f)
         assertTrue(high.y > last.y && change.x > last.x)
-        assertTrue(top("market.instrument").y < top("market.chart").y)
-        assertTrue(top("market.chart").y < last.y)
-        assertTrue(high.y < top("market.connection").y)
+        // iOS MarketDataView order: selector, related instruments, pair stats, KPI grid, chart card, status.
+        val order = listOf(
+            "market.instrument", "marketContext.related.peer", "marketDiagnostics.peer.kraken.ETH-USD",
+            "marketContext.metric.last", "market.chart", "market.connection",
+        ).map { it to top(it).y }
+        assertEquals(order.toString(), order.sortedBy { it.second }.map { it.first }, order.map { it.first })
+        assertTrue(order.zipWithNext().all { (above, below) -> above.second < below.second })
+    }
+
+    @Test fun staleMarketOfAnotherExchangeIsNeverShownForTheCurrentSelection() {
+        val catalogState = mutableStateOf(catalog)
+        val market = MarketState("kraken", "BTC-USD", "1h", candles(), tick = tick(delayed = true))
+        showScreen({ market }, { catalogState.value })
+        compose.onNodeWithTag("market.chart").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("market.delayed").assertExists()
+        compose.onNodeWithTag("marketContext.metric.last").assertTextContains("101.5", substring = true)
+        // Switching to an exchange whose catalog is empty or failed never starts a load for the new selection.
+        compose.runOnIdle {
+            catalogState.value = catalog.copy(exchange = "coinbase", exchanges = listOf("kraken", "coinbase"), instrument = "",
+                instruments = emptyList(), error = UiError.NETWORK)
+        }
+        compose.onNodeWithTag("market.chart").assertDoesNotExist()
+        compose.onNodeWithTag("market.chart.empty").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("market.delayed").assertDoesNotExist()
+        compose.onNodeWithTag("marketContext.metric.last").assertTextContains("—", substring = true)
+        compose.onNodeWithTag("marketContext.metric.high").assertTextContains("—", substring = true)
+        compose.runOnIdle { catalogState.value = catalog }
+        compose.onNodeWithTag("market.chart").performScrollTo().assertIsDisplayed()
     }
 
     @Test fun delayedBadgeShowsOnlyForADelayedTickOfTheDisplayedMarket() {
@@ -119,6 +158,9 @@ class MarketChartUiTest {
         compose.onNodeWithTag("market.delayed").performScrollTo().assertIsDisplayed().assertTextEquals(delayed)
         compose.runOnIdle { tick.value = tick(delayed = false) }
         compose.waitUntil(5_000) { compose.onAllNodesWithTag("market.delayed").fetchSemanticsNodes().isEmpty() }
+        // Present a delayed tick of the displayed market first, so its replacement by another market's tick is observable.
+        compose.runOnIdle { tick.value = tick(delayed = true) }
+        compose.waitUntil(5_000) { compose.onAllNodesWithTag("market.delayed").fetchSemanticsNodes().isNotEmpty() }
         compose.runOnIdle { tick.value = tick(delayed = true, symbol = "ETH-USD") }
         compose.waitUntil(5_000) { compose.onAllNodesWithTag("market.delayed").fetchSemanticsNodes().isEmpty() }
         compose.onNodeWithTag("market.delayed").assertDoesNotExist()
