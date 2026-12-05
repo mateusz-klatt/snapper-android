@@ -172,18 +172,30 @@ class PendingOrderStore(private val slots: PendingSlots, private val io: Corouti
     /** Records the server outcome of [key] whose local record could not be settled, so every instance shows it. */
     fun remember(key: String, outcome: PendingOutcome) = mutableState.update { it.copy(knownOutcomes = it.knownOutcomes + (key to outcome)) }
 
-    /** Replaces the slot's record only while it still holds [record]'s idempotency key. */
+    /**
+     * Replaces the slot's record only while it still holds [record]'s idempotency key. A record the backend already
+     * reported as submitted (409) keeps [PendingOrderRecord.alreadySubmitted]: it is never downgraded back to a
+     * retryable one, so the caller re-reading the slot sees the merged record. A refusal publishes the slot as read, so
+     * every view sees what actually occupies it.
+     */
     suspend fun replace(record: PendingOrderRecord): Boolean = locked {
-        (slots.read(record.namespace).record?.idempotencyKey == record.idempotencyKey).also {
+        val current = slots.read(record.namespace)
+        (current.record?.idempotencyKey == record.idempotencyKey).also {
             if (it) {
-                slots.write(record)
-                publish(record.namespace, PendingLoad(record))
+                val merged = if (current.record?.alreadySubmitted == true) record.copy(alreadySubmitted = true) else record
+                slots.write(merged)
+                publish(record.namespace, PendingLoad(merged))
                 mutableState.update { state -> state.copy(knownOutcomes = state.knownOutcomes - record.idempotencyKey) }
+            } else {
+                publish(record.namespace, current)
             }
         }
     }
 
-    /** Clears the slot only while it holds [key], or, with a null [key], only while it is unreadable. */
+    /**
+     * Clears the slot only while it holds [key], or, with a null [key], only while it is unreadable. A refusal publishes
+     * the slot as read, so every view sees what actually occupies it.
+     */
     suspend fun delete(namespace: String, key: String?): Boolean = locked {
         val current = slots.read(namespace)
         (if (key == null) current.unreadable else current.record?.idempotencyKey == key).also {
@@ -191,6 +203,8 @@ class PendingOrderStore(private val slots: PendingSlots, private val io: Corouti
                 slots.remove(namespace)
                 publish(namespace, PendingLoad(null))
                 if (key != null) mutableState.update { state -> state.copy(knownOutcomes = state.knownOutcomes - key) }
+            } else {
+                publish(namespace, current)
             }
         }
     }

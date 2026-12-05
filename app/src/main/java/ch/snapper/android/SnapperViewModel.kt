@@ -831,8 +831,9 @@ class SnapperViewModel(
             try {
                 claimed = pendingOrders.claim(namespace)
                 if (!claimed) return@launch
-                pendingOrders.delete(namespace, key)
-                updateOrders { it.copy(issue = null) }
+                val cleared = pendingOrders.delete(namespace, key)
+                val occupied = pendingOrders.state.value.slots[namespace]?.let { it.record != null || it.unreadable } == true
+                updateOrders { it.copy(issue = if (cleared || !occupied) null else OrderIssue.SAVE_FAILED) }
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
@@ -1004,8 +1005,8 @@ class SnapperViewModel(
             val saved = if (retry) pendingOrders.replace(record) else pendingOrders.reserveIfEmpty(record) == null
             val stored = if (saved) pendingOrders.load(record.namespace).record else null
             if (stored == record && orderCurrent(client, record.scope, request)) return true
-            if (!retry && stored == record) pendingOrders.delete(record.namespace, record.idempotencyKey)
-            abortSend(record, null)
+            val released = retry || stored != record || pendingOrders.delete(record.namespace, record.idempotencyKey)
+            abortSend(record, if (released) null else OrderIssue.SAVE_FAILED)
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
@@ -1040,13 +1041,14 @@ class SnapperViewModel(
             CreateResult.ALREADY_SUBMITTED -> record.copy(phase = PendingPhase.UNKNOWN, alreadySubmitted = true)
             CreateResult.UNKNOWN -> record.copy(phase = PendingPhase.UNKNOWN)
         }
-        try {
+        val stored = try {
             if (settled == null) pendingOrders.delete(record.namespace, record.idempotencyKey) else pendingOrders.replace(settled)
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {
-            knownOutcome(result)?.let { pendingOrders.remember(record.idempotencyKey, it) }
+            false
         }
+        if (!stored) knownOutcome(result)?.let { pendingOrders.remember(record.idempotencyKey, it) }
         if (inFlightKey == record.idempotencyKey) inFlightKey = null
         createJob = null
         if (!orderCurrent(client, record.scope, request)) {

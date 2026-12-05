@@ -5,6 +5,9 @@ import java.math.BigDecimal
 import javax.crypto.KeyGenerator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.runBlocking
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -114,5 +117,55 @@ class PendingOrderStoreTest {
         assertNull(record.copy(wire = record.wire.replace("0.1", "0.2")).verifiedBody())
         assertNull(record.copy(idempotencyKey = "other").verifiedBody())
         assertEquals(body(), record.verifiedBody())
+    }
+
+    @Test fun aRefusedReplaceOrDeletePublishesTheSlotAsRead() = runBlocking {
+        val memory = MemoryPendingSlots()
+        val store = PendingOrderStore(memory, Dispatchers.IO)
+        assertNull(store.reserveIfEmpty(record))
+        val other = record("other-key")
+        memory.write(other)
+        assertFalse(store.delete(record.namespace, record.idempotencyKey))
+        assertEquals(PendingLoad(other), store.state.value.slots[record.namespace])
+        memory.remove(record.namespace)
+        assertFalse(store.replace(record.copy(phase = PendingPhase.UNKNOWN)))
+        assertEquals(PendingLoad(null), store.state.value.slots[record.namespace])
+        assertNull(memory.read(record.namespace).record)
+    }
+
+    @Test fun alreadySubmittedSurvivesARestartThroughTheEncryptedFile() = runBlocking {
+        val before = PendingOrderStore(slots(), Dispatchers.IO)
+        assertNull(before.reserveIfEmpty(record))
+        assertTrue(before.replace(record.copy(phase = PendingPhase.UNKNOWN, alreadySubmitted = true)))
+        val restored = PendingOrderStore(slots(), Dispatchers.IO).load(record.namespace).record
+        assertEquals(PendingPhase.UNKNOWN, restored?.phase)
+        assertEquals(true, restored?.alreadySubmitted)
+    }
+
+    @Test fun aRecordWrittenWithoutTheAlreadySubmittedFieldRestoresAsUnknown() {
+        val full = Json { encodeDefaults = true }.encodeToJsonElement(PendingOrderRecord.serializer(), record.copy(phase = PendingPhase.UNKNOWN))
+        val legacy = JsonObject(full.jsonObject - "alreadySubmitted").toString()
+        assertFalse(legacy.contains("alreadySubmitted"))
+        orders.mkdirs()
+        File(orders, "pending-create-v1-${PendingOrderRecord.sha256(record.namespace)}.bin")
+            .writeBytes(AesGcmPendingCipher { key }.encrypt(legacy.encodeToByteArray(), record.namespace.encodeToByteArray()))
+        val loaded = requireNotNull(slots().read(record.namespace).record)
+        assertEquals(PendingPhase.UNKNOWN, loaded.phase)
+        assertFalse(loaded.alreadySubmitted)
+        assertEquals(body(), loaded.verifiedBody())
+    }
+
+    @Test fun replaceNeverDowngradesAnAlreadySubmittedRecord() = runBlocking {
+        val store = PendingOrderStore(slots(), Dispatchers.IO)
+        assertNull(store.reserveIfEmpty(record))
+        assertTrue(store.replace(record.copy(phase = PendingPhase.UNKNOWN, alreadySubmitted = true)))
+        val retry = record.copy(phase = PendingPhase.SENDING, attempts = 1)
+        assertTrue(store.replace(retry))
+        val stored = requireNotNull(store.load(record.namespace).record)
+        assertTrue(stored.alreadySubmitted)
+        assertEquals(1, stored.attempts)
+        assertTrue(stored != retry)
+        assertEquals(stored, store.state.value.slots[record.namespace]?.record)
+        assertTrue(requireNotNull(slots().read(record.namespace).record).alreadySubmitted)
     }
 }

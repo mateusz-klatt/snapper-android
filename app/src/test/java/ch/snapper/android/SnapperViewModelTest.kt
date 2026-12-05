@@ -697,6 +697,111 @@ class SnapperViewModelTest {
     }
 
     @Test
+    fun aRefusedAcknowledgeKeepsTheSlotGatedAndReportsTheFailure() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        unknownOrder(model)
+        assertTrue(requireNotNull(model.state.value.orders.unresolved).body != null)
+        slots.unreadable = true
+        model.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertTrue(slots.deleted.isEmpty())
+        assertEquals(OrderIssue.SAVE_FAILED, model.state.value.orders.issue)
+        val stuck = requireNotNull(model.state.value.orders.unresolved)
+        assertNull(stuck.body)
+        assertFalse(stuck.canRetry)
+        model.openOrder()
+        assertNull(model.state.value.orders.draft)
+        model.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertEquals(listOf(namespace), slots.deleted)
+        assertNull(model.state.value.orders.unresolved)
+        assertNull(model.state.value.orders.issue)
+    }
+
+    @Test
+    fun aRefusedRollbackOfAnUnsentReservationKeepsTheSlotGated() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        slots.afterWrite = {
+            slots.afterWrite = {}
+            client.user.value = tradingProfile().copy(effectivePermissions = listOf("create:orders"))
+            slots.unreadableAfterReads = 1
+        }
+        model.submitOrder()
+        advanceUntilIdle()
+        assertTrue(client.created.isEmpty())
+        assertTrue(slots.deleted.isEmpty())
+        assertFalse(model.state.value.orders.isSubmitting)
+        assertEquals(OrderIssue.SAVE_FAILED, model.state.value.orders.issue)
+        val stuck = requireNotNull(model.state.value.orders.unresolved)
+        assertNull(stuck.body)
+        assertFalse(stuck.canRetry)
+        model.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertEquals(listOf(namespace), slots.deleted)
+        assertNull(model.state.value.orders.unresolved)
+    }
+
+    @Test
+    fun aRefusedSettleRemembersTheOutcomeAndKeepsTheSlotGated() = runTest(dispatcher) {
+        for (error in listOf(null, OrderRejectedException(409))) {
+            slots.remove(namespace)
+            slots.deleted.clear()
+            client.restoredUser = tradingProfile()
+            val model = model()
+            advanceUntilIdle()
+            readyOrder(model)
+            val key = requireNotNull(model.state.value.orders.review).body.idempotencyKey
+            client.createAction = { slots.unreadable = true; error?.let { throw it }; plan() }
+            model.submitOrder()
+            advanceUntilIdle()
+            val expected = if (error == null) PendingOutcome.CREATED else PendingOutcome.ALREADY_SUBMITTED
+            assertEquals("$error", expected, store.state.value.knownOutcomes[key])
+            assertTrue("$error", slots.deleted.isEmpty())
+            val stuck = requireNotNull(model.state.value.orders.unresolved)
+            assertFalse("$error", stuck.canRetry)
+            model.openOrder()
+            assertNull("$error", model.state.value.orders.draft)
+            model.actions.orders.acknowledgeUnknown()
+            advanceUntilIdle()
+            assertEquals("$error", listOf(namespace), slots.deleted)
+            assertNull("$error", model.state.value.orders.unresolved)
+            models.clear()
+        }
+    }
+
+    @Test
+    fun alreadySubmittedSurvivesARestartAndOffersOnlyAcknowledge() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        client.createAction = { throw OrderRejectedException(409, "idempotency_key_reused") }
+        model.submitOrder()
+        advanceUntilIdle()
+        assertTrue(requireNotNull(model.state.value.orders.unresolved).alreadySubmitted)
+        models.clear()
+        val restarted = SnapperViewModel(settings, { client }, "https://snapper.example", false,
+            pendingOrders = PendingOrderStore(slots, dispatcher)).also { models.put("restarted", it) }
+        advanceUntilIdle()
+        val restored = requireNotNull(restarted.state.value.orders.unresolved)
+        assertTrue(restored.alreadySubmitted)
+        assertFalse(restored.canRetry)
+        assertNull(restored.knownOutcome)
+        restarted.submitOrder(retry = true)
+        advanceUntilIdle()
+        assertEquals(1, client.created.size)
+        restarted.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertNull(slots.read(namespace).record)
+        assertNull(restarted.state.value.orders.unresolved)
+    }
+
+    @Test
     fun retryCannotDoubleFireAndTheGateCoversCancelWalletAndLogout() = runTest(dispatcher) {
         client.restoredUser = tradingProfile()
         val model = model()
@@ -1071,10 +1176,16 @@ private class TestSlots : PendingSlots {
     var failRemove = false
     var unreadable = false
     val deleted = mutableListOf<String>()
-    override fun read(namespace: String): PendingLoad = if (unreadable) PendingLoad(null, true) else inner.read(namespace)
+    var afterWrite: () -> Unit = {}
+    var unreadableAfterReads = -1
+    override fun read(namespace: String): PendingLoad {
+        if (unreadableAfterReads >= 0 && unreadableAfterReads-- == 0) unreadable = true
+        return if (unreadable) PendingLoad(null, true) else inner.read(namespace)
+    }
     override fun write(record: PendingOrderRecord) {
         if (failSave) throw IOException("Disk full")
         inner.write(record)
+        afterWrite()
     }
     override fun remove(namespace: String) {
         if (failRemove) throw IOException("Disk full")
