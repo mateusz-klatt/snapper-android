@@ -1,6 +1,8 @@
 package ch.snapper.android.ui
 
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.assertTextEquals
@@ -126,5 +128,65 @@ class NavigationShellTest {
         compose.tapNav("nav.more")
         compose.onNodeWithTag("nav.positions").assertIsNotSelected()
         compose.onNodeWithTag("nav.title").assertTextEquals(context.getString(R.string.desk_nav_title))
+    }
+
+    private fun showMutable(permissions: List<String>): MutableState<AppUiState> {
+        val state = mutableStateOf(AppUiState(user = user(permissions), isRestoring = false))
+        compose.setContent { SnapperTheme { SnapperApp(state.value, actions()) } }
+        return state
+    }
+
+    private fun title(id: Int) = compose.onNodeWithTag("nav.title").assertTextEquals(context.getString(id))
+
+    @Test fun revokedScreenIsPrunedForGoodAndDoesNotReopenWhenRegranted() {
+        val state = showMutable(listOf("read:market_data"))
+        compose.openHomeEntry("market")
+        title(R.string.market)
+        compose.runOnIdle { state.value = state.value.copy(user = user(emptyList())) }
+        title(R.string.home)
+        compose.runOnIdle { state.value = state.value.copy(user = user(listOf("read:market_data"))) }
+        title(R.string.home)
+        compose.onNodeWithTag("nav.back").assertDoesNotExist()
+    }
+
+    @Test fun anotherIdentityStartsFromAFreshRoot() {
+        val state = showMutable(listOf("read:positions"))
+        compose.openTab("positions")
+        compose.tapNav("positions.segment.timeline")
+        compose.openTab("settings")
+        compose.onNodeWithTag("settings.desks").performScrollTo().performClick()
+        compose.runOnIdle { state.value = state.value.copy(user = state.value.user?.copy(publicId = "other")) }
+        compose.onNodeWithTag("nav.home").assertIsSelected()
+        compose.onNodeWithTag("nav.back").assertDoesNotExist()
+        compose.openTab("settings")
+        title(R.string.settings)
+        compose.openTab("positions")
+        compose.onNodeWithTag("positions.segment.current").assertIsSelected()
+    }
+
+    @Test fun overflowTabMovingOntoTheBarIsSelectedThere() {
+        val state = showMutable(allTabs)
+        compose.openTab("accounts")
+        compose.onNodeWithTag("nav.more").assertIsSelected()
+        compose.runOnIdle { state.value = state.value.copy(user = user(allTabs - "read:positions")) }
+        compose.onNodeWithTag("nav.accounts").assertIsSelected()
+        compose.onNodeWithTag("nav.back").assertDoesNotExist()
+        title(R.string.venue_accounts_title)
+        compose.tapNav("nav.more")
+        compose.onNodeWithTag("more.signals").assertExists()
+    }
+
+    @Test fun segmentIsPinnedAndEachScreenKeepsItsOwnScroll() {
+        show(listOf("read:positions", "read:market_data"))
+        compose.openTab("settings")
+        compose.onNodeWithTag("settings.logout").performScrollTo().assertIsDisplayed()
+        compose.tapNav("nav.home")
+        compose.onNodeWithTag("home.entry.market").assertIsDisplayed()
+        compose.openTab("positions")
+        compose.onNodeWithTag("positions.segments").assertIsDisplayed()
+        compose.onNodeWithTag("dashboard.refresh").performScrollTo()
+        compose.onNodeWithTag("positions.segments").assertIsDisplayed()
+        compose.tapNav("nav.settings")
+        compose.onNodeWithTag("settings.logout").assertIsDisplayed()
     }
 }

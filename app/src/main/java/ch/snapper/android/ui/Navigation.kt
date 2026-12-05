@@ -83,11 +83,21 @@ internal data class NavStacks(val selected: Route = Route.HOME, val stacks: Map<
 
     fun pop(): NavStacks = if (canPop) copy(stacks = stacks + (selected to stack().dropLast(1))) else this
 
-    /** Drops tabs that left the bar and cuts each stack at its first screen the session may no longer open. */
-    fun normalized(bar: List<Route>, allowed: Set<Route>): NavStacks = NavStacks(
-        selected = if (selected in bar) selected else bar.firstOrNull() ?: Route.HOME,
-        stacks = stacks.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it in allowed } },
-    )
+    /**
+     * Drops tabs that left the bar and cuts each stack at its first screen the session may no longer open. A tab opened
+     * under [Route.MORE] that is no longer in [overflow] is re-homed: More resets to its list and, if More was showing,
+     * the tab is selected directly when it moved onto the bar.
+     */
+    fun normalized(bar: List<Route>, overflow: List<Route>, allowed: Set<Route>): NavStacks {
+        val moreTab = stack(Route.MORE).getOrNull(1)
+        val rehome = moreTab != null && moreTab !in overflow
+        val wanted = if (rehome && selected == Route.MORE && moreTab in bar) moreTab else selected
+        val kept = if (rehome) stacks - Route.MORE else stacks
+        return NavStacks(
+            selected = if (wanted in bar) wanted else bar.firstOrNull() ?: Route.HOME,
+            stacks = kept.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it in allowed } },
+        )
+    }
 
     fun encode(): String = (listOf(selected.name) + stacks.values.map { stack -> stack.joinToString(",") { it.name } }).joinToString(";")
 

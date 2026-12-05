@@ -10,6 +10,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -41,14 +42,19 @@ fun SnapperApp(state: AppUiState, actions: AppActions) {
 /**
  * Owns navigation for one signed-in session. The language gate swaps [AuthenticatedApp] out while a wallet switch
  * re-syncs the account language, so the per-tab stacks and the Positions segment live here to survive that. They are
- * dropped on logout.
+ * keyed on the signed-in identity and backend, so another identity starts from a fresh root, and they are normalized
+ * against the current permissions and written back, so revoked screens are pruned for good.
  */
 @Composable
 private fun AuthenticatedSession(state: AppUiState, actions: AppActions) {
-    var nav by rememberSaveable(stateSaver = NavStacksSaver) { mutableStateOf(NavStacks()) }
-    var timeline by rememberSaveable { mutableStateOf(false) }
+    val identity = state.user?.publicId to state.backendUrl
+    var nav by rememberSaveable(identity, stateSaver = NavStacksSaver) { mutableStateOf(NavStacks()) }
+    var timeline by rememberSaveable(identity) { mutableStateOf(false) }
+    val visible = Route.TABS.filter { it.isAllowed(state.user) }
+    val normalized = nav.normalized(Route.bar(visible), Route.overflow(visible), Route.entries.filter { it.isAllowed(state.user) }.toSet())
+    if (normalized != nav) SideEffect { nav = normalized }
     if (state.accountLanguageReady) {
-        AuthenticatedApp(state, actions, nav, { nav = it }, timeline) { timeline = it }
+        AuthenticatedApp(state, actions, normalized, { nav = it }, timeline) { timeline = it }
     } else {
         Column(Modifier.padding(32.dp).testTag("accountLanguage.preparing")) {
             CircularProgressIndicator()
@@ -62,7 +68,7 @@ private fun AuthenticatedSession(state: AppUiState, actions: AppActions) {
 private fun AuthenticatedApp(
     state: AppUiState,
     actions: AppActions,
-    saved: NavStacks,
+    nav: NavStacks,
     onNav: (NavStacks) -> Unit,
     timeline: Boolean,
     onTimeline: (Boolean) -> Unit,
@@ -71,20 +77,18 @@ private fun AuthenticatedApp(
     val permissions = user?.effectivePermissions.orEmpty().toSet()
     val visible = Route.TABS.filter { it.isAllowed(user) }
     val bar = Route.bar(visible)
-    val nav = saved.normalized(bar, Route.entries.filter { it.isAllowed(user) }.toSet())
     val current = nav.current
     val showPnl = current == Route.POSITIONS && timeline
     val sessionScope = user?.let { Triple(OrderScope.from(it), it.primaryOperatorPublicId, it.delegatePublicId) }
     val focusedAlert = state.push.alert?.takeIf { Route.ALERTS in bar }
-    val listState = rememberLazyListState()
+    val lists = rememberSaveableStateHolder()
+    val listKey = "${nav.selected}:${nav.stack().size}:$current:$showPnl"
+    val pop = { lists.removeState(listKey); onNav(nav.pop()) }
     LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) {
-        if (focusedAlert != null) {
-            onNav(nav.copy(selected = Route.ALERTS, stacks = nav.stacks - Route.ALERTS))
-            listState.scrollToItem(0)
-        }
+        if (focusedAlert != null) onNav(nav.copy(selected = Route.ALERTS, stacks = nav.stacks - Route.ALERTS))
     }
     BackHandler(enabled = current == Route.ALERTS && focusedAlert != null, onBack = actions.push.dismissAlert)
-    BackHandler(enabled = nav.canPop) { onNav(nav.pop()) }
+    BackHandler(enabled = nav.canPop, onBack = pop)
     val pnlWallet = state.snapshot?.wallets?.firstOrNull { it.publicId == user?.activeWalletPublicId }
     LaunchedEffect(current, showPnl, state.backendUrl, sessionScope, if (showPnl) pnlWallet else null) {
         when (current) {
@@ -115,7 +119,7 @@ private fun AuthenticatedApp(
         TopAppBar(
             title = { Text(stringResource(current.title), maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.testTag("nav.title")) },
             navigationIcon = {
-                if (nav.canPop) IconButton(onClick = { onNav(nav.pop()) }, modifier = Modifier.testTag("nav.back")) {
+                if (nav.canPop) IconButton(onClick = pop, modifier = Modifier.testTag("nav.back")) {
                     Icon(painterResource(R.drawable.ic_nav_back), stringResource(R.string.nav_back))
                 }
             },
@@ -123,25 +127,29 @@ private fun AuthenticatedApp(
             windowInsets = WindowInsets(0),
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
         )
-        LazyColumn(Modifier.weight(1f).padding(16.dp), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            if (current == Route.POSITIONS) item { PositionsSegments(timeline, onTimeline) }
-            if (state.isLoading || state.error != null) {
-                item {
-                    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
-                        state.error?.let { ErrorCard(it, actions.refresh) }
+        if (current == Route.POSITIONS) PositionsSegments(timeline, onTimeline)
+        Box(Modifier.weight(1f)) { lists.SaveableStateProvider(listKey) {
+            val listState = rememberLazyListState()
+            LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) { if (focusedAlert != null) listState.scrollToItem(0) }
+            LazyColumn(Modifier.fillMaxSize().padding(16.dp), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                if (state.isLoading || state.error != null) {
+                    item {
+                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                            if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
+                            state.error?.let { ErrorCard(it, actions.refresh) }
+                        }
                     }
                 }
+                routeContent(current, state, actions, RouteContext(Route.overflow(visible), timeline, focusedAlert) { onNav(nav.push(it)) })
+                if (current == Route.HOME || current == Route.ORDERS || (current == Route.POSITIONS && !timeline) ||
+                    (current == Route.ALERTS && focusedAlert == null)
+                ) {
+                    item { OutlinedButton(onClick = actions.refresh, enabled = !state.isLoading, modifier = Modifier.testTag("dashboard.refresh")) {
+                        Text(stringResource(R.string.refresh))
+                    } }
+                }
             }
-            routeContent(current, state, actions, RouteContext(Route.overflow(visible), timeline, focusedAlert) { onNav(nav.push(it)) })
-            if (current == Route.HOME || current == Route.ORDERS || (current == Route.POSITIONS && !timeline) ||
-                (current == Route.ALERTS && focusedAlert == null)
-            ) {
-                item { OutlinedButton(onClick = actions.refresh, enabled = !state.isLoading, modifier = Modifier.testTag("dashboard.refresh")) {
-                    Text(stringResource(R.string.refresh))
-                } }
-            }
-        }
+        } }
         NavigationBar(windowInsets = WindowInsets(0)) {
             bar.forEach { tab ->
                 NavigationBarItem(
@@ -189,7 +197,7 @@ private fun LazyListScope.routeContent(current: Route, state: AppUiState, action
 @Composable
 private fun PositionsSegments(timeline: Boolean, onTimeline: (Boolean) -> Unit) {
     val segments = listOf(false to R.string.positions_view_current, true to R.string.positions_view_timeline)
-    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+    SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp).testTag("positions.segments")) {
         segments.forEachIndexed { index, (value, label) ->
             SegmentedButton(
                 selected = timeline == value,

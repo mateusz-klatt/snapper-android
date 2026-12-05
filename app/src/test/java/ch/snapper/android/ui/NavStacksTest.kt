@@ -42,10 +42,34 @@ class NavStacksTest {
     @Test
     fun normalizationDropsHiddenTabsAndRevokedScreens() {
         val nav = NavStacks().push(Route.MARKET).select(Route.MORE).push(Route.SIGNALS)
-        val narrowed = nav.normalized(listOf(Route.HOME, Route.SETTINGS), setOf(Route.HOME, Route.SETTINGS))
+        val narrowed = nav.normalized(listOf(Route.HOME, Route.SETTINGS), emptyList(), setOf(Route.HOME, Route.SETTINGS))
         assertEquals(NavStacks(Route.HOME, mapOf(Route.HOME to listOf(Route.HOME))), narrowed)
         assertEquals(Route.HOME, narrowed.current)
-        assertEquals(Route.SETTINGS, NavStacks(Route.MORE).normalized(listOf(Route.SETTINGS), emptySet()).selected)
+        assertEquals(Route.SETTINGS, NavStacks(Route.MORE).normalized(listOf(Route.SETTINGS), emptyList(), emptySet()).selected)
+    }
+
+    @Test
+    fun normalizationIsStableSoItCanBeWrittenBack() {
+        val nav = NavStacks().push(Route.MARKET).push(Route.HEALTH)
+        val allowed = setOf(Route.HOME, Route.HEALTH, Route.SETTINGS)
+        val pruned = nav.normalized(listOf(Route.HOME, Route.SETTINGS), emptyList(), allowed)
+        assertEquals(Route.HOME, pruned.current)
+        assertEquals(pruned, pruned.normalized(listOf(Route.HOME, Route.SETTINGS), emptyList(), allowed + Route.MARKET))
+    }
+
+    @Test
+    fun tabLeavingTheOverflowIsRehomedOntoTheBar() {
+        val all = Route.entries.toSet()
+        val nav = NavStacks(Route.MORE).push(Route.ACCOUNTS)
+        val visible = Route.TABS - Route.POSITIONS
+        val rehomed = nav.normalized(Route.bar(visible), Route.overflow(visible), all)
+        assertEquals(Route.ACCOUNTS, rehomed.selected)
+        assertEquals(Route.ACCOUNTS, rehomed.current)
+        assertFalse(rehomed.canPop)
+        val background = nav.select(Route.HOME).normalized(Route.bar(visible), Route.overflow(visible), all)
+        assertEquals(Route.HOME, background.selected)
+        assertEquals(listOf(Route.MORE), background.stack(Route.MORE))
+        assertEquals(nav, nav.normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all))
     }
 
     @Test
