@@ -567,4 +567,18 @@
     <string name="positions_view_current">Current</string>
     <string name="positions_view_timeline">P&amp;L Timeline</string>
     <string name="settings_notification_preferences">Manage preferences</string>
+    <string name="system_load_failed_title">Couldn\'t load</string>
+    <string name="health_section_connections">Connections</string>
+    <string name="health_section_gap_detection">Gap detection</string>
+    <string name="health_empty_title">No health data</string>
+    <string name="health_empty_message">System health details will appear here.</string>
+    <string name="backtests_empty_title">No backtests</string>
+    <string name="backtests_empty_message">Backtest runs will appear here.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">No strategies</string>
+    <string name="strategies_empty_message">Configured strategies will appear here.</string>
+    <string name="users_empty_title">No users</string>
+    <string name="users_empty_message">Platform users will appear here.</string>
+    <string name="delegates_empty_title">No AI delegates</string>
+    <string name="delegates_empty_message">AI delegates will appear here.</string>
 </resources>

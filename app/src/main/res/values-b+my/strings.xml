@@ -563,4 +563,18 @@
     <string name="positions_view_current">လက်ရှိ</string>
     <string name="positions_view_timeline">P&amp;L အချိန်လိုင်း</string>
     <string name="settings_notification_preferences">နှစ်သက်ရာ သတ်မှတ်ချက်များ စီမံပါ</string>
+    <string name="system_load_failed_title">ဖွင့်၍မရပါ</string>
+    <string name="health_section_connections">ချိတ်ဆက်မှုများ</string>
+    <string name="health_section_gap_detection">ကွက်လပ်ရှာဖွေမှု</string>
+    <string name="health_empty_title">အခြေအနေ ဒေတာ မရှိပါ</string>
+    <string name="health_empty_message">စနစ်အခြေအနေ အသေးစိတ်များ ဤနေရာတွင် ပေါ်လာပါမည်။</string>
+    <string name="backtests_empty_title">နောက်ကြောင်းပြန် စမ်းသပ်မှုမရှိပါ</string>
+    <string name="backtests_empty_message">နောက်ကြောင်းပြန် စမ်းသပ်မှု လုပ်ဆောင်ချက်များ ဤနေရာတွင် ပေါ်လာပါမည်။</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">နည်းဗျူဟာ မရှိပါ</string>
+    <string name="strategies_empty_message">ပြင်ဆင်သတ်မှတ်ထားသော နည်းဗျူဟာများ ဤနေရာတွင် ပေါ်လာပါမည်။</string>
+    <string name="users_empty_title">အသုံးပြုသူ မရှိပါ</string>
+    <string name="users_empty_message">ပလက်ဖောင်း အသုံးပြုသူများ ဤနေရာတွင် ပေါ်လာပါမည်။</string>
+    <string name="delegates_empty_title">AI ကိုယ်စားလှယ်များ မရှိပါ</string>
+    <string name="delegates_empty_message">AI ကိုယ်စားလှယ်များ ဤနေရာတွင် ပေါ်လာပါမည်။</string>
 </resources>

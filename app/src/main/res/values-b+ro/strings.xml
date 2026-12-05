@@ -565,4 +565,18 @@
     <string name="positions_view_current">Curente</string>
     <string name="positions_view_timeline">Cronologie P&amp;L</string>
     <string name="settings_notification_preferences">Gestionează preferințele</string>
+    <string name="system_load_failed_title">Încărcarea a eșuat</string>
+    <string name="health_section_connections">Conexiuni</string>
+    <string name="health_section_gap_detection">Detectarea lacunelor</string>
+    <string name="health_empty_title">Fără date de stare</string>
+    <string name="health_empty_message">Detaliile despre starea sistemului vor apărea aici.</string>
+    <string name="backtests_empty_title">Niciun backtest</string>
+    <string name="backtests_empty_message">Rulările de backtest vor apărea aici.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Nicio strategie</string>
+    <string name="strategies_empty_message">Strategiile configurate vor apărea aici.</string>
+    <string name="users_empty_title">Niciun utilizator</string>
+    <string name="users_empty_message">Utilizatorii platformei vor apărea aici.</string>
+    <string name="delegates_empty_title">Niciun delegat AI</string>
+    <string name="delegates_empty_message">Delegații AI vor apărea aici.</string>
 </resources>

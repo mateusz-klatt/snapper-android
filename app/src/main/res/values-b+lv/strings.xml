@@ -565,4 +565,18 @@
     <string name="positions_view_current">Pašreizējās</string>
     <string name="positions_view_timeline">P&amp;L laika skala</string>
     <string name="settings_notification_preferences">Pārvaldīt preferences</string>
+    <string name="system_load_failed_title">Neizdevās ielādēt</string>
+    <string name="health_section_connections">Savienojumi</string>
+    <string name="health_section_gap_detection">Iztrūkumu noteikšana</string>
+    <string name="health_empty_title">Nav stāvokļa datu</string>
+    <string name="health_empty_message">Sistēmas stāvokļa detaļas parādīsies šeit.</string>
+    <string name="backtests_empty_title">Nav backtestu</string>
+    <string name="backtests_empty_message">Backtestu izpildes tiks rādītas šeit.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Nav stratēģiju</string>
+    <string name="strategies_empty_message">Konfigurētās stratēģijas parādīsies šeit.</string>
+    <string name="users_empty_title">Nav lietotāju</string>
+    <string name="users_empty_message">Platformas lietotāji tiks rādīti šeit.</string>
+    <string name="delegates_empty_title">Nav AI delegātu</string>
+    <string name="delegates_empty_message">AI delegāti tiks parādīti šeit.</string>
 </resources>

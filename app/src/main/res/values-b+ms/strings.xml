@@ -563,4 +563,18 @@
     <string name="positions_view_current">Semasa</string>
     <string name="positions_view_timeline">Garis Masa P&amp;L</string>
     <string name="settings_notification_preferences">Urus keutamaan</string>
+    <string name="system_load_failed_title">Tidak dapat memuatkan</string>
+    <string name="health_section_connections">Sambungan</string>
+    <string name="health_section_gap_detection">Pengesanan jurang</string>
+    <string name="health_empty_title">Tiada data kesihatan</string>
+    <string name="health_empty_message">Butiran kesihatan sistem akan dipaparkan di sini.</string>
+    <string name="backtests_empty_title">Tiada backtest</string>
+    <string name="backtests_empty_message">Larian backtest akan dipaparkan di sini.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Tiada strategi</string>
+    <string name="strategies_empty_message">Strategi yang dikonfigurasikan akan muncul di sini.</string>
+    <string name="users_empty_title">Tiada pengguna</string>
+    <string name="users_empty_message">Pengguna platform akan dipaparkan di sini.</string>
+    <string name="delegates_empty_title">Tiada delegat AI</string>
+    <string name="delegates_empty_message">Delegat AI akan muncul di sini.</string>
 </resources>

@@ -88,14 +88,19 @@ internal fun SettingsScreen(state: AppUiState, actions: AppActions, open: (Route
  * The group is tagged `settings.section.<tag>` and its header `settings.section.<tag>.header`.
  */
 @Composable
-internal fun SettingsSection(@StringRes title: Int?, tag: String, content: @Composable ColumnScope.() -> Unit) {
-    Column(Modifier.fillMaxWidth().testTag("settings.section.$tag"), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+internal fun SettingsSection(@StringRes title: Int?, tag: String, content: @Composable ColumnScope.() -> Unit) =
+    GroupedSection(title, "settings.section.$tag", content)
+
+/** An iOS inset-grouped section tagged [tag], with its optional header tagged `<tag>.header`. */
+@Composable
+internal fun GroupedSection(@StringRes title: Int?, tag: String, content: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.fillMaxWidth().testTag(tag), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         title?.let {
             Text(
                 stringResource(it),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 16.dp).testTag("settings.section.$tag.header"),
+                modifier = Modifier.padding(horizontal = 16.dp).testTag("$tag.header"),
             )
         }
         Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {

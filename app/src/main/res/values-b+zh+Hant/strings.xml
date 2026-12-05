@@ -563,4 +563,18 @@
     <string name="positions_view_current">目前</string>
     <string name="positions_view_timeline">P&amp;L 時間線</string>
     <string name="settings_notification_preferences">管理偏好設定</string>
+    <string name="system_load_failed_title">無法載入</string>
+    <string name="health_section_connections">連線</string>
+    <string name="health_section_gap_detection">間隙偵測</string>
+    <string name="health_empty_title">無健康資料</string>
+    <string name="health_empty_message">系統健康詳細資料將顯示於此。</string>
+    <string name="backtests_empty_title">尚無回測</string>
+    <string name="backtests_empty_message">回測執行將顯示於此。</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">沒有策略</string>
+    <string name="strategies_empty_message">已設定的策略將顯示於此。</string>
+    <string name="users_empty_title">暫無使用者</string>
+    <string name="users_empty_message">平台使用者將顯示於此。</string>
+    <string name="delegates_empty_title">尚無 AI 代理帳戶</string>
+    <string name="delegates_empty_message">AI 代理帳戶將顯示於此。</string>
 </resources>

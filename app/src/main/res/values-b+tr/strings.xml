@@ -564,4 +564,18 @@
     <string name="positions_view_current">Güncel</string>
     <string name="positions_view_timeline">P&amp;L Zaman Çizelgesi</string>
     <string name="settings_notification_preferences">Tercihleri yönet</string>
+    <string name="system_load_failed_title">Yüklenemedi</string>
+    <string name="health_section_connections">Bağlantılar</string>
+    <string name="health_section_gap_detection">Boşluk algılama</string>
+    <string name="health_empty_title">Durum verisi yok</string>
+    <string name="health_empty_message">Sistem durumu ayrıntıları burada görünecek.</string>
+    <string name="backtests_empty_title">Geriye dönük test yok</string>
+    <string name="backtests_empty_message">Geriye dönük test çalıştırmaları burada görünecek.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Strateji yok</string>
+    <string name="strategies_empty_message">Yapılandırılmış stratejiler burada görünecek.</string>
+    <string name="users_empty_title">Kullanıcı yok</string>
+    <string name="users_empty_message">Platform kullanıcıları burada görünecek.</string>
+    <string name="delegates_empty_title">AI vekili yok</string>
+    <string name="delegates_empty_message">AI vekilleri burada görünecek.</string>
 </resources>

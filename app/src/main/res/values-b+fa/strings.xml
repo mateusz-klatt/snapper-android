@@ -564,4 +564,18 @@
     <string name="positions_view_current">فعلی</string>
     <string name="positions_view_timeline">خط زمانی P&amp;L</string>
     <string name="settings_notification_preferences">مدیریت تنظیمات</string>
+    <string name="system_load_failed_title">بارگذاری نشد</string>
+    <string name="health_section_connections">اتصالات</string>
+    <string name="health_section_gap_detection">تشخیص شکاف</string>
+    <string name="health_empty_title">داده‌ای درباره سلامت وجود ندارد</string>
+    <string name="health_empty_message">جزئیات سلامت سیستم اینجا نمایش داده می‌شود.</string>
+    <string name="backtests_empty_title">بک‌تستی وجود ندارد</string>
+    <string name="backtests_empty_message">اجراهای بک‌تست اینجا نمایش داده می‌شوند.</string>
+    <string name="backtests_field_id">شناسه</string>
+    <string name="strategies_empty_title">بدون استراتژی</string>
+    <string name="strategies_empty_message">استراتژی‌های پیکربندی‌شده اینجا نمایش داده می‌شوند.</string>
+    <string name="users_empty_title">کاربری وجود ندارد</string>
+    <string name="users_empty_message">کاربران پلتفرم اینجا نمایش داده می‌شوند.</string>
+    <string name="delegates_empty_title">هیچ نماینده AI وجود ندارد</string>
+    <string name="delegates_empty_message">نمایندگان AI اینجا نشان داده خواهند شد.</string>
 </resources>

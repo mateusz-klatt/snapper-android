@@ -566,4 +566,18 @@
     <string name="positions_view_current">Aktuální</string>
     <string name="positions_view_timeline">Časová osa P&amp;L</string>
     <string name="settings_notification_preferences">Spravovat předvolby</string>
+    <string name="system_load_failed_title">Nepodařilo se načíst</string>
+    <string name="health_section_connections">Připojení</string>
+    <string name="health_section_gap_detection">Detekce mezer</string>
+    <string name="health_empty_title">Žádná data o stavu</string>
+    <string name="health_empty_message">Podrobnosti o stavu systému se zobrazí zde.</string>
+    <string name="backtests_empty_title">Žádné backtesty</string>
+    <string name="backtests_empty_message">Běhy backtestů se zobrazí zde.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Žádné strategie</string>
+    <string name="strategies_empty_message">Nakonfigurované strategie se zobrazí zde.</string>
+    <string name="users_empty_title">Žádní uživatelé</string>
+    <string name="users_empty_message">Uživatelé platformy se zobrazí zde.</string>
+    <string name="delegates_empty_title">Žádní AI delegáti</string>
+    <string name="delegates_empty_message">AI delegáti se zobrazí zde.</string>
 </resources>

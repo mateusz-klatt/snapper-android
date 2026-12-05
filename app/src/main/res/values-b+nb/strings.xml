@@ -564,4 +564,18 @@
     <string name="positions_view_current">Gjeldende</string>
     <string name="positions_view_timeline">P&amp;L-tidslinje</string>
     <string name="settings_notification_preferences">Administrer innstillinger</string>
+    <string name="system_load_failed_title">Kunne ikke laste</string>
+    <string name="health_section_connections">Tilkoblinger</string>
+    <string name="health_section_gap_detection">Hulldeteksjon</string>
+    <string name="health_empty_title">Ingen tilstandsdata</string>
+    <string name="health_empty_message">Detaljer om systemtilstanden vises her.</string>
+    <string name="backtests_empty_title">Ingen backtester</string>
+    <string name="backtests_empty_message">Backtestkjøringer vises her.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Ingen strategier</string>
+    <string name="strategies_empty_message">Konfigurerte strategier vises her.</string>
+    <string name="users_empty_title">Ingen brukere</string>
+    <string name="users_empty_message">Brukere på plattformen vises her.</string>
+    <string name="delegates_empty_title">Ingen AI-delegater</string>
+    <string name="delegates_empty_message">AI-delegater vises her.</string>
 </resources>

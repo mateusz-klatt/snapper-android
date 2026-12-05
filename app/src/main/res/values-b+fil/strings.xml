@@ -564,4 +564,18 @@
     <string name="positions_view_current">Kasalukuyan</string>
     <string name="positions_view_timeline">Timeline ng P&amp;L</string>
     <string name="settings_notification_preferences">Pamahalaan ang mga kagustuhan</string>
+    <string name="system_load_failed_title">Hindi makuha</string>
+    <string name="health_section_connections">Mga Koneksyon</string>
+    <string name="health_section_gap_detection">Pagtuklas ng puwang</string>
+    <string name="health_empty_title">Walang datos ng kalusugan</string>
+    <string name="health_empty_message">Lalabas dito ang mga detalye ng kalusugan ng system.</string>
+    <string name="backtests_empty_title">Walang backtest</string>
+    <string name="backtests_empty_message">Lalabas dito ang mga run ng backtest.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Walang strategy</string>
+    <string name="strategies_empty_message">Lalabas dito ang mga na-configure na strategy.</string>
+    <string name="users_empty_title">Walang user</string>
+    <string name="users_empty_message">Lalabas dito ang mga user ng platform.</string>
+    <string name="delegates_empty_title">Walang AI delegate</string>
+    <string name="delegates_empty_message">Lalabas dito ang mga AI delegate.</string>
 </resources>

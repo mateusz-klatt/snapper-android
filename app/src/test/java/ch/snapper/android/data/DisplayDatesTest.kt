@@ -64,4 +64,11 @@ class DisplayDatesTest {
         assertTrue(hawaii.contains("Oct 15"))
         assertTrue(hawaii.endsWith("UTC-10:00"))
     }
+
+    @Test fun dateOnlyUsesTheDisplayZoneAndKeepsInvalidInput() {
+        assertEquals("Oct 16, 2026", DisplayDates.formatDate("2026-10-16T23:30:00Z", Locale.US, ZoneOffset.UTC))
+        assertEquals("Oct 17, 2026", DisplayDates.formatDate("2026-10-16T23:30:00Z", Locale.US, ZoneId.of("Europe/Warsaw")))
+        assertEquals("—", DisplayDates.formatDate(null, Locale.US, ZoneOffset.UTC))
+        assertEquals("2026-10-16", DisplayDates.formatDate("2026-10-16", Locale.US, ZoneOffset.UTC))
+    }
 }

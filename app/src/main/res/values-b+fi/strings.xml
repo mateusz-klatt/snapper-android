@@ -564,4 +564,18 @@
     <string name="positions_view_current">Nykyiset</string>
     <string name="positions_view_timeline">P&amp;L-aikajana</string>
     <string name="settings_notification_preferences">Hallinnoi asetuksia</string>
+    <string name="system_load_failed_title">Lataaminen epäonnistui</string>
+    <string name="health_section_connections">Yhteydet</string>
+    <string name="health_section_gap_detection">Aukkojen tunnistus</string>
+    <string name="health_empty_title">Ei tilatietoja</string>
+    <string name="health_empty_message">Järjestelmän tilan tiedot näkyvät tässä.</string>
+    <string name="backtests_empty_title">Ei backtestejä</string>
+    <string name="backtests_empty_message">Backtest-ajot näkyvät tässä.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Ei strategioita</string>
+    <string name="strategies_empty_message">Määritetyt strategiat näkyvät tässä.</string>
+    <string name="users_empty_title">Ei käyttäjiä</string>
+    <string name="users_empty_message">Alustan käyttäjät näkyvät tässä.</string>
+    <string name="delegates_empty_title">Ei AI-valtuutettuja</string>
+    <string name="delegates_empty_message">AI-valtuutetut näkyvät tässä.</string>
 </resources>

@@ -564,4 +564,18 @@
     <string name="positions_view_current">Huidig</string>
     <string name="positions_view_timeline">P&amp;L-tijdlijn</string>
     <string name="settings_notification_preferences">Voorkeuren beheren</string>
+    <string name="system_load_failed_title">Kan niet laden</string>
+    <string name="health_section_connections">Verbindingen</string>
+    <string name="health_section_gap_detection">Gapdetectie</string>
+    <string name="health_empty_title">Geen statusgegevens</string>
+    <string name="health_empty_message">Details over de systeemstatus verschijnen hier.</string>
+    <string name="backtests_empty_title">Geen backtests</string>
+    <string name="backtests_empty_message">Backtestruns verschijnen hier.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Geen strategieën</string>
+    <string name="strategies_empty_message">Geconfigureerde strategieën verschijnen hier.</string>
+    <string name="users_empty_title">Geen gebruikers</string>
+    <string name="users_empty_message">Platformgebruikers verschijnen hier.</string>
+    <string name="delegates_empty_title">Geen AI-gemachtigden</string>
+    <string name="delegates_empty_message">AI-gemachtigden verschijnen hier.</string>
 </resources>

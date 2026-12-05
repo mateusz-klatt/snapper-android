@@ -563,4 +563,18 @@
     <string name="positions_view_current">現在</string>
     <string name="positions_view_timeline">P&amp;L推移</string>
     <string name="settings_notification_preferences">設定を管理</string>
+    <string name="system_load_failed_title">読み込めませんでした</string>
+    <string name="health_section_connections">接続</string>
+    <string name="health_section_gap_detection">ギャップ検出</string>
+    <string name="health_empty_title">状態データがありません</string>
+    <string name="health_empty_message">システムの状態の詳細がここに表示されます。</string>
+    <string name="backtests_empty_title">バックテストなし</string>
+    <string name="backtests_empty_message">バックテストの実行がここに表示されます。</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">戦略なし</string>
+    <string name="strategies_empty_message">設定済みの戦略がここに表示されます。</string>
+    <string name="users_empty_title">ユーザーがいません</string>
+    <string name="users_empty_message">プラットフォームのユーザーがここに表示されます。</string>
+    <string name="delegates_empty_title">AI デリゲートがありません</string>
+    <string name="delegates_empty_message">AI デリゲートがここに表示されます。</string>
 </resources>

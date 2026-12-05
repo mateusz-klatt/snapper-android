@@ -564,4 +564,18 @@
     <string name="positions_view_current">Aktuális</string>
     <string name="positions_view_timeline">P&amp;L-idővonal</string>
     <string name="settings_notification_preferences">Beállítások kezelése</string>
+    <string name="system_load_failed_title">A betöltés sikertelen</string>
+    <string name="health_section_connections">Kapcsolatok</string>
+    <string name="health_section_gap_detection">Hézagészlelés</string>
+    <string name="health_empty_title">Nincsenek állapotadatok</string>
+    <string name="health_empty_message">A rendszer állapotának részletei itt jelennek meg.</string>
+    <string name="backtests_empty_title">Nincsenek backtesztek</string>
+    <string name="backtests_empty_message">A backteszt-futtatások itt jelennek meg.</string>
+    <string name="backtests_field_id">Azonosító</string>
+    <string name="strategies_empty_title">Nincsenek stratégiák</string>
+    <string name="strategies_empty_message">A beállított stratégiák itt jelennek meg.</string>
+    <string name="users_empty_title">Nincsenek felhasználók</string>
+    <string name="users_empty_message">A platform felhasználói itt jelennek meg.</string>
+    <string name="delegates_empty_title">Nincsenek AI-megbízottak</string>
+    <string name="delegates_empty_message">Az AI-megbízottak itt jelennek meg.</string>
 </resources>

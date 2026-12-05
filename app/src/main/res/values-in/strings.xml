@@ -563,4 +563,18 @@
     <string name="positions_view_current">Saat Ini</string>
     <string name="positions_view_timeline">Linimasa P&amp;L</string>
     <string name="settings_notification_preferences">Kelola preferensi</string>
+    <string name="system_load_failed_title">Gagal memuat</string>
+    <string name="health_section_connections">Koneksi</string>
+    <string name="health_section_gap_detection">Deteksi celah</string>
+    <string name="health_empty_title">Tidak ada data kesehatan</string>
+    <string name="health_empty_message">Detail kesehatan sistem akan muncul di sini.</string>
+    <string name="backtests_empty_title">Tidak ada backtest</string>
+    <string name="backtests_empty_message">Eksekusi backtest akan muncul di sini.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Tidak ada strategi</string>
+    <string name="strategies_empty_message">Strategi yang dikonfigurasi akan muncul di sini.</string>
+    <string name="users_empty_title">Tidak ada pengguna</string>
+    <string name="users_empty_message">Pengguna platform akan muncul di sini.</string>
+    <string name="delegates_empty_title">Tidak ada delegat AI</string>
+    <string name="delegates_empty_message">Delegat AI akan muncul di sini.</string>
 </resources>

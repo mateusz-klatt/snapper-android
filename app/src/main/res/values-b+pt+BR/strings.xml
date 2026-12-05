@@ -565,4 +565,18 @@
     <string name="positions_view_current">Atual</string>
     <string name="positions_view_timeline">Linha do tempo de P&amp;L</string>
     <string name="settings_notification_preferences">Gerenciar preferências</string>
+    <string name="system_load_failed_title">Não foi possível carregar</string>
+    <string name="health_section_connections">Conexões</string>
+    <string name="health_section_gap_detection">Detecção de lacunas</string>
+    <string name="health_empty_title">Nenhum dado de integridade</string>
+    <string name="health_empty_message">Os detalhes de integridade do sistema aparecerão aqui.</string>
+    <string name="backtests_empty_title">Nenhum backtest</string>
+    <string name="backtests_empty_message">As execuções de backtest aparecerão aqui.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Nenhuma estratégia</string>
+    <string name="strategies_empty_message">As estratégias configuradas aparecerão aqui.</string>
+    <string name="users_empty_title">Nenhum usuário</string>
+    <string name="users_empty_message">Os usuários da plataforma aparecerão aqui.</string>
+    <string name="delegates_empty_title">Nenhum delegado AI</string>
+    <string name="delegates_empty_message">Os delegados AI aparecerão aqui.</string>
 </resources>

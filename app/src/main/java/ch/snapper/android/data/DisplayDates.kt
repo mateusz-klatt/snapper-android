@@ -29,4 +29,15 @@ object DisplayDates {
             source
         }
     }
+
+    /** The calendar date only, in [zone], as the iOS `.abbreviated` date rows (Users and AI Delegates "Created"). */
+    fun formatDate(source: String?, locale: Locale, zone: ZoneId): String {
+        if (source == null) return "—"
+        return try {
+            val date = OffsetDateTime.parse(source, DateTimeFormatter.ISO_OFFSET_DATE_TIME).atZoneSameInstant(zone)
+            DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(locale).withDecimalStyle(DecimalStyle.STANDARD).format(date)
+        } catch (_: DateTimeException) {
+            source
+        }
+    }
 }

@@ -564,4 +564,18 @@
     <string name="positions_view_current">Τρέχουσες</string>
     <string name="positions_view_timeline">Χρονογραμμή P&amp;L</string>
     <string name="settings_notification_preferences">Διαχείριση προτιμήσεων</string>
+    <string name="system_load_failed_title">Δεν ήταν δυνατή η φόρτωση</string>
+    <string name="health_section_connections">Συνδέσεις</string>
+    <string name="health_section_gap_detection">Ανίχνευση κενών</string>
+    <string name="health_empty_title">Δεν υπάρχουν δεδομένα κατάστασης</string>
+    <string name="health_empty_message">Οι λεπτομέρειες κατάστασης του συστήματος θα εμφανιστούν εδώ.</string>
+    <string name="backtests_empty_title">Δεν υπάρχουν ιστορικοί έλεγχοι</string>
+    <string name="backtests_empty_message">Οι εκτελέσεις ιστορικού ελέγχου θα εμφανιστούν εδώ.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Καμία στρατηγική</string>
+    <string name="strategies_empty_message">Οι διαμορφωμένες στρατηγικές θα εμφανίζονται εδώ.</string>
+    <string name="users_empty_title">Δεν υπάρχουν χρήστες</string>
+    <string name="users_empty_message">Οι χρήστες της πλατφόρμας θα εμφανιστούν εδώ.</string>
+    <string name="delegates_empty_title">Δεν υπάρχουν εκπρόσωποι AI</string>
+    <string name="delegates_empty_message">Οι εκπρόσωποι AI θα εμφανιστούν εδώ.</string>
 </resources>
