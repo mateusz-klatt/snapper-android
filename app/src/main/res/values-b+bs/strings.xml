@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Odaberi instrument</string>
     <string name="market_picker_title" formatted="false">Odaberi instrument</string>
     <string name="market_status_delayed" formatted="false">Sa zakašnjenjem</string>
+    <string name="market_status_live" formatted="false">Uživo</string>
     <string name="market_chart_description">Svijećni grafikon, broj svijeća: %1$d, %2$s do %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivati</string>
     <string name="market_related_type_exact" formatted="false">Ista osnovna imovina</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Najviša</string>
     <string name="market_context_low" formatted="false">Najniža</string>
     <string name="market_context_related_empty">Nema povezanih instrumenata konfigurisanih za %1$s na %2$s.</string>
-    <string name="market_live_connected" formatted="false">Veza s ažuriranjima uživo je uspostavljena.</string>
-    <string name="market_live_connecting" formatted="false">Povezivanje s ažuriranjima uživo…</string>
-    <string name="market_live_unavailable" formatted="false">Ažuriranja uživo nisu dostupna; prikazuju se snimci.</string>
-    <string name="market_snapshot_mode" formatted="false">Način snimaka</string>
     <string name="market_context_as_of">Keširana zaključna cijena na %1$s</string>
     <string name="market_cachebanner_message">Cache se zagrijava: dostupno %1$s / %2$s svijeća %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Välj instrument</string>
     <string name="market_picker_title" formatted="false">Välj instrument</string>
     <string name="market_status_delayed" formatted="false">Fördröjd</string>
+    <string name="market_status_live" formatted="false">Live</string>
     <string name="market_chart_description">Candlestickdiagram, %1$d ljus, %2$s till %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivat</string>
     <string name="market_related_type_exact" formatted="false">Samma underliggande</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Högsta</string>
     <string name="market_context_low" formatted="false">Lägsta</string>
     <string name="market_context_related_empty">Inga relaterade instrument konfigurerade för %1$s på %2$s.</string>
-    <string name="market_live_connected" formatted="false">Ansluten till liveuppdateringar.</string>
-    <string name="market_live_connecting" formatted="false">Ansluter till liveuppdateringar…</string>
-    <string name="market_live_unavailable" formatted="false">Liveuppdateringar är otillgängliga; visar ögonblicksbilder.</string>
-    <string name="market_snapshot_mode" formatted="false">Ögonblicksbildsläge</string>
     <string name="market_context_as_of">Cachad stängningskurs per %1$s</string>
     <string name="market_cachebanner_message">Cache värms upp: %1$s / %2$s candles tillgängliga %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

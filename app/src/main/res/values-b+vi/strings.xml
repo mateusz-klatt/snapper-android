@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Chọn sản phẩm giao dịch</string>
     <string name="market_picker_title" formatted="false">Chọn sản phẩm giao dịch</string>
     <string name="market_status_delayed" formatted="false">Có độ trễ</string>
+    <string name="market_status_live" formatted="false">Theo thời gian thực</string>
     <string name="market_chart_description">Biểu đồ nến, %1$d nến, %2$s đến %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Phái sinh</string>
     <string name="market_related_type_exact" formatted="false">Cùng tài sản cơ sở</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Cao nhất</string>
     <string name="market_context_low" formatted="false">Thấp nhất</string>
     <string name="market_context_related_empty">Chưa cấu hình công cụ liên quan cho %1$s trên %2$s.</string>
-    <string name="market_live_connected" formatted="false">Đã kết nối cập nhật trực tiếp.</string>
-    <string name="market_live_connecting" formatted="false">Đang kết nối cập nhật trực tiếp…</string>
-    <string name="market_live_unavailable" formatted="false">Không có cập nhật trực tiếp; đang hiển thị ảnh chụp nhanh.</string>
-    <string name="market_snapshot_mode" formatted="false">Chế độ ảnh chụp nhanh</string>
     <string name="market_context_as_of">Giá đóng cửa trong bộ nhớ đệm tính đến %1$s</string>
     <string name="market_cachebanner_message">Đang làm nóng cache: đã có %1$s / %2$s nến %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

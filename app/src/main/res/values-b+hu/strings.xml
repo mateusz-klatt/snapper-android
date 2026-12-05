@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Instrumentum választása</string>
     <string name="market_picker_title" formatted="false">Instrumentum választása</string>
     <string name="market_status_delayed" formatted="false">Késleltetett</string>
+    <string name="market_status_live" formatted="false">Élő</string>
     <string name="market_chart_description">Gyertyagrafikon, %1$d gyertya, %2$s és %3$s között</string>
     <string name="market_related_type_derivative" formatted="false">Derivatívák</string>
     <string name="market_related_type_exact" formatted="false">Azonos alaptermék</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Legmagasabb</string>
     <string name="market_context_low" formatted="false">Legalacsonyabb</string>
     <string name="market_context_related_empty">Nincsenek kapcsolódó instrumentumok konfigurálva ehhez: %1$s ezen a tőzsdén: %2$s.</string>
-    <string name="market_live_connected" formatted="false">Élő frissítések csatlakoztatva.</string>
-    <string name="market_live_connecting" formatted="false">Csatlakozás az élő frissítésekhez…</string>
-    <string name="market_live_unavailable" formatted="false">Az élő frissítések nem érhetők el; pillanatképek jelennek meg.</string>
-    <string name="market_snapshot_mode" formatted="false">Pillanatkép mód</string>
     <string name="market_context_as_of">Gyorsítótárazott záróár ekkor: %1$s</string>
     <string name="market_cachebanner_message">Cache bemelegítése: elérhető gyertyák: %1$s / %2$s %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

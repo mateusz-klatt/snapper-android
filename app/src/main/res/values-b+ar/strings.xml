@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">اختر الأداة</string>
     <string name="market_picker_title" formatted="false">اختر الأداة</string>
     <string name="market_status_delayed" formatted="false">بتأخير</string>
+    <string name="market_status_live" formatted="false">مباشر</string>
     <string name="market_chart_description">مخطط شموع، %1$d شمعة، من %2$s إلى %3$s</string>
     <string name="market_related_type_derivative" formatted="false">المشتقات</string>
     <string name="market_related_type_exact" formatted="false">نفس الأصل الأساسي</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">الأعلى</string>
     <string name="market_context_low" formatted="false">الأدنى</string>
     <string name="market_context_related_empty">لا توجد أدوات مرتبطة مكوّنة لـ %1$s على %2$s.</string>
-    <string name="market_live_connected" formatted="false">تم الاتصال بالتحديثات المباشرة.</string>
-    <string name="market_live_connecting" formatted="false">جارٍ الاتصال بالتحديثات المباشرة…</string>
-    <string name="market_live_unavailable" formatted="false">التحديثات المباشرة غير متاحة؛ تُعرض لقطات محفوظة.</string>
-    <string name="market_snapshot_mode" formatted="false">وضع اللقطات المحفوظة</string>
     <string name="market_context_as_of">سعر الإغلاق المخزّن مؤقتًا اعتبارًا من %1$s</string>
     <string name="market_cachebanner_message">يجري تجهيز التخزين المؤقت: %1$s / %2$s شموع متاحة %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

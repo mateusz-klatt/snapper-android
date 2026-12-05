@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Pilih instrumen</string>
     <string name="market_picker_title" formatted="false">Pilih instrumen</string>
     <string name="market_status_delayed" formatted="false">Tertangguh</string>
+    <string name="market_status_live" formatted="false">Langsung</string>
     <string name="market_chart_description">Carta candlestick, %1$d bar, %2$s hingga %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivatif</string>
     <string name="market_related_type_exact" formatted="false">Aset pendasar yang sama</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Tertinggi</string>
     <string name="market_context_low" formatted="false">Terendah</string>
     <string name="market_context_related_empty">Tiada instrumen berkaitan dikonfigurasikan untuk %1$s pada %2$s.</string>
-    <string name="market_live_connected" formatted="false">Kemas kini langsung disambungkan.</string>
-    <string name="market_live_connecting" formatted="false">Menyambung kepada kemas kini langsung…</string>
-    <string name="market_live_unavailable" formatted="false">Kemas kini langsung tidak tersedia; memaparkan snapshot.</string>
-    <string name="market_snapshot_mode" formatted="false">Mod snapshot</string>
     <string name="market_context_as_of">Harga penutup dalam cache setakat %1$s</string>
     <string name="market_cachebanner_message">Cache sedang dipanaskan: %1$s / %2$s lilin tersedia %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

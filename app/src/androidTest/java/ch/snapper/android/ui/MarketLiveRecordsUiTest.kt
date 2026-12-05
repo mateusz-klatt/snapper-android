@@ -71,14 +71,11 @@ class MarketLiveRecordsUiTest {
         compose.onNodeWithTag("order.new").assertDoesNotExist()
     }
 
-    @Test fun liveTickUpdatesTheLastPriceKpiAndConnectionTransitionsRetainTheChart() {
+    @Test fun liveTickUpdatesTheLastPriceKpiAndConnectionTransitionsKeepTheIosLiveDot() {
         val screen = mutableStateOf(populated().copy(liveStatus = LiveConnectionStatus.SUBSCRIBED, tick = tick("13.111111111111111111")))
-        val labels = mutableMapOf<LiveConnectionStatus, String>()
+        var live = ""
         compose.setContent {
-            labels[LiveConnectionStatus.SUBSCRIBED] = stringResource(R.string.market_live_connected)
-            labels[LiveConnectionStatus.RECONNECTING] = stringResource(R.string.market_live_connecting)
-            labels[LiveConnectionStatus.FAILED] = stringResource(R.string.market_live_unavailable)
-            labels[LiveConnectionStatus.STOPPED] = stringResource(R.string.market_snapshot_mode)
+            live = stringResource(R.string.market_status_live)
             CompositionLocalProvider(LocalNumberLocale provides Locale.ROOT) {
                 MaterialTheme { LazyColumn(Modifier.testTag("market.records")) {
                     marketScreen(screen.value, { _, _, _ -> error("Connection presentation cannot request REST") }, catalog, context = context)
@@ -90,9 +87,39 @@ class MarketLiveRecordsUiTest {
         listOf(LiveConnectionStatus.SUBSCRIBED, LiveConnectionStatus.RECONNECTING,
             LiveConnectionStatus.FAILED, LiveConnectionStatus.STOPPED).forEach { status ->
             compose.runOnIdle { screen.value = screen.value.copy(liveStatus = status) }
-            compose.onNodeWithTag("market.connection").performScrollTo().assertTextEquals(labels.getValue(status))
+            compose.onNodeWithTag("market.live").performScrollTo().assertTextEquals(live)
+            compose.onNodeWithTag("market.connection").assertDoesNotExist()
             compose.onNodeWithTag("market.chart").assertExists()
         }
+    }
+
+    @Test fun statusRowMirrorsIosLoadingErrorAndLiveStates() {
+        val screen = mutableStateOf(populated().copy(isLoading = true))
+        var loading = ""
+        compose.setContent {
+            loading = stringResource(R.string.loading)
+            CompositionLocalProvider(LocalNumberLocale provides Locale.ROOT) {
+                MaterialTheme { LazyColumn(Modifier.testTag("market.records")) {
+                    marketScreen(screen.value, { _, _, _ -> }, catalog, context = context)
+                } }
+            }
+        }
+        compose.onNodeWithTag("market.loading").performScrollTo().assertTextEquals(loading)
+        compose.onNodeWithTag("market.live").assertDoesNotExist()
+        compose.onNodeWithTag("error.action").assertDoesNotExist()
+
+        compose.runOnIdle { screen.value = screen.value.copy(isLoading = false, error = UiError.NETWORK) }
+        compose.onNodeWithTag("error.action").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("market.loading").assertDoesNotExist()
+        compose.onNodeWithTag("market.live").assertDoesNotExist()
+
+        compose.runOnIdle { screen.value = screen.value.copy(error = null) }
+        compose.onNodeWithTag("market.live").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("market.loading").assertDoesNotExist()
+        compose.onNodeWithTag("error.action").assertDoesNotExist()
+
+        compose.runOnIdle { screen.value = screen.value.copy(candles = emptyList()) }
+        compose.onNodeWithTag("market.live").assertDoesNotExist()
     }
 
     @Test fun successiveTicksConvergeOnTheLatestPriceThroughTheThrottle() {

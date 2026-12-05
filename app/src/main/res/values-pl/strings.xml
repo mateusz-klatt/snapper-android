@@ -116,6 +116,7 @@
     <string name="market_instrument_pick" formatted="false">Wybierz instrument</string>
     <string name="market_picker_title" formatted="false">Wybierz instrument</string>
     <string name="market_status_delayed" formatted="false">Opóźnione</string>
+    <string name="market_status_live" formatted="false">Na żywo</string>
     <string name="market_chart_description">Wykres świecowy, liczba świec: %1$d, od %2$s do %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Instrumenty pochodne</string>
     <string name="market_related_type_exact" formatted="false">Ten sam instrument bazowy</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Maksimum</string>
     <string name="market_context_low" formatted="false">Minimum</string>
     <string name="market_context_related_empty">Brak skonfigurowanych powiązanych instrumentów dla %1$s na %2$s.</string>
-    <string name="market_live_connected" formatted="false">Połączono z aktualizacjami na żywo.</string>
-    <string name="market_live_connecting" formatted="false">Łączenie z aktualizacjami na żywo…</string>
-    <string name="market_live_unavailable" formatted="false">Aktualizacje na żywo są niedostępne; wyświetlane są migawki.</string>
-    <string name="market_snapshot_mode" formatted="false">Tryb migawek</string>
     <string name="market_context_as_of">Cena zamknięcia z pamięci podręcznej na %1$s</string>
     <string name="market_cachebanner_message">Wypełnianie cache’u: dostępne %1$s / %2$s świec %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

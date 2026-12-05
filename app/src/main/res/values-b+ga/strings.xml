@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Roghnaigh ionstraim</string>
     <string name="market_picker_title" formatted="false">Roghnaigh ionstraim</string>
     <string name="market_status_delayed" formatted="false">Moillithe</string>
+    <string name="market_status_live" formatted="false">Beo</string>
     <string name="market_chart_description">Cairt choinnleach, %1$d barra, %2$s go %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Díorthaigh</string>
     <string name="market_related_type_exact" formatted="false">An bhunsócmhainn chéanna</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Ard</string>
     <string name="market_context_low" formatted="false">Íseal</string>
     <string name="market_context_related_empty">Níl aon ionstraim ghaolmhar cumraithe do %1$s ar %2$s.</string>
-    <string name="market_live_connected" formatted="false">Ceangailte le nuashonruithe beo.</string>
-    <string name="market_live_connecting" formatted="false">Ag nascadh le nuashonruithe beo…</string>
-    <string name="market_live_unavailable" formatted="false">Níl nuashonruithe beo ar fáil; tá léargais shealadacha á dtaispeáint.</string>
-    <string name="market_snapshot_mode" formatted="false">Mód léargais shealadaigh</string>
     <string name="market_context_as_of">Praghas dúnta sa taisce amhail %1$s</string>
     <string name="market_cachebanner_message">Cache á théamh: %1$s / %2$s coinneal ar fáil %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

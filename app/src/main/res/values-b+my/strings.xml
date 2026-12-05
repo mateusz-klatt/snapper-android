@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">ကုန်သွယ်ပစ္စည်း ရွေးပါ</string>
     <string name="market_picker_title" formatted="false">ကုန်သွယ်ပစ္စည်း ရွေးပါ</string>
     <string name="market_status_delayed" formatted="false">နှောင့်နှေးနေသည်</string>
+    <string name="market_status_live" formatted="false">တိုက်ရိုက်</string>
     <string name="market_chart_description">မီးတိုင်ဇယား၊ %1$d တိုင်၊ %2$s မှ %3$s အထိ</string>
     <string name="market_related_type_derivative" formatted="false">Derivative များ</string>
     <string name="market_related_type_exact" formatted="false">တူညီသော Underlying</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">အမြင့်ဆုံး</string>
     <string name="market_context_low" formatted="false">အနိမ့်ဆုံး</string>
     <string name="market_context_related_empty">%2$s ပေါ်ရှိ %1$s အတွက် related ကုန်သွယ်ပစ္စည်း များ configure မလုပ်ထားပါ။</string>
-    <string name="market_live_connected" formatted="false">တိုက်ရိုက် အပ်ဒိတ်များသို့ ချိတ်ဆက်ပြီး။</string>
-    <string name="market_live_connecting" formatted="false">တိုက်ရိုက် အပ်ဒိတ်များသို့ ချိတ်ဆက်နေသည်…</string>
-    <string name="market_live_unavailable" formatted="false">တိုက်ရိုက် အပ်ဒိတ်များ မရနိုင်ပါ။ အချိန်တစ်ခု၏ ဒေတာမှတ်တမ်းကို ပြနေသည်။</string>
-    <string name="market_snapshot_mode" formatted="false">အချိန်တစ်ခု၏ ဒေတာမှတ်တမ်းမုဒ်</string>
     <string name="market_context_as_of">%1$s အချိန်ရှိ ယာယီသိမ်းထားသော ပိတ်ဈေး</string>
     <string name="market_cachebanner_message">Cache warm up လုပ်နေသည်: candle %1$s / %2$s ရနိုင်သည် %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

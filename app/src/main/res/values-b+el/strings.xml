@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Επιλογή μέσου</string>
     <string name="market_picker_title" formatted="false">Επιλογή μέσου</string>
     <string name="market_status_delayed" formatted="false">Με καθυστέρηση</string>
+    <string name="market_status_live" formatted="false">Σε πραγματικό χρόνο</string>
     <string name="market_chart_description">Διάγραμμα κεριών, %1$d κεριά, %2$s έως %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Παράγωγα</string>
     <string name="market_related_type_exact" formatted="false">Ίδιο υποκείμενο</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Υψηλό</string>
     <string name="market_context_low" formatted="false">Χαμηλό</string>
     <string name="market_context_related_empty">Δεν έχουν διαμορφωθεί σχετικά μέσα για %1$s στην αγορά %2$s.</string>
-    <string name="market_live_connected" formatted="false">Σύνδεση με ενημερώσεις σε πραγματικό χρόνο.</string>
-    <string name="market_live_connecting" formatted="false">Σύνδεση με ενημερώσεις σε πραγματικό χρόνο…</string>
-    <string name="market_live_unavailable" formatted="false">Οι ενημερώσεις σε πραγματικό χρόνο δεν είναι διαθέσιμες· εμφανίζονται στιγμιότυπα.</string>
-    <string name="market_snapshot_mode" formatted="false">Λειτουργία στιγμιότυπων</string>
     <string name="market_context_as_of">Αποθηκευμένη τιμή κλεισίματος στις %1$s</string>
     <string name="market_cachebanner_message">Προθέρμανση cache: %1$s / %2$s κεριά διαθέσιμα %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

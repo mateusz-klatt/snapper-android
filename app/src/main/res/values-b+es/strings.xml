@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Seleccionar instrumento</string>
     <string name="market_picker_title" formatted="false">Seleccionar instrumento</string>
     <string name="market_status_delayed" formatted="false">Con retraso</string>
+    <string name="market_status_live" formatted="false">En vivo</string>
     <string name="market_chart_description">Gráfico de velas, %1$d velas, de %2$s a %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivados</string>
     <string name="market_related_type_exact" formatted="false">Mismo subyacente</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Máximo</string>
     <string name="market_context_low" formatted="false">Mínimo</string>
     <string name="market_context_related_empty">No hay instrumentos relacionados configurados para %1$s en %2$s.</string>
-    <string name="market_live_connected" formatted="false">Actualizaciones en directo conectadas.</string>
-    <string name="market_live_connecting" formatted="false">Conectando a las actualizaciones en directo…</string>
-    <string name="market_live_unavailable" formatted="false">Actualizaciones en directo no disponibles; se muestran instantáneas.</string>
-    <string name="market_snapshot_mode" formatted="false">Modo de instantáneas</string>
     <string name="market_context_as_of">Cierre en caché a fecha de %1$s</string>
     <string name="market_cachebanner_message">Calentando la caché: %1$s / %2$s velas disponibles %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Veldu gerning</string>
     <string name="market_picker_title" formatted="false">Veldu gerning</string>
     <string name="market_status_delayed" formatted="false">Seinkað</string>
+    <string name="market_status_live" formatted="false">Í rauntíma</string>
     <string name="market_chart_description">Kertastjakarit, %1$d kerti, %2$s til %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Afleiður</string>
     <string name="market_related_type_exact" formatted="false">Sama undirliggjandi</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Hæsta</string>
     <string name="market_context_low" formatted="false">Lægsta</string>
     <string name="market_context_related_empty">Engir tengdir gerningar eru stilltir fyrir %1$s á %2$s.</string>
-    <string name="market_live_connected" formatted="false">Rauntímauppfærslur tengdar.</string>
-    <string name="market_live_connecting" formatted="false">Tengist rauntímauppfærslum…</string>
-    <string name="market_live_unavailable" formatted="false">Rauntímauppfærslur ekki tiltækar; sýni skyndimyndir.</string>
-    <string name="market_snapshot_mode" formatted="false">Skyndimyndahamur</string>
     <string name="market_context_as_of">Lokaverð í skyndiminni miðað við %1$s</string>
     <string name="market_cachebanner_message">Skyndiminni að hitna: %1$s / %2$s kerti tiltæk %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

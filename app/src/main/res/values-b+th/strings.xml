@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">เลือกตราสาร</string>
     <string name="market_picker_title" formatted="false">เลือกตราสาร</string>
     <string name="market_status_delayed" formatted="false">ล่าช้า</string>
+    <string name="market_status_live" formatted="false">เรียลไทม์</string>
     <string name="market_chart_description">กราฟแท่งเทียน %1$d แท่ง %2$s ถึง %3$s</string>
     <string name="market_related_type_derivative" formatted="false">ตราสารอนุพันธ์</string>
     <string name="market_related_type_exact" formatted="false">สินทรัพย์อ้างอิงเดียวกัน</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">สูงสุด</string>
     <string name="market_context_low" formatted="false">ต่ำสุด</string>
     <string name="market_context_related_empty">ไม่มี instrument ที่เกี่ยวข้องซึ่งกำหนดค่าไว้สำหรับ %1$s บน %2$s</string>
-    <string name="market_live_connected" formatted="false">เชื่อมต่อการอัปเดตสดแล้ว</string>
-    <string name="market_live_connecting" formatted="false">กำลังเชื่อมต่อการอัปเดตสด…</string>
-    <string name="market_live_unavailable" formatted="false">การอัปเดตสดไม่พร้อมใช้งาน กำลังแสดงสแนปช็อต</string>
-    <string name="market_snapshot_mode" formatted="false">โหมดสแนปช็อต</string>
     <string name="market_context_as_of">ราคาปิดในแคช ณ %1$s</string>
     <string name="market_cachebanner_message">กำลังอุ่น cache: มีแท่งเทียน %1$s / %2$s แท่ง %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>
