@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">রিফ্রেশ</string>
     <string name="exchange" formatted="false">এক্সচেঞ্জ</string>
     <string name="empty" formatted="false">কোনো রেকর্ড উপলভ্য নেই।</string>
-    <string name="snapshot_note" formatted="false">স্ন্যাপশট ডেটা। সর্বশেষ উপলভ্য রেকর্ড পেতে রিফ্রেশ করুন।</string>
     <string name="error_origin" formatted="false">ব্যাকএন্ডের একটি বৈধ HTTPS মূল ঠিকানা লিখুন।</string>
     <string name="error_credentials" formatted="false">ব্যবহারকারীর নাম বা পাসওয়ার্ড ভুল।</string>
     <string name="error_session" formatted="false">আপনার সেশনের মেয়াদ শেষ হয়েছে। আবার সাইন ইন করুন।</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">সক্রিয় অর্ডার</string>
     <string name="home_section_latest_alert">সর্বশেষ অ্যালার্ট</string>
     <string name="home_section_recent_orders">সাম্প্রতিক অর্ডার</string>
+    <string name="home_entry_market_subtitle" formatted="false">লাইভ ক্যান্ডেল · ক্রস-এক্সচেঞ্জ</string>
+    <string name="home_entry_health_subtitle" formatted="false">সংযোগ, টপিক এবং গ্যাপ শনাক্তকরণ</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">কৌশলের ব্যাকটেস্ট রান</string>
+    <string name="home_entry_processes_subtitle" formatted="false">পরিষেবার স্থিতি ও রিসোর্স ব্যবহার</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">AI প্রতিনিধির সিদ্ধান্ত</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">কনফিগার করা ট্রেডিং কৌশল</string>
+    <string name="home_entry_users_subtitle" formatted="false">প্ল্যাটফর্মের ব্যবহারকারী অ্যাকাউন্ট</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">AI এজেন্টদের জন্য MCP অ্যাক্সেস</string>
+    <string name="home_ai_reviews_pending_badge">অপেক্ষমাণ রিভিউ: %d</string>
     <string name="home_position_qty_at_price">পরিমাণ: %1$s, মূল্য %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d সেকেন্ড আগে</item>

@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Actualiser</string>
     <string name="exchange" formatted="false">Plateforme d’échange</string>
     <string name="empty" formatted="false">Aucun enregistrement disponible.</string>
-    <string name="snapshot_note" formatted="false">Données instantanées. Actualisez pour récupérer les derniers enregistrements disponibles.</string>
     <string name="error_origin" formatted="false">Saisissez une adresse de backend HTTPS valide.</string>
     <string name="error_credentials" formatted="false">Le nom d’utilisateur ou le mot de passe est incorrect.</string>
     <string name="error_session" formatted="false">Votre session a expiré. Veuillez vous reconnecter.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Ordres actifs</string>
     <string name="home_section_latest_alert">Dernière alerte</string>
     <string name="home_section_recent_orders">Ordres récents</string>
+    <string name="home_entry_market_subtitle" formatted="false">Bougies en direct · multi-bourses</string>
+    <string name="home_entry_health_subtitle" formatted="false">Connexions, sujets et détection des lacunes</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Exécutions de backtests de stratégie</string>
+    <string name="home_entry_processes_subtitle" formatted="false">État des services et utilisation des ressources</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Décisions du délégué IA</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Stratégies de trading configurées</string>
+    <string name="home_entry_users_subtitle" formatted="false">Comptes utilisateurs de la plateforme</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">Accès MCP pour les agents AI</string>
+    <string name="home_ai_reviews_pending_badge">Revues en attente : %d</string>
     <string name="home_position_qty_at_price">Qté : %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">il y a %1$d seconde</item>

@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Atnaujinti</string>
     <string name="exchange" formatted="false">Birža</string>
     <string name="empty" formatted="false">Nėra pasiekiamų įrašų.</string>
-    <string name="snapshot_note" formatted="false">Duomenų momentinė kopija. Atnaujinkite, kad gautumėte naujausius pasiekiamus įrašus.</string>
     <string name="error_origin" formatted="false">Įveskite galiojantį serverio HTTPS šakninį adresą.</string>
     <string name="error_credentials" formatted="false">Neteisingas naudotojo vardas arba slaptažodis.</string>
     <string name="error_session" formatted="false">Jūsų sesija baigėsi. Prisijunkite iš naujo.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Aktyvūs pavedimai</string>
     <string name="home_section_latest_alert">Naujausias įspėjimas</string>
     <string name="home_section_recent_orders">Naujausi pavedimai</string>
+    <string name="home_entry_market_subtitle" formatted="false">Tiesioginės žvakės · keliose biržose</string>
+    <string name="home_entry_health_subtitle" formatted="false">Ryšiai, temos ir tarpų aptikimas</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Strategijos backtestų vykdymai</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Paslaugų būsena ir išteklių naudojimas</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">DI atstovo sprendimai</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Sukonfigūruotos prekybos strategijos</string>
+    <string name="home_entry_users_subtitle" formatted="false">Platformos naudotojų paskyros</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">MCP prieiga AI agentams</string>
+    <string name="home_ai_reviews_pending_badge">Laukiančios peržiūros: %d</string>
     <string name="home_position_qty_at_price">Kiekis: %1$s po %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">prieš %1$d sekundę</item>

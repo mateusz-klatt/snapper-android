@@ -132,7 +132,7 @@ private fun AuthenticatedApp(
                     Icon(painterResource(R.drawable.ic_nav_back), stringResource(R.string.nav_back))
                 }
             },
-            actions = { if (current.walletScoped) WalletSelector(state, actions) },
+            actions = { if (current.walletScoped && current != Route.HOME) WalletSelector(state, actions) },
             windowInsets = WindowInsets(0),
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
         )

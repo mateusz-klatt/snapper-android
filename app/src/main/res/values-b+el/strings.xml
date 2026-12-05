@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Ανανέωση</string>
     <string name="exchange" formatted="false">Ανταλλακτήριο</string>
     <string name="empty" formatted="false">Δεν υπάρχουν διαθέσιμες εγγραφές.</string>
-    <string name="snapshot_note" formatted="false">Στιγμιότυπο δεδομένων. Ανανεώστε για να λάβετε τις πιο πρόσφατες διαθέσιμες εγγραφές.</string>
     <string name="error_origin" formatted="false">Εισαγάγετε μια έγκυρη διεύθυνση προέλευσης HTTPS για τον διακομιστή.</string>
     <string name="error_credentials" formatted="false">Το όνομα χρήστη ή ο κωδικός πρόσβασης είναι λανθασμένος.</string>
     <string name="error_session" formatted="false">Η συνεδρία σας έληξε. Συνδεθείτε ξανά.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Ενεργές εντολές</string>
     <string name="home_section_latest_alert">Τελευταία ειδοποίηση</string>
     <string name="home_section_recent_orders">Πρόσφατες εντολές</string>
+    <string name="home_entry_market_subtitle" formatted="false">Ζωντανά κεριά · σε πολλά ανταλλακτήρια</string>
+    <string name="home_entry_health_subtitle" formatted="false">Συνδέσεις, θέματα και ανίχνευση κενών</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Εκτελέσεις ιστορικού ελέγχου στρατηγικής</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Κατάσταση υπηρεσιών και χρήση πόρων</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Αποφάσεις εκπροσώπου AI</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Διαμορφωμένες στρατηγικές συναλλαγών</string>
+    <string name="home_entry_users_subtitle" formatted="false">Λογαριασμοί χρηστών της πλατφόρμας</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">Πρόσβαση MCP για πράκτορες AI</string>
+    <string name="home_ai_reviews_pending_badge">Εκκρεμείς αξιολογήσεις: %d</string>
     <string name="home_position_qty_at_price">Ποσότητα: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d δευτερόλεπτο πριν</item>

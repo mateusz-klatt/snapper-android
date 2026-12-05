@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Frissítés</string>
     <string name="exchange" formatted="false">Tőzsde</string>
     <string name="empty" formatted="false">Nincsenek elérhető rekordok.</string>
-    <string name="snapshot_note" formatted="false">Pillanatkép. Frissítsen a legújabb elérhető rekordok lekéréséhez.</string>
     <string name="error_origin" formatted="false">Adjon meg érvényes HTTPS backend eredetcímet.</string>
     <string name="error_credentials" formatted="false">A felhasználónév vagy a jelszó helytelen.</string>
     <string name="error_session" formatted="false">A munkamenet lejárt. Jelentkezzen be újra.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Aktív megbízások</string>
     <string name="home_section_latest_alert">Legutóbbi riasztás</string>
     <string name="home_section_recent_orders">Friss megbízások</string>
+    <string name="home_entry_market_subtitle" formatted="false">Élő gyertyák · több tőzsdén</string>
+    <string name="home_entry_health_subtitle" formatted="false">Kapcsolatok, témák és hézagészlelés</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Stratégia backteszt-futtatások</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Szolgáltatás állapota és erőforrás-használat</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Az MI-megbízott döntései</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Beállított kereskedési stratégiák</string>
+    <string name="home_entry_users_subtitle" formatted="false">Platform felhasználói fiókjai</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">MCP-hozzáférés AI-ügynököknek</string>
+    <string name="home_ai_reviews_pending_badge">Függő felülvizsgálatok: %d</string>
     <string name="home_position_qty_at_price">Menny.: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d másodperce</item>

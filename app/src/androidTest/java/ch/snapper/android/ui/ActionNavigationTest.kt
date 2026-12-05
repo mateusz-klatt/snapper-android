@@ -29,7 +29,7 @@ class ActionNavigationTest {
         val user = UserDto("admin", "admin", "u", effectivePermissions = listOf("read:positions"))
         compose.setContent { SnapperTheme { SnapperApp(AppUiState(user = user, isRestoring = false), actions()) } }
         compose.onNodeWithTag("home.entry.processes").assertDoesNotExist()
-        compose.onNodeWithTag("home.aiReviews").assertDoesNotExist()
+        compose.onNodeWithTag("home.entry.ai_reviews").assertDoesNotExist()
     }
 
     @Test fun delegateCanOpenPendingReviewsWithoutAuditPermission() {

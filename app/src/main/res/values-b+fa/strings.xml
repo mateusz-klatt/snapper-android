@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">تازه‌سازی</string>
     <string name="exchange" formatted="false">صرافی</string>
     <string name="empty" formatted="false">هیچ سابقه‌ای در دسترس نیست.</string>
-    <string name="snapshot_note" formatted="false">داده‌های تصویر لحظه‌ای. برای دریافت آخرین سوابق موجود، تازه‌سازی کنید.</string>
     <string name="error_origin" formatted="false">یک مبدأ معتبر HTTPS برای بک‌اند وارد کنید.</string>
     <string name="error_credentials" formatted="false">نام کاربری یا گذرواژه نادرست است.</string>
     <string name="error_session" formatted="false">نشست شما منقضی شده است. دوباره وارد شوید.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">سفارش‌های فعال</string>
     <string name="home_section_latest_alert">آخرین هشدار</string>
     <string name="home_section_recent_orders">سفارش‌های اخیر</string>
+    <string name="home_entry_market_subtitle" formatted="false">کندل‌های زنده · بین‌صرافی</string>
+    <string name="home_entry_health_subtitle" formatted="false">اتصالات، موضوعات و تشخیص شکاف</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">اجراهای بک‌تست استراتژی</string>
+    <string name="home_entry_processes_subtitle" formatted="false">وضعیت سرویس و مصرف منابع</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">تصمیم‌های نمایندهٔ هوش مصنوعی</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">استراتژی‌های معاملاتی پیکربندی‌شده</string>
+    <string name="home_entry_users_subtitle" formatted="false">حساب‌های کاربری پلتفرم</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">دسترسی MCP برای عوامل AI</string>
+    <string name="home_ai_reviews_pending_badge">بازبینی‌های در انتظار: %d</string>
     <string name="home_position_qty_at_price">مقدار: %1$s با قیمت %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d ثانیه پیش</item>

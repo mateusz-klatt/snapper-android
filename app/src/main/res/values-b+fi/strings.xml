@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Päivitä</string>
     <string name="exchange" formatted="false">Pörssi</string>
     <string name="empty" formatted="false">Tietueita ei ole saatavilla.</string>
-    <string name="snapshot_note" formatted="false">Tilannekuvan tiedot. Hae uusimmat saatavilla olevat tietueet päivittämällä.</string>
     <string name="error_origin" formatted="false">Anna kelvollinen taustapalvelun HTTPS-alkuperäosoite.</string>
     <string name="error_credentials" formatted="false">Käyttäjänimi tai salasana on väärä.</string>
     <string name="error_session" formatted="false">Istuntosi on vanhentunut. Kirjaudu uudelleen.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Aktiiviset toimeksiannot</string>
     <string name="home_section_latest_alert">Viimeisin hälytys</string>
     <string name="home_section_recent_orders">Viimeaikaiset toimeksiannot</string>
+    <string name="home_entry_market_subtitle" formatted="false">Reaaliaikaiset kynttilät · useita pörssejä</string>
+    <string name="home_entry_health_subtitle" formatted="false">Yhteydet, aiheet ja aukkojen tunnistus</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Strategian backtest-ajot</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Palvelujen tila ja resurssien käyttö</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Tekoälyvaltuutetun päätökset</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Määritetyt kaupankäyntistrategiat</string>
+    <string name="home_entry_users_subtitle" formatted="false">Alustan käyttäjätilit</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">MCP-käyttöoikeus AI-agenteille</string>
+    <string name="home_ai_reviews_pending_badge">Odottavat tarkistukset: %d</string>
     <string name="home_position_qty_at_price">Määrä: %1$s hintaan %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d sekunti sitten</item>

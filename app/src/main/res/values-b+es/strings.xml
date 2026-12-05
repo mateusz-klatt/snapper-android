@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Actualizar</string>
     <string name="exchange" formatted="false">Plataforma de intercambio</string>
     <string name="empty" formatted="false">No hay registros disponibles.</string>
-    <string name="snapshot_note" formatted="false">Datos de una instantánea. Actualiza para obtener los últimos registros disponibles.</string>
     <string name="error_origin" formatted="false">Introduce una dirección de origen HTTPS válida para el backend.</string>
     <string name="error_credentials" formatted="false">El nombre de usuario o la contraseña son incorrectos.</string>
     <string name="error_session" formatted="false">Tu sesión ha caducado. Vuelve a iniciar sesión.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Órdenes activas</string>
     <string name="home_section_latest_alert">Última alerta</string>
     <string name="home_section_recent_orders">Órdenes recientes</string>
+    <string name="home_entry_market_subtitle" formatted="false">Velas en vivo · entre mercados</string>
+    <string name="home_entry_health_subtitle" formatted="false">Conexiones, temas y detección de huecos</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Ejecuciones de backtest de estrategia</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Estado del servicio y uso de recursos</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Decisiones del delegado de IA</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Estrategias de trading configuradas</string>
+    <string name="home_entry_users_subtitle" formatted="false">Cuentas de usuario de la plataforma</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">Acceso MCP para agentes AI</string>
+    <string name="home_ai_reviews_pending_badge">Revisiones pendientes: %d</string>
     <string name="home_position_qty_at_price">Cant.: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">hace %1$d segundo</item>

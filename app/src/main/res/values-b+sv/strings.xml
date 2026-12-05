@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Uppdatera</string>
     <string name="exchange" formatted="false">Börs</string>
     <string name="empty" formatted="false">Inga poster tillgängliga.</string>
-    <string name="snapshot_note" formatted="false">Ögonblicksbild av data. Uppdatera för att hämta de senaste tillgängliga posterna.</string>
     <string name="error_origin" formatted="false">Ange en giltig HTTPS-adress till backend.</string>
     <string name="error_credentials" formatted="false">Användarnamnet eller lösenordet är felaktigt.</string>
     <string name="error_session" formatted="false">Din session har löpt ut. Logga in igen.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Aktiva ordrar</string>
     <string name="home_section_latest_alert">Senaste larm</string>
     <string name="home_section_recent_orders">Senaste ordrar</string>
+    <string name="home_entry_market_subtitle" formatted="false">Realtidsljus · över flera börser</string>
+    <string name="home_entry_health_subtitle" formatted="false">Anslutningar, ämnen och luckdetektering</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Backtestkörningar för strategi</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Tjänststatus och resursanvändning</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Beslut från AI-delegat</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Konfigurerade handelsstrategier</string>
+    <string name="home_entry_users_subtitle" formatted="false">Användarkonton på plattformen</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">MCP-åtkomst för AI-agenter</string>
+    <string name="home_ai_reviews_pending_badge">Väntande granskningar: %d</string>
     <string name="home_position_qty_at_price">Antal: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d sekund sedan</item>

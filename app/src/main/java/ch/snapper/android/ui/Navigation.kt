@@ -9,6 +9,7 @@ import ch.snapper.android.features.system.SystemFeed
 /**
  * Every screen the shell can show. The first seven are the iOS tab order (`MainTabView.swift`); [MORE] is the overflow
  * list; the rest are pushed onto a tab's stack. [title] names the top bar, [navLabel] the bottom item or row.
+ * A [walletScoped] screen shows the wallet picker in its top bar, except [HOME], which shows it inline like iOS.
  */
 internal enum class Route(
     @param:StringRes val title: Int,

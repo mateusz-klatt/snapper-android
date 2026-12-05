@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
@@ -24,29 +25,72 @@ import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.PositionDto
 import ch.snapper.android.data.SystemSystemStatusDataDto
 import ch.snapper.android.features.home.*
+import java.math.BigDecimal
+import java.text.NumberFormat
 import java.util.Locale
 
 private val StatusGreen = Color(0xFF16A34A)
 private val StatusAmber = Color(0xFFD97706)
 private val StatusRed = Color(0xFFDC2626)
 
+/**
+ * Home in the iOS `HomeView.swift` order: wallet picker, latest alert, Market, connection row, trader status, the other
+ * drill-down entry cards, open positions and recent orders. Each entry card keeps its [Route.isAllowed] gate.
+ */
 @Composable
 internal fun HomeScreen(state: AppUiState, actions: AppActions, onOpen: (Route) -> Unit = {}) {
     val glance = HomeGlanceReducer.derive(state)
-    Route.HOME_ENTRIES.filter { it.isAllowed(state.user) }.forEach { route ->
-        if (route == Route.AI_REVIEWS) {
-            AiReviewsSummaryCard(glance.showPendingAiCount, glance.pendingAiReviewCount) { onOpen(route) }
-        } else {
-            NavRow(route.title, "home.entry.${route.tag}") { onOpen(route) }
-        }
-    }
-    ConnectionStatusRow(glance.badge)
+    val entries = Route.HOME_ENTRIES.filter { it.isAllowed(state.user) }
+    Row(Modifier.fillMaxWidth()) { WalletSelector(state, actions) }
     glance.latestAlert?.let { LatestAlertCard(it) }
+    if (Route.MARKET in entries) HomeEntryCard(Route.MARKET, glance, onOpen)
+    ConnectionStatusRow(glance.badge)
     if (glance.showTraderStatus) TraderStatusSection(glance, actions.loadHome)
+    entries.filter { it != Route.MARKET }.forEach { HomeEntryCard(it, glance, onOpen) }
     if (glance.showPositions && glance.openPositions.isNotEmpty()) HomePositionsCard(glance.openPositions)
     if (glance.showOrders && glance.recentOrders.isNotEmpty()) HomeRecentOrdersCard(glance.recentOrders)
-    Text(stringResource(R.string.snapshot_note), style = MaterialTheme.typography.bodySmall)
-    Text(stringResource(R.string.snapshot_limit), style = MaterialTheme.typography.bodySmall)
+}
+
+@Composable
+private fun HomeEntryCard(route: Route, glance: HomeGlanceModel, onOpen: (Route) -> Unit) {
+    val (icon, subtitle) = when (route) {
+        Route.MARKET -> R.drawable.ic_nav_positions to R.string.home_entry_market_subtitle
+        Route.HEALTH -> R.drawable.ic_entry_health to R.string.home_entry_health_subtitle
+        Route.BACKTESTS -> R.drawable.ic_entry_backtests to R.string.home_entry_backtests_subtitle
+        Route.PROCESSES -> R.drawable.ic_nav_settings to R.string.home_entry_processes_subtitle
+        Route.AI_REVIEWS -> R.drawable.ic_entry_ai_reviews to R.string.home_entry_ai_reviews_subtitle
+        Route.STRATEGIES -> R.drawable.ic_entry_strategies to R.string.home_entry_strategies_subtitle
+        Route.USERS -> R.drawable.ic_entry_users to R.string.home_entry_users_subtitle
+        else -> R.drawable.ic_entry_delegates to R.string.home_entry_delegates_subtitle
+    }
+    val pending = glance.pendingAiReviewCount.takeIf { route == Route.AI_REVIEWS && glance.showPendingAiCount && it > 0 }
+    EntryCard(
+        icon = icon,
+        title = route.title,
+        subtitle = subtitle,
+        tag = "home.entry.${route.tag}",
+        tint = if (route == Route.MARKET) financialColor(BigDecimal.ONE) else MaterialTheme.colorScheme.primary,
+        badge = pending?.let { count -> { PendingBadge(count) } },
+    ) { onOpen(route) }
+}
+
+/** The AI Reviews pending count, as the iOS `AiReviewsEntryCard` capsule: shown only for a non-zero count. */
+@Composable
+private fun PendingBadge(count: Int) {
+    val label = stringResource(R.string.home_ai_reviews_pending_badge, count)
+    Surface(
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.semantics(mergeDescendants = true) { contentDescription = label }.testTag("home.aiReviews.pendingCount"),
+    ) {
+        Text(
+            NumberFormat.getIntegerInstance(LocalNumberLocale.current).format(count),
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onPrimary,
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+        )
+    }
 }
 
 @Composable
@@ -112,46 +156,35 @@ private fun TraderStatusCard(
 ) {
     val running = status.trader.status == "running"
     Card(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag("home.traderStatus")) {
-        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
                 Text(stringResource(R.string.system_trader), style = MaterialTheme.typography.titleMedium)
                 StatusPill(systemStatusLabel(status.trader.status), if (running) StatusGreen else StatusRed)
             }
             if (!status.strategies.isNullOrEmpty()) {
-                Metric(R.string.home_active_strategies, status.strategies.size.toString())
+                HorizontalDivider()
+                Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+                    Text(stringResource(R.string.home_active_strategies), style = MaterialTheme.typography.bodyMedium)
+                    Text(status.strategies.size.toString(), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
+                }
             }
-            if (showPositions) Metric(R.string.venue_accounts_positions, openPositionCount.toString())
-            if (showOrders) Metric(R.string.home_active_orders, activeOrderCount.toString())
+            if (showPositions || showOrders) {
+                HorizontalDivider()
+                Row(Modifier.fillMaxWidth()) {
+                    if (showPositions) StatCell(R.string.venue_accounts_positions, openPositionCount)
+                    if (showOrders) StatCell(R.string.home_active_orders, activeOrderCount)
+                }
+            }
         }
     }
 }
 
+/** One cell of the trader card's two-column stat grid (iOS `statView`): caption label over a headline value. */
 @Composable
-private fun AiReviewsSummaryCard(showPendingCount: Boolean, pendingCount: Int, onClick: () -> Unit) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth().testTag("home.aiReviews")) {
-        Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(stringResource(R.string.ai_reviews_decisions_title), style = MaterialTheme.typography.titleMedium)
-                if (showPendingCount) {
-                    Text(stringResource(R.string.ai_reviews_pending_title), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-            }
-            if (showPendingCount) {
-                Surface(
-                    shape = CircleShape,
-                    color = if (pendingCount > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.surfaceVariant,
-                    modifier = Modifier.semantics(mergeDescendants = true) {}.testTag("home.aiReviews.pendingCount"),
-                ) {
-                    Text(
-                        pendingCount.toString(),
-                        style = MaterialTheme.typography.labelMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = if (pendingCount > 0) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
-                    )
-                }
-            }
-        }
+private fun RowScope.StatCell(label: Int, value: Int) {
+    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(value.toString(), style = MaterialTheme.typography.titleMedium)
     }
 }
 

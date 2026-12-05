@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Aggiorna</string>
     <string name="exchange" formatted="false">Exchange</string>
     <string name="empty" formatted="false">Nessun dato disponibile.</string>
-    <string name="snapshot_note" formatted="false">Dati istantanei. Aggiorna per recuperare gli ultimi dati disponibili.</string>
     <string name="error_origin" formatted="false">Inserisci un indirizzo di origine HTTPS valido per il backend.</string>
     <string name="error_credentials" formatted="false">Nome utente o password non corretti.</string>
     <string name="error_session" formatted="false">La sessione è scaduta. Accedi di nuovo.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Ordini attivi</string>
     <string name="home_section_latest_alert">Ultima allerta</string>
     <string name="home_section_recent_orders">Ordini recenti</string>
+    <string name="home_entry_market_subtitle" formatted="false">Candele in tempo reale · su più exchange</string>
+    <string name="home_entry_health_subtitle" formatted="false">Connessioni, argomenti e rilevamento delle lacune</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Esecuzioni di backtest della strategia</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Stato dei servizi e utilizzo delle risorse</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Decisioni del delegato AI</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Strategie di trading configurate</string>
+    <string name="home_entry_users_subtitle" formatted="false">Account utente della piattaforma</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">Accesso MCP per agenti AI</string>
+    <string name="home_ai_reviews_pending_badge">Revisioni in attesa: %d</string>
     <string name="home_position_qty_at_price">Q.tà: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d secondo fa</item>

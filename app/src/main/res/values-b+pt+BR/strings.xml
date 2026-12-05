@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Atualizar</string>
     <string name="exchange" formatted="false">Exchange</string>
     <string name="empty" formatted="false">Nenhum registro disponível.</string>
-    <string name="snapshot_note" formatted="false">Dados de uma captura. Atualize para obter os registros mais recentes disponíveis.</string>
     <string name="error_origin" formatted="false">Insira um endereço de origem HTTPS válido para o backend.</string>
     <string name="error_credentials" formatted="false">O nome de usuário ou a senha está incorreto.</string>
     <string name="error_session" formatted="false">Sua sessão expirou. Entre novamente.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Ordens ativas</string>
     <string name="home_section_latest_alert">Último alerta</string>
     <string name="home_section_recent_orders">Ordens recentes</string>
+    <string name="home_entry_market_subtitle" formatted="false">Candles ao vivo · entre corretoras</string>
+    <string name="home_entry_health_subtitle" formatted="false">Conexões, tópicos e detecção de lacunas</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Execuções de backtest de estratégia</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Status dos serviços e uso de recursos</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Decisões do delegado de IA</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Estratégias de trading configuradas</string>
+    <string name="home_entry_users_subtitle" formatted="false">Contas de usuário da plataforma</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">Acesso MCP para agentes AI</string>
+    <string name="home_ai_reviews_pending_badge">Revisões pendentes: %d</string>
     <string name="home_position_qty_at_price">Qtd: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">há %1$d segundo</item>

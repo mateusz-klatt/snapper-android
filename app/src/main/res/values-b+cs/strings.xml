@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Obnovit</string>
     <string name="exchange" formatted="false">Burza</string>
     <string name="empty" formatted="false">Nejsou k dispozici žádné záznamy.</string>
-    <string name="snapshot_note" formatted="false">Snímek dat. Obnovením načtete nejnovější dostupné záznamy.</string>
     <string name="error_origin" formatted="false">Zadejte platný HTTPS origin backendu.</string>
     <string name="error_credentials" formatted="false">Uživatelské jméno nebo heslo není správné.</string>
     <string name="error_session" formatted="false">Platnost relace vypršela. Přihlaste se znovu.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Aktivní pokyny</string>
     <string name="home_section_latest_alert">Poslední upozornění</string>
     <string name="home_section_recent_orders">Nedávné pokyny</string>
+    <string name="home_entry_market_subtitle" formatted="false">Živé svíčky · napříč burzami</string>
+    <string name="home_entry_health_subtitle" formatted="false">Připojení, témata a detekce mezer</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Běhy backtestů strategie</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Stav služeb a využití prostředků</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Rozhodnutí delegáta AI</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Nakonfigurované obchodní strategie</string>
+    <string name="home_entry_users_subtitle" formatted="false">Uživatelské účty platformy</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">Přístup MCP pro AI agenty</string>
+    <string name="home_ai_reviews_pending_badge">Čekající kontroly: %d</string>
     <string name="home_position_qty_at_price">Množství: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">před %1$d sekundou</item>

@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Rifresko</string>
     <string name="exchange" formatted="false">Bursë</string>
     <string name="empty" formatted="false">Nuk ka regjistrime të disponueshme.</string>
-    <string name="snapshot_note" formatted="false">Pamje e çastit e të dhënave. Rifresko për të marrë regjistrimet më të fundit të disponueshme.</string>
     <string name="error_origin" formatted="false">Vendos një origjinë të vlefshme HTTPS për backend-in.</string>
     <string name="error_credentials" formatted="false">Emri i përdoruesit ose fjalëkalimi është i pasaktë.</string>
     <string name="error_session" formatted="false">Sesioni yt ka skaduar. Identifikohu përsëri.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Urdhra aktivë</string>
     <string name="home_section_latest_alert">Sinjalizimi i fundit</string>
     <string name="home_section_recent_orders">Urdhrat e fundit</string>
+    <string name="home_entry_market_subtitle" formatted="false">Qirinj drejtpërdrejt · ndër-bursore</string>
+    <string name="home_entry_health_subtitle" formatted="false">Lidhjet, temat dhe zbulimi i boshllëqeve</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Ekzekutimet e testit historik të strategjisë</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Statusi i shërbimeve dhe përdorimi i burimeve</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Vendimet e delegatit të IA-së</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Strategjitë e tregtimit të konfiguruara</string>
+    <string name="home_entry_users_subtitle" formatted="false">Llogaritë e përdoruesve të platformës</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">Qasje MCP për agjentët AI</string>
+    <string name="home_ai_reviews_pending_badge">Rishikime në pritje: %d</string>
     <string name="home_position_qty_at_price">Sasi: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d sekondë më parë</item>

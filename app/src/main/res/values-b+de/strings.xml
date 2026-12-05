@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Aktualisieren</string>
     <string name="exchange" formatted="false">Börse</string>
     <string name="empty" formatted="false">Keine Einträge verfügbar.</string>
-    <string name="snapshot_note" formatted="false">Momentaufnahme. Aktualisiere die Ansicht, um die neuesten verfügbaren Einträge abzurufen.</string>
     <string name="error_origin" formatted="false">Gib eine gültige HTTPS-Backend-Adresse ein.</string>
     <string name="error_credentials" formatted="false">Benutzername oder Passwort ist falsch.</string>
     <string name="error_session" formatted="false">Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Aktive Orders</string>
     <string name="home_section_latest_alert">Letzter Alarm</string>
     <string name="home_section_recent_orders">Letzte Orders</string>
+    <string name="home_entry_market_subtitle" formatted="false">Live-Kerzen · börsenübergreifend</string>
+    <string name="home_entry_health_subtitle" formatted="false">Verbindungen, Themen und Lückenerkennung</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Strategie-Backtest-Läufe</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Dienststatus und Ressourcennutzung</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Entscheidungen des KI-Delegierten</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Konfigurierte Handelsstrategien</string>
+    <string name="home_entry_users_subtitle" formatted="false">Plattform-Benutzerkonten</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">MCP-Zugriff für KI-Agenten</string>
+    <string name="home_ai_reviews_pending_badge">Ausstehende Reviews: %d</string>
     <string name="home_position_qty_at_price">Menge: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">vor %1$d Sekunde</item>
