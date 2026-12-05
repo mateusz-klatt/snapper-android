@@ -1,5 +1,7 @@
 package ch.snapper.android.ui
 
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasAnyAncestor
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -10,7 +12,6 @@ import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertTextContains
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -71,12 +72,18 @@ class MarketDiagnosticsContentTest {
         var pairs = 0; var cache = 0
         compose.setContent {
             val actions = MarketDiagnosticsActions({ pairs++ }, { cache++ }, {})
-            MarketCacheBanner(state.value, actions)
-            PairStatsRow(state.value, actions)
+            Column {
+                MarketCacheBanner(state.value, actions)
+                PairStatsRow(state.value, actions)
+            }
         }
-        compose.onAllNodesWithTag("error.action")[0].performClick()
+        // Address each retry by its section, not by tree order, which depends on layout.
+        val pairRetry = hasTestTag("error.action") and hasAnyAncestor(hasTestTag("marketDiagnostics"))
+        val cacheRetry = hasTestTag("error.action") and !hasAnyAncestor(hasTestTag("marketDiagnostics"))
+        compose.onNode(cacheRetry).performClick()
         compose.runOnIdle { assertEquals(1, cache); assertEquals(0, pairs); state.value = state.value.copy(cacheFailed = false) }
-        compose.onNodeWithTag("error.action").performClick()
+        compose.onNode(cacheRetry).assertDoesNotExist()
+        compose.onNode(pairRetry).performClick()
         compose.runOnIdle { assertEquals(1, cache); assertEquals(1, pairs) }
     }
 

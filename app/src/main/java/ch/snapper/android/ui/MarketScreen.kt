@@ -1,5 +1,6 @@
 package ch.snapper.android.ui
 
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -131,7 +132,7 @@ private fun MarketConnectionStatus(state: MarketState, modifier: Modifier) {
 
 @Composable
 private fun DelayedBadge() {
-    Surface(Modifier.testTag("market.delayed"), shape = CircleShape, color = MaterialTheme.colorScheme.errorContainer) {
+    Surface(Modifier.testTag("market.delayed").semantics(mergeDescendants = true) {}, shape = CircleShape, color = MaterialTheme.colorScheme.errorContainer) {
         Text(stringResource(R.string.market_status_delayed), Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
             style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onErrorContainer)
     }
