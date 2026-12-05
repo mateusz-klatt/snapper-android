@@ -65,7 +65,7 @@ class SnapshotScopeRepositoryTest {
         assertEquals(6, position.priceDecimals)
         assertEquals("d1", snapshot.user.delegatePublicId)
         repeat(5) { server.takeRequest() }
-        assertEquals("/api/orders?wallet_public_id=w1", server.takeRequest().path)
+        assertEquals("/api/orders?wallet_public_id=w1&limit=100", server.takeRequest().path)
         assertEquals("/api/alerts/history?limit=100", server.takeRequest().path)
         assertEquals(8, server.requestCount)
     }
@@ -74,7 +74,7 @@ class SnapshotScopeRepositoryTest {
         assertEquals("/api/auth/me", server.takeRequest().path)
         assertEquals("/api/wallets", server.takeRequest().path)
         assertEquals("/api/positions?wallet_public_id=w1", server.takeRequest().path)
-        assertEquals("/api/orders?wallet_public_id=w1", server.takeRequest().path)
+        assertEquals("/api/orders?wallet_public_id=w1&limit=100", server.takeRequest().path)
         assertEquals("/api/auth/refresh", server.takeRequest().path)
         assertEquals(6, server.requestCount)
     }

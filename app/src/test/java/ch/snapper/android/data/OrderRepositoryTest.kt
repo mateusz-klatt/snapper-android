@@ -191,10 +191,21 @@ class OrderRepositoryTest {
         assertEquals(cases.size, posts.size)
         posts.forEach { assertEquals("/api/orders/p1/cancel", it.path) }
     }
-    @Test fun cancelScopeChangeBeforeDispatchIsNotSent() = runBlocking {
+    @Test fun cancelReportsDispatchOnlyWhenThePostCanLeave() = runBlocking {
+        var dispatched = false
+        val expected = scope()
+        server.enqueue(response(profile))
+        server.enqueue(MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST))
+        val dropped = runCatching { repository.cancelOrderTracked(expected, order()) { dispatched = true } }.exceptionOrNull() as Exception?
+        assertTrue(dispatched)
+        assertEquals(CancelResult.UNKNOWN, classifyCancel(dropped, dispatched))
+        dispatched = false
         server.enqueue(response(profile.replace("w1", "w2")))
-        assertEquals(CancelResult.NOT_SENT, classifyCancel(runCatching { repository.cancelOrder(scope(), order()) }.exceptionOrNull() as Exception?))
-        assertEquals(2, server.requestCount)
+        val error = runCatching { repository.cancelOrderTracked(expected, order()) { dispatched = true } }.exceptionOrNull() as Exception?
+        assertFalse(dispatched)
+        assertEquals(CancelResult.NOT_SENT, classifyCancel(error, dispatched))
+        assertEquals("w2", repository.user.value?.activeWalletPublicId)
+        assertEquals(4, server.requestCount)
     }
     @Test fun retryReplaysThePersistedRequestBytesExactly() = runBlocking {
         val wire = repository.orderWire(payload())

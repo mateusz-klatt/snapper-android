@@ -376,37 +376,174 @@ class SnapperViewModelCancelTest {
         runCurrent()
         client.user.value = trader().copy(activeWalletPublicId = "wallet-b")
         runCurrent()
-        assertEquals(OrderIssue.UNKNOWN_CLEARED, model.state.value.orders.issue)
+        assertTrue(model.state.value.cancelCleared)
         assertNull(model.state.value.orders.cancel)
         assertFalse(model.state.value.orders.isSubmitting)
         advanceUntilIdle()
         assertNull(model.state.value.orders.outcome)
         assertTrue(model.state.value.orders.unknownCancels.isEmpty())
-        model.actions.orders.clearResult()
-        assertNull(model.state.value.orders.issue)
+        model.actions.orders.dismissCancelCleared()
+        assertFalse(model.state.value.cancelCleared)
     }
 
     @Test
-    fun i14UnknownCancelIsNeverSilentlyDroppedByAScopeChangeLogoutOrExpiry() = runTest(dispatcher) {
+    fun i14UnknownCancelIsNeverSilentlyDroppedByAConfirmedScopeChangeLogoutOrExpiry() = runTest(dispatcher) {
         val model = ready()
         unknownCancel(model)
         model.selectWallet("wallet-b")
-        assertEquals(OrderIssue.UNKNOWN_CLEARED, model.state.value.orders.issue)
-        assertTrue(model.state.value.orders.unknownCancels.isEmpty())
+        assertFalse(model.state.value.cancelCleared)
+        assertEquals(1, model.state.value.orders.unknownCancels.size)
         advanceUntilIdle()
-        assertEquals(OrderIssue.UNKNOWN_CLEARED, model.state.value.orders.issue)
+        assertTrue(model.state.value.cancelCleared)
+        assertTrue(model.state.value.orders.unknownCancels.isEmpty())
+        model.actions.orders.dismissCancelCleared()
         model.selectWallet("wallet-a")
         advanceUntilIdle()
+        assertFalse(model.state.value.cancelCleared)
         unknownCancel(model)
         model.logout()
-        assertEquals(OrderIssue.UNKNOWN_CLEARED, model.state.value.orders.issue)
+        assertTrue(model.state.value.cancelCleared)
         advanceUntilIdle()
         model.login("trader", "secret")
         advanceUntilIdle()
+        assertTrue(model.state.value.cancelCleared)
+        model.actions.orders.dismissCancelCleared()
         unknownCancel(model)
         client.user.value = null
         runCurrent()
-        assertEquals(OrderIssue.UNKNOWN_CLEARED, model.state.value.orders.issue)
+        assertTrue(model.state.value.cancelCleared)
+    }
+
+    @Test
+    fun i14ClearedNoticeSurvivesLogoutExpiryPermissionLossAndLaterOrderActionsUntilDismissed() = runTest(dispatcher) {
+        val model = ready()
+        unknownCancel(model)
+        client.user.value = trader().copy(effectivePermissions = listOf("read:orders"))
+        runCurrent()
+        assertTrue(model.state.value.cancelCleared)
+        client.user.value = trader()
+        model.refresh()
+        advanceUntilIdle()
+        val pending = model.open()
+        model.confirmOrderCancel(pending.token)
+        advanceUntilIdle()
+        assertEquals(OrderOutcome.CANCEL_REQUESTED, model.state.value.orders.outcome)
+        model.actions.orders.clearResult()
+        model.openOrder()
+        advanceUntilIdle()
+        model.actions.orders.dismiss()
+        assertTrue(model.state.value.cancelCleared)
+        model.logout()
+        advanceUntilIdle()
+        assertTrue(model.state.value.cancelCleared)
+        model.login("trader", "secret")
+        advanceUntilIdle()
+        client.user.value = null
+        runCurrent()
+        assertTrue(model.state.value.cancelCleared)
+        model.actions.orders.dismissCancelCleared()
+        assertFalse(model.state.value.cancelCleared)
+    }
+
+    @Test
+    fun i14ARejectedWalletSwitchKeepsTheUnknownCancelAndItsBlock() = runTest(dispatcher) {
+        val model = ready()
+        unknownCancel(model)
+        client.selectAction = { throw IOException("Switch refused") }
+        model.selectWallet("wallet-b")
+        advanceUntilIdle()
+        assertEquals("wallet-a", model.state.value.user?.activeWalletPublicId)
+        assertFalse(model.state.value.cancelCleared)
+        assertEquals(1, model.state.value.orders.unknownCancels.size)
+        model.reload()
+        model.requestOrderCancel(model.key())
+        assertNull(model.state.value.orders.cancel)
+        client.orders = listOf(row("order-a", "plan-a").copy(status = "cancelled"))
+        model.reload()
+        assertTrue(model.state.value.orders.unknownCancels.isEmpty())
+        assertEquals(1, client.cancelled.size)
+    }
+
+    @Test
+    fun i9AFullPageMissingTheOrderStaysUnknownAndOnlyAProvablyCompletePageResolvesByAbsence() {
+        val key = OrderCancelKey(OrderCancelBinding.of(row("order-a", "plan-a")), "https://snapper.example", OrderScope.from(trader()), 0)
+        val flow = OrderFlowState(unknownCancels = listOf(UnknownCancel(row("order-a", "plan-a"), key)))
+        fun page(size: Int, user: UserDto = trader()) = DashboardSnapshot(user, listOf(wallet()), emptyList(),
+            List(size) { row("other-$it", "plan-other-$it") }, emptyList())
+        assertEquals(flow, reconcileCancels(flow, page(ch.snapper.android.data.ORDERS_PAGE_LIMIT), "https://snapper.example", 0))
+        assertTrue(reconcileCancels(flow, page(ch.snapper.android.data.ORDERS_PAGE_LIMIT - 1), "https://snapper.example", 0).unknownCancels.isEmpty())
+        val blind = trader().copy(effectivePermissions = listOf("read:market_data", "create:orders", "cancel:orders"))
+        val blindFlow = flow.copy(unknownCancels = flow.unknownCancels.map { it.copy(key = it.key.copy(scope = OrderScope.from(blind))) })
+        assertEquals(blindFlow, reconcileCancels(blindFlow, page(0, blind), "https://snapper.example", 0))
+        val terminal = page(ch.snapper.android.data.ORDERS_PAGE_LIMIT - 1).let { it.copy(orders = it.orders + row("order-a", "plan-a").copy(status = "filled")) }
+        assertTrue(reconcileCancels(flow, terminal, "https://snapper.example", 0).unknownCancels.isEmpty())
+    }
+
+    @Test
+    fun i9AFullPageInTheViewModelKeepsTheUnknownCancel() = runTest(dispatcher) {
+        val model = ready()
+        unknownCancel(model)
+        client.orders = List(ch.snapper.android.data.ORDERS_PAGE_LIMIT) { row("newer-$it", "plan-newer-$it") }
+        model.reload()
+        assertEquals(1, model.state.value.orders.unknownCancels.size)
+    }
+
+    @Test
+    fun i10PostSuccessReloadGatesCancelUntilItSettlesAndASwappedPlanIsNeverPostedAgain() = runTest(dispatcher) {
+        val model = ready()
+        val pending = model.open()
+        val gate = CompletableDeferred<Unit>()
+        client.cancelAction = { client.snapshotGate = gate; plan() }
+        model.confirmOrderCancel(pending.token)
+        runCurrent()
+        assertEquals(OrderOutcome.CANCEL_REQUESTED, model.state.value.orders.outcome)
+        assertTrue(model.state.value.isLoading)
+        client.orders = listOf(row("order-a", "plan-b"))
+        val stale = model.key()
+        model.requestOrderCancel(stale)
+        assertNull(model.state.value.orders.cancel)
+        gate.complete(Unit)
+        advanceUntilIdle()
+        assertFalse(model.state.value.isLoading)
+        assertEquals("plan-b", model.state.value.snapshot?.orders?.single()?.planPublicId)
+        model.requestOrderCancel(stale)
+        assertNull(model.state.value.orders.cancel)
+        model.confirmOrderCancel(pending.token)
+        advanceUntilIdle()
+        assertEquals(listOf("plan-a"), client.cancelled.map { it.planPublicId })
+    }
+
+    @Test
+    fun preflightThatPublishesAScopeChangeAndThrowsIsNotSentAndRaisesNoClearedNotice() = runTest(dispatcher) {
+        val model = ready()
+        for (failure in listOf<Exception>(OrderScopeChangedException(), SessionExpiredException(), IOException("me failed"))) {
+            client.user.value = trader()
+            model.refresh()
+            advanceUntilIdle()
+            val pending = model.open()
+            client.preflight = {
+                client.user.value = trader().copy(activeWalletPublicId = "wallet-b")
+                delay(1)
+                throw failure
+            }
+            model.confirmOrderCancel(pending.token)
+            advanceUntilIdle()
+            assertFalse("$failure", model.state.value.cancelCleared)
+            assertTrue("$failure", model.state.value.orders.unknownCancels.isEmpty())
+            assertNull("$failure", model.state.value.orders.outcome)
+            assertEquals("wallet-b", model.state.value.user?.activeWalletPublicId)
+        }
+        client.preflight = { throw IOException("me failed") }
+        client.user.value = trader()
+        model.refresh()
+        advanceUntilIdle()
+        val pending = model.open()
+        model.confirmOrderCancel(pending.token)
+        advanceUntilIdle()
+        assertEquals(CancelPhase.FAILED, model.state.value.orders.cancel?.phase)
+        assertEquals(OrderIssue.CANCEL_FAILED, model.state.value.orders.issue)
+        assertTrue(model.state.value.orders.unknownCancels.isEmpty())
+        assertTrue(client.cancelled.isEmpty())
     }
 
     @Test
@@ -466,7 +603,8 @@ private class CancelSessionClient : SessionClient {
 
     override suspend fun restore(): UserDto? = restoredUser.also { user.value = it }
     override suspend fun login(username: String, password: String, rememberMe: Boolean): UserDto = trader().also { user.value = it }
-    override suspend fun selectWallet(publicId: String?): UserDto = trader().copy(activeWalletPublicId = publicId).also { user.value = it }
+    var selectAction: suspend (String?) -> UserDto = { trader().copy(activeWalletPublicId = it) }
+    override suspend fun selectWallet(publicId: String?): UserDto = selectAction(publicId).also { user.value = it }
     override suspend fun logout() {
         user.value = null
     }
@@ -483,6 +621,12 @@ private class CancelSessionClient : SessionClient {
     override suspend fun orderInstruments(scope: OrderScope, exchange: String): List<InstrumentDto> =
         listOf(InstrumentDto("instrument-a", "symbol-a", "BTC-USD", exchange, true, true))
     override suspend fun createOrder(scope: OrderScope, payload: CreateOrderPayload): ExecutionPlanDto = plan()
+    var preflight: suspend () -> Unit = {}
+    override suspend fun cancelOrderTracked(scope: OrderScope, order: OrderDto, dispatched: () -> Unit): ExecutionPlanDto {
+        preflight()
+        dispatched()
+        return cancelOrder(scope, order)
+    }
     override suspend fun cancelOrder(scope: OrderScope, order: OrderDto): ExecutionPlanDto {
         cancelled.add(order)
         return cancelAction()

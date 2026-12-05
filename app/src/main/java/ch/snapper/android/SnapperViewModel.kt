@@ -88,6 +88,7 @@ class SnapperViewModel(
     private var requestedNamespace: String? = null
     private var reviewTokens = 0L
     private var cancelTokens = 0L
+    private var dispatchedCancel: Long? = null
     private var inFlightKey: String? = null
     private var reviewedKey: Pair<CreateOrderPayload, String>? = null
     private var foreground = false
@@ -270,6 +271,7 @@ class SnapperViewModel(
             confirm = { token -> submitOrder(false, token) }, retry = { submitOrder(true) },
             requestCancel = ::requestOrderCancel, dismissCancel = ::dismissOrderCancel,
             confirmCancel = ::confirmOrderCancel, acknowledgeCancel = ::acknowledgeOrderCancel, clearResult = ::dismissOrder,
+            dismissCancelCleared = { mutableState.update { it.copy(cancelCleared = false) } },
             checkStatus = { refresh(); syncIntent(force = true) },
             retryCatalog = ::retryOrderCatalog, acknowledgeUnknown = ::acknowledgeUnknownOrder,
         ),
@@ -465,24 +467,45 @@ class SnapperViewModel(
             profile = state.value.user,
             preserveOrderSegment = true,
             retirePushRegistration = false,
+            scopeConfirmed = false,
         )
         runOperation { request ->
-            val client = currentSession()
-            val profile = selectWalletProfile(client, publicId, request, sessionEpoch)
-            if (request != revision || session !== client || !sameScope(profile, client.user.value)) return@runOperation
-            if (!samePushAuthority(state.value.user, profile)) resetPushScope(retireRegistration = true)
-            mutableState.update { it.copy(user = profile) }
-            live.synchronizeBinding()
-            if (synchronizeLanguage() && request == revision && session === client) refreshSnapshot(client, request)
+            try {
+                val client = currentSession()
+                val profile = selectWalletProfile(client, publicId, request, sessionEpoch)
+                if (request != revision || session !== client || !sameScope(profile, client.user.value)) return@runOperation
+                if (!samePushAuthority(state.value.user, profile)) resetPushScope(retireRegistration = true)
+                mutableState.update { it.copy(user = profile) }
+                confirmUnknownCancelScope()
+                live.synchronizeBinding()
+                if (synchronizeLanguage() && request == revision && session === client) refreshSnapshot(client, request)
+            } finally {
+                confirmUnknownCancelScope()
+            }
         }
+    }
+
+    /**
+     * Settles unknown cancels kept through a wallet switch that was only requested: those whose backend and scope are
+     * still current stay (rebound to the current session generation, so they can still resolve), the rest are cleared
+     * with the shell-level notice. A switch the backend rejected therefore keeps them and their block.
+     */
+    private fun confirmUnknownCancelScope() {
+        val unknown = state.value.orders.unknownCancels
+        if (unknown.isEmpty()) return
+        val scope = orderScope()
+        val (kept, dropped) = unknown.partition { scope != null && it.key.scope == scope && it.key.backendUrl == state.value.backendUrl }
+        updateOrders { flow -> flow.copy(unknownCancels = kept.map { it.copy(key = it.key.copy(generation = sessionEpoch)) }) }
+        if (dropped.isNotEmpty()) mutableState.update { it.copy(cancelCleared = true) }
     }
 
     private fun clearWalletScope(
         profile: UserDto?,
         preserveOrderSegment: Boolean,
         retirePushRegistration: Boolean,
+        scopeConfirmed: Boolean = true,
     ) {
-        resetOrderFlow(scopeChanged = true)
+        resetOrderFlow(scopeChanged = scopeConfirmed)
         resetPushScope(retireRegistration = retirePushRegistration)
         invalidateLanguage()
         invalidateHomePending()
@@ -712,14 +735,16 @@ class SnapperViewModel(
 
     /**
      * Drops the order flow but never an unresolved intent (I14): a persisted create stays in [OrderFlowState.unresolved],
-     * and unknown cancels stay unless [scopeChanged] (scope change, logout, expiry or backend). Then they, or a cancel that
-     * was still in flight, leave the acknowledgeable [OrderIssue.UNKNOWN_CLEARED] notice instead.
+     * and unknown cancels stay unless [scopeChanged] (a confirmed scope change, logout, expiry or backend). Then they, or a
+     * cancel whose POST was already dispatched, raise the shell-level [AppUiState.cancelCleared] notice, which stays until
+     * it is dismissed. A cancel still in preflight sent nothing, so it is simply dropped.
      */
     private fun resetOrderFlow(scopeChanged: Boolean = false) {
         val flow = state.value.orders
-        val inFlight = flow.cancel?.takeIf { it.phase == CancelPhase.SUBMITTING }?.let { UnknownCancel(it.order, it.key) }
+        val inFlight = flow.cancel?.takeIf { it.phase == CancelPhase.SUBMITTING && it.token == dispatchedCancel }
+            ?.let { UnknownCancel(it.order, it.key) }
         val unknown = flow.unknownCancels + listOfNotNull(inFlight)
-        val cleared = scopeChanged && (unknown.isNotEmpty() || flow.issue == OrderIssue.UNKNOWN_CLEARED)
+        val cleared = scopeChanged && unknown.isNotEmpty()
         orderRevision++
         catalogRevision++
         catalogRequest?.cancel()
@@ -728,7 +753,7 @@ class SnapperViewModel(
         reviewedKey = null
         mutableState.update {
             it.copy(orders = OrderFlowState(unresolved = it.orders.unresolved, isSubmitting = createJob?.isActive == true,
-                unknownCancels = if (scopeChanged) emptyList() else unknown, issue = if (cleared) OrderIssue.UNKNOWN_CLEARED else null))
+                unknownCancels = if (scopeChanged) emptyList() else unknown), cancelCleared = it.cancelCleared || cleared)
         }
         publishIntent()
     }
@@ -1089,7 +1114,7 @@ class SnapperViewModel(
         updateOrders { it.copy(cancel = sent, isSubmitting = true, outcome = null, issue = null) }
         orderMutation = viewModelScope.launch {
             val error = try {
-                client.cancelOrder(key.scope, order)
+                client.cancelOrderTracked(key.scope, order) { dispatchedCancel = sent.token }
                 null
             } catch (error: CancellationException) {
                 throw error
@@ -1102,20 +1127,24 @@ class SnapperViewModel(
 
     /**
      * Applies a cancel result only while its session, generation, revision and scope still match (I12); a stale one is
-     * dropped because the reset that made it stale already showed [OrderIssue.UNKNOWN_CLEARED].
+     * dropped, never applied to the new scope, because the reset that made it stale already raised the cleared notice
+     * if its POST had been dispatched. A failure before dispatch is [CancelResult.NOT_SENT].
      */
     private suspend fun settleCancel(client: SessionClient, sent: PendingCancel, request: Long, error: Exception?) {
         val key = sent.key
         if (!orderCurrent(client, key.scope, request) || key.generation != sessionEpoch || state.value.orders.cancel?.token != sent.token) return
-        when (classifyCancel(error)) {
+        when (classifyCancel(error, dispatchedCancel == sent.token)) {
             CancelResult.REQUESTED -> orderAccepted(client, key.scope, request, OrderOutcome.CANCEL_REQUESTED)
             CancelResult.REJECTED -> updateOrders {
                 it.copy(isSubmitting = false, cancel = sent.copy(phase = CancelPhase.FAILED), issue = cancelRejection(error))
             }
-            CancelResult.NOT_SENT -> {
+            CancelResult.NOT_SENT -> if (error is OrderScopeChangedException || error is SessionExpiredException ||
+                error is IllegalArgumentException) {
                 updateOrders { it.copy(isSubmitting = false, cancel = null) }
                 resetOrderFlow()
                 updateOrders { it.copy(issue = OrderIssue.SESSION_CHANGED) }
+            } else {
+                updateOrders { it.copy(isSubmitting = false, cancel = sent.copy(phase = CancelPhase.FAILED), issue = cancelRejection(error)) }
             }
             CancelResult.UNKNOWN -> updateOrders {
                 it.copy(isSubmitting = false, cancel = null, unknownCancels = it.unknownCancels + UnknownCancel(sent.order, key))
@@ -1123,16 +1152,21 @@ class SnapperViewModel(
         }
     }
 
-    private suspend fun orderAccepted(client: SessionClient, scope: OrderScope, request: Long, outcome: OrderOutcome) {
+    /**
+     * Shows a confirmed create or cancel, then reloads through the shared refresh gate: [AppUiState.isLoading] is set
+     * before the submitting state clears, so no cancel can bind to, or confirm against, the pre-mutation snapshot until
+     * the reload settles (I10).
+     */
+    private fun orderAccepted(client: SessionClient, scope: OrderScope, request: Long, outcome: OrderOutcome) {
         if (!orderCurrent(client, scope, request)) return
+        runOperation { operation -> reloadAfterOrder(client, scope, request, operation) }
         updateOrders { OrderFlowState(outcome = outcome, unresolved = it.unresolved, unknownCancels = it.unknownCancels) }
+    }
+
+    private suspend fun reloadAfterOrder(client: SessionClient, scope: OrderScope, request: Long, operation: Long) {
         try {
             val snapshot = client.snapshot()
-            if (orderCurrent(client, scope, request) && OrderScope.from(snapshot.user) == scope) {
-                mutableState.update {
-                    it.copy(snapshot = snapshot, orders = reconcileCancels(it.orders, snapshot, it.backendUrl, sessionEpoch))
-                }
-            }
+            if (orderCurrent(client, scope, request) && OrderScope.from(snapshot.user) == scope) publishSnapshot(client, operation, snapshot)
         } catch (error: CancellationException) {
             throw error
         } catch (_: Exception) {

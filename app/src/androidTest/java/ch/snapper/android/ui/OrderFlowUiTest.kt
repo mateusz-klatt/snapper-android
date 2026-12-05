@@ -366,7 +366,7 @@ class OrderFlowUiTest {
     }
 
     @Test
-    fun unknownCancelBlocksOnlyItsRowWarnsAndAcknowledgesAndAClearedOneIsDismissible() {
+    fun unknownCancelBlocksOnlyItsRowAndAClearedOneShowsAtShellLevelEvenSignedOutUntilDismissed() {
         val other = order.copy(publicId = "order-two", planPublicId = "plan-two")
         val unknown = UnknownCancel(order, key())
         val current = mutableStateOf(state(OrderFlowState(unknownCancels = listOf(unknown)), records = listOf(order, other)))
@@ -374,7 +374,7 @@ class OrderFlowUiTest {
         val acknowledged = mutableListOf<OrderCancelKey>()
         var cleared = 0
         compose.setContent { SnapperTheme { SnapperApp(current.value, actions(OrderActions(requestCancel = { requested.add(it) },
-            acknowledgeCancel = { acknowledged.add(it) }, clearResult = { cleared++ }))) } }
+            acknowledgeCancel = { acknowledged.add(it) }, dismissCancelCleared = { cleared++ }))) } }
         tap("nav.orders")
         compose.onNodeWithTag("order.cancelUnknown.warning").performScrollTo().assertExists()
         compose.onNodeWithTag("orders.row.order-one").assert(SemanticsMatcher.keyNotDefined(SemanticsActions.CustomActions))
@@ -384,10 +384,14 @@ class OrderFlowUiTest {
         compose.runOnIdle {
             assertEquals(listOf(key(other, current.value)), requested)
             assertEquals(listOf(unknown.key), acknowledged)
-            current.value = state(OrderFlowState(issue = OrderIssue.UNKNOWN_CLEARED))
+            current.value = state().copy(cancelCleared = true)
         }
-        compose.onNodeWithText(text(R.string.order_cancel_unknown_cleared)).performScrollTo().assertExists()
-        compose.onNodeWithTag("order.cleared.dismiss").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithText(text(R.string.order_cancel_unknown_cleared)).assertExists()
+        tap("nav.home")
+        compose.onNodeWithTag("order.cleared").assertExists()
+        compose.runOnIdle { current.value = AppUiState(isRestoring = false, cancelCleared = true) }
+        compose.onNodeWithTag("order.cleared").assertExists()
+        tap("order.cleared.dismiss")
         compose.runOnIdle { assertEquals(1, cleared) }
     }
 

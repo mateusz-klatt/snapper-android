@@ -1,6 +1,7 @@
 package ch.snapper.android
 
 import ch.snapper.android.data.DashboardSnapshot
+import ch.snapper.android.data.ORDERS_PAGE_LIMIT
 import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.OrderRejectedException
 import ch.snapper.android.data.OrderScope
@@ -79,12 +80,22 @@ internal fun resolveOrderCancel(offered: OrderCancelBinding, orders: List<OrderD
 }
 
 /**
- * Whether the current [orders] resolve an unknown cancel of [binding] (I9): the order is absent, or its row still carries the
- * bound plan and is terminal. A row with the same public ID but another plan is not the bound order, so it neither
- * resolves nor blocks resolving later; the cancel stays unknown until the user acknowledges it.
+ * Whether [snapshot] provably lists every order of its wallet. `GET /api/orders` returns the newest [ORDERS_PAGE_LIMIT]
+ * orders (the snapshot asks for exactly that page, the backend's default `limit`, newest first) and no total count, so
+ * only a page with fewer rows than the limit is known to be complete. A full page may have pushed an older open order
+ * off the end; without `read:orders` the list was never fetched at all.
  */
-internal fun cancelResolved(binding: OrderCancelBinding, orders: List<OrderDto>): Boolean {
-    val row = orders.firstOrNull { it.publicId == binding.publicId } ?: return true
+internal fun ordersComplete(snapshot: DashboardSnapshot): Boolean =
+    snapshot.user.hasPermission("read:orders") && snapshot.orders.size < ORDERS_PAGE_LIMIT
+
+/**
+ * Whether [snapshot] resolves an unknown cancel of [binding] (I9): its row still carries the bound plan and is terminal,
+ * or the order is absent from a snapshot that is provably complete ([ordersComplete]). Absence from a full (possibly
+ * truncated) page proves nothing, so the cancel stays unknown. A row with the same public ID but another plan is not the
+ * bound order, so it neither resolves nor blocks resolving later; the cancel stays unknown until it is acknowledged.
+ */
+internal fun cancelResolved(binding: OrderCancelBinding, snapshot: DashboardSnapshot): Boolean {
+    val row = snapshot.orders.firstOrNull { it.publicId == binding.publicId } ?: return ordersComplete(snapshot)
     return binding.sameTarget(row) && row.status.lowercase() in terminalOrderStatuses
 }
 
@@ -97,7 +108,7 @@ internal fun reconcileCancels(flow: OrderFlowState, snapshot: DashboardSnapshot,
     val scope = OrderScope.from(snapshot.user)
     val unknown = flow.unknownCancels.filterNot { pending ->
         pending.key.backendUrl == backendUrl && pending.key.scope == scope && pending.key.generation == generation &&
-            cancelResolved(pending.key.order, snapshot.orders)
+            cancelResolved(pending.key.order, snapshot)
     }
     val cancel = flow.cancel?.takeIf { it.phase == CancelPhase.CONFIRMING }?.let { pending ->
         val current = resolveOrderCancel(pending.key.order, snapshot.orders, snapshot.user)
@@ -112,12 +123,14 @@ internal fun reconcileCancels(flow: OrderFlowState, snapshot: DashboardSnapshot,
 enum class CancelResult { REQUESTED, REJECTED, NOT_SENT, UNKNOWN }
 
 /**
- * Maps a cancel attempt to its result. Only a 2xx requests the cancel. A definite 4xx (404 not found, 403, 409 already
- * terminal or changed concurrently, 422 caps) is a rejection. A scope change or invalid row is refused before the send.
- * Anything that may follow the send (timeouts, 5xx, I/O, parsing, session loss including a 401 on the POST) is unknown.
+ * Maps a cancel attempt to its result. Only a 2xx requests the cancel. Any failure before the POST was [dispatched]
+ * (preflight `/me`, a scope change it published, a missing permission, an invalid row) sent nothing. After dispatch, a
+ * definite 4xx (404 not found, 403, 409 already terminal or changed concurrently, 422 caps) is a rejection, and anything
+ * that may follow the send (timeouts, 5xx, I/O, parsing, session loss including a 401 on the POST) is unknown.
  */
-internal fun classifyCancel(error: Exception?): CancelResult = when {
+internal fun classifyCancel(error: Exception?, dispatched: Boolean = true): CancelResult = when {
     error == null -> CancelResult.REQUESTED
+    !dispatched -> CancelResult.NOT_SENT
     error is OrderRejectedException && error.statusCode == 401 -> CancelResult.UNKNOWN
     error is OrderRejectedException -> CancelResult.REJECTED
     error is OrderScopeChangedException || error is IllegalArgumentException -> CancelResult.NOT_SENT

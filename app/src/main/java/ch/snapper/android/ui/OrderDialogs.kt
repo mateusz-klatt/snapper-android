@@ -229,6 +229,17 @@ internal fun UnresolvedCreateNotice(unresolved: UnresolvedCreate, flow: OrderFlo
     }
 }
 
+/** The shell-level notice that an unknown cancel was cleared by a scope change, logout or expiry; it stays until dismissed. */
+@Composable
+internal fun CancelClearedNotice(actions: OrderActions) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(16.dp).testTag("order.cleared")) {
+        Text(stringResource(R.string.order_cancel_unknown_cleared), color = MaterialTheme.colorScheme.error)
+        TextButton(onClick = actions.dismissCancelCleared, modifier = Modifier.testTag("order.cleared.dismiss")) {
+            Text(stringResource(R.string.dismiss))
+        }
+    }
+}
+
 /** "3 hours ago" in the app locale, through ICU. */
 internal fun relativeAge(at: Instant, now: Instant, locale: Locale): String {
     val formatter = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale))
@@ -300,9 +311,6 @@ private fun CancelOrderDialog(pending: PendingCancel, state: AppUiState, actions
 @Composable
 private fun OrderFeedback(flow: OrderFlowState, actions: OrderActions) {
     flow.issue?.let { Text(stringResource(issueLabel(it)), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("order.issue")) }
-    if (flow.issue == OrderIssue.UNKNOWN_CLEARED && flow.outcome == null) {
-        TextButton(onClick = actions.clearResult, modifier = Modifier.testTag("order.cleared.dismiss")) { Text(stringResource(R.string.dismiss)) }
-    }
     flow.outcome?.let { outcome ->
         val label = when (outcome) {
             OrderOutcome.CREATED -> R.string.order_created
@@ -327,7 +335,6 @@ private fun issueLabel(issue: OrderIssue): Int = when (issue) {
     OrderIssue.SAVE_FAILED -> R.string.order_save_failed
     OrderIssue.STALE_CANCEL -> R.string.order_cancel_stale
     OrderIssue.CANCEL_FAILED -> R.string.orders_error_cancelfailed
-    OrderIssue.UNKNOWN_CLEARED -> R.string.order_cancel_unknown_cleared
 }
 
 internal fun sideLabel(side: String): Int = if (side == "sell") R.string.order_sell else R.string.order_buy

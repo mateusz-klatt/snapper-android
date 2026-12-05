@@ -22,9 +22,6 @@ enum class OrderIssue {
 
     /** The backend refused the cancel (not found, already terminal, changed concurrently). */
     CANCEL_FAILED,
-
-    /** A scope change, logout or expiry cleared a cancel whose outcome was unknown. */
-    UNKNOWN_CLEARED,
 }
 
 /**
@@ -110,6 +107,7 @@ data class OrderActions(
     val dismissCancel: () -> Unit = {},
     val confirmCancel: (Long) -> Unit = {},
     val acknowledgeCancel: (OrderCancelKey) -> Unit = {},
+    val dismissCancelCleared: () -> Unit = {},
     val clearResult: () -> Unit = {},
     val checkStatus: () -> Unit = {},
     val retryCatalog: () -> Unit = {},
