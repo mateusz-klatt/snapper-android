@@ -8,7 +8,7 @@ import java.time.Instant
 enum class OrderSegment { OPEN, RECENT, FILLS }
 
 data class RecordsState(
-    val segment: OrderSegment = OrderSegment.RECENT,
+    val segment: OrderSegment = OrderSegment.OPEN,
     val executions: List<ExecutionDto> = emptyList(),
     val isLoading: Boolean = false,
     val error: UiError? = null,

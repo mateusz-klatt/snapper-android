@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Нереалізований PnL</string>
     <string name="instrument" formatted="false">Інструмент</string>
     <string name="price" formatted="false">Ціна</string>
-    <string name="filled" formatted="false">Виконано</string>
     <string name="status" formatted="false">Статус</string>
     <string name="side" formatted="false">Сторона</string>
     <string name="timeframe" formatted="false">Інтервал</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Для бекенду в локальній мережі дозвольте доступ до локальної мережі перед входом. Бекендам у загальнодоступному інтернеті цей дозвіл не потрібен.</string>
     <string name="local_network_allow" formatted="false">Дозволити локальну мережу</string>
     <string name="local_network_settings" formatted="false">Відкрити налаштування застосунку</string>
-    <string name="order_new" formatted="false">Новий ордер</string>
     <string name="order_entry" formatted="false">Новий ручний ордер</string>
     <string name="order_confirm" formatted="false">Підтвердити ордер</string>
     <string name="order_quantity" formatted="false">Кількість</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Відкриті</string>
     <string name="records_recent" formatted="false">Останні</string>
     <string name="records_fills" formatted="false">Виконання</string>
-    <string name="records_refresh" formatted="false">Оновити</string>
-    <string name="records_fee" formatted="false">Комісія</string>
     <string name="records_details" formatted="false">Подробиці</string>
     <string name="records_hide_details" formatted="false">Закрити</string>
     <string name="records_thread" formatted="false">Потік</string>
@@ -592,4 +588,10 @@
     <string name="positions_direction_flat">Без позиції</string>
     <string name="positions_row_avgprice">Сер. %1$s</string>
     <string name="strategies_status_stopped">Зупинено</string>
+    <string name="orders_neworder_button">Новий ордер</string>
+    <string name="orders_row_size">Розмір: %1$s</string>
+    <string name="orders_row_price">Ціна: %1$s</string>
+    <string name="orders_execution_filledatprice">Виконано %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Комісія: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Скасувати</string>
 </resources>

@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">P&amp;L ที่ยังไม่รับรู้</string>
     <string name="instrument" formatted="false">ตราสาร</string>
     <string name="price" formatted="false">ราคา</string>
-    <string name="filled" formatted="false">จับคู่แล้ว</string>
     <string name="status" formatted="false">สถานะ</string>
     <string name="side" formatted="false">ฝั่ง</string>
     <string name="timeframe" formatted="false">กรอบเวลา</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">หากใช้แบ็กเอนด์ในเครือข่ายภายใน โปรดอนุญาตการเข้าถึงเครือข่ายภายในก่อนเข้าสู่ระบบ แบ็กเอนด์บนอินเทอร์เน็ตสาธารณะไม่ต้องใช้สิทธิ์นี้</string>
     <string name="local_network_allow" formatted="false">อนุญาตเครือข่ายภายใน</string>
     <string name="local_network_settings" formatted="false">เปิดการตั้งค่าแอป</string>
-    <string name="order_new" formatted="false">คำสั่งใหม่</string>
     <string name="order_entry" formatted="false">คำสั่งด้วยตนเองใหม่</string>
     <string name="order_confirm" formatted="false">ยืนยันคำสั่ง</string>
     <string name="order_quantity" formatted="false">จำนวน</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">ที่เปิดอยู่</string>
     <string name="records_recent" formatted="false">ล่าสุด</string>
     <string name="records_fills" formatted="false">รายการจับคู่</string>
-    <string name="records_refresh" formatted="false">รีเฟรช</string>
-    <string name="records_fee" formatted="false">ค่าธรรมเนียม</string>
     <string name="records_details" formatted="false">รายละเอียด</string>
     <string name="records_hide_details" formatted="false">ปิด</string>
     <string name="records_thread" formatted="false">เธรด</string>
@@ -589,4 +585,10 @@
     <string name="positions_direction_flat">ไม่มีสถานะ</string>
     <string name="positions_row_avgprice">เฉลี่ย %1$s</string>
     <string name="strategies_status_stopped">หยุดทำงาน</string>
+    <string name="orders_neworder_button">คำสั่งใหม่</string>
+    <string name="orders_row_size">ขนาด: %1$s</string>
+    <string name="orders_row_price">ราคา: %1$s</string>
+    <string name="orders_execution_filledatprice">จับคู่ %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">ค่าธรรมเนียม: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">ยกเลิก</string>
 </resources>

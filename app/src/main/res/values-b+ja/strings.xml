@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">未実現損益</string>
     <string name="instrument" formatted="false">銘柄</string>
     <string name="price" formatted="false">価格</string>
-    <string name="filled" formatted="false">約定済み</string>
     <string name="status" formatted="false">ステータス</string>
     <string name="side" formatted="false">売買区分</string>
     <string name="timeframe" formatted="false">時間足</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">ローカルネットワーク上のバックエンドを使用する場合は、サインイン前にローカルネットワークへのアクセスを許可してください。公開インターネット上のバックエンドにはこの権限は不要です。</string>
     <string name="local_network_allow" formatted="false">ローカルネットワークを許可</string>
     <string name="local_network_settings" formatted="false">アプリ設定を開く</string>
-    <string name="order_new" formatted="false">新規注文</string>
     <string name="order_entry" formatted="false">新規手動注文</string>
     <string name="order_confirm" formatted="false">注文を確定</string>
     <string name="order_quantity" formatted="false">数量</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">未約定</string>
     <string name="records_recent" formatted="false">最近</string>
     <string name="records_fills" formatted="false">約定</string>
-    <string name="records_refresh" formatted="false">更新</string>
-    <string name="records_fee" formatted="false">手数料</string>
     <string name="records_details" formatted="false">詳細</string>
     <string name="records_hide_details" formatted="false">閉じる</string>
     <string name="records_thread" formatted="false">スレッド</string>
@@ -589,4 +585,10 @@
     <string name="positions_direction_flat">ポジションなし</string>
     <string name="positions_row_avgprice">平均 %1$s</string>
     <string name="strategies_status_stopped">停止</string>
+    <string name="orders_neworder_button">新規注文</string>
+    <string name="orders_row_size">サイズ：%1$s</string>
+    <string name="orders_row_price">価格：%1$s</string>
+    <string name="orders_execution_filledatprice">約定 %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">手数料：%1$s %2$s</string>
+    <string name="orders_row_swipecancel">キャンセル</string>
 </resources>

@@ -131,16 +131,21 @@ private fun AuthenticatedApp(
                     Icon(painterResource(R.drawable.ic_nav_back), stringResource(R.string.nav_back))
                 }
             },
-            actions = { if (current.walletScoped && current != Route.HOME) WalletSelector(state, actions) },
+            actions = {
+                if (current.walletScoped && current != Route.HOME) WalletSelector(state, actions)
+                if (current == Route.ORDERS) NewOrderButton(state, actions.orders)
+            },
             windowInsets = WindowInsets(0),
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
         )
         if (current == Route.POSITIONS) PositionsSegments(timeline, onTimeline)
+        if (current == Route.ORDERS) OrdersSegments(state.records.segment, actions.records.selectSegment)
         Box(Modifier.weight(1f)) { lists.SaveableStateProvider(session.listKey) {
             val listState = rememberLazyListState()
             LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) { if (focusedAlert != null) listState.scrollToItem(0) }
             LazyColumn(Modifier.fillMaxSize().padding(16.dp).testTag("nav.list"), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                if ((state.isLoading || state.error != null) && !(current == Route.POSITIONS && !timeline)) {
+                val ownStatus = (current == Route.POSITIONS && !timeline) || current == Route.ORDERS
+                if ((state.isLoading || state.error != null) && !ownStatus) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -149,9 +154,7 @@ private fun AuthenticatedApp(
                     }
                 }
                 routeContent(current, state, actions, RouteContext(Route.overflow(visible), timeline, focusedAlert) { onNav(nav.push(it)) })
-                if (current == Route.HOME || current == Route.ORDERS ||
-                    (current == Route.ALERTS && focusedAlert == null)
-                ) {
+                if (current == Route.HOME || (current == Route.ALERTS && focusedAlert == null)) {
                     item { OutlinedButton(onClick = actions.refresh, enabled = !state.isLoading, modifier = Modifier.testTag("dashboard.refresh")) {
                         Text(stringResource(R.string.refresh))
                     } }
@@ -184,7 +187,7 @@ private fun LazyListScope.routeContent(current: Route, state: AppUiState, action
     when (current) {
         Route.HOME -> item { Column(verticalArrangement = Arrangement.spacedBy(16.dp)) { HomeScreen(state, actions, context.open) } }
         Route.POSITIONS -> if (context.timeline) item { PnlTimelineScreen(state.pnl, actions.pnl) } else positionsScreen(state, actions)
-        Route.ORDERS -> ordersScreen(state, actions.orders, state.records, actions.records)
+        Route.ORDERS -> ordersScreen(state, actions.orders, state.records, actions.records, actions.refresh)
         Route.ALERTS -> alertsScreen(state, context.focusedAlert, actions.push.dismissAlert)
         Route.ACCOUNTS -> venueAccountsScreen(state.venueAccounts, actions.refreshVenueAccounts)
         Route.SIGNALS -> signalsScreen(state.signals, actions.signals)

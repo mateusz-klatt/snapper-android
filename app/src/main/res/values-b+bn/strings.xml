@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">অবাস্তবায়িত PnL</string>
     <string name="instrument" formatted="false">ইনস্ট্রুমেন্ট</string>
     <string name="price" formatted="false">মূল্য</string>
-    <string name="filled" formatted="false">নির্বাহিত হয়েছে</string>
     <string name="status" formatted="false">স্ট্যাটাস</string>
     <string name="side" formatted="false">সাইড</string>
     <string name="timeframe" formatted="false">টাইমফ্রেম</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">স্থানীয় নেটওয়ার্কের ব্যাকএন্ডের জন্য সাইন ইন করার আগে স্থানীয় নেটওয়ার্কে প্রবেশের অনুমতি দিন। পাবলিক ইন্টারনেটের ব্যাকএন্ডের এই অনুমতি প্রয়োজন নেই।</string>
     <string name="local_network_allow" formatted="false">স্থানীয় নেটওয়ার্কের অনুমতি দিন</string>
     <string name="local_network_settings" formatted="false">অ্যাপের সেটিংস খুলুন</string>
-    <string name="order_new" formatted="false">নতুন অর্ডার</string>
     <string name="order_entry" formatted="false">নতুন ম্যানুয়াল অর্ডার</string>
     <string name="order_confirm" formatted="false">অর্ডার নিশ্চিত করুন</string>
     <string name="order_quantity" formatted="false">পরিমাণ</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">ওপেন</string>
     <string name="records_recent" formatted="false">সাম্প্রতিক</string>
     <string name="records_fills" formatted="false">অর্ডার নির্বাহ</string>
-    <string name="records_refresh" formatted="false">রিফ্রেশ</string>
-    <string name="records_fee" formatted="false">ফি</string>
     <string name="records_details" formatted="false">বিস্তারিত</string>
     <string name="records_hide_details" formatted="false">বন্ধ করুন</string>
     <string name="records_thread" formatted="false">থ্রেড</string>
@@ -590,4 +586,10 @@
     <string name="positions_direction_flat">পজিশন নেই</string>
     <string name="positions_row_avgprice">গড় %1$s</string>
     <string name="strategies_status_stopped">বন্ধ</string>
+    <string name="orders_neworder_button">নতুন অর্ডার</string>
+    <string name="orders_row_size">সাইজ: %1$s</string>
+    <string name="orders_row_price">মূল্য: %1$s</string>
+    <string name="orders_execution_filledatprice">%1$s নির্বাহিত, মূল্য %2$s</string>
+    <string name="orders_execution_feewithasset">ফি: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">বাতিল</string>
 </resources>

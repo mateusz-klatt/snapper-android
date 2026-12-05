@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Gerçekleşmemiş PnL</string>
     <string name="instrument" formatted="false">Enstrüman</string>
     <string name="price" formatted="false">Fiyat</string>
-    <string name="filled" formatted="false">Gerçekleşen</string>
     <string name="status" formatted="false">Durum</string>
     <string name="side" formatted="false">Yön</string>
     <string name="timeframe" formatted="false">Zaman aralığı</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Yerel ağınızdaki bir sunucu için giriş yapmadan önce yerel ağ erişimine izin verin. Genel internetteki sunucular bu izne ihtiyaç duymaz.</string>
     <string name="local_network_allow" formatted="false">Yerel ağ erişimine izin ver</string>
     <string name="local_network_settings" formatted="false">Uygulama ayarlarını aç</string>
-    <string name="order_new" formatted="false">Yeni emir</string>
     <string name="order_entry" formatted="false">Yeni manuel emir</string>
     <string name="order_confirm" formatted="false">Emri onayla</string>
     <string name="order_quantity" formatted="false">Miktar</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Açık</string>
     <string name="records_recent" formatted="false">Son</string>
     <string name="records_fills" formatted="false">Gerçekleşmeler</string>
-    <string name="records_refresh" formatted="false">Yenile</string>
-    <string name="records_fee" formatted="false">Ücret</string>
     <string name="records_details" formatted="false">Ayrıntılar</string>
     <string name="records_hide_details" formatted="false">Kapat</string>
     <string name="records_thread" formatted="false">Konu dizisi</string>
@@ -590,4 +586,10 @@
     <string name="positions_direction_flat">Pozisyon yok</string>
     <string name="positions_row_avgprice">Ort. %1$s</string>
     <string name="strategies_status_stopped">Durduruldu</string>
+    <string name="orders_neworder_button">Yeni emir</string>
+    <string name="orders_row_size">Miktar: %1$s</string>
+    <string name="orders_row_price">Fiyat: %1$s</string>
+    <string name="orders_execution_filledatprice">%1$s, %2$s fiyatından gerçekleşti</string>
+    <string name="orders_execution_feewithasset">Ücret: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">İptal</string>
 </resources>

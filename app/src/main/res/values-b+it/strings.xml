@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">PnL non realizzato</string>
     <string name="instrument" formatted="false">Strumento</string>
     <string name="price" formatted="false">Prezzo</string>
-    <string name="filled" formatted="false">Eseguito</string>
     <string name="status" formatted="false">Stato</string>
     <string name="side" formatted="false">Direzione</string>
     <string name="timeframe" formatted="false">Intervallo</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Per un backend sulla rete locale, consenti l’accesso alla rete locale prima di accedere. I backend su Internet pubblico non richiedono questa autorizzazione.</string>
     <string name="local_network_allow" formatted="false">Consenti rete locale</string>
     <string name="local_network_settings" formatted="false">Apri impostazioni dell’app</string>
-    <string name="order_new" formatted="false">Nuovo ordine</string>
     <string name="order_entry" formatted="false">Nuovo ordine manuale</string>
     <string name="order_confirm" formatted="false">Conferma ordine</string>
     <string name="order_quantity" formatted="false">Quantità</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Aperti</string>
     <string name="records_recent" formatted="false">Recenti</string>
     <string name="records_fills" formatted="false">Esecuzioni</string>
-    <string name="records_refresh" formatted="false">Aggiorna</string>
-    <string name="records_fee" formatted="false">Commissione</string>
     <string name="records_details" formatted="false">Dettagli</string>
     <string name="records_hide_details" formatted="false">Chiudi</string>
     <string name="records_thread" formatted="false">Thread</string>
@@ -591,4 +587,10 @@
     <string name="positions_direction_flat">Neutra</string>
     <string name="positions_row_avgprice">Prezzo medio %1$s</string>
     <string name="strategies_status_stopped">Arrestato</string>
+    <string name="orders_neworder_button">Nuovo ordine</string>
+    <string name="orders_row_size">Dimensione: %1$s</string>
+    <string name="orders_row_price">Prezzo: %1$s</string>
+    <string name="orders_execution_filledatprice">Eseguito %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Commissione: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Annulla</string>
 </resources>

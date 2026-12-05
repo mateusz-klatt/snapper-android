@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">အကောင်အထည်မပေါ်သေးသော P&amp;L</string>
     <string name="instrument" formatted="false">ကုန်သွယ်ပစ္စည်း</string>
     <string name="price" formatted="false">ဈေးနှုန်း</string>
-    <string name="filled" formatted="false">ဖြည့်ပြီး</string>
     <string name="status" formatted="false">အခြေအနေ</string>
     <string name="side" formatted="false">ဘက်</string>
     <string name="timeframe" formatted="false">အချိန်ကာလ</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">သင့်ဒေသတွင်းကွန်ရက်ရှိ ဆာဗာအတွက် ဝင်ရောက်ခြင်းမပြုမီ ဒေသတွင်းကွန်ရက် အသုံးပြုခွင့်ပေးပါ။ အများသုံးအင်တာနက်ရှိ ဆာဗာများအတွက် ဤခွင့်ပြုချက် မလိုအပ်ပါ။</string>
     <string name="local_network_allow" formatted="false">ဒေသတွင်းကွန်ရက် ခွင့်ပြုပါ</string>
     <string name="local_network_settings" formatted="false">အက်ပ်ဆက်တင်များ ဖွင့်ပါ</string>
-    <string name="order_new" formatted="false">အော်ဒါအသစ်</string>
     <string name="order_entry" formatted="false">ကိုယ်တိုင်တင်သည့် အော်ဒါအသစ်</string>
     <string name="order_confirm" formatted="false">အော်ဒါ အတည်ပြုပါ</string>
     <string name="order_quantity" formatted="false">အရေအတွက်</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">ဖွင့်ထားသော</string>
     <string name="records_recent" formatted="false">မကြာသေးမီ</string>
     <string name="records_fills" formatted="false">အော်ဒါအကောင်အထည်ဖော်မှုများ</string>
-    <string name="records_refresh" formatted="false">ပြန်လည်မွမ်းမံပါ</string>
-    <string name="records_fee" formatted="false">အခကြေးငွေ</string>
     <string name="records_details" formatted="false">အသေးစိတ်</string>
     <string name="records_hide_details" formatted="false">ပိတ်ပါ</string>
     <string name="records_thread" formatted="false">ဆွေးနွေးကြောင်း</string>
@@ -589,4 +585,10 @@
     <string name="positions_direction_flat">အနေအထားမရှိ</string>
     <string name="positions_row_avgprice">ပျမ်းမျှ %1$s</string>
     <string name="strategies_status_stopped">ရပ်တန့်ထားသည်</string>
+    <string name="orders_neworder_button">အော်ဒါအသစ်</string>
+    <string name="orders_row_size">ပမာဏ: %1$s</string>
+    <string name="orders_row_price">ဈေးနှုန်း: %1$s</string>
+    <string name="orders_execution_filledatprice">%1$s ကို %2$s တွင် ဖြည့်ပြီး</string>
+    <string name="orders_execution_feewithasset">အခကြေးငွေ: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">ပယ်ဖျက်ပါ</string>
 </resources>

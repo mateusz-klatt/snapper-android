@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Nerealizētā PnL</string>
     <string name="instrument" formatted="false">Instruments</string>
     <string name="price" formatted="false">Cena</string>
-    <string name="filled" formatted="false">Izpildīts</string>
     <string name="status" formatted="false">Statuss</string>
     <string name="side" formatted="false">Puse</string>
     <string name="timeframe" formatted="false">Laika intervāls</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Ja serveris atrodas lokālajā tīklā, pirms pierakstīšanās atļaujiet piekļuvi lokālajam tīklam. Publiskā interneta serveriem šī atļauja nav vajadzīga.</string>
     <string name="local_network_allow" formatted="false">Atļaut piekļuvi lokālajam tīklam</string>
     <string name="local_network_settings" formatted="false">Atvērt lietotnes iestatījumus</string>
-    <string name="order_new" formatted="false">Jauns rīkojums</string>
     <string name="order_entry" formatted="false">Jauns manuāls rīkojums</string>
     <string name="order_confirm" formatted="false">Apstiprināt rīkojumu</string>
     <string name="order_quantity" formatted="false">Daudzums</string>
@@ -170,8 +168,6 @@
     <string name="records_open" formatted="false">Atvērtie</string>
     <string name="records_recent" formatted="false">Pēdējie</string>
     <string name="records_fills" formatted="false">Izpildes</string>
-    <string name="records_refresh" formatted="false">Atsvaidzināt</string>
-    <string name="records_fee" formatted="false">Komisijas maksa</string>
     <string name="records_details" formatted="false">Informācija</string>
     <string name="records_hide_details" formatted="false">Aizvērt</string>
     <string name="records_thread" formatted="false">Pavediens</string>
@@ -591,4 +587,10 @@
     <string name="positions_direction_flat">Bez pozīcijas</string>
     <string name="positions_row_avgprice">Vid. %1$s</string>
     <string name="strategies_status_stopped">Apturēts</string>
+    <string name="orders_neworder_button">Jauns rīkojums</string>
+    <string name="orders_row_size">Apjoms: %1$s</string>
+    <string name="orders_row_price">Cena: %1$s</string>
+    <string name="orders_execution_filledatprice">Izpildīts %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Komisija: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Atcelt</string>
 </resources>
