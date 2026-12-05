@@ -578,4 +578,15 @@
     <string name="users_empty_message">Watumiaji wa jukwaa wataonekana hapa.</string>
     <string name="delegates_empty_title">Hakuna wawakilishi wa AI</string>
     <string name="delegates_empty_message">Wawakilishi wa AI wataonekana hapa.</string>
+    <string name="positions_loading">Inapakia nafasi…</string>
+    <string name="positions_error_loadfailed_title">Haikuweza kupakia nafasi</string>
+    <string name="positions_empty_title">Hakuna nafasi zilizo wazi</string>
+    <string name="positions_empty_message">Nafasi zitaonekana hapa ukiwa na maagizo yaliyo wazi.</string>
+    <string name="positions_row_actions_close">Funga</string>
+    <string name="positions_row_actions_reduce">Punguza</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s kwenye %2$s</string>
+    <string name="positions_direction_long">Nafasi ya kununua</string>
+    <string name="positions_direction_short">Nafasi ya kuuza</string>
+    <string name="positions_direction_flat">Hakuna nafasi</string>
+    <string name="positions_row_avgprice">Wastani: %1$s</string>
 </resources>

@@ -578,4 +578,15 @@
     <string name="users_empty_message">Platformgebruikers verschijnen hier.</string>
     <string name="delegates_empty_title">Geen AI-gemachtigden</string>
     <string name="delegates_empty_message">AI-gemachtigden verschijnen hier.</string>
+    <string name="positions_loading">Posities laden…</string>
+    <string name="positions_error_loadfailed_title">Kan posities niet laden</string>
+    <string name="positions_empty_title">Geen open posities</string>
+    <string name="positions_empty_message">Posities verschijnen hier zodra je open posities hebt.</string>
+    <string name="positions_row_actions_close">Sluiten</string>
+    <string name="positions_row_actions_reduce">Verkleinen</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s op %2$s</string>
+    <string name="positions_direction_long">Long</string>
+    <string name="positions_direction_short">Short</string>
+    <string name="positions_direction_flat">Geen positie</string>
+    <string name="positions_row_avgprice">Gem. prijs %1$s</string>
 </resources>

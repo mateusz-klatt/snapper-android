@@ -175,7 +175,7 @@ private fun LoadFailedState(tag: String, error: UiError, retry: () -> Unit) {
 }
 
 @Composable
-private fun Unavailable(tag: String, @DrawableRes icon: Int, @StringRes title: Int, message: String, action: (@Composable () -> Unit)? = null) {
+internal fun Unavailable(tag: String, @DrawableRes icon: Int, @StringRes title: Int, message: String, action: (@Composable () -> Unit)? = null) {
     Column(
         Modifier.fillMaxWidth().padding(vertical = 48.dp, horizontal = 16.dp).testTag(tag),
         horizontalAlignment = Alignment.CenterHorizontally,

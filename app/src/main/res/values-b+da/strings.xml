@@ -578,4 +578,15 @@
     <string name="users_empty_message">Platformens brugere vises her.</string>
     <string name="delegates_empty_title">Ingen AI-delegerede</string>
     <string name="delegates_empty_message">AI-delegerede vises her.</string>
+    <string name="positions_loading">Indlæser positioner…</string>
+    <string name="positions_error_loadfailed_title">Kunne ikke indlæse positioner</string>
+    <string name="positions_empty_title">Ingen åbne positioner</string>
+    <string name="positions_empty_message">Positioner vises her, når du har åbne positioner.</string>
+    <string name="positions_row_actions_close">Luk</string>
+    <string name="positions_row_actions_reduce">Reducer</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s på %2$s</string>
+    <string name="positions_direction_long">Lang</string>
+    <string name="positions_direction_short">Kort</string>
+    <string name="positions_direction_flat">Ingen position</string>
+    <string name="positions_row_avgprice">Gns. %1$s</string>
 </resources>

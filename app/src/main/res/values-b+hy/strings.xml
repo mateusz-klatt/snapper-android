@@ -578,4 +578,15 @@
     <string name="users_empty_message">Հարթակի օգտատերերը կհայտնվեն այստեղ։</string>
     <string name="delegates_empty_title">AI պատվիրակներ չկան</string>
     <string name="delegates_empty_message">AI պատվիրակներն այստեղ կհայտնվեն։</string>
+    <string name="positions_loading">Դիրքերը բեռնվում են…</string>
+    <string name="positions_error_loadfailed_title">Չհաջողվեց բեռնել դիրքերը</string>
+    <string name="positions_empty_title">Բաց դիրքեր չկան</string>
+    <string name="positions_empty_message">Դիրքերը այստեղ կհայտնվեն, երբ բաց դիրքեր ունենաք։</string>
+    <string name="positions_row_actions_close">Փակել</string>
+    <string name="positions_row_actions_reduce">Նվազեցնել</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s՝ %2$s բորսայում</string>
+    <string name="positions_direction_long">Երկար</string>
+    <string name="positions_direction_short">Կարճ</string>
+    <string name="positions_direction_flat">Առանց դիրքի</string>
+    <string name="positions_row_avgprice">Միջին %1$s</string>
 </resources>

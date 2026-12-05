@@ -579,4 +579,15 @@
     <string name="users_empty_message">Les utilisateurs de la plateforme apparaîtront ici.</string>
     <string name="delegates_empty_title">Aucun délégué AI</string>
     <string name="delegates_empty_message">Les délégués AI apparaîtront ici.</string>
+    <string name="positions_loading">Chargement des positions…</string>
+    <string name="positions_error_loadfailed_title">Impossible de charger les positions</string>
+    <string name="positions_empty_title">Aucune position ouverte</string>
+    <string name="positions_empty_message">Les positions apparaîtront ici lorsque vous aurez des positions ouvertes.</string>
+    <string name="positions_row_actions_close">Clôturer</string>
+    <string name="positions_row_actions_reduce">Réduire</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s sur %2$s</string>
+    <string name="positions_direction_long">Longue</string>
+    <string name="positions_direction_short">Courte</string>
+    <string name="positions_direction_flat">Neutre</string>
+    <string name="positions_row_avgprice">Moy. %1$s</string>
 </resources>

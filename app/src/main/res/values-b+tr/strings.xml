@@ -578,4 +578,15 @@
     <string name="users_empty_message">Platform kullanıcıları burada görünecek.</string>
     <string name="delegates_empty_title">AI vekili yok</string>
     <string name="delegates_empty_message">AI vekilleri burada görünecek.</string>
+    <string name="positions_loading">Pozisyonlar yükleniyor…</string>
+    <string name="positions_error_loadfailed_title">Pozisyonlar yüklenemedi</string>
+    <string name="positions_empty_title">Açık pozisyon yok</string>
+    <string name="positions_empty_message">Açık emirleriniz olduğunda pozisyonlar burada görünecek.</string>
+    <string name="positions_row_actions_close">Kapat</string>
+    <string name="positions_row_actions_reduce">Azalt</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s, borsa: %2$s</string>
+    <string name="positions_direction_long">Uzun</string>
+    <string name="positions_direction_short">Kısa</string>
+    <string name="positions_direction_flat">Pozisyon yok</string>
+    <string name="positions_row_avgprice">Ort. %1$s</string>
 </resources>

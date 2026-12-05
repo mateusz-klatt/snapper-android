@@ -578,4 +578,15 @@
     <string name="users_empty_message">प्लेटफ़ॉर्म उपयोगकर्ता यहाँ दिखाई देंगे।</string>
     <string name="delegates_empty_title">कोई AI प्रतिनिधि नहीं</string>
     <string name="delegates_empty_message">AI प्रतिनिधि यहाँ दिखाई देंगे।</string>
+    <string name="positions_loading">पोज़ीशन लोड हो रही हैं…</string>
+    <string name="positions_error_loadfailed_title">पोज़ीशन लोड नहीं हो सकीं</string>
+    <string name="positions_empty_title">कोई ओपन पोज़ीशन नहीं</string>
+    <string name="positions_empty_message">जब आपके पास ओपन ऑर्डर होंगे, पोज़ीशन यहां दिखाई देंगी।</string>
+    <string name="positions_row_actions_close">बंद करें</string>
+    <string name="positions_row_actions_reduce">कम करें</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s, एक्सचेंज: %2$s</string>
+    <string name="positions_direction_long">लॉन्ग</string>
+    <string name="positions_direction_short">शॉर्ट</string>
+    <string name="positions_direction_flat">कोई पोज़ीशन नहीं</string>
+    <string name="positions_row_avgprice">औसत %1$s</string>
 </resources>

@@ -578,4 +578,15 @@
     <string name="users_empty_message">Notendur vettvangsins birtast hér.</string>
     <string name="delegates_empty_title">Engir AI-fulltrúar</string>
     <string name="delegates_empty_message">AI-fulltrúar birtast hér.</string>
+    <string name="positions_loading">Hleður stöðum…</string>
+    <string name="positions_error_loadfailed_title">Ekki tókst að hlaða stöðum</string>
+    <string name="positions_empty_title">Engar opnar stöður</string>
+    <string name="positions_empty_message">Stöður birtast hér þegar þú ert með opnar stöður.</string>
+    <string name="positions_row_actions_close">Loka</string>
+    <string name="positions_row_actions_reduce">Minnka</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s á %2$s</string>
+    <string name="positions_direction_long">Langstaða</string>
+    <string name="positions_direction_short">Skortstaða</string>
+    <string name="positions_direction_flat">Engin staða</string>
+    <string name="positions_row_avgprice">Meðalverð %1$s</string>
 </resources>

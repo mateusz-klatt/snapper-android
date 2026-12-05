@@ -578,4 +578,15 @@
     <string name="users_empty_message">کاربران پلتفرم اینجا نمایش داده می‌شوند.</string>
     <string name="delegates_empty_title">هیچ نماینده AI وجود ندارد</string>
     <string name="delegates_empty_message">نمایندگان AI اینجا نشان داده خواهند شد.</string>
+    <string name="positions_loading">در حال بارگذاری موقعیت‌ها…</string>
+    <string name="positions_error_loadfailed_title">موقعیت‌ها بارگذاری نشدند</string>
+    <string name="positions_empty_title">هیچ موقعیت بازی وجود ندارد</string>
+    <string name="positions_empty_message">وقتی سفارش‌های باز داشته باشید، موقعیت‌ها اینجا نمایش داده می‌شوند.</string>
+    <string name="positions_row_actions_close">بستن</string>
+    <string name="positions_row_actions_reduce">کاهش</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s در %2$s</string>
+    <string name="positions_direction_long">خرید</string>
+    <string name="positions_direction_short">فروش</string>
+    <string name="positions_direction_flat">بدون موقعیت</string>
+    <string name="positions_row_avgprice">میانگین %1$s</string>
 </resources>

@@ -581,4 +581,15 @@
     <string name="users_empty_message">Taispeánfar úsáideoirí an ardáin anseo.</string>
     <string name="delegates_empty_title">Gan ionadaithe AI</string>
     <string name="delegates_empty_message">Taispeánfar ionadaithe AI anseo.</string>
+    <string name="positions_loading">Suíomhanna á luchtú…</string>
+    <string name="positions_error_loadfailed_title">Níorbh fhéidir suíomhanna a luchtú</string>
+    <string name="positions_empty_title">Gan suíomhanna oscailte</string>
+    <string name="positions_empty_message">Beidh do shuíomhanna oscailte le feiceáil anseo.</string>
+    <string name="positions_row_actions_close">Dún</string>
+    <string name="positions_row_actions_reduce">Laghdaigh</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s ar %2$s</string>
+    <string name="positions_direction_long">Fada</string>
+    <string name="positions_direction_short">Gearr</string>
+    <string name="positions_direction_flat">Gan suíomh</string>
+    <string name="positions_row_avgprice">Meán %1$s</string>
 </resources>

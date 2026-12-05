@@ -579,4 +579,15 @@
     <string name="users_empty_message">Utilizatorii platformei vor apărea aici.</string>
     <string name="delegates_empty_title">Niciun delegat AI</string>
     <string name="delegates_empty_message">Delegații AI vor apărea aici.</string>
+    <string name="positions_loading">Se încarcă pozițiile…</string>
+    <string name="positions_error_loadfailed_title">Nu s-au putut încărca pozițiile</string>
+    <string name="positions_empty_title">Nicio poziție deschisă</string>
+    <string name="positions_empty_message">Pozițiile vor apărea aici când vei avea ordine deschise.</string>
+    <string name="positions_row_actions_close">Închide</string>
+    <string name="positions_row_actions_reduce">Reduce</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s pe %2$s</string>
+    <string name="positions_direction_long">Long</string>
+    <string name="positions_direction_short">Short</string>
+    <string name="positions_direction_flat">Fără poziție</string>
+    <string name="positions_row_avgprice">Med. %1$s</string>
 </resources>

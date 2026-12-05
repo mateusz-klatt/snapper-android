@@ -577,4 +577,15 @@
     <string name="users_empty_message">プラットフォームのユーザーがここに表示されます。</string>
     <string name="delegates_empty_title">AI デリゲートがありません</string>
     <string name="delegates_empty_message">AI デリゲートがここに表示されます。</string>
+    <string name="positions_loading">ポジションを読み込み中…</string>
+    <string name="positions_error_loadfailed_title">ポジションを読み込めませんでした</string>
+    <string name="positions_empty_title">オープンポジションなし</string>
+    <string name="positions_empty_message">未決注文があるとポジションがここに表示されます。</string>
+    <string name="positions_row_actions_close">クローズ</string>
+    <string name="positions_row_actions_reduce">削減</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s（取引所：%2$s）</string>
+    <string name="positions_direction_long">ロング</string>
+    <string name="positions_direction_short">ショート</string>
+    <string name="positions_direction_flat">ポジションなし</string>
+    <string name="positions_row_avgprice">平均 %1$s</string>
 </resources>

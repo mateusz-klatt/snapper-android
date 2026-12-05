@@ -579,4 +579,15 @@
     <string name="users_empty_message">Platformas lietotāji tiks rādīti šeit.</string>
     <string name="delegates_empty_title">Nav AI delegātu</string>
     <string name="delegates_empty_message">AI delegāti tiks parādīti šeit.</string>
+    <string name="positions_loading">Notiek pozīciju ielāde…</string>
+    <string name="positions_error_loadfailed_title">Neizdevās ielādēt pozīcijas</string>
+    <string name="positions_empty_title">Nav atvērtu pozīciju</string>
+    <string name="positions_empty_message">Pozīcijas parādīsies šeit, kad būs atvērti rīkojumi.</string>
+    <string name="positions_row_actions_close">Aizvērt</string>
+    <string name="positions_row_actions_reduce">Samazināt</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s biržā %2$s</string>
+    <string name="positions_direction_long">Garā</string>
+    <string name="positions_direction_short">Īsā</string>
+    <string name="positions_direction_flat">Bez pozīcijas</string>
+    <string name="positions_row_avgprice">Vid. %1$s</string>
 </resources>

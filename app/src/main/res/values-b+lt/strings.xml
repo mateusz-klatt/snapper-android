@@ -580,4 +580,15 @@
     <string name="users_empty_message">Platformos naudotojai bus rodomi čia.</string>
     <string name="delegates_empty_title">Nėra AI delegatų</string>
     <string name="delegates_empty_message">AI delegatai bus rodomi čia.</string>
+    <string name="positions_loading">Įkeliamos pozicijos…</string>
+    <string name="positions_error_loadfailed_title">Nepavyko įkelti pozicijų</string>
+    <string name="positions_empty_title">Atvirų pozicijų nėra</string>
+    <string name="positions_empty_message">Pozicijos bus rodomos čia, kai turėsite atvirų pavedimų.</string>
+    <string name="positions_row_actions_close">Uždaryti</string>
+    <string name="positions_row_actions_reduce">Sumažinti</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s biržoje %2$s</string>
+    <string name="positions_direction_long">Ilgoji</string>
+    <string name="positions_direction_short">Trumpoji</string>
+    <string name="positions_direction_flat">Be pozicijos</string>
+    <string name="positions_row_avgprice">Vid. %1$s</string>
 </resources>

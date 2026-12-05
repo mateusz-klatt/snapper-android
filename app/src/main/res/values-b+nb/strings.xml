@@ -578,4 +578,15 @@
     <string name="users_empty_message">Brukere på plattformen vises her.</string>
     <string name="delegates_empty_title">Ingen AI-delegater</string>
     <string name="delegates_empty_message">AI-delegater vises her.</string>
+    <string name="positions_loading">Laster posisjoner…</string>
+    <string name="positions_error_loadfailed_title">Kunne ikke laste posisjoner</string>
+    <string name="positions_empty_title">Ingen åpne posisjoner</string>
+    <string name="positions_empty_message">Posisjoner vises her når du har åpne posisjoner.</string>
+    <string name="positions_row_actions_close">Lukk</string>
+    <string name="positions_row_actions_reduce">Reduser</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s på %2$s</string>
+    <string name="positions_direction_long">Lang</string>
+    <string name="positions_direction_short">Kort</string>
+    <string name="positions_direction_flat">Ingen posisjon</string>
+    <string name="positions_row_avgprice">Snitt %1$s</string>
 </resources>
