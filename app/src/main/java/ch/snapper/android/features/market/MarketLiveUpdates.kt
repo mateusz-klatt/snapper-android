@@ -41,11 +41,12 @@ object MarketLiveUpdates {
      * metrics and ticks whenever the exchange, instrument or timeframe changes, a market that belongs to another
      * selection (an exchange switch whose catalog is empty, still loading or failed never starts a new load) must not
      * leave its chart, KPIs or delayed badge behind: it is replaced by an empty placeholder state that keeps only the
-     * connection status.
+     * connection and stream status.
      */
     fun forSelection(market: MarketState, selection: MarketCatalogState): MarketState =
         if (isCurrent(market, selection)) market
-        else MarketState(selection.exchange, selection.instrument, selection.timeframe, liveStatus = market.liveStatus)
+        else MarketState(selection.exchange, selection.instrument, selection.timeframe, liveStatus = market.liveStatus,
+            stream = market.stream)
 
     fun isCurrent(market: MarketState, selection: MarketCatalogState): Boolean =
         market.exchange == selection.exchange && market.instrument == selection.instrument && market.timeframe == selection.timeframe

@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Pasirinkite instrumentą</string>
     <string name="market_status_delayed" formatted="false">Su uždelsimu</string>
     <string name="market_status_live" formatted="false">Tiesioginis</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Žvakių grafikas, %1$d žvakių, nuo %2$s iki %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Išvestinės priemonės</string>
     <string name="market_related_type_exact" formatted="false">Tas pats bazinis aktyvas</string>

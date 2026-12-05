@@ -1,6 +1,8 @@
 package ch.snapper.android.ui
 
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -24,12 +26,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ch.snapper.android.MarketState
 import ch.snapper.android.R
+import ch.snapper.android.features.live.MarketStreamState
 import ch.snapper.android.features.market.MarketCatalogActions
 import ch.snapper.android.features.market.MarketCatalogState
 import ch.snapper.android.features.market.MarketLiveThrottle
@@ -111,8 +115,8 @@ internal fun rememberThrottledMarket(market: MarketState): MarketState {
 private fun nowMillis(): Long = System.nanoTime() / 1_000_000L
 
 /**
- * iOS MarketStatusRow: a loading spinner, the error with retry, or the green "Live" dot once the chart for the
- * selection has loaded, followed by the trailing "Delayed" capsule.
+ * iOS MarketStatusRow: a loading spinner, the snapshot error with retry, or the market stream dot, followed by the
+ * trailing "Delayed" capsule. The dot follows the market WebSocket stream (decision D3), not the REST snapshot.
  */
 @Composable
 private fun MarketStatusRow(state: MarketState, retry: () -> Unit) {
@@ -123,9 +127,7 @@ private fun MarketStatusRow(state: MarketState, retry: () -> Unit) {
                     CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
                 }
                 state.error != null -> ErrorCard(state.error, retry)
-                state.loaded -> MarketStatusLabel(R.string.market_status_live, "market.live") {
-                    Box(Modifier.size(8.dp).background(FinancialGreen, CircleShape))
-                }
+                else -> MarketStreamIndicator(state.stream)
             }
         }
         if (MarketLiveUpdates.isDelayed(state.tick, state.exchange, state.instrument)) DelayedBadge()
@@ -138,6 +140,40 @@ private fun MarketStatusLabel(label: Int, tag: String, indicator: @Composable ()
         horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         indicator()
         Text(stringResource(label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** iOS system orange and system gray, as used by the Home connection badge and the alert tones. */
+private val StreamOrange = Color(0xFFFF9500)
+private val StreamGrey = Color(0xFF8E8E93)
+
+private enum class StreamTone(val color: Color, val tag: String) {
+    GREEN(FinancialGreen, "green"), ORANGE(StreamOrange, "orange"), GREY(StreamGrey, "grey"),
+}
+
+private fun MarketStreamState.tone(): StreamTone = when (this) {
+    MarketStreamState.LIVE -> StreamTone.GREEN
+    MarketStreamState.STALE, MarketStreamState.RECONNECTING -> StreamTone.ORANGE
+    MarketStreamState.DISCONNECTED -> StreamTone.GREY
+}
+
+private fun MarketStreamState.label(): Int = when (this) {
+    MarketStreamState.LIVE -> R.string.market_status_live
+    MarketStreamState.STALE -> R.string.market_status_stale
+    MarketStreamState.RECONNECTING -> R.string.market_status_reconnecting
+    MarketStreamState.DISCONNECTED -> R.string.market_status_offline
+}
+
+/** The dot and its label announce the stream state once, as the row's state description. */
+@Composable
+private fun MarketStreamIndicator(stream: MarketStreamState) {
+    val label = stringResource(stream.label())
+    val tone = stream.tone()
+    Row(Modifier.testTag("market.stream").semantics(mergeDescendants = true) { stateDescription = label },
+        verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        Box(Modifier.testTag("market.stream.dot.${tone.tag}").size(8.dp).background(tone.color, CircleShape))
+        Text(label, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
 

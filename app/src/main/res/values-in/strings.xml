@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Pilih instrumen</string>
     <string name="market_status_delayed" formatted="false">Tertunda</string>
     <string name="market_status_live" formatted="false">Real-time</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Grafik candlestick, %1$d bar, %2$s hingga %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivatif</string>
     <string name="market_related_type_exact" formatted="false">Aset dasar yang sama</string>

@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Vyberte instrument</string>
     <string name="market_status_delayed" formatted="false">Zpožděné</string>
     <string name="market_status_live" formatted="false">Živě</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Svíčkový graf, %1$d svíček, %2$s až %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Deriváty</string>
     <string name="market_related_type_exact" formatted="false">Stejné podkladové aktivum</string>

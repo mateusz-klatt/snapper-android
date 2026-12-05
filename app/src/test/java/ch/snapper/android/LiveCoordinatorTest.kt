@@ -50,6 +50,58 @@ class LiveCoordinatorTest {
         coordinator.invalidate()
     }
 
+    @Test fun marketStreamFollowsTheSocketNotTheSnapshot() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val snapshots = mutableListOf<MarketLoadTicket>()
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, snapshots::add, {}, {}) { testScheduler.currentTime }
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        runCurrent()
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        val first = establish(transport)
+        // Live on the subscription alone: the snapshot is still outstanding, and a failed one does not change it.
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        coordinator.snapshotFailed(snapshots.single())
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+
+        advanceTimeBy(20_000); first.tick(); runCurrent()
+        advanceTimeBy(29_999); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        advanceTimeBy(1); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        // Frames for other topics are not market data for the selection.
+        first.event("order_event", "orders.events.venue.BTC.accepted"); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        first.tick(seq = 3); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+
+        first.observer.closed(); runCurrent()
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        advanceTimeBy(500); runCurrent()
+        assertEquals(2, transport.sockets.size)
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        establish(transport)
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+
+        coordinator.setMarketVisible(false)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.setMarketVisible(true); runCurrent(); establish(transport)
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        coordinator.setForeground(false)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
+    @Test fun deniedMarketTopicsLeaveTheStreamDisconnected() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, {}, {}, {}) { testScheduler.currentTime }
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        establish(transport, denyMarket = true)
+        assertEquals(LiveConnectionStatus.SUBSCRIBED, coordinator.state.status)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
     @Test fun delayedAcknowledgementDoesNotStartRestAndFailedHandshakeRecoversAfterFallback() = runTest {
         val transport = Transport(); val bound = binding(transport)
         val snapshots = mutableListOf<MarketLoadTicket>()
@@ -303,6 +355,11 @@ class LiveCoordinatorTest {
             .getValue("topics").jsonArray.map { it.jsonPrimitive.content }.toSet()
         fun control(type: String, extra: String = "") {
             observer.frame("""{"type":"$type","session_id":"server","sequence_id":${++sequence},"public_id":"control-$sequence","timestamp":"2026-10-16T12:00:00Z"$extra}""".toByteArray())
+        }
+        fun tick(seq: Int = 2) {
+            observer.frame("""{"type":"tick","topic":"market.venue.BTC.ticks","session_id":"publisher","sequence_id":$seq,
+                "public_id":"tick-$seq","timestamp":"2026-10-16T12:00:00Z","exchange":"venue","instrument":"BTC",
+                "last":"1","volume":"1"}""".toByteArray())
         }
         fun event(type: String, topic: String, seq: Int = 1, wallet: String = "w") {
             observer.frame("""{"type":"$type","topic":"$topic","session_id":"publisher","sequence_id":$seq,"public_id":"event-$seq","timestamp":"2026-10-16T12:00:00Z","wallet_public_id":"$wallet"}""".toByteArray())

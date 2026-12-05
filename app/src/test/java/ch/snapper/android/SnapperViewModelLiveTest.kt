@@ -58,6 +58,23 @@ class SnapperViewModelLiveTest {
         assertEquals(1, client.candleReads)
     }
 
+    @Test fun marketStreamStateReachesTheScreenIndependentlyOfTheSnapshot() = runTest(dispatcher) {
+        val stream = ch.snapper.android.features.live.MarketStreamState.LIVE
+        val held = CompletableDeferred<List<CandleDto>>()
+        client.candleRead = { held.await() }
+        val model = start(); val socket = client.sockets.last()
+        assertEquals(ch.snapper.android.features.live.MarketStreamState.DISCONNECTED, model.state.value.market.stream)
+        authenticate(socket); runCurrent(); acknowledge(socket); runCurrent()
+        assertEquals(stream, model.marketStream.value)
+        assertEquals(stream, model.state.value.market.stream)
+        assertTrue(model.state.value.market.isLoading)
+        held.completeExceptionally(java.io.IOException("offline")); runCurrent()
+        assertEquals(UiError.NETWORK, model.state.value.market.error)
+        assertEquals(stream, model.state.value.market.stream)
+        model.onBackground(); runCurrent()
+        assertEquals(ch.snapper.android.features.live.MarketStreamState.DISCONNECTED, model.state.value.market.stream)
+    }
+
     @Test fun backgroundRejectsLateRestAndSocketAndForegroundRequiresFreshAck() = runTest(dispatcher) {
         val held = CompletableDeferred<List<CandleDto>>()
         client.candleRead = { withContext(NonCancellable) { held.await() } }
