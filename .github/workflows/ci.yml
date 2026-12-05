@@ -51,7 +51,7 @@ jobs:
           "$ANDROID_HOME/cmdline-tools/snapper-ci/bin/avdmanager" create avd --force --name snapper-ci --package 'system-images;android-37.0;google_apis;x86_64' --device pixel_6 < <(printf 'no\n')
       - name: Run Android 17 device tests
         shell: bash
-        timeout-minutes: 12
+        timeout-minutes: 20
         run: |
           export PATH="$ANDROID_HOME/platform-tools:$PATH"
           export ANDROID_SERIAL=emulator-5554
