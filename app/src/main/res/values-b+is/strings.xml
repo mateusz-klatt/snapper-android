@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Óinnleystur hagnaður/tap</string>
     <string name="instrument" formatted="false">Gerningur</string>
     <string name="price" formatted="false">Verð</string>
-    <string name="filled" formatted="false">Framkvæmt</string>
     <string name="status" formatted="false">Staða</string>
     <string name="side" formatted="false">Kaup/sala</string>
     <string name="timeframe" formatted="false">Tímarammi</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Fyrir bakenda á staðarnetinu þínu skaltu leyfa aðgang að staðarnetinu áður en þú skráir þig inn. Bakendar á almennu interneti þurfa ekki þessa heimild.</string>
     <string name="local_network_allow" formatted="false">Leyfa staðarnet</string>
     <string name="local_network_settings" formatted="false">Opna stillingar apps</string>
-    <string name="order_new" formatted="false">Ný fyrirmæli</string>
     <string name="order_entry" formatted="false">Ný handvirk fyrirmæli</string>
     <string name="order_confirm" formatted="false">Staðfesta fyrirmæli</string>
     <string name="order_quantity" formatted="false">Magn</string>
@@ -170,12 +168,6 @@
     <string name="records_open" formatted="false">Opnar</string>
     <string name="records_recent" formatted="false">Nýlegar</string>
     <string name="records_fills" formatted="false">Viðskiptaframkvæmdir</string>
-    <string name="records_refresh" formatted="false">Endurhlaða</string>
-    <string name="records_fee" formatted="false">Gjald</string>
-    <string name="records_details" formatted="false">Upplýsingar</string>
-    <string name="records_hide_details" formatted="false">Loka</string>
-    <string name="records_thread" formatted="false">Þráður</string>
-    <string name="records_source_topic" formatted="false">Upprunarás</string>
     <string name="notification_defaults_title" formatted="false">Sjálfgefnar notandastillingar</string>
     <string name="notification_preferences_nav_title" formatted="false">Tilkynningastillingar</string>
     <string name="notification_defaults_footer" formatted="false">Sjálfgefnar stillingar gilda þegar engin tækissérstilling passar við innkomandi viðvörun.</string>
@@ -590,6 +582,24 @@
     <string name="positions_direction_flat">Engin staða</string>
     <string name="positions_row_avgprice">Meðalverð %1$s</string>
     <string name="strategies_status_stopped">Stöðvað</string>
+    <string name="orders_neworder_button">Ný fyrirmæli</string>
+    <string name="orders_row_size">Stærð: %1$s</string>
+    <string name="orders_row_price">Verð: %1$s</string>
+    <string name="orders_execution_filledatprice">Framkvæmt %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Gjald: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Afturkalla</string>
+    <string name="alerts_loading">Hleður viðvörunum…</string>
+    <string name="alerts_error_loadfailed">Ekki tókst að hlaða viðvörunum</string>
+    <string name="alerts_empty_title">Engar viðvaranir</string>
+    <string name="alerts_empty_message">Nýjar viðvaranir birtast hér þegar þær virkjast.</string>
+    <string name="alerts_detail_navtitle">Upplýsingar um viðvörun</string>
+    <string name="alerts_detail_type">Tegund</string>
+    <string name="alerts_detail_priority">Forgangur</string>
+    <string name="alerts_detail_safetycritical">Öryggislega mikilvægt</string>
+    <string name="alerts_detail_timestamp">Tími</string>
+    <string name="alerts_detail_thread">Þráður</string>
+    <string name="alerts_detail_sourcetopic">Upprunarás</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Forgangur: %3$s.</string>
     <string name="login_advanced">Ítarlegt (sérsniðið backend)</string>
     <string name="order_already_submitted">This order was already submitted. Check Orders.</string>
     <string name="order_submitted_age">Submitted %1$s</string>

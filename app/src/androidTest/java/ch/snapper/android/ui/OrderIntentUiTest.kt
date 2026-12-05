@@ -97,7 +97,7 @@ class OrderIntentUiTest {
         compose.onNodeWithTag("order.unresolved.unknown").performScrollTo().assertExists()
         compose.onNodeWithTag("order.retry").performScrollTo().assertExists()
         compose.openTab("orders")
-        compose.onNodeWithTag("order.new").performScrollTo().assertIsNotEnabled()
+        compose.onNodeWithTag("order.new").assertIsNotEnabled()
         assertEquals("intent-one", client.created.single().idempotencyKey)
         assertNotNull(runBlocking { store.load(namespace) }.record)
     }

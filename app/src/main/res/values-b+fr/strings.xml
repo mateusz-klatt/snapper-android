@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">PnL latent</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Prix</string>
-    <string name="filled" formatted="false">Exécuté</string>
     <string name="status" formatted="false">Statut</string>
     <string name="side" formatted="false">Sens</string>
     <string name="timeframe" formatted="false">Intervalle</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Pour un backend sur votre réseau local, autorisez l’accès au réseau local avant de vous connecter. Les backends sur Internet public ne nécessitent pas cette autorisation.</string>
     <string name="local_network_allow" formatted="false">Autoriser le réseau local</string>
     <string name="local_network_settings" formatted="false">Ouvrir les paramètres de l’application</string>
-    <string name="order_new" formatted="false">Nouvel ordre</string>
     <string name="order_entry" formatted="false">Nouvel ordre manuel</string>
     <string name="order_confirm" formatted="false">Confirmer l’ordre</string>
     <string name="order_quantity" formatted="false">Quantité</string>
@@ -170,12 +168,6 @@
     <string name="records_open" formatted="false">Ouverts</string>
     <string name="records_recent" formatted="false">Récents</string>
     <string name="records_fills" formatted="false">Exécutions</string>
-    <string name="records_refresh" formatted="false">Actualiser</string>
-    <string name="records_fee" formatted="false">Frais</string>
-    <string name="records_details" formatted="false">Détails</string>
-    <string name="records_hide_details" formatted="false">Fermer</string>
-    <string name="records_thread" formatted="false">Fil</string>
-    <string name="records_source_topic" formatted="false">Sujet source</string>
     <string name="notification_defaults_title" formatted="false">Valeurs par défaut de l\'utilisateur</string>
     <string name="notification_preferences_nav_title" formatted="false">Préférences de notification</string>
     <string name="notification_defaults_footer" formatted="false">Les valeurs par défaut s\'appliquent lorsqu\'aucune exception par appareil ne correspond à une alerte entrante.</string>
@@ -591,6 +583,24 @@
     <string name="positions_direction_flat">Neutre</string>
     <string name="positions_row_avgprice">Moy. %1$s</string>
     <string name="strategies_status_stopped">Arrêté</string>
+    <string name="orders_neworder_button">Nouvel ordre</string>
+    <string name="orders_row_size">Taille : %1$s</string>
+    <string name="orders_row_price">Prix : %1$s</string>
+    <string name="orders_execution_filledatprice">Exécuté %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Frais : %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Annuler</string>
+    <string name="alerts_loading">Chargement des alertes…</string>
+    <string name="alerts_error_loadfailed">Impossible de charger les alertes</string>
+    <string name="alerts_empty_title">Aucune alerte</string>
+    <string name="alerts_empty_message">Les nouvelles alertes apparaîtront ici lorsqu\'elles se déclencheront.</string>
+    <string name="alerts_detail_navtitle">Détails de l\'alerte</string>
+    <string name="alerts_detail_type">Type</string>
+    <string name="alerts_detail_priority">Priorité</string>
+    <string name="alerts_detail_safetycritical">Critique pour la sécurité</string>
+    <string name="alerts_detail_timestamp">Horodatage</string>
+    <string name="alerts_detail_thread">Fil</string>
+    <string name="alerts_detail_sourcetopic">Sujet source</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Priorité : %3$s.</string>
     <string name="login_advanced">Avancé (backend personnalisé)</string>
     <string name="order_already_submitted">This order was already submitted. Check Orders.</string>
     <string name="order_submitted_age">Submitted %1$s</string>

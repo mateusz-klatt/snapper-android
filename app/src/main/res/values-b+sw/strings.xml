@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Faida/hasara ambayo bado haijapatikana</string>
     <string name="instrument" formatted="false">Chombo cha kifedha</string>
     <string name="price" formatted="false">Bei</string>
-    <string name="filled" formatted="false">Imetekelezwa</string>
     <string name="status" formatted="false">Hali</string>
     <string name="side" formatted="false">Upande</string>
     <string name="timeframe" formatted="false">Muda</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Kwa seva iliyo kwenye mtandao wako wa ndani, ruhusu ufikiaji wa mtandao wa ndani kabla ya kuingia. Seva za intaneti ya umma hazihitaji ruhusa hii.</string>
     <string name="local_network_allow" formatted="false">Ruhusu mtandao wa ndani</string>
     <string name="local_network_settings" formatted="false">Fungua mipangilio ya programu</string>
-    <string name="order_new" formatted="false">Oda mpya</string>
     <string name="order_entry" formatted="false">Oda mpya ya mkono</string>
     <string name="order_confirm" formatted="false">Thibitisha oda</string>
     <string name="order_quantity" formatted="false">Kiasi</string>
@@ -170,12 +168,6 @@
     <string name="records_open" formatted="false">Yaliyo wazi</string>
     <string name="records_recent" formatted="false">Za hivi karibuni</string>
     <string name="records_fills" formatted="false">Utekelezaji</string>
-    <string name="records_refresh" formatted="false">Onyesha upya</string>
-    <string name="records_fee" formatted="false">Ada</string>
-    <string name="records_details" formatted="false">Maelezo</string>
-    <string name="records_hide_details" formatted="false">Funga</string>
-    <string name="records_thread" formatted="false">Mfululizo</string>
-    <string name="records_source_topic" formatted="false">Mada ya chanzo</string>
     <string name="notification_defaults_title" formatted="false">Mipangilio chaguomsingi ya mtumiaji</string>
     <string name="notification_preferences_nav_title" formatted="false">Mapendeleo ya arifa</string>
     <string name="notification_defaults_footer" formatted="false">Mipangilio chaguomsingi hutumika wakati hakuna mpangilio mbadala wa kifaa unaolingana na arifa inayoingia.</string>
@@ -590,6 +582,24 @@
     <string name="positions_direction_flat">Hakuna nafasi</string>
     <string name="positions_row_avgprice">Wastani: %1$s</string>
     <string name="strategies_status_stopped">Imesimamishwa</string>
+    <string name="orders_neworder_button">Oda mpya</string>
+    <string name="orders_row_size">Kiasi: %1$s</string>
+    <string name="orders_row_price">Bei: %1$s</string>
+    <string name="orders_execution_filledatprice">Imetekelezwa %1$s kwa %2$s</string>
+    <string name="orders_execution_feewithasset">Ada: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Ghairi</string>
+    <string name="alerts_loading">Inapakia arifa…</string>
+    <string name="alerts_error_loadfailed">Haikuweza kupakia arifa</string>
+    <string name="alerts_empty_title">Hakuna arifa</string>
+    <string name="alerts_empty_message">Arifa mpya zitaonekana hapa zitakapowashwa.</string>
+    <string name="alerts_detail_navtitle">Maelezo ya arifa</string>
+    <string name="alerts_detail_type">Aina</string>
+    <string name="alerts_detail_priority">Kipaumbele</string>
+    <string name="alerts_detail_safetycritical">Muhimu kwa usalama</string>
+    <string name="alerts_detail_timestamp">Muda</string>
+    <string name="alerts_detail_thread">Mfululizo</string>
+    <string name="alerts_detail_sourcetopic">Mada ya chanzo</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Kipaumbele: %3$s.</string>
     <string name="login_advanced">Ya kina (seva maalum)</string>
     <string name="order_already_submitted">This order was already submitted. Check Orders.</string>
     <string name="order_submitted_age">Submitted %1$s</string>

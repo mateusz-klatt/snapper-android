@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Realisoitumaton PnL</string>
     <string name="instrument" formatted="false">Instrumentti</string>
     <string name="price" formatted="false">Hinta</string>
-    <string name="filled" formatted="false">Toteutettu</string>
     <string name="status" formatted="false">Tila</string>
     <string name="side" formatted="false">Suunta</string>
     <string name="timeframe" formatted="false">Aikaväli</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Jos taustapalvelu on lähiverkossasi, salli lähiverkon käyttö ennen kirjautumista. Julkisessa internetissä olevat taustapalvelut eivät tarvitse tätä lupaa.</string>
     <string name="local_network_allow" formatted="false">Salli lähiverkko</string>
     <string name="local_network_settings" formatted="false">Avaa sovelluksen asetukset</string>
-    <string name="order_new" formatted="false">Uusi toimeksianto</string>
     <string name="order_entry" formatted="false">Uusi manuaalinen toimeksianto</string>
     <string name="order_confirm" formatted="false">Vahvista toimeksianto</string>
     <string name="order_quantity" formatted="false">Määrä</string>
@@ -170,12 +168,6 @@
     <string name="records_open" formatted="false">Avoimet</string>
     <string name="records_recent" formatted="false">Viimeaikaiset</string>
     <string name="records_fills" formatted="false">Toteutukset</string>
-    <string name="records_refresh" formatted="false">Päivitä</string>
-    <string name="records_fee" formatted="false">Palkkio</string>
-    <string name="records_details" formatted="false">Tiedot</string>
-    <string name="records_hide_details" formatted="false">Sulje</string>
-    <string name="records_thread" formatted="false">Säie</string>
-    <string name="records_source_topic" formatted="false">Lähdeaihe</string>
     <string name="notification_defaults_title" formatted="false">Käyttäjän oletukset</string>
     <string name="notification_preferences_nav_title" formatted="false">Ilmoitusasetukset</string>
     <string name="notification_defaults_footer" formatted="false">Oletuksia käytetään, kun mikään laitekohtainen poikkeus ei vastaa saapuvaa hälytystä.</string>
@@ -590,6 +582,24 @@
     <string name="positions_direction_flat">Ei positiota</string>
     <string name="positions_row_avgprice">Keskihinta %1$s</string>
     <string name="strategies_status_stopped">Pysäytetty</string>
+    <string name="orders_neworder_button">Uusi toimeksianto</string>
+    <string name="orders_row_size">Määrä: %1$s</string>
+    <string name="orders_row_price">Hinta: %1$s</string>
+    <string name="orders_execution_filledatprice">Toteutettu %1$s hintaan %2$s</string>
+    <string name="orders_execution_feewithasset">Palkkio: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Peruuta</string>
+    <string name="alerts_loading">Ladataan hälytyksiä…</string>
+    <string name="alerts_error_loadfailed">Hälytysten lataaminen epäonnistui</string>
+    <string name="alerts_empty_title">Ei hälytyksiä</string>
+    <string name="alerts_empty_message">Uudet hälytykset näkyvät täällä, kun ne laukeavat.</string>
+    <string name="alerts_detail_navtitle">Hälytyksen tiedot</string>
+    <string name="alerts_detail_type">Tyyppi</string>
+    <string name="alerts_detail_priority">Prioriteetti</string>
+    <string name="alerts_detail_safetycritical">Turvallisuuden kannalta kriittinen</string>
+    <string name="alerts_detail_timestamp">Aikaleima</string>
+    <string name="alerts_detail_thread">Säie</string>
+    <string name="alerts_detail_sourcetopic">Lähdeaihe</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioriteetti: %3$s.</string>
     <string name="login_advanced">Lisäasetukset (mukautettu taustapalvelu)</string>
     <string name="order_already_submitted">This order was already submitted. Check Orders.</string>
     <string name="order_submitted_age">Submitted %1$s</string>

@@ -10,6 +10,7 @@ import android.icu.util.ULocale
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -31,15 +32,28 @@ import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.OrderScope
 import ch.snapper.android.data.WalletDto
 
+/**
+ * The iOS toolbar `+` "New order", shown to users who may create orders, with the former New order button's enablement.
+ * It calls the same [OrderActions.open], which opens the existing New order dialog.
+ */
+@Composable
+internal fun NewOrderButton(state: AppUiState, actions: OrderActions) {
+    if (state.user?.hasPermission("create:orders") != true) return
+    val wallet = state.snapshot?.wallets?.firstOrNull { it.publicId == state.user.activeWalletPublicId }
+    val canReadCatalogue = state.user.hasPermission("read:market_data")
+    IconButton(onClick = actions.open, enabled = wallet != null && canReadCatalogue && !state.orders.isSubmitting && !state.isLoading &&
+        state.orders.unresolved == null, modifier = Modifier.testTag("order.new")) {
+        Icon(painterResource(R.drawable.ic_add), stringResource(R.string.orders_neworder_button))
+    }
+}
+
+/** Why "+" is disabled (no wallet selected, or no market-data access), and the result of the last order action. */
 @Composable
 internal fun OrderControls(state: AppUiState, actions: OrderActions) {
     val wallet = state.snapshot?.wallets?.firstOrNull { it.publicId == state.user?.activeWalletPublicId }
     val canReadCatalogue = state.user?.hasPermission("read:market_data") == true
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (state.user?.hasPermission("create:orders") == true) {
-            Button(onClick = actions.open, enabled = wallet != null && canReadCatalogue && !state.orders.isSubmitting && !state.isLoading &&
-                state.orders.unresolved == null,
-                modifier = Modifier.testTag("order.new")) { Text(stringResource(R.string.order_new)) }
             if (wallet == null) {
                 val walletPrompt = if (state.snapshot?.wallets.isNullOrEmpty()) R.string.device_rules_no_wallets else R.string.wallet_picker_select_wallet
                 Text(stringResource(walletPrompt), modifier = Modifier.testTag("order.selectWallet"))

@@ -131,11 +131,15 @@ private fun AuthenticatedApp(
                     Icon(painterResource(R.drawable.ic_nav_back), stringResource(R.string.nav_back))
                 }
             },
-            actions = { if (current.walletScoped && current != Route.HOME) WalletSelector(state, actions) },
+            actions = {
+                if (current.walletScoped && current != Route.HOME) WalletSelector(state, actions)
+                if (current == Route.ORDERS) NewOrderButton(state, actions.orders)
+            },
             windowInsets = WindowInsets(0),
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
         )
         if (current == Route.POSITIONS) PositionsSegments(timeline, onTimeline)
+        if (current == Route.ORDERS) OrdersSegments(state.records.segment, actions.records.selectSegment)
         state.orders.unresolved?.takeIf { user != null }?.let {
             Surface(tonalElevation = 2.dp) { UnresolvedCreateNotice(it, state.orders, actions.orders, state.isLoading) }
         }
@@ -143,7 +147,8 @@ private fun AuthenticatedApp(
             val listState = rememberLazyListState()
             LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) { if (focusedAlert != null) listState.scrollToItem(0) }
             LazyColumn(Modifier.fillMaxSize().padding(16.dp).testTag("nav.list"), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                if ((state.isLoading || state.error != null) && !(current == Route.POSITIONS && !timeline)) {
+                val ownStatus = (current == Route.POSITIONS && !timeline) || current == Route.ORDERS || current in Route.ALERT_SCREENS
+                if ((state.isLoading || state.error != null) && !ownStatus) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
                             if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
@@ -151,10 +156,10 @@ private fun AuthenticatedApp(
                         }
                     }
                 }
-                routeContent(current, state, actions, RouteContext(Route.overflow(visible), timeline, focusedAlert) { onNav(nav.push(it)) })
-                if (current == Route.HOME || current == Route.ORDERS ||
-                    (current == Route.ALERTS && focusedAlert == null)
-                ) {
+                routeContent(current, state, actions, RouteContext(Route.overflow(visible), timeline, focusedAlert, nav.currentEntry.key) { route, key ->
+                    onNav(nav.push(route, key))
+                })
+                if (current == Route.HOME) {
                     item { OutlinedButton(onClick = actions.refresh, enabled = !state.isLoading, modifier = Modifier.testTag("dashboard.refresh")) {
                         Text(stringResource(R.string.refresh))
                     } }
@@ -182,14 +187,23 @@ private fun AuthenticatedApp(
     AiReviewConfirmation(state.aiReviews, actions.aiReviews)
 }
 
-private class RouteContext(val overflow: List<Route>, val timeline: Boolean, val focusedAlert: AlertDto?, val open: (Route) -> Unit)
+private class RouteContext(
+    val overflow: List<Route>,
+    val timeline: Boolean,
+    val focusedAlert: AlertDto?,
+    val key: String?,
+    val push: (Route, String?) -> Unit,
+) {
+    val open: (Route) -> Unit = { push(it, null) }
+}
 
 private fun LazyListScope.routeContent(current: Route, state: AppUiState, actions: AppActions, context: RouteContext) {
     when (current) {
         Route.HOME -> item { Column(verticalArrangement = Arrangement.spacedBy(16.dp)) { HomeScreen(state, actions, context.open) } }
         Route.POSITIONS -> if (context.timeline) item { PnlTimelineScreen(state.pnl, actions.pnl) } else positionsScreen(state, actions)
-        Route.ORDERS -> ordersScreen(state, actions.orders, state.records, actions.records)
-        Route.ALERTS -> alertsScreen(state, context.focusedAlert, actions.push.dismissAlert)
+        Route.ORDERS -> ordersScreen(state, actions.orders, state.records, actions.records, actions.refresh)
+        Route.ALERTS -> alertsScreen(state, { context.push(Route.ALERT_DETAIL, it.publicId) }, actions.refresh, context.focusedAlert, actions.push.dismissAlert)
+        Route.ALERT_DETAIL -> alertDetailScreen(state, context.key)
         Route.ACCOUNTS -> venueAccountsScreen(state.venueAccounts, actions.refreshVenueAccounts)
         Route.SIGNALS -> signalsScreen(state.signals, actions.signals)
         Route.SETTINGS -> item { Column(verticalArrangement = Arrangement.spacedBy(16.dp)) { SettingsScreen(state, actions, context.open) } }

@@ -141,6 +141,43 @@ class NavStacksTest {
         assertFalse(Route.AI_REVIEWS.isAllowed(user("read:signals")))
     }
 
+    @Test
+    fun alertDetailIsKeyedByPublicIdSurvivesEncodingAndIsGatedLikeAlerts() {
+        val nav = NavStacks().select(Route.ALERTS).push(Route.ALERT_DETAIL, "a:1,b;c%")
+        assertEquals(listOf(Route.ALERTS, Route.ALERT_DETAIL), nav.stack())
+        assertEquals("a:1,b;c%", nav.currentEntry.key)
+        assertEquals(nav, nav.push(Route.ALERT_DETAIL, "a:1,b;c%"))
+        val other = nav.pop().push(Route.ALERT_DETAIL, "b")
+        assertEquals("b", other.currentEntry.key)
+        assertEquals(listOf(Route.ALERTS, Route.ALERT_DETAIL, Route.ALERT_DETAIL), nav.push(Route.ALERT_DETAIL, "b").stack())
+        assertEquals(nav, NavStacks.decode(nav.encode()))
+        assertEquals(NavEntry(Route.ALERT_DETAIL, 7), NavStacks.decode("ALERTS;8;ALERTS:-4,ALERT_DETAIL:7").currentEntry)
+
+        val linked = NavStacks().push(Route.MARKET).select(Route.ALERTS).push(Route.ALERT_DETAIL, "old").showAlert("new")
+        assertEquals(Route.ALERTS, linked.selected)
+        assertEquals(listOf(Route.ALERTS, Route.ALERT_DETAIL), linked.stack())
+        assertEquals("new", linked.currentEntry.key)
+        assertEquals(listOf(Route.HOME, Route.MARKET), linked.stack(Route.HOME))
+
+        val reader = UserDto("u", "viewer", "id", effectivePermissions = listOf("read:notifications"))
+        assertTrue(Route.ALERT_DETAIL.isAllowed(reader))
+        assertFalse(Route.ALERT_DETAIL.isAllowed(reader.copy(effectivePermissions = listOf("read:alerts"))))
+        val bar = listOf(Route.HOME, Route.ALERTS, Route.SETTINGS)
+        val kept = linked.normalized(bar, emptyList(), setOf(Route.HOME, Route.ALERTS, Route.ALERT_DETAIL, Route.SETTINGS))
+        assertEquals(Route.ALERT_DETAIL, kept.current)
+        val pruned = linked.normalized(bar, emptyList(), setOf(Route.HOME, Route.ALERTS, Route.SETTINGS))
+        assertEquals(Route.ALERTS, pruned.current)
+        assertFalse(pruned.canPop)
+    }
+
+    @Test fun malformedRestoredKeyDropsOnlyThatEntryAndKeepsThePrefix() {
+        val restored = NavStacks.decode("ALERTS;9;ALERTS:-4,ALERT_DETAIL:7:%E0%A4%A,ALERT_DETAIL:8:ok;HOME:-1,MARKET:5")
+        assertEquals(Route.ALERTS, restored.current)
+        assertEquals(NavStacks.root(Route.ALERTS), restored.currentEntry)
+        assertEquals(NavEntry(Route.MARKET, 5), restored.select(Route.HOME).currentEntry)
+        assertEquals(NavEntry(Route.ALERT_DETAIL, 3, "a%b"), NavStacks.decode("ALERTS;4;ALERTS:-4,ALERT_DETAIL:3:a%25b").currentEntry)
+    }
+
     @Test fun navIdentityChangesWithUserDelegateAndBackendButNotDeskOrWallet() {
         val base = UserDto("u", "trader", "user-1", primaryOperatorPublicId = "op-1", delegatePublicId = "del-1")
         val id = navIdentity(base, "https://a")

@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">未實現盈虧</string>
     <string name="instrument" formatted="false">品種</string>
     <string name="price" formatted="false">價格</string>
-    <string name="filled" formatted="false">已成交</string>
     <string name="status" formatted="false">狀態</string>
     <string name="side" formatted="false">方向</string>
     <string name="timeframe" formatted="false">時間週期</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">使用區域網路中的後端時，請在登入前允許存取區域網路。公共網際網路後端不需要此權限。</string>
     <string name="local_network_allow" formatted="false">允許區域網路存取</string>
     <string name="local_network_settings" formatted="false">開啟應用程式設定</string>
-    <string name="order_new" formatted="false">新增訂單</string>
     <string name="order_entry" formatted="false">新增手動訂單</string>
     <string name="order_confirm" formatted="false">確認訂單</string>
     <string name="order_quantity" formatted="false">數量</string>
@@ -170,12 +168,6 @@
     <string name="records_open" formatted="false">未結</string>
     <string name="records_recent" formatted="false">近期</string>
     <string name="records_fills" formatted="false">成交</string>
-    <string name="records_refresh" formatted="false">重新整理</string>
-    <string name="records_fee" formatted="false">手續費</string>
-    <string name="records_details" formatted="false">詳細資料</string>
-    <string name="records_hide_details" formatted="false">關閉</string>
-    <string name="records_thread" formatted="false">執行緒</string>
-    <string name="records_source_topic" formatted="false">來源主題</string>
     <string name="notification_defaults_title" formatted="false">用戶預設值</string>
     <string name="notification_preferences_nav_title" formatted="false">通知偏好設定</string>
     <string name="notification_defaults_footer" formatted="false">當沒有符合傳入警示的裝置例外設定時，會套用預設設定。</string>
@@ -589,6 +581,24 @@
     <string name="positions_direction_flat">空倉</string>
     <string name="positions_row_avgprice">均價 %1$s</string>
     <string name="strategies_status_stopped">已停止</string>
+    <string name="orders_neworder_button">新訂單</string>
+    <string name="orders_row_size">數量：%1$s</string>
+    <string name="orders_row_price">價格：%1$s</string>
+    <string name="orders_execution_filledatprice">已成交 %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">手續費：%1$s %2$s</string>
+    <string name="orders_row_swipecancel">取消</string>
+    <string name="alerts_loading">正在載入警示…</string>
+    <string name="alerts_error_loadfailed">無法載入警示</string>
+    <string name="alerts_empty_title">沒有警示</string>
+    <string name="alerts_empty_message">新警示觸發後會顯示在此。</string>
+    <string name="alerts_detail_navtitle">警示詳情</string>
+    <string name="alerts_detail_type">類型</string>
+    <string name="alerts_detail_priority">優先級</string>
+    <string name="alerts_detail_safetycritical">安全關鍵</string>
+    <string name="alerts_detail_timestamp">時間戳記</string>
+    <string name="alerts_detail_thread">執行緒</string>
+    <string name="alerts_detail_sourcetopic">來源主題</string>
+    <string name="alerts_accessibility_label_row">%1$s。%2$s。優先級：%3$s。</string>
     <string name="login_advanced">進階（自訂後端）</string>
     <string name="order_already_submitted">This order was already submitted. Check Orders.</string>
     <string name="order_submitted_age">Submitted %1$s</string>

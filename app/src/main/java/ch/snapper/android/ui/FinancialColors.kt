@@ -12,12 +12,15 @@ import java.math.BigDecimal
 /** The app's positive green, shared by rising values and the Market "Live" status dot. */
 val FinancialGreen = Color(0xFF16A34A)
 
+/** The app's loss red, shared by falling values and the iOS `lossRed` order-status tint. */
+val LossRed = Color(0xFFDC2626)
+
 val LocalFinancialColorConvention = staticCompositionLocalOf { FinancialColorConvention.RISING_GREEN }
 
 /** Supply a signed value; zero/unavailable remain neutral. Severity colors are independent. */
 @Composable
 fun financialColor(value: BigDecimal?, convention: FinancialColorConvention = LocalFinancialColorConvention.current): Color = when (financialDirectionColor(value, convention)) {
     FinancialDirectionColor.GREEN -> FinancialGreen
-    FinancialDirectionColor.RED -> Color(0xFFDC2626)
+    FinancialDirectionColor.RED -> LossRed
     FinancialDirectionColor.NEUTRAL -> MaterialTheme.colorScheme.onSurfaceVariant
 }

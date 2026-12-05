@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">سود و زیان تحقق‌نیافته</string>
     <string name="instrument" formatted="false">ابزار مالی</string>
     <string name="price" formatted="false">قیمت</string>
-    <string name="filled" formatted="false">مقدار اجراشده</string>
     <string name="status" formatted="false">وضعیت</string>
     <string name="side" formatted="false">جهت</string>
     <string name="timeframe" formatted="false">بازه زمانی</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">برای بک‌اندی در شبکهٔ محلی، پیش از ورود، دسترسی به شبکهٔ محلی را مجاز کنید. بک‌اندهای اینترنت عمومی به این مجوز نیاز ندارند.</string>
     <string name="local_network_allow" formatted="false">اجازهٔ دسترسی به شبکهٔ محلی</string>
     <string name="local_network_settings" formatted="false">باز کردن تنظیمات برنامه</string>
-    <string name="order_new" formatted="false">سفارش جدید</string>
     <string name="order_entry" formatted="false">سفارش دستی جدید</string>
     <string name="order_confirm" formatted="false">تأیید سفارش</string>
     <string name="order_quantity" formatted="false">مقدار</string>
@@ -170,12 +168,6 @@
     <string name="records_open" formatted="false">باز</string>
     <string name="records_recent" formatted="false">اخیر</string>
     <string name="records_fills" formatted="false">اجراها</string>
-    <string name="records_refresh" formatted="false">تازه‌سازی</string>
-    <string name="records_fee" formatted="false">کارمزد</string>
-    <string name="records_details" formatted="false">جزئیات</string>
-    <string name="records_hide_details" formatted="false">بستن</string>
-    <string name="records_thread" formatted="false">رشته پیام</string>
-    <string name="records_source_topic" formatted="false">موضوع منبع</string>
     <string name="notification_defaults_title" formatted="false">پیش‌فرض‌های کاربر</string>
     <string name="notification_preferences_nav_title" formatted="false">تنظیمات اعلان‌ها</string>
     <string name="notification_defaults_footer" formatted="false">پیش‌فرض‌ها زمانی اعمال می‌شوند که هیچ تنظیم اختصاصی دستگاه با هشدار ورودی مطابقت نداشته باشد.</string>
@@ -590,6 +582,24 @@
     <string name="positions_direction_flat">بدون موقعیت</string>
     <string name="positions_row_avgprice">میانگین %1$s</string>
     <string name="strategies_status_stopped">متوقف</string>
+    <string name="orders_neworder_button">سفارش جدید</string>
+    <string name="orders_row_size">اندازه: %1$s</string>
+    <string name="orders_row_price">قیمت: %1$s</string>
+    <string name="orders_execution_filledatprice">%1$s با قیمت %2$s اجرا شد</string>
+    <string name="orders_execution_feewithasset">کارمزد: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">لغو</string>
+    <string name="alerts_loading">در حال بارگذاری هشدارها…</string>
+    <string name="alerts_error_loadfailed">هشدارها بارگذاری نشدند</string>
+    <string name="alerts_empty_title">هشداری نیست</string>
+    <string name="alerts_empty_message">هشدارهای جدید پس از فعال شدن اینجا نمایش داده می‌شوند.</string>
+    <string name="alerts_detail_navtitle">جزئیات هشدار</string>
+    <string name="alerts_detail_type">نوع</string>
+    <string name="alerts_detail_priority">اولویت</string>
+    <string name="alerts_detail_safetycritical">حیاتی برای ایمنی</string>
+    <string name="alerts_detail_timestamp">زمان</string>
+    <string name="alerts_detail_thread">رشته پیام</string>
+    <string name="alerts_detail_sourcetopic">موضوع منبع</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. اولویت: %3$s.</string>
     <string name="login_advanced">پیشرفته (بک‌اند سفارشی)</string>
     <string name="order_already_submitted">This order was already submitted. Check Orders.</string>
     <string name="order_submitted_age">Submitted %1$s</string>

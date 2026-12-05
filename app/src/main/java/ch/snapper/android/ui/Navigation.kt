@@ -5,6 +5,8 @@ import androidx.annotation.StringRes
 import ch.snapper.android.R
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.features.system.SystemFeed
+import java.net.URLDecoder
+import java.net.URLEncoder
 
 /**
  * Every screen the shell can show. The first seven are the iOS tab order (`MainTabView.swift`); [MORE] is the overflow
@@ -37,12 +39,16 @@ internal enum class Route(
     USERS(R.string.system_users, feed = SystemFeed.USERS),
     DELEGATES(R.string.system_delegates, feed = SystemFeed.DELEGATES),
     DESKS(R.string.desk_nav_title),
-    NOTIFICATIONS(R.string.notification_preferences_nav_title);
+    NOTIFICATIONS(R.string.notification_preferences_nav_title),
+    /** iOS `AlertDetailView`, pushed on the Alerts stack and keyed by the alert public id; gated like [ALERTS]. */
+    ALERT_DETAIL(R.string.alerts_detail_navtitle, permission = "read:notifications");
 
     val tag: String get() = name.lowercase()
 
     companion object {
         val TABS = listOf(HOME, POSITIONS, ORDERS, ALERTS, ACCOUNTS, SIGNALS, SETTINGS)
+        /** Screens that draw their own iOS loading, error and empty states instead of the shell's banner. */
+        val ALERT_SCREENS = setOf(ALERTS, ALERT_DETAIL)
         /** iOS `HomeView.swift` entry order. */
         val HOME_ENTRIES = listOf(MARKET, HEALTH, BACKTESTS, PROCESSES, AI_REVIEWS, STRATEGIES, USERS, DELEGATES)
         private const val MAX_BAR_ITEMS = 5
@@ -67,8 +73,11 @@ internal fun Route.isAllowed(user: UserDto?): Boolean {
     }
 }
 
-/** One screen on a stack. [id] is unique per pushed entry, so its saved scroll state never leaks to a later push. */
-internal data class NavEntry(val route: Route, val id: Long)
+/**
+ * One screen on a stack. [id] is unique per pushed entry, so its saved scroll state never leaks to a later push. [key]
+ * names the record a detail screen shows, such as the alert public id of [Route.ALERT_DETAIL].
+ */
+internal data class NavEntry(val route: Route, val id: Long, val key: String? = null)
 
 /**
  * Per-tab back stacks, kept free of Compose so it can be unit tested and saved as a string. Each stack starts with its
@@ -99,10 +108,13 @@ internal data class NavStacks(
     /** Selecting the current tab again pops it to its root, like iOS. */
     fun select(tab: Route): NavStacks = if (tab == selected) copy(stacks = stacks - tab) else copy(selected = tab)
 
-    fun push(route: Route): NavStacks = if (route == current) this else copy(
-        stacks = stacks + (selected to entries() + NavEntry(route, nextId)),
+    fun push(route: Route, key: String? = null): NavStacks = if (route == current && key == currentEntry.key) this else copy(
+        stacks = stacks + (selected to entries() + NavEntry(route, nextId, key)),
         nextId = nextId + 1,
     )
+
+    /** Opens the Alert Detail of [publicId] on top of the Alerts root, the target of an `/alerts/<id>` deep link. */
+    fun showAlert(publicId: String): NavStacks = copy(selected = Route.ALERTS, stacks = stacks - Route.ALERTS).push(Route.ALERT_DETAIL, publicId)
 
     fun pop(): NavStacks = if (canPop) copy(stacks = stacks + (selected to entries().dropLast(1))) else this
 
@@ -124,7 +136,7 @@ internal data class NavStacks(
     }
 
     fun encode(): String = (listOf(selected.name, nextId.toString()) +
-        stacks.values.map { stack -> stack.joinToString(",") { "${it.route.name}:${it.id}" } }).joinToString(";")
+        stacks.values.map { stack -> stack.joinToString(",", transform = ::encodeEntry) }).joinToString(";")
 
     companion object {
         /** Tab roots use fixed negative ids, so pushed ids never collide with them. */
@@ -138,9 +150,17 @@ internal data class NavStacks(
             return NavStacks(routeOf(parts.first()) ?: Route.HOME, stacks.associateBy { it.first().route }, nextId)
         }
 
+        /** `ROUTE:id`, plus `:key` URL-encoded so a key never contains the `,` `;` `:` separators. */
+        private fun encodeEntry(entry: NavEntry): String =
+            "${entry.route.name}:${entry.id}" + entry.key?.let { ":" + URLEncoder.encode(it, Charsets.UTF_8.name()) }.orEmpty()
+
         private fun entryOf(raw: String): NavEntry? {
             val route = routeOf(raw.substringBefore(":")) ?: return null
-            return raw.substringAfter(":", "").toLongOrNull()?.let { NavEntry(route, it) }
+            val parts = raw.split(":", limit = 3)
+            val encodedKey = parts.getOrNull(2)
+            /* A malformed escape in a restored key drops that entry (and, via takeWhile, the rest of its stack). */
+            val key = encodedKey?.let { runCatching { URLDecoder.decode(it, Charsets.UTF_8.name()) }.getOrNull() ?: return null }
+            return parts.getOrNull(1)?.toLongOrNull()?.let { NavEntry(route, it, key) }
         }
 
         private fun routeOf(name: String): Route? = Route.entries.firstOrNull { it.name == name }

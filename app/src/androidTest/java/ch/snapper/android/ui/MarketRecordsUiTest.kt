@@ -2,6 +2,7 @@ package ch.snapper.android.ui
 
 import ch.snapper.android.R
 
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.mutableStateOf
@@ -103,8 +104,13 @@ class MarketRecordsUiTest {
         var refreshLabel = ""
         val callbacks = RecordsActions(selectSegment = { records.value = records.value.copy(segment = it) }, refreshExecutions = { refreshes++ })
         compose.setContent {
-            refreshLabel = stringResource(R.string.records_refresh)
-            MaterialTheme { LazyColumn { ordersScreen(app, OrderActions(open = { error("Viewer cannot create orders") }), records.value, callbacks) } }
+            refreshLabel = stringResource(R.string.refresh)
+            MaterialTheme {
+                Column {
+                    OrdersSegments(records.value.segment, callbacks.selectSegment)
+                    LazyColumn { ordersScreen(app, OrderActions(open = { error("Viewer cannot create orders") }), records.value, callbacks) }
+                }
+            }
         }
         compose.onNodeWithTag("order.new").assertDoesNotExist()
         compose.onNodeWithTag("order.cancel.o").assertDoesNotExist()
@@ -114,7 +120,7 @@ class MarketRecordsUiTest {
         compose.onNodeWithText(refreshLabel).performScrollTo().performClick()
         compose.onNodeWithText("FILL-INSTRUMENT").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("order.new").assertDoesNotExist()
-        compose.onNodeWithTag("orders.segment.OPEN").performScrollTo().performClick()
+        compose.onNodeWithTag("orders.segment.OPEN").performClick()
         compose.onNodeWithText("ORDER-INSTRUMENT").performScrollTo().assertIsDisplayed()
         compose.runOnIdle { assertEquals(1, refreshes) }
     }

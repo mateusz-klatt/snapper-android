@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Nerealizuotas PnL</string>
     <string name="instrument" formatted="false">Instrumentas</string>
     <string name="price" formatted="false">Kaina</string>
-    <string name="filled" formatted="false">Įvykdyta</string>
     <string name="status" formatted="false">Būsena</string>
     <string name="side" formatted="false">Kryptis</string>
     <string name="timeframe" formatted="false">Intervalas</string>
@@ -51,7 +50,6 @@
     <string name="local_network_explanation" formatted="false">Jei serveris yra vietiniame tinkle, prieš prisijungdami leiskite prieigą prie vietinio tinklo. Viešame internete esantiems serveriams šio leidimo nereikia.</string>
     <string name="local_network_allow" formatted="false">Leisti prieigą prie vietinio tinklo</string>
     <string name="local_network_settings" formatted="false">Atidaryti programos nustatymus</string>
-    <string name="order_new" formatted="false">Naujas pavedimas</string>
     <string name="order_entry" formatted="false">Naujas rankinis pavedimas</string>
     <string name="order_confirm" formatted="false">Patvirtinti pavedimą</string>
     <string name="order_quantity" formatted="false">Kiekis</string>
@@ -170,12 +168,6 @@
     <string name="records_open" formatted="false">Atviri</string>
     <string name="records_recent" formatted="false">Naujausi</string>
     <string name="records_fills" formatted="false">Įvykdymai</string>
-    <string name="records_refresh" formatted="false">Atnaujinti</string>
-    <string name="records_fee" formatted="false">Mokestis</string>
-    <string name="records_details" formatted="false">Išsami informacija</string>
-    <string name="records_hide_details" formatted="false">Uždaryti</string>
-    <string name="records_thread" formatted="false">Gija</string>
-    <string name="records_source_topic" formatted="false">Šaltinio tema</string>
     <string name="notification_defaults_title" formatted="false">Naudotojo numatytosios nuostatos</string>
     <string name="notification_preferences_nav_title" formatted="false">Pranešimų nuostatos</string>
     <string name="notification_defaults_footer" formatted="false">Numatytosios reikšmės taikomos, kai gaunamam įspėjimui netinka nė viena įrenginio išimtis.</string>
@@ -592,6 +584,24 @@
     <string name="positions_direction_flat">Be pozicijos</string>
     <string name="positions_row_avgprice">Vid. %1$s</string>
     <string name="strategies_status_stopped">Sustabdyta</string>
+    <string name="orders_neworder_button">Naujas pavedimas</string>
+    <string name="orders_row_size">Dydis: %1$s</string>
+    <string name="orders_row_price">Kaina: %1$s</string>
+    <string name="orders_execution_filledatprice">Įvykdyta %1$s po %2$s</string>
+    <string name="orders_execution_feewithasset">Mokestis: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Atšaukti</string>
+    <string name="alerts_loading">Įkeliami įspėjimai…</string>
+    <string name="alerts_error_loadfailed">Nepavyko įkelti įspėjimų</string>
+    <string name="alerts_empty_title">Įspėjimų nėra</string>
+    <string name="alerts_empty_message">Nauji įspėjimai bus rodomi čia, kai jie suveiks.</string>
+    <string name="alerts_detail_navtitle">Įspėjimo informacija</string>
+    <string name="alerts_detail_type">Tipas</string>
+    <string name="alerts_detail_priority">Prioritetas</string>
+    <string name="alerts_detail_safetycritical">Svarbu saugai</string>
+    <string name="alerts_detail_timestamp">Laiko žyma</string>
+    <string name="alerts_detail_thread">Gija</string>
+    <string name="alerts_detail_sourcetopic">Šaltinio tema</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioritetas: %3$s.</string>
     <string name="login_advanced">Išplėstiniai (tinkintas serveris)</string>
     <string name="order_already_submitted">This order was already submitted. Check Orders.</string>
     <string name="order_submitted_age">Submitted %1$s</string>
