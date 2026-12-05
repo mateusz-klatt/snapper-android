@@ -1,6 +1,7 @@
 package ch.snapper.android.ui
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.focusable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
@@ -10,6 +11,11 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.type
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
@@ -36,7 +42,7 @@ import kotlinx.coroutines.launch
  * "Couldn't load" row with Retry, an empty state, or the iOS rows. Open rows the user may cancel reveal Cancel on an
  * end-to-start swipe, which calls [OrderActions.requestCancel] exactly as the former inline Cancel button did (same row,
  * same eligibility, same enablement), so it only opens the existing confirmation dialog. A Refresh button stands in for
- * pull-to-refresh.
+ * the iOS pull-to-refresh; on Fills it reloads the snapshot and the fills, as iOS `OrdersViewModel.load()` reloads both.
  */
 internal fun LazyListScope.ordersScreen(
     state: AppUiState,
@@ -50,7 +56,7 @@ internal fun LazyListScope.ordersScreen(
         val fills = RecordFilters.fills(records.executions, state.user?.activeWalletPublicId)
         orderListStatus(records.segment, fills.isEmpty(), records.isLoading, records.error, recordActions.refreshExecutions)
         items(fills, key = { "fill.${it.publicId}" }) { fill -> Card(Modifier.fillMaxWidth()) { ExecutionRow(fill) } }
-        orderRefresh(fills.isEmpty(), records.isLoading, records.error, recordActions.refreshExecutions)
+        orderRefresh(fills.isEmpty(), records.isLoading, records.error) { refresh(); recordActions.refreshExecutions() }
     } else {
         val orders = RecordFilters.orders(state.snapshot?.orders.orEmpty(), records.segment, state.user?.activeWalletPublicId)
         orderListStatus(records.segment, orders.isEmpty(), state.isLoading, state.error, refresh)
@@ -115,7 +121,8 @@ private fun LazyListScope.orderRefresh(empty: Boolean, loading: Boolean, error: 
 
 /**
  * A row in a card. A [cancellable] row ([OrderForm.canCancel], Open segment) reveals Cancel on an end-to-start swipe and
- * offers the same as an accessibility action. Either passes this row to [onCancel], the entry point master's inline
+ * offers the same as an accessibility action and, for keyboard and D-pad users, as Delete on the focused row. Each passes
+ * this row to [onCancel], the entry point master's inline
  * Cancel button called with the same row; nothing is cancelled here. Both are off whenever that button was disabled
  * ([enabled]), and the reveal resets when the row changes.
  */
@@ -144,7 +151,11 @@ private fun SwipeableOrderRow(order: OrderDto, cancellable: Boolean, enabled: Bo
             backgroundContent = { SwipeCancelBackground() },
             modifier = Modifier.testTag(tag).semantics {
                 if (enabled) customActions = listOf(CustomAccessibilityAction(spoken) { onCancel(order); true })
-            },
+            }.onKeyEvent { event ->
+                val cancelKey = event.type == KeyEventType.KeyDown && (event.key == Key.Delete || event.key == Key.Backspace)
+                if (cancelKey && enabled) onCancel(order)
+                cancelKey
+            }.focusable(),
         ) { Card(Modifier.fillMaxWidth()) { OrderRow(order) } }
     }
 }

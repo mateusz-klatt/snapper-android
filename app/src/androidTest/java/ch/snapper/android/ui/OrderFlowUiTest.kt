@@ -10,6 +10,12 @@ import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.test.swipeLeft
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertIsFocused
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
+import androidx.compose.ui.test.requestFocus
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -45,6 +51,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
+@OptIn(ExperimentalTestApi::class)
 class OrderFlowUiTest {
     @get:Rule
     val compose = createComposeRule()
@@ -148,6 +155,47 @@ class OrderFlowUiTest {
         compose.onNodeWithTag("order.cancel.confirm").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("order.cancel.confirm").assertIsNotEnabled()
         compose.runOnIdle { assertEquals(1, calls) }
+    }
+
+    @Test
+    fun deleteOnAFocusedOpenRowCallsMastersCancelEntryPoint() {
+        val current = mutableStateOf(state())
+        val requested = mutableListOf<OrderDto>()
+        val callbacks = OrderActions(requestCancel = { selected ->
+            requested.add(selected)
+            current.value = current.value.copy(orders = OrderFlowState(pendingCancel = selected, cancelScope = OrderScope.from(user)))
+        })
+        compose.setContent { SnapperTheme { SnapperApp(current.value, actions(callbacks)) } }
+        tap("nav.orders")
+        compose.onNodeWithTag("orders.row.order-one").requestFocus().assertIsFocused().performKeyInput { pressKey(Key.Delete) }
+        compose.runOnIdle { assertEquals(listOf(order), requested) }
+        compose.onNodeWithText(text(R.string.order_cancel_title)).assertExists()
+        compose.onNodeWithTag("order.cancel.confirm").assertExists()
+    }
+
+    @Test
+    fun deleteIsIgnoredWhileTheFormerCancelButtonWouldBeDisabled() {
+        var requests = 0
+        compose.setContent { SnapperTheme { SnapperApp(state(OrderFlowState(isSubmitting = true)), actions(OrderActions(requestCancel = { requests++ }))) } }
+        tap("nav.orders")
+        compose.onNodeWithTag("orders.row.order-one").requestFocus().performKeyInput { pressKey(Key.Delete) }
+        compose.runOnIdle { assertEquals(0, requests) }
+    }
+
+    @Test
+    fun fillsRefreshReloadsTheSnapshotAndTheFills() {
+        var snapshots = 0
+        var fills = 0
+        compose.setContent {
+            SnapperTheme {
+                LazyColumn {
+                    ordersScreen(state(segment = OrderSegment.FILLS), OrderActions(), RecordsState(OrderSegment.FILLS, executions = listOf(fill)),
+                        RecordsActions(refreshExecutions = { fills++ }), { snapshots++ })
+                }
+            }
+        }
+        tap("dashboard.refresh")
+        compose.runOnIdle { assertEquals(1, snapshots); assertEquals(1, fills) }
     }
 
     @Test
