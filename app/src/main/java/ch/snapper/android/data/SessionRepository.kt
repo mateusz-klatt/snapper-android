@@ -1,5 +1,9 @@
 package ch.snapper.android.data
 
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Permission
+import ch.snapper.android.features.access.Surface
+import ch.snapper.android.features.system.SystemFeed
 import android.content.Context
 import android.security.NetworkSecurityPolicy
 import ch.snapper.android.features.system.SystemClient
@@ -216,22 +220,36 @@ class SessionRepository private constructor(
         authorized(cookies.generation()) { api.candles(exchange, instrument, timeframe, limit).payload }
     }
 
-    private suspend fun <T> featureRead(permission: String? = null, action: suspend () -> T): T = operation.withLock {
-        val generation = cookies.generation()
-        ensureCurrent(generation)
-        val expectedScope = OrderScope.from(mutableUser.value ?: throw SessionExpiredException())
-        val profile = authorized(generation) { api.me().payload }
-        commitUser(generation, profile)
-        if (permission != null && !profile.hasPermission(permission)) throw OrderRejectedException(403)
-        requireFeatureScope(expectedScope, permission)
-        authorized(generation) {
-            requireFeatureScope(expectedScope, permission)
-            action()
+    /**
+     * A gated read. With a [surface], the read is bound to the scope that started it, before it queues on [operation]:
+     * once the lock is held, the fresh `/api/auth/me` scope must still equal it and still open the [surface] gate of
+     * the shared [Capabilities] table, checked again right before the request goes out. A revoke that lands while the
+     * read waits for the lock therefore aborts it instead of sending it under the old grant.
+     */
+    private suspend fun <T> featureRead(permission: String? = null, surface: Surface? = null, action: suspend () -> T): T {
+        val started = surface?.let { OrderScope.from(mutableUser.value ?: throw SessionExpiredException()) }
+        return operation.withLock {
+            val generation = cookies.generation()
+            ensureCurrent(generation)
+            val expectedScope = started ?: OrderScope.from(mutableUser.value ?: throw SessionExpiredException())
+            val profile = authorized(generation) { api.me().payload }
+            commitUser(generation, profile)
+            if (permission != null && !profile.hasPermission(permission)) throw OrderRejectedException(403)
+            requireFeatureGate(expectedScope, permission, surface)
+            authorized(generation) {
+                requireFeatureGate(expectedScope, permission, surface)
+                action()
+            }
         }
     }
 
-    override suspend fun processSummary(): ProcessSummaryDto = featureRead(READ_SYSTEM_STATUS_PERMISSION) { api.processSummary().payload }
-    override suspend fun configuredProcesses(): List<ConfiguredProcessDto> = featureRead("read:processes") { api.configuredProcesses().payload }
+    private fun requireFeatureGate(scope: OrderScope, permission: String?, surface: Surface?) {
+        requireFeatureScope(scope, permission)
+        if (surface != null && !Capabilities.of(mutableUser.value ?: throw SessionExpiredException()).allows(surface)) throw OrderRejectedException(403)
+    }
+
+    override suspend fun processSummary(): ProcessSummaryDto = featureRead(READ_SYSTEM_STATUS_PERMISSION, Surface.PROCESSES) { api.processSummary().payload }
+    override suspend fun configuredProcesses(): List<ConfiguredProcessDto> = featureRead(surface = Surface.PROCESSES) { api.configuredProcesses().payload }
 
     private suspend fun <T> actionRead(generation: Long, scope: OrderScope, permission: String, action: suspend () -> T): T =
         authorized(generation) {
@@ -297,11 +315,11 @@ class SessionRepository private constructor(
         }
     }
 
-    override suspend fun auditReviews(): List<AiAuditReviewDto> = featureRead("read:ai_reviews") { api.auditReviews().items }
+    override suspend fun auditReviews(): List<AiAuditReviewDto> = featureRead(Permission.READ_AI_REVIEWS, Surface.AI_REVIEWS) { api.auditReviews().items }
 
     override suspend fun pendingReviews(): List<AiPendingReviewDto> {
         val delegate = mutableUser.value?.delegatePublicId
-        return featureRead(READ_SIGNALS_PERMISSION) {
+        return featureRead(READ_SIGNALS_PERMISSION, Surface.AI_REVIEWS) {
             requireDelegate(delegate)
             api.pendingReviews().items.also { requireDelegate(delegate) }
         }
@@ -715,16 +733,12 @@ class SessionRepository private constructor(
         return generation
     }
 
-    override suspend fun systemHealth(): SystemHealthCheckDataDto = featureRead(READ_SYSTEM_STATUS_PERMISSION) { api.systemHealth().payload }
-    override suspend fun systemStatus(): SystemSystemStatusDataDto = featureRead(READ_SYSTEM_STATUS_PERMISSION) { api.systemStatus().payload }
-    override suspend fun systemStrategies(): List<SystemStrategyProcessDto> = featureRead("read:strategies") { api.systemStrategies().payload }
-    override suspend fun systemBacktests(): List<SystemBacktestRunDataDto> = featureRead("read:backtests") { api.systemBacktests().payload }
-    override suspend fun systemUsers(): List<SystemUserProfileDto> = featureRead {
-        val profile = mutableUser.value ?: throw SessionExpiredException()
-        if (!profile.hasPermission("read:users") && !profile.hasPermission("manage:users")) throw OrderRejectedException(403)
-        api.systemUsers().payload
-    }
-    override suspend fun systemDelegates(): List<SystemDelegateReadDto> = featureRead("read:ai_integration") { api.systemDelegates().payload }
+    override suspend fun systemHealth(): SystemHealthCheckDataDto = featureRead(surface = SystemFeed.HEALTH.surface) { api.systemHealth().payload }
+    override suspend fun systemStatus(): SystemSystemStatusDataDto = featureRead(surface = SystemFeed.STATUS.surface) { api.systemStatus().payload }
+    override suspend fun systemStrategies(): List<SystemStrategyProcessDto> = featureRead(surface = SystemFeed.STRATEGIES.surface) { api.systemStrategies().payload }
+    override suspend fun systemBacktests(): List<SystemBacktestRunDataDto> = featureRead(surface = SystemFeed.BACKTESTS.surface) { api.systemBacktests().payload }
+    override suspend fun systemUsers(): List<SystemUserProfileDto> = featureRead(surface = SystemFeed.USERS.surface) { api.systemUsers().payload }
+    override suspend fun systemDelegates(): List<SystemDelegateReadDto> = featureRead(surface = SystemFeed.DELEGATES.surface) { api.systemDelegates().payload }
 
     override suspend fun executions(walletPublicId: String?): List<ExecutionDto> = featureRead("read:orders") {
         if (mutableUser.value?.activeWalletPublicId != walletPublicId) throw OrderScopeChangedException()

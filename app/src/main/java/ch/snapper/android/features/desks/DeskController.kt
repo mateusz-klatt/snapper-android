@@ -1,5 +1,7 @@
 package ch.snapper.android.features.desks
 
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Capability
 import ch.snapper.android.data.DeskClient
 import ch.snapper.android.data.DeskPreparationException
 import ch.snapper.android.data.DeskRejectedException
@@ -26,7 +28,7 @@ class DeskController(
 
     private fun initialState(primary: String?) = DeskState(
         primaryOperatorPublicId = primary,
-        canManage = "manage:desk_memberships" in userScope.effectivePermissions,
+        canManage = Capabilities.of(userScope).allows(Capability.DESK_MANAGE),
     )
 
     fun reset(user: UserDto, primaryOperatorPublicId: String? = null) {

@@ -1,5 +1,7 @@
 package ch.snapper.android
 
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Capability
 import ch.snapper.android.data.CreateOrderPayload
 import ch.snapper.android.data.InstrumentDto
 import ch.snapper.android.data.OrderDto
@@ -47,7 +49,7 @@ object OrderForm {
     }
 
     fun canCancel(order: OrderDto, user: UserDto?): Boolean =
-        user?.hasPermission("cancel:orders") == true && !order.planPublicId.isNullOrBlank() &&
+        Capabilities.of(user).allows(Capability.ORDER_CANCEL) && !order.planPublicId.isNullOrBlank() &&
             order.status in setOf("new", "submitted", "open", "partially_filled") &&
-            user.activeWalletPublicId != null && order.walletPublicId == user.activeWalletPublicId
+            user?.activeWalletPublicId != null && order.walletPublicId == user.activeWalletPublicId
 }

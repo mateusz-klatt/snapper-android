@@ -1,5 +1,6 @@
 package ch.snapper.android.ui
 
+import ch.snapper.android.features.access.Capabilities
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -51,7 +52,7 @@ private fun AuthenticatedSession(state: AppUiState, actions: AppActions) {
     val identity = navIdentity(state.user, state.backendUrl)
     var saved by rememberSaveable(stateSaver = NavSessionSaver) { mutableStateOf(NavSession(identity)) }
     val visible = Route.TABS.filter { it.isAllowed(state.user) }
-    val session = saved.forIdentity(identity).normalized(visible, Route.entries.filter { it.isAllowed(state.user) }.toSet())
+    val session = saved.forIdentity(identity).normalized(visible, Route.allowed(state.user))
     if (session != saved) SideEffect { saved = session }
     val lists = rememberSaveableStateHolder()
     var listKeys by rememberSaveable { mutableStateOf("") }
@@ -84,7 +85,6 @@ private fun AuthenticatedApp(
     val onNav: (NavStacks) -> Unit = { onSession(session.copy(nav = it)) }
     val onTimeline: (Boolean) -> Unit = { onSession(session.copy(timeline = it)) }
     val user = state.user
-    val permissions = user?.effectivePermissions.orEmpty().toSet()
     val visible = Route.TABS.filter { it.isAllowed(user) }
     val bar = Route.bar(visible)
     val current = nav.current
@@ -109,7 +109,7 @@ private fun AuthenticatedApp(
             Route.SIGNALS -> actions.signals.refresh()
             Route.PROCESSES -> actions.loadProcesses()
             Route.AI_REVIEWS -> actions.loadAiReviews()
-            else -> current.feed?.takeIf { it.isAllowed(permissions) }?.let(actions.system::refresh)
+            else -> current.feed?.takeIf { it.isAllowed(Capabilities.of(user)) }?.let(actions.system::refresh)
         }
     }
     DisposableEffect(current, state.backendUrl, sessionScope) {

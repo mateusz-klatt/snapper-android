@@ -87,7 +87,7 @@ class HomeGlanceTest {
     }
 
     @Test fun reducerFiltersPositionsOrdersAlertsAndPreservesExactDecimals() {
-        val perms = listOf("read:positions", "read:orders", "read:notifications", "read:system_status", "read:signals")
+        val perms = listOf("read:positions", "read:orders", "read:notifications", "read:system_status", "read:signals", "submit:ai_review_decision")
         val user = UserDto("op", "operator", "u1", activeWalletPublicId = "wallet-a", delegatePublicId = "del-1", effectivePermissions = perms)
         val exactQty = BigDecimal("0.000000000000000001")
         val exactPnl = BigDecimal("-123.456789012345678901")

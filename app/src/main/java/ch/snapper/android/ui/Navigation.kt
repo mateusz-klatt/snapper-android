@@ -4,6 +4,8 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import ch.snapper.android.R
 import ch.snapper.android.data.UserDto
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Surface
 import ch.snapper.android.features.system.SystemFeed
 import java.net.URLDecoder
 import java.net.URLEncoder
@@ -17,31 +19,31 @@ import java.net.URLEncoder
 internal enum class Route(
     @param:StringRes val title: Int,
     @param:DrawableRes val icon: Int? = null,
-    val permission: String? = null,
+    val surface: Surface = Surface.HOME,
     val walletScoped: Boolean = false,
     val feed: SystemFeed? = null,
     @param:StringRes val navLabel: Int = title,
 ) {
     HOME(R.string.home, R.drawable.ic_nav_home, walletScoped = true),
-    POSITIONS(R.string.positions, R.drawable.ic_nav_positions, "read:positions", walletScoped = true),
-    ORDERS(R.string.orders_nav_title, R.drawable.ic_nav_orders, "read:orders", walletScoped = true, navLabel = R.string.orders),
-    ALERTS(R.string.alerts_nav_title, R.drawable.ic_nav_alerts, "read:notifications", navLabel = R.string.alerts),
-    ACCOUNTS(R.string.venue_accounts_title, R.drawable.ic_nav_accounts, "read:account_state", walletScoped = true, navLabel = R.string.nav_accounts),
-    SIGNALS(R.string.signals_title, R.drawable.ic_nav_signals, "read:signals", walletScoped = true),
-    SETTINGS(R.string.settings, R.drawable.ic_nav_settings),
+    POSITIONS(R.string.positions, R.drawable.ic_nav_positions, Surface.POSITIONS, walletScoped = true),
+    ORDERS(R.string.orders_nav_title, R.drawable.ic_nav_orders, Surface.ORDERS, walletScoped = true, navLabel = R.string.orders),
+    ALERTS(R.string.alerts_nav_title, R.drawable.ic_nav_alerts, Surface.ALERTS, navLabel = R.string.alerts),
+    ACCOUNTS(R.string.venue_accounts_title, R.drawable.ic_nav_accounts, Surface.ACCOUNTS, walletScoped = true, navLabel = R.string.nav_accounts),
+    SIGNALS(R.string.signals_title, R.drawable.ic_nav_signals, Surface.SIGNALS, walletScoped = true),
+    SETTINGS(R.string.settings, R.drawable.ic_nav_settings, Surface.SETTINGS),
     MORE(R.string.nav_more, R.drawable.ic_nav_more),
-    MARKET(R.string.market, permission = "read:market_data"),
-    HEALTH(R.string.system_health, feed = SystemFeed.HEALTH),
-    BACKTESTS(R.string.system_backtests, feed = SystemFeed.BACKTESTS),
-    PROCESSES(R.string.process_title),
-    AI_REVIEWS(R.string.ai_reviews_nav_title),
-    STRATEGIES(R.string.system_strategies, feed = SystemFeed.STRATEGIES),
-    USERS(R.string.system_users, feed = SystemFeed.USERS),
-    DELEGATES(R.string.system_delegates, feed = SystemFeed.DELEGATES),
-    DESKS(R.string.desk_nav_title),
-    NOTIFICATIONS(R.string.notification_preferences_nav_title),
+    MARKET(R.string.market, surface = Surface.MARKET),
+    HEALTH(R.string.system_health, surface = Surface.HEALTH, feed = SystemFeed.HEALTH),
+    BACKTESTS(R.string.system_backtests, surface = Surface.BACKTESTS, feed = SystemFeed.BACKTESTS),
+    PROCESSES(R.string.process_title, surface = Surface.PROCESSES),
+    AI_REVIEWS(R.string.ai_reviews_nav_title, surface = Surface.AI_REVIEWS),
+    STRATEGIES(R.string.system_strategies, surface = Surface.STRATEGIES, feed = SystemFeed.STRATEGIES),
+    USERS(R.string.system_users, surface = Surface.USERS, feed = SystemFeed.USERS),
+    DELEGATES(R.string.system_delegates, surface = Surface.DELEGATES, feed = SystemFeed.DELEGATES),
+    DESKS(R.string.desk_nav_title, surface = Surface.DESKS),
+    NOTIFICATIONS(R.string.notification_preferences_nav_title, surface = Surface.NOTIFICATION_PREFERENCES),
     /** iOS `AlertDetailView`, pushed on the Alerts stack and keyed by the alert public id; gated like [ALERTS]. */
-    ALERT_DETAIL(R.string.alerts_detail_navtitle, permission = "read:notifications");
+    ALERT_DETAIL(R.string.alerts_detail_navtitle, surface = Surface.ALERTS);
 
     val tag: String get() = name.lowercase()
 
@@ -61,17 +63,14 @@ internal enum class Route(
     }
 }
 
-/** Permission gate per screen. Backtests also need an active wallet, as on iOS. */
-internal fun Route.isAllowed(user: UserDto?): Boolean {
-    val permissions = user?.effectivePermissions.orEmpty().toSet()
-    val pendingAi = !user?.delegatePublicId.isNullOrBlank() && "read:signals" in permissions
-    return when (this) {
-        Route.PROCESSES -> "read:system_status" in permissions || "read:processes" in permissions
-        Route.AI_REVIEWS -> "read:ai_reviews" in permissions || pendingAi
-        Route.BACKTESTS -> SystemFeed.BACKTESTS.isAllowed(permissions) && user?.activeWalletPublicId != null
-        else -> feed?.isAllowed(permissions) ?: (permission == null || permission in permissions)
-    }
-}
+/**
+ * The one gate of a screen, read from the [Capabilities] table: the Home entry card, the bar item or More row and the
+ * route allowed-set all call this, so a screen is shown, listed and openable under exactly the same permissions.
+ */
+internal fun Route.isAllowed(user: UserDto?): Boolean = Capabilities.of(user).allows(surface)
+
+/** Every screen [user] may open; [NavSession.normalized] prunes any stack entry outside it. */
+internal fun Route.Companion.allowed(user: UserDto?): Set<Route> = Route.entries.filter { it.isAllowed(user) }.toSet()
 
 /**
  * One screen on a stack. [id] is unique per pushed entry, so its saved scroll state never leaks to a later push. [key]

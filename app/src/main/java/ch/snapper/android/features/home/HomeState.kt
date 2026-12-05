@@ -6,9 +6,12 @@ import ch.snapper.android.data.AlertDto
 import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.PositionDto
 import ch.snapper.android.data.SystemSystemStatusDataDto
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Surface
 import ch.snapper.android.features.live.LiveConnectionStatus
 import ch.snapper.android.features.records.OrderSegment
 import ch.snapper.android.features.records.RecordFilters
+import ch.snapper.android.features.system.SystemFeed
 import ch.snapper.android.features.system.SystemFeedState
 import java.time.Duration
 import java.time.Instant
@@ -83,15 +86,15 @@ object HomeGlanceReducer {
 
     fun derive(state: AppUiState): HomeGlanceModel {
         val user = state.user
-        val permissions = user?.effectivePermissions.orEmpty().toSet()
+        val capabilities = Capabilities.of(user)
         val wallet = user?.activeWalletPublicId
         val snapshot = state.snapshot
-        val canPositions = "read:positions" in permissions
-        val canOrders = "read:orders" in permissions
-        val canAlerts = "read:notifications" in permissions
-        val canSystem = "read:system_status" in permissions
-        val canPendingAi = !user?.delegatePublicId.isNullOrBlank() && "read:signals" in permissions
-        val canAiReviews = "read:ai_reviews" in permissions || canPendingAi
+        val canPositions = capabilities.allows(Surface.POSITIONS)
+        val canOrders = capabilities.allows(Surface.ORDERS)
+        val canAlerts = capabilities.allows(Surface.ALERTS)
+        val canSystem = SystemFeed.STATUS.isAllowed(capabilities)
+        val canAiReviews = capabilities.allows(Surface.AI_REVIEWS)
+        val canPendingAi = canAiReviews && capabilities.canReadAiReviewInbox
         val openPositions = if (canPositions && snapshot != null) {
             snapshot.positions.filter { RecordFilters.walletMatches(it.walletPublicId, wallet) }
         } else emptyList()

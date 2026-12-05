@@ -10,13 +10,13 @@ import org.junit.Test
 
 class SystemStateTest {
     @Test fun noPermissionDoesNotExposeAnyFeed() {
-        SystemFeed.entries.forEach { assertFalse(it.isAllowed(emptySet())) }
+        SystemFeed.entries.forEach { assertFalse(it.isGranted(emptySet())) }
     }
 
     @Test fun userDirectoryAcceptsReadOrManageCapabilityRatherThanRoleName() {
-        assertFalse(SystemFeed.USERS.isAllowed(setOf("admin", "read:system_status")))
-        assertTrue(SystemFeed.USERS.isAllowed(setOf("manage:users")))
-        assertTrue(SystemFeed.USERS.isAllowed(setOf("read:users")))
+        assertFalse(SystemFeed.USERS.isGranted(setOf("admin", "read:system_status")))
+        assertTrue(SystemFeed.USERS.isGranted(setOf("manage:users")))
+        assertTrue(SystemFeed.USERS.isGranted(setOf("read:users")))
     }
 
     @Test fun oneFeedFailureDoesNotReplaceAnotherFeedState() {

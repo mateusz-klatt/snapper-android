@@ -65,7 +65,7 @@ class AiReviewsScreenTest {
     }
 
     @Test fun readOnlyDelegateHasNoMutationControlsAndUnknownRetryRequiresFreshStatus() {
-        val state = mutableStateOf(state(setOf("read:signals")))
+        val state = mutableStateOf(state(setOf("read:ai_reviews", "read:signals")))
         compose.setContent { AiReviewsContent(state.value, AiReviewsActions()) }
         compose.onNodeWithText("BTC-USD").assertExists()
         compose.onNodeWithTag("ai.approve.review").assertDoesNotExist()

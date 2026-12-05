@@ -35,8 +35,8 @@ class ActionNavigationTest {
         compose.onNodeWithTag("home.entry.ai_reviews").assertDoesNotExist()
     }
 
-    @Test fun delegateCanOpenPendingReviewsWithoutAuditPermission() {
-        val user = UserDto("delegate", "delegate", "u", effectivePermissions = listOf("read:signals"), delegatePublicId = "d")
+    @Test fun deciderDelegateCanOpenPendingReviewsWithoutAuditPermission() {
+        val user = UserDto("delegate", "delegate", "u", effectivePermissions = listOf("read:signals", "submit:ai_review_decision"), delegatePublicId = "d")
         var reads = 0
         compose.setContent { SnapperTheme {
             SnapperApp(AppUiState(user = user, isRestoring = false), actions().copy(loadAiReviews = { reads++ }))
