@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Uitvoeringen</string>
     <string name="records_refresh" formatted="false">Vernieuwen</string>
     <string name="records_fee" formatted="false">Kosten</string>
-    <string name="records_details" formatted="false">Details</string>
-    <string name="records_hide_details" formatted="false">Sluiten</string>
-    <string name="records_thread" formatted="false">Discussie</string>
-    <string name="records_source_topic" formatted="false">Brononderwerp</string>
     <string name="notification_defaults_title" formatted="false">Standaardinstellingen gebruiker</string>
     <string name="notification_preferences_nav_title" formatted="false">Meldingsvoorkeuren</string>
     <string name="notification_defaults_footer" formatted="false">Standaardwaarden gelden wanneer geen apparaatspecifieke uitzondering overeenkomt met een binnenkomende alert.</string>
@@ -590,4 +586,16 @@
     <string name="positions_direction_flat">Geen positie</string>
     <string name="positions_row_avgprice">Gem. prijs %1$s</string>
     <string name="strategies_status_stopped">Gestopt</string>
+    <string name="alerts_loading">Alerts laden…</string>
+    <string name="alerts_error_loadfailed">Kan alerts niet laden</string>
+    <string name="alerts_empty_title">Geen alerts</string>
+    <string name="alerts_empty_message">Nieuwe alerts verschijnen hier zodra ze worden geactiveerd.</string>
+    <string name="alerts_detail_navtitle">Alertdetails</string>
+    <string name="alerts_detail_type">Type</string>
+    <string name="alerts_detail_priority">Prioriteit</string>
+    <string name="alerts_detail_safetycritical">Veiligheidskritiek</string>
+    <string name="alerts_detail_timestamp">Tijdstempel</string>
+    <string name="alerts_detail_thread">Discussie</string>
+    <string name="alerts_detail_sourcetopic">Brononderwerp</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioriteit: %3$s.</string>
 </resources>

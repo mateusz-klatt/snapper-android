@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Plnenia</string>
     <string name="records_refresh" formatted="false">Obnoviť</string>
     <string name="records_fee" formatted="false">Poplatok</string>
-    <string name="records_details" formatted="false">Podrobnosti</string>
-    <string name="records_hide_details" formatted="false">Zavrieť</string>
-    <string name="records_thread" formatted="false">Vlákno</string>
-    <string name="records_source_topic" formatted="false">Zdrojová téma</string>
     <string name="notification_defaults_title" formatted="false">Predvolené pre používateľa</string>
     <string name="notification_preferences_nav_title" formatted="false">Predvoľby upozornení</string>
     <string name="notification_defaults_footer" formatted="false">Predvolené nastavenia sa použijú, keď prichádzajúcemu upozorneniu nezodpovedá žiadna výnimka pre zariadenie.</string>
@@ -592,4 +588,16 @@
     <string name="positions_direction_flat">Bez pozície</string>
     <string name="positions_row_avgprice">Priem. %1$s</string>
     <string name="strategies_status_stopped">Zastavené</string>
+    <string name="alerts_loading">Načítavanie upozornení…</string>
+    <string name="alerts_error_loadfailed">Nepodarilo sa načítať upozornenia</string>
+    <string name="alerts_empty_title">Žiadne upozornenia</string>
+    <string name="alerts_empty_message">Nové upozornenia sa zobrazia tu, keď sa spustia.</string>
+    <string name="alerts_detail_navtitle">Detail upozornenia</string>
+    <string name="alerts_detail_type">Typ</string>
+    <string name="alerts_detail_priority">Priorita</string>
+    <string name="alerts_detail_safetycritical">Kritické pre bezpečnosť</string>
+    <string name="alerts_detail_timestamp">Čas</string>
+    <string name="alerts_detail_thread">Vlákno</string>
+    <string name="alerts_detail_sourcetopic">Zdrojová téma</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Priorita: %3$s.</string>
 </resources>

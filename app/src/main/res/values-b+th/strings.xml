@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">รายการจับคู่</string>
     <string name="records_refresh" formatted="false">รีเฟรช</string>
     <string name="records_fee" formatted="false">ค่าธรรมเนียม</string>
-    <string name="records_details" formatted="false">รายละเอียด</string>
-    <string name="records_hide_details" formatted="false">ปิด</string>
-    <string name="records_thread" formatted="false">เธรด</string>
-    <string name="records_source_topic" formatted="false">หัวข้อต้นทาง</string>
     <string name="notification_defaults_title" formatted="false">ค่าเริ่มต้นผู้ใช้</string>
     <string name="notification_preferences_nav_title" formatted="false">การตั้งค่าการแจ้งเตือน</string>
     <string name="notification_defaults_footer" formatted="false">ค่าเริ่มต้นจะใช้เมื่อไม่มีการตั้งค่าแทนที่เฉพาะอุปกรณ์ที่ตรงกับการแจ้งเตือนขาเข้า</string>
@@ -589,4 +585,16 @@
     <string name="positions_direction_flat">ไม่มีสถานะ</string>
     <string name="positions_row_avgprice">เฉลี่ย %1$s</string>
     <string name="strategies_status_stopped">หยุดทำงาน</string>
+    <string name="alerts_loading">กำลังโหลดการแจ้งเตือน…</string>
+    <string name="alerts_error_loadfailed">โหลดการแจ้งเตือนไม่ได้</string>
+    <string name="alerts_empty_title">ไม่มีการแจ้งเตือน</string>
+    <string name="alerts_empty_message">การแจ้งเตือนใหม่จะแสดงที่นี่เมื่อถูกทริกเกอร์</string>
+    <string name="alerts_detail_navtitle">รายละเอียดการแจ้งเตือน</string>
+    <string name="alerts_detail_type">ประเภท</string>
+    <string name="alerts_detail_priority">ลำดับความสำคัญ</string>
+    <string name="alerts_detail_safetycritical">สำคัญต่อความปลอดภัย</string>
+    <string name="alerts_detail_timestamp">เวลา</string>
+    <string name="alerts_detail_thread">เธรด</string>
+    <string name="alerts_detail_sourcetopic">หัวข้อต้นทาง</string>
+    <string name="alerts_accessibility_label_row">%1$s %2$s ลำดับความสำคัญ %3$s</string>
 </resources>

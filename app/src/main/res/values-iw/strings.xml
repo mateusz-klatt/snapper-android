@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">ביצועים</string>
     <string name="records_refresh" formatted="false">רענון</string>
     <string name="records_fee" formatted="false">עמלה</string>
-    <string name="records_details" formatted="false">פרטים</string>
-    <string name="records_hide_details" formatted="false">סגירה</string>
-    <string name="records_thread" formatted="false">שרשור</string>
-    <string name="records_source_topic" formatted="false">נושא מקור</string>
     <string name="notification_defaults_title" formatted="false">ברירות מחדל למשתמש</string>
     <string name="notification_preferences_nav_title" formatted="false">העדפות התראות</string>
     <string name="notification_defaults_footer" formatted="false">ברירות המחדל חלות כשאין עקיפה לפי מכשיר שמתאימה להתראה נכנסת.</string>
@@ -591,4 +587,16 @@
     <string name="positions_direction_flat">ללא פוזיציה</string>
     <string name="positions_row_avgprice">ממוצע %1$s</string>
     <string name="strategies_status_stopped">מופסק</string>
+    <string name="alerts_loading">טוען התראות…</string>
+    <string name="alerts_error_loadfailed">לא ניתן לטעון התראות</string>
+    <string name="alerts_empty_title">אין התראות</string>
+    <string name="alerts_empty_message">התראות חדשות יופיעו כאן כשהן יופעלו.</string>
+    <string name="alerts_detail_navtitle">פרטי התראה</string>
+    <string name="alerts_detail_type">סוג</string>
+    <string name="alerts_detail_priority">עדיפות</string>
+    <string name="alerts_detail_safetycritical">קריטי לבטיחות</string>
+    <string name="alerts_detail_timestamp">חותמת זמן</string>
+    <string name="alerts_detail_thread">שרשור</string>
+    <string name="alerts_detail_sourcetopic">נושא מקור</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. עדיפות: %3$s.</string>
 </resources>

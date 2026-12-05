@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">اجراها</string>
     <string name="records_refresh" formatted="false">تازه‌سازی</string>
     <string name="records_fee" formatted="false">کارمزد</string>
-    <string name="records_details" formatted="false">جزئیات</string>
-    <string name="records_hide_details" formatted="false">بستن</string>
-    <string name="records_thread" formatted="false">رشته پیام</string>
-    <string name="records_source_topic" formatted="false">موضوع منبع</string>
     <string name="notification_defaults_title" formatted="false">پیش‌فرض‌های کاربر</string>
     <string name="notification_preferences_nav_title" formatted="false">تنظیمات اعلان‌ها</string>
     <string name="notification_defaults_footer" formatted="false">پیش‌فرض‌ها زمانی اعمال می‌شوند که هیچ تنظیم اختصاصی دستگاه با هشدار ورودی مطابقت نداشته باشد.</string>
@@ -590,4 +586,16 @@
     <string name="positions_direction_flat">بدون موقعیت</string>
     <string name="positions_row_avgprice">میانگین %1$s</string>
     <string name="strategies_status_stopped">متوقف</string>
+    <string name="alerts_loading">در حال بارگذاری هشدارها…</string>
+    <string name="alerts_error_loadfailed">هشدارها بارگذاری نشدند</string>
+    <string name="alerts_empty_title">هشداری نیست</string>
+    <string name="alerts_empty_message">هشدارهای جدید پس از فعال شدن اینجا نمایش داده می‌شوند.</string>
+    <string name="alerts_detail_navtitle">جزئیات هشدار</string>
+    <string name="alerts_detail_type">نوع</string>
+    <string name="alerts_detail_priority">اولویت</string>
+    <string name="alerts_detail_safetycritical">حیاتی برای ایمنی</string>
+    <string name="alerts_detail_timestamp">زمان</string>
+    <string name="alerts_detail_thread">رشته پیام</string>
+    <string name="alerts_detail_sourcetopic">موضوع منبع</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. اولویت: %3$s.</string>
 </resources>

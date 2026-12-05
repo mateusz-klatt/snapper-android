@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">تنفيذات</string>
     <string name="records_refresh" formatted="false">تحديث</string>
     <string name="records_fee" formatted="false">الرسوم</string>
-    <string name="records_details" formatted="false">التفاصيل</string>
-    <string name="records_hide_details" formatted="false">إغلاق</string>
-    <string name="records_thread" formatted="false">السلسلة</string>
-    <string name="records_source_topic" formatted="false">الموضوع المصدر</string>
     <string name="notification_defaults_title" formatted="false">افتراضيات المستخدم</string>
     <string name="notification_preferences_nav_title" formatted="false">تفضيلات الإشعارات</string>
     <string name="notification_defaults_footer" formatted="false">تُطبق الافتراضيات عندما لا يطابق أي تجاوز خاص بالجهاز تنبيهًا واردًا.</string>
@@ -594,4 +590,16 @@
     <string name="positions_direction_flat">دون مركز</string>
     <string name="positions_row_avgprice">متوسط %1$s</string>
     <string name="strategies_status_stopped">متوقف</string>
+    <string name="alerts_loading">جارٍ تحميل التنبيهات…</string>
+    <string name="alerts_error_loadfailed">تعذر تحميل التنبيهات</string>
+    <string name="alerts_empty_title">لا توجد تنبيهات</string>
+    <string name="alerts_empty_message">ستظهر التنبيهات الجديدة هنا عند تفعيلها.</string>
+    <string name="alerts_detail_navtitle">تفاصيل التنبيه</string>
+    <string name="alerts_detail_type">النوع</string>
+    <string name="alerts_detail_priority">الأولوية</string>
+    <string name="alerts_detail_safetycritical">بالغ الأهمية للسلامة</string>
+    <string name="alerts_detail_timestamp">الوقت</string>
+    <string name="alerts_detail_thread">السلسلة</string>
+    <string name="alerts_detail_sourcetopic">الموضوع المصدر</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. الأولوية: %3$s.</string>
 </resources>

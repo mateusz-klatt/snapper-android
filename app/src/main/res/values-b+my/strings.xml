@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">အော်ဒါအကောင်အထည်ဖော်မှုများ</string>
     <string name="records_refresh" formatted="false">ပြန်လည်မွမ်းမံပါ</string>
     <string name="records_fee" formatted="false">အခကြေးငွေ</string>
-    <string name="records_details" formatted="false">အသေးစိတ်</string>
-    <string name="records_hide_details" formatted="false">ပိတ်ပါ</string>
-    <string name="records_thread" formatted="false">ဆွေးနွေးကြောင်း</string>
-    <string name="records_source_topic" formatted="false">မူလအကြောင်းအရာ</string>
     <string name="notification_defaults_title" formatted="false">အသုံးပြုသူ မူရင်းသတ်မှတ်ချက်များ</string>
     <string name="notification_preferences_nav_title" formatted="false">အသိပေးချက် ဆက်တင်များ</string>
     <string name="notification_defaults_footer" formatted="false">ဝင်လာသော အချက်ပေးချက်နှင့် ကိုက်ညီသော စက်အလိုက် ခြွင်းချက်သတ်မှတ်ချက် မရှိပါက မူရင်းသတ်မှတ်ချက်များကို အသုံးပြုပါသည်။</string>
@@ -589,4 +585,16 @@
     <string name="positions_direction_flat">အနေအထားမရှိ</string>
     <string name="positions_row_avgprice">ပျမ်းမျှ %1$s</string>
     <string name="strategies_status_stopped">ရပ်တန့်ထားသည်</string>
+    <string name="alerts_loading">အချက်ပေးချက်များ ဖွင့်နေသည်…</string>
+    <string name="alerts_error_loadfailed">အချက်ပေးချက်များ ဖွင့်၍မရပါ</string>
+    <string name="alerts_empty_title">အချက်ပေးချက်မရှိ</string>
+    <string name="alerts_empty_message">အချက်ပေးချက်အသစ်များ ဖြစ်ပေါ်သည့်အခါ ဤနေရာတွင် ပြပါမည်။</string>
+    <string name="alerts_detail_navtitle">အချက်ပေးချက် အသေးစိတ်</string>
+    <string name="alerts_detail_type">အမျိုးအစား</string>
+    <string name="alerts_detail_priority">ဦးစားပေးအဆင့်</string>
+    <string name="alerts_detail_safetycritical">ဘေးကင်းရေးအတွက် အရေးကြီး</string>
+    <string name="alerts_detail_timestamp">အချိန်မှတ်တံဆိပ်</string>
+    <string name="alerts_detail_thread">ဆွေးနွေးကြောင်း</string>
+    <string name="alerts_detail_sourcetopic">မူလအကြောင်းအရာ</string>
+    <string name="alerts_accessibility_label_row">%1$s။ %2$s။ ဦးစားပေးအဆင့် - %3$s။</string>
 </resources>

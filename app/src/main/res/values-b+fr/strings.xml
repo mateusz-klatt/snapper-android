@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Exécutions</string>
     <string name="records_refresh" formatted="false">Actualiser</string>
     <string name="records_fee" formatted="false">Frais</string>
-    <string name="records_details" formatted="false">Détails</string>
-    <string name="records_hide_details" formatted="false">Fermer</string>
-    <string name="records_thread" formatted="false">Fil</string>
-    <string name="records_source_topic" formatted="false">Sujet source</string>
     <string name="notification_defaults_title" formatted="false">Valeurs par défaut de l\'utilisateur</string>
     <string name="notification_preferences_nav_title" formatted="false">Préférences de notification</string>
     <string name="notification_defaults_footer" formatted="false">Les valeurs par défaut s\'appliquent lorsqu\'aucune exception par appareil ne correspond à une alerte entrante.</string>
@@ -591,4 +587,16 @@
     <string name="positions_direction_flat">Neutre</string>
     <string name="positions_row_avgprice">Moy. %1$s</string>
     <string name="strategies_status_stopped">Arrêté</string>
+    <string name="alerts_loading">Chargement des alertes…</string>
+    <string name="alerts_error_loadfailed">Impossible de charger les alertes</string>
+    <string name="alerts_empty_title">Aucune alerte</string>
+    <string name="alerts_empty_message">Les nouvelles alertes apparaîtront ici lorsqu\'elles se déclencheront.</string>
+    <string name="alerts_detail_navtitle">Détails de l\'alerte</string>
+    <string name="alerts_detail_type">Type</string>
+    <string name="alerts_detail_priority">Priorité</string>
+    <string name="alerts_detail_safetycritical">Critique pour la sécurité</string>
+    <string name="alerts_detail_timestamp">Horodatage</string>
+    <string name="alerts_detail_thread">Fil</string>
+    <string name="alerts_detail_sourcetopic">Sujet source</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Priorité : %3$s.</string>
 </resources>

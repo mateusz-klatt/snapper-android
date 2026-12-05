@@ -168,8 +168,6 @@
     <string name="records_open">Otwarte</string>
     <string name="records_recent">Ostatnie</string>
     <string name="records_fills">Realizacje</string>
-    <string name="records_thread">Wątek</string>
-    <string name="records_source_topic">Temat źródłowy</string>
     <string name="notification_defaults_title">Domyślne dla użytkownika</string>
     <string name="notification_preferences_nav_title" formatted="false">Preferencje powiadomień</string>
     <string name="notification_defaults_footer">Ustawienia domyślne mają zastosowanie, gdy żadne nadpisanie dla urządzenia nie pasuje do przychodzącego alertu.</string>
@@ -186,10 +184,8 @@
     <string name="notification_defaults_margin">Ostrzeżenie o depozycie zabezpieczającym</string>
     <string name="notification_defaults_system">Błąd systemu</string>
     <string name="notification_defaults_saved">OK</string>
-    <string name="records_details">Szczegóły</string>
     <string name="records_fee">Opłata</string>
     <string name="records_refresh">@string/refresh</string>
-    <string name="records_hide_details">Zamknij</string>
     <string name="market_no_matches">@string/empty</string>
     <string name="market_catalog_error">@string/error_unknown</string>
     <string name="signals_title">Sygnały</string>
@@ -592,4 +588,16 @@
     <string name="positions_direction_flat">Zerowa</string>
     <string name="positions_row_avgprice">Śr. %1$s</string>
     <string name="strategies_status_stopped">Zatrzymany</string>
+    <string name="alerts_loading">Ładowanie alertów…</string>
+    <string name="alerts_error_loadfailed">Nie udało się załadować alertów</string>
+    <string name="alerts_empty_title">Brak alertów</string>
+    <string name="alerts_empty_message">Nowe alerty pojawią się tutaj po uruchomieniu.</string>
+    <string name="alerts_detail_navtitle">Szczegóły alertu</string>
+    <string name="alerts_detail_type">Typ</string>
+    <string name="alerts_detail_priority">Priorytet</string>
+    <string name="alerts_detail_safetycritical">Krytyczne dla bezpieczeństwa</string>
+    <string name="alerts_detail_timestamp">Znacznik czasu</string>
+    <string name="alerts_detail_thread">Wątek</string>
+    <string name="alerts_detail_sourcetopic">Temat źródłowy</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Priorytet: %3$s.</string>
 </resources>

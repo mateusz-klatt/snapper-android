@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Teljesítések</string>
     <string name="records_refresh" formatted="false">Frissítés</string>
     <string name="records_fee" formatted="false">Díj</string>
-    <string name="records_details" formatted="false">Részletek</string>
-    <string name="records_hide_details" formatted="false">Bezárás</string>
-    <string name="records_thread" formatted="false">Szál</string>
-    <string name="records_source_topic" formatted="false">Forrástéma</string>
     <string name="notification_defaults_title" formatted="false">Felhasználói alapértékek</string>
     <string name="notification_preferences_nav_title" formatted="false">Értesítési beállítások</string>
     <string name="notification_defaults_footer" formatted="false">Az alapértékek akkor érvényesülnek, ha egyetlen eszközszintű felülírás sem illeszkedik egy beérkező riasztásra.</string>
@@ -590,4 +586,16 @@
     <string name="positions_direction_flat">Nincs pozíció</string>
     <string name="positions_row_avgprice">Átl. %1$s</string>
     <string name="strategies_status_stopped">Leállítva</string>
+    <string name="alerts_loading">Riasztások betöltése…</string>
+    <string name="alerts_error_loadfailed">A riasztásokat nem sikerült betölteni</string>
+    <string name="alerts_empty_title">Nincsenek riasztások</string>
+    <string name="alerts_empty_message">Az új riasztások itt jelennek meg, amikor aktiválódnak.</string>
+    <string name="alerts_detail_navtitle">Riasztás részletei</string>
+    <string name="alerts_detail_type">Típus</string>
+    <string name="alerts_detail_priority">Prioritás</string>
+    <string name="alerts_detail_safetycritical">Biztonsági szempontból kritikus</string>
+    <string name="alerts_detail_timestamp">Időbélyeg</string>
+    <string name="alerts_detail_thread">Szál</string>
+    <string name="alerts_detail_sourcetopic">Forrástéma</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioritás: %3$s.</string>
 </resources>

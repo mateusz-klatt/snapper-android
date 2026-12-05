@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Կատարումներ</string>
     <string name="records_refresh" formatted="false">Թարմացնել</string>
     <string name="records_fee" formatted="false">Միջնորդավճար</string>
-    <string name="records_details" formatted="false">Մանրամասներ</string>
-    <string name="records_hide_details" formatted="false">Փակել</string>
-    <string name="records_thread" formatted="false">Շղթա</string>
-    <string name="records_source_topic" formatted="false">Աղբյուրի թեմա</string>
     <string name="notification_defaults_title" formatted="false">Օգտատիրոջ լռելյայն կարգավորումներ</string>
     <string name="notification_preferences_nav_title" formatted="false">Ծանուցումների նախապատվություններ</string>
     <string name="notification_defaults_footer" formatted="false">Լռելյայնները կիրառվում են, երբ սարքի որևէ վերագրում չի համապատասխանում մուտքային ազդանշանին։</string>
@@ -590,4 +586,16 @@
     <string name="positions_direction_flat">Առանց դիրքի</string>
     <string name="positions_row_avgprice">Միջին %1$s</string>
     <string name="strategies_status_stopped">Կանգնեցված</string>
+    <string name="alerts_loading">Ազդանշանները բեռնվում են…</string>
+    <string name="alerts_error_loadfailed">Չհաջողվեց բեռնել ազդանշանները</string>
+    <string name="alerts_empty_title">Ազդանշաններ չկան</string>
+    <string name="alerts_empty_message">Նոր ազդանշանները այստեղ կհայտնվեն, երբ գործարկվեն։</string>
+    <string name="alerts_detail_navtitle">Ազդանշանի մանրամասներ</string>
+    <string name="alerts_detail_type">Տեսակ</string>
+    <string name="alerts_detail_priority">Առաջնահերթություն</string>
+    <string name="alerts_detail_safetycritical">Անվտանգության համար կարևոր</string>
+    <string name="alerts_detail_timestamp">Ժամանակի նշում</string>
+    <string name="alerts_detail_thread">Շղթա</string>
+    <string name="alerts_detail_sourcetopic">Աղբյուրի թեմա</string>
+    <string name="alerts_accessibility_label_row">%1$s։ %2$s։ Առաջնահերթություն՝ %3$s։</string>
 </resources>

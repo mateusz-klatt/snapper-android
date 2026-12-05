@@ -141,6 +141,35 @@ class NavStacksTest {
         assertFalse(Route.AI_REVIEWS.isAllowed(user("read:signals")))
     }
 
+    @Test
+    fun alertDetailIsKeyedByPublicIdSurvivesEncodingAndIsGatedLikeAlerts() {
+        val nav = NavStacks().select(Route.ALERTS).push(Route.ALERT_DETAIL, "a:1,b;c%")
+        assertEquals(listOf(Route.ALERTS, Route.ALERT_DETAIL), nav.stack())
+        assertEquals("a:1,b;c%", nav.currentEntry.key)
+        assertEquals(nav, nav.push(Route.ALERT_DETAIL, "a:1,b;c%"))
+        val other = nav.pop().push(Route.ALERT_DETAIL, "b")
+        assertEquals("b", other.currentEntry.key)
+        assertEquals(listOf(Route.ALERTS, Route.ALERT_DETAIL, Route.ALERT_DETAIL), nav.push(Route.ALERT_DETAIL, "b").stack())
+        assertEquals(nav, NavStacks.decode(nav.encode()))
+        assertEquals(NavEntry(Route.ALERT_DETAIL, 7), NavStacks.decode("ALERTS;8;ALERTS:-4,ALERT_DETAIL:7").currentEntry)
+
+        val linked = NavStacks().push(Route.MARKET).select(Route.ALERTS).push(Route.ALERT_DETAIL, "old").showAlert("new")
+        assertEquals(Route.ALERTS, linked.selected)
+        assertEquals(listOf(Route.ALERTS, Route.ALERT_DETAIL), linked.stack())
+        assertEquals("new", linked.currentEntry.key)
+        assertEquals(listOf(Route.HOME, Route.MARKET), linked.stack(Route.HOME))
+
+        val reader = UserDto("u", "viewer", "id", effectivePermissions = listOf("read:notifications"))
+        assertTrue(Route.ALERT_DETAIL.isAllowed(reader))
+        assertFalse(Route.ALERT_DETAIL.isAllowed(reader.copy(effectivePermissions = listOf("read:alerts"))))
+        val bar = listOf(Route.HOME, Route.ALERTS, Route.SETTINGS)
+        val kept = linked.normalized(bar, emptyList(), setOf(Route.HOME, Route.ALERTS, Route.ALERT_DETAIL, Route.SETTINGS))
+        assertEquals(Route.ALERT_DETAIL, kept.current)
+        val pruned = linked.normalized(bar, emptyList(), setOf(Route.HOME, Route.ALERTS, Route.SETTINGS))
+        assertEquals(Route.ALERTS, pruned.current)
+        assertFalse(pruned.canPop)
+    }
+
     @Test fun navIdentityChangesWithUserDelegateAndBackendButNotDeskOrWallet() {
         val base = UserDto("u", "trader", "user-1", primaryOperatorPublicId = "op-1", delegatePublicId = "del-1")
         val id = navIdentity(base, "https://a")

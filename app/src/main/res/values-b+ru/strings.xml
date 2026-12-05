@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Исполнения</string>
     <string name="records_refresh" formatted="false">Обновить</string>
     <string name="records_fee" formatted="false">Комиссия</string>
-    <string name="records_details" formatted="false">Подробности</string>
-    <string name="records_hide_details" formatted="false">Закрыть</string>
-    <string name="records_thread" formatted="false">Поток</string>
-    <string name="records_source_topic" formatted="false">Исходный топик</string>
     <string name="notification_defaults_title" formatted="false">Настройки пользователя по умолчанию</string>
     <string name="notification_preferences_nav_title" formatted="false">Настройки уведомлений</string>
     <string name="notification_defaults_footer" formatted="false">Настройки по умолчанию применяются, если ни одна индивидуальная настройка устройства не подходит для входящего оповещения.</string>
@@ -592,4 +588,16 @@
     <string name="positions_direction_flat">Без позиции</string>
     <string name="positions_row_avgprice">Ср. %1$s</string>
     <string name="strategies_status_stopped">Остановлен</string>
+    <string name="alerts_loading">Загрузка оповещений…</string>
+    <string name="alerts_error_loadfailed">Не удалось загрузить оповещения</string>
+    <string name="alerts_empty_title">Нет оповещений</string>
+    <string name="alerts_empty_message">Новые оповещения появятся здесь, когда они сработают.</string>
+    <string name="alerts_detail_navtitle">Детали оповещения</string>
+    <string name="alerts_detail_type">Тип</string>
+    <string name="alerts_detail_priority">Приоритет</string>
+    <string name="alerts_detail_safetycritical">Критично для безопасности</string>
+    <string name="alerts_detail_timestamp">Время</string>
+    <string name="alerts_detail_thread">Поток</string>
+    <string name="alerts_detail_sourcetopic">Исходный топик</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Приоритет: %3$s.</string>
 </resources>

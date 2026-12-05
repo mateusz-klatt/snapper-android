@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Izvršenja</string>
     <string name="records_refresh" formatted="false">Osvježi</string>
     <string name="records_fee" formatted="false">Naknada</string>
-    <string name="records_details" formatted="false">Detalji</string>
-    <string name="records_hide_details" formatted="false">Zatvori</string>
-    <string name="records_thread" formatted="false">Nit</string>
-    <string name="records_source_topic" formatted="false">Izvorna tema</string>
     <string name="notification_defaults_title" formatted="false">Korisničke zadane vrijednosti</string>
     <string name="notification_preferences_nav_title" formatted="false">Postavke obavještenja</string>
     <string name="notification_defaults_footer" formatted="false">Zadane vrijednosti primjenjuju se kada nijedna izmjena uređaja ne odgovara dolaznom upozorenju.</string>
@@ -591,4 +587,16 @@
     <string name="positions_direction_flat">Bez pozicije</string>
     <string name="positions_row_avgprice">Pros. %1$s</string>
     <string name="strategies_status_stopped">Zaustavljeno</string>
+    <string name="alerts_loading">Učitavanje upozorenja…</string>
+    <string name="alerts_error_loadfailed">Nije moguće učitati upozorenja</string>
+    <string name="alerts_empty_title">Nema upozorenja</string>
+    <string name="alerts_empty_message">Nova upozorenja pojavit će se ovdje kad se aktiviraju.</string>
+    <string name="alerts_detail_navtitle">Detalji upozorenja</string>
+    <string name="alerts_detail_type">Tip</string>
+    <string name="alerts_detail_priority">Prioritet</string>
+    <string name="alerts_detail_safetycritical">Sigurnosno kritično</string>
+    <string name="alerts_detail_timestamp">Vremenska oznaka</string>
+    <string name="alerts_detail_thread">Nit</string>
+    <string name="alerts_detail_sourcetopic">Izvorna tema</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioritet: %3$s.</string>
 </resources>

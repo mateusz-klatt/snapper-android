@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Udførelser</string>
     <string name="records_refresh" formatted="false">Opdatér</string>
     <string name="records_fee" formatted="false">Gebyr</string>
-    <string name="records_details" formatted="false">Detaljer</string>
-    <string name="records_hide_details" formatted="false">Luk</string>
-    <string name="records_thread" formatted="false">Tråd</string>
-    <string name="records_source_topic" formatted="false">Kildeemne</string>
     <string name="notification_defaults_title" formatted="false">Brugerstandarder</string>
     <string name="notification_preferences_nav_title" formatted="false">Meddelelsesindstillinger</string>
     <string name="notification_defaults_footer" formatted="false">Standarder gælder, når ingen enheds-tilsidesættelse matcher en indkommende alarm.</string>
@@ -590,4 +586,16 @@
     <string name="positions_direction_flat">Ingen position</string>
     <string name="positions_row_avgprice">Gns. %1$s</string>
     <string name="strategies_status_stopped">Stoppet</string>
+    <string name="alerts_loading">Indlæser alarmer…</string>
+    <string name="alerts_error_loadfailed">Kunne ikke indlæse alarmer</string>
+    <string name="alerts_empty_title">Ingen alarmer</string>
+    <string name="alerts_empty_message">Nye alarmer vises her, når de udløses.</string>
+    <string name="alerts_detail_navtitle">Alarmdetaljer</string>
+    <string name="alerts_detail_type">Type</string>
+    <string name="alerts_detail_priority">Prioritet</string>
+    <string name="alerts_detail_safetycritical">Sikkerhedskritisk</string>
+    <string name="alerts_detail_timestamp">Tidsstempel</string>
+    <string name="alerts_detail_thread">Tråd</string>
+    <string name="alerts_detail_sourcetopic">Kildeemne</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioritet: %3$s.</string>
 </resources>

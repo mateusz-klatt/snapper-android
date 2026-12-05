@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Khớp lệnh</string>
     <string name="records_refresh" formatted="false">Làm mới</string>
     <string name="records_fee" formatted="false">Phí</string>
-    <string name="records_details" formatted="false">Chi tiết</string>
-    <string name="records_hide_details" formatted="false">Đóng</string>
-    <string name="records_thread" formatted="false">Luồng</string>
-    <string name="records_source_topic" formatted="false">Chủ đề nguồn</string>
     <string name="notification_defaults_title" formatted="false">Mặc định người dùng</string>
     <string name="notification_preferences_nav_title" formatted="false">Tùy chọn thông báo</string>
     <string name="notification_defaults_footer" formatted="false">Mặc định được áp dụng khi không có ghi đè thiết bị nào khớp với cảnh báo đến.</string>
@@ -589,4 +585,16 @@
     <string name="positions_direction_flat">Không có vị thế</string>
     <string name="positions_row_avgprice">TB %1$s</string>
     <string name="strategies_status_stopped">Đã dừng</string>
+    <string name="alerts_loading">Đang tải cảnh báo…</string>
+    <string name="alerts_error_loadfailed">Không thể tải cảnh báo</string>
+    <string name="alerts_empty_title">Không có cảnh báo</string>
+    <string name="alerts_empty_message">Cảnh báo mới sẽ xuất hiện ở đây khi được kích hoạt.</string>
+    <string name="alerts_detail_navtitle">Chi tiết cảnh báo</string>
+    <string name="alerts_detail_type">Loại</string>
+    <string name="alerts_detail_priority">Mức ưu tiên</string>
+    <string name="alerts_detail_safetycritical">Quan trọng đối với an toàn</string>
+    <string name="alerts_detail_timestamp">Thời gian</string>
+    <string name="alerts_detail_thread">Luồng</string>
+    <string name="alerts_detail_sourcetopic">Chủ đề nguồn</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Mức ưu tiên: %3$s.</string>
 </resources>

@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Mga execution</string>
     <string name="records_refresh" formatted="false">I-refresh</string>
     <string name="records_fee" formatted="false">Bayarin</string>
-    <string name="records_details" formatted="false">Mga detalye</string>
-    <string name="records_hide_details" formatted="false">Isara</string>
-    <string name="records_thread" formatted="false">Talakayan</string>
-    <string name="records_source_topic" formatted="false">Paksa ng pinagmulan</string>
     <string name="notification_defaults_title" formatted="false">Mga paunang itinakda ng gumagamit</string>
     <string name="notification_preferences_nav_title" formatted="false">Mga kagustuhan sa notification</string>
     <string name="notification_defaults_footer" formatted="false">Nalalapat ang mga paunang itinakda kapag walang tanging tuntunin sa aparato na tumutugma sa papasok na alerto.</string>
@@ -590,4 +586,16 @@
     <string name="positions_direction_flat">Walang posisyon</string>
     <string name="positions_row_avgprice">Karaniwan %1$s</string>
     <string name="strategies_status_stopped">Nakahinto</string>
+    <string name="alerts_loading">Kinukuha ang mga alerto…</string>
+    <string name="alerts_error_loadfailed">Hindi makuha ang mga alerto</string>
+    <string name="alerts_empty_title">Walang alerto</string>
+    <string name="alerts_empty_message">Lalabas dito ang mga bagong alerto kapag na-activate ang mga ito.</string>
+    <string name="alerts_detail_navtitle">Detalye ng alerto</string>
+    <string name="alerts_detail_type">Uri</string>
+    <string name="alerts_detail_priority">Priyoridad</string>
+    <string name="alerts_detail_safetycritical">Kritikal sa kaligtasan</string>
+    <string name="alerts_detail_timestamp">Tatak ng oras</string>
+    <string name="alerts_detail_thread">Talakayan</string>
+    <string name="alerts_detail_sourcetopic">Paksa ng pinagmulan</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Priyoridad: %3$s.</string>
 </resources>

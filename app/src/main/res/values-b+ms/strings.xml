@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Pelaksanaan</string>
     <string name="records_refresh" formatted="false">Muat semula</string>
     <string name="records_fee" formatted="false">Fi</string>
-    <string name="records_details" formatted="false">Butiran</string>
-    <string name="records_hide_details" formatted="false">Tutup</string>
-    <string name="records_thread" formatted="false">Bebenang</string>
-    <string name="records_source_topic" formatted="false">Topik sumber</string>
     <string name="notification_defaults_title" formatted="false">Lalai pengguna</string>
     <string name="notification_preferences_nav_title" formatted="false">Keutamaan pemberitahuan</string>
     <string name="notification_defaults_footer" formatted="false">Lalai diguna pakai apabila tiada penggantian per-peranti sepadan dengan amaran masuk.</string>
@@ -589,4 +585,16 @@
     <string name="positions_direction_flat">Tiada posisi</string>
     <string name="positions_row_avgprice">Pur. %1$s</string>
     <string name="strategies_status_stopped">Dihentikan</string>
+    <string name="alerts_loading">Memuatkan amaran…</string>
+    <string name="alerts_error_loadfailed">Tidak dapat memuatkan amaran</string>
+    <string name="alerts_empty_title">Tiada amaran</string>
+    <string name="alerts_empty_message">Amaran baharu akan muncul di sini apabila dicetuskan.</string>
+    <string name="alerts_detail_navtitle">Butiran amaran</string>
+    <string name="alerts_detail_type">Jenis</string>
+    <string name="alerts_detail_priority">Keutamaan</string>
+    <string name="alerts_detail_safetycritical">Kritikal untuk keselamatan</string>
+    <string name="alerts_detail_timestamp">Cap masa</string>
+    <string name="alerts_detail_thread">Bebenang</string>
+    <string name="alerts_detail_sourcetopic">Topik sumber</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Keutamaan: %3$s.</string>
 </resources>

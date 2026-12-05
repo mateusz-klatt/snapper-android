@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Ejecuciones</string>
     <string name="records_refresh" formatted="false">Actualizar</string>
     <string name="records_fee" formatted="false">Comisión</string>
-    <string name="records_details" formatted="false">Detalles</string>
-    <string name="records_hide_details" formatted="false">Cerrar</string>
-    <string name="records_thread" formatted="false">Hilo</string>
-    <string name="records_source_topic" formatted="false">Tema de origen</string>
     <string name="notification_defaults_title" formatted="false">Predeterminados de usuario</string>
     <string name="notification_preferences_nav_title" formatted="false">Preferencias de notificaciones</string>
     <string name="notification_defaults_footer" formatted="false">Los valores predeterminados se aplican cuando ninguna anulación de dispositivo coincide con una alerta entrante.</string>
@@ -591,4 +587,16 @@
     <string name="positions_direction_flat">Sin posición</string>
     <string name="positions_row_avgprice">Prom. %1$s</string>
     <string name="strategies_status_stopped">Detenido</string>
+    <string name="alerts_loading">Cargando alertas…</string>
+    <string name="alerts_error_loadfailed">No se pudieron cargar las alertas</string>
+    <string name="alerts_empty_title">Sin alertas</string>
+    <string name="alerts_empty_message">Las nuevas alertas aparecerán aquí cuando se activen.</string>
+    <string name="alerts_detail_navtitle">Detalle de alerta</string>
+    <string name="alerts_detail_type">Tipo</string>
+    <string name="alerts_detail_priority">Prioridad</string>
+    <string name="alerts_detail_safetycritical">Crítico para la seguridad</string>
+    <string name="alerts_detail_timestamp">Fecha y hora</string>
+    <string name="alerts_detail_thread">Hilo</string>
+    <string name="alerts_detail_sourcetopic">Tema de origen</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioridad: %3$s.</string>
 </resources>

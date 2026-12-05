@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Utekelezaji</string>
     <string name="records_refresh" formatted="false">Onyesha upya</string>
     <string name="records_fee" formatted="false">Ada</string>
-    <string name="records_details" formatted="false">Maelezo</string>
-    <string name="records_hide_details" formatted="false">Funga</string>
-    <string name="records_thread" formatted="false">Mfululizo</string>
-    <string name="records_source_topic" formatted="false">Mada ya chanzo</string>
     <string name="notification_defaults_title" formatted="false">Mipangilio chaguomsingi ya mtumiaji</string>
     <string name="notification_preferences_nav_title" formatted="false">Mapendeleo ya arifa</string>
     <string name="notification_defaults_footer" formatted="false">Mipangilio chaguomsingi hutumika wakati hakuna mpangilio mbadala wa kifaa unaolingana na arifa inayoingia.</string>
@@ -590,4 +586,16 @@
     <string name="positions_direction_flat">Hakuna nafasi</string>
     <string name="positions_row_avgprice">Wastani: %1$s</string>
     <string name="strategies_status_stopped">Imesimamishwa</string>
+    <string name="alerts_loading">Inapakia arifa…</string>
+    <string name="alerts_error_loadfailed">Haikuweza kupakia arifa</string>
+    <string name="alerts_empty_title">Hakuna arifa</string>
+    <string name="alerts_empty_message">Arifa mpya zitaonekana hapa zitakapowashwa.</string>
+    <string name="alerts_detail_navtitle">Maelezo ya arifa</string>
+    <string name="alerts_detail_type">Aina</string>
+    <string name="alerts_detail_priority">Kipaumbele</string>
+    <string name="alerts_detail_safetycritical">Muhimu kwa usalama</string>
+    <string name="alerts_detail_timestamp">Muda</string>
+    <string name="alerts_detail_thread">Mfululizo</string>
+    <string name="alerts_detail_sourcetopic">Mada ya chanzo</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Kipaumbele: %3$s.</string>
 </resources>

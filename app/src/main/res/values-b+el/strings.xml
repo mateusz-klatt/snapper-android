@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Εκτελέσεις</string>
     <string name="records_refresh" formatted="false">Ανανέωση</string>
     <string name="records_fee" formatted="false">Προμήθεια</string>
-    <string name="records_details" formatted="false">Λεπτομέρειες</string>
-    <string name="records_hide_details" formatted="false">Κλείσιμο</string>
-    <string name="records_thread" formatted="false">Νήμα</string>
-    <string name="records_source_topic" formatted="false">Θέμα προέλευσης</string>
     <string name="notification_defaults_title" formatted="false">Προεπιλογές χρήστη</string>
     <string name="notification_preferences_nav_title" formatted="false">Προτιμήσεις ειδοποιήσεων</string>
     <string name="notification_defaults_footer" formatted="false">Οι προεπιλογές ισχύουν όταν καμία παράκαμψη ανά συσκευή δεν ταιριάζει σε εισερχόμενη ειδοποίηση.</string>
@@ -590,4 +586,16 @@
     <string name="positions_direction_flat">Χωρίς θέση</string>
     <string name="positions_row_avgprice">Μέσ. %1$s</string>
     <string name="strategies_status_stopped">Διακόπηκε</string>
+    <string name="alerts_loading">Φόρτωση ειδοποιήσεων…</string>
+    <string name="alerts_error_loadfailed">Δεν ήταν δυνατή η φόρτωση ειδοποιήσεων</string>
+    <string name="alerts_empty_title">Καμία ειδοποίηση</string>
+    <string name="alerts_empty_message">Νέες ειδοποιήσεις θα εμφανιστούν εδώ όταν ενεργοποιηθούν.</string>
+    <string name="alerts_detail_navtitle">Λεπτομέρειες ειδοποίησης</string>
+    <string name="alerts_detail_type">Τύπος</string>
+    <string name="alerts_detail_priority">Προτεραιότητα</string>
+    <string name="alerts_detail_safetycritical">Κρίσιμο για την ασφάλεια</string>
+    <string name="alerts_detail_timestamp">Χρονική σήμανση</string>
+    <string name="alerts_detail_thread">Νήμα</string>
+    <string name="alerts_detail_sourcetopic">Θέμα προέλευσης</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Προτεραιότητα: %3$s.</string>
 </resources>

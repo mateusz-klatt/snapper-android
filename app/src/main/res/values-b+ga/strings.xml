@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Forghníomhuithe orduithe</string>
     <string name="records_refresh" formatted="false">Athnuaigh</string>
     <string name="records_fee" formatted="false">Táille</string>
-    <string name="records_details" formatted="false">Sonraí</string>
-    <string name="records_hide_details" formatted="false">Dún</string>
-    <string name="records_thread" formatted="false">Snáithe</string>
-    <string name="records_source_topic" formatted="false">Topaic foinse</string>
     <string name="notification_defaults_title" formatted="false">Réamhshocruithe úsáideora</string>
     <string name="notification_preferences_nav_title" formatted="false">Roghanna fógraí</string>
     <string name="notification_defaults_footer" formatted="false">Cuirtear réamhshocruithe i bhfeidhm nuair nach meaitseálann aon sárú in aghaidh an ghléis foláireamh isteach.</string>
@@ -593,4 +589,16 @@
     <string name="positions_direction_flat">Gan suíomh</string>
     <string name="positions_row_avgprice">Meán %1$s</string>
     <string name="strategies_status_stopped">Stoptha</string>
+    <string name="alerts_loading">Foláirimh á luchtú…</string>
+    <string name="alerts_error_loadfailed">Níorbh fhéidir foláirimh a luchtú</string>
+    <string name="alerts_empty_title">Gan foláirimh</string>
+    <string name="alerts_empty_message">Beidh foláirimh nua le feiceáil anseo nuair a spreagfar iad.</string>
+    <string name="alerts_detail_navtitle">Sonraí an fholáirimh</string>
+    <string name="alerts_detail_type">Cineál</string>
+    <string name="alerts_detail_priority">Tosaíocht</string>
+    <string name="alerts_detail_safetycritical">Ríthábhachtach don tsábháilteacht</string>
+    <string name="alerts_detail_timestamp">Stampa ama</string>
+    <string name="alerts_detail_thread">Snáithe</string>
+    <string name="alerts_detail_sourcetopic">Topaic foinse</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Tosaíocht: %3$s.</string>
 </resources>

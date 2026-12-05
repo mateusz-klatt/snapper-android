@@ -172,10 +172,6 @@
     <string name="records_fills" formatted="false">Toteutukset</string>
     <string name="records_refresh" formatted="false">Päivitä</string>
     <string name="records_fee" formatted="false">Palkkio</string>
-    <string name="records_details" formatted="false">Tiedot</string>
-    <string name="records_hide_details" formatted="false">Sulje</string>
-    <string name="records_thread" formatted="false">Säie</string>
-    <string name="records_source_topic" formatted="false">Lähdeaihe</string>
     <string name="notification_defaults_title" formatted="false">Käyttäjän oletukset</string>
     <string name="notification_preferences_nav_title" formatted="false">Ilmoitusasetukset</string>
     <string name="notification_defaults_footer" formatted="false">Oletuksia käytetään, kun mikään laitekohtainen poikkeus ei vastaa saapuvaa hälytystä.</string>
@@ -590,4 +586,16 @@
     <string name="positions_direction_flat">Ei positiota</string>
     <string name="positions_row_avgprice">Keskihinta %1$s</string>
     <string name="strategies_status_stopped">Pysäytetty</string>
+    <string name="alerts_loading">Ladataan hälytyksiä…</string>
+    <string name="alerts_error_loadfailed">Hälytysten lataaminen epäonnistui</string>
+    <string name="alerts_empty_title">Ei hälytyksiä</string>
+    <string name="alerts_empty_message">Uudet hälytykset näkyvät täällä, kun ne laukeavat.</string>
+    <string name="alerts_detail_navtitle">Hälytyksen tiedot</string>
+    <string name="alerts_detail_type">Tyyppi</string>
+    <string name="alerts_detail_priority">Prioriteetti</string>
+    <string name="alerts_detail_safetycritical">Turvallisuuden kannalta kriittinen</string>
+    <string name="alerts_detail_timestamp">Aikaleima</string>
+    <string name="alerts_detail_thread">Säie</string>
+    <string name="alerts_detail_sourcetopic">Lähdeaihe</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioriteetti: %3$s.</string>
 </resources>
