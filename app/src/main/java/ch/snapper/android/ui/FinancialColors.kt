@@ -9,12 +9,15 @@ import ch.snapper.android.data.FinancialDirectionColor
 import ch.snapper.android.data.financialDirectionColor
 import java.math.BigDecimal
 
+/** The app's positive green, shared by rising values and the Market "Live" status dot. */
+val FinancialGreen = Color(0xFF16A34A)
+
 val LocalFinancialColorConvention = staticCompositionLocalOf { FinancialColorConvention.RISING_GREEN }
 
 /** Supply a signed value; zero/unavailable remain neutral. Severity colors are independent. */
 @Composable
 fun financialColor(value: BigDecimal?, convention: FinancialColorConvention = LocalFinancialColorConvention.current): Color = when (financialDirectionColor(value, convention)) {
-    FinancialDirectionColor.GREEN -> Color(0xFF16A34A)
+    FinancialDirectionColor.GREEN -> FinancialGreen
     FinancialDirectionColor.RED -> Color(0xFFDC2626)
     FinancialDirectionColor.NEUTRAL -> MaterialTheme.colorScheme.onSurfaceVariant
 }

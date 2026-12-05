@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Zgjidh instrumentin</string>
     <string name="market_picker_title" formatted="false">Zgjidh instrumentin</string>
     <string name="market_status_delayed" formatted="false">Me vonesë</string>
+    <string name="market_status_live" formatted="false">Drejtpërdrejt</string>
     <string name="market_chart_description">Grafik me qirinj, %1$d qirinj, %2$s deri %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivate</string>
     <string name="market_related_type_exact" formatted="false">I njëjti aktiv bazë</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">I lartë</string>
     <string name="market_context_low" formatted="false">I ulët</string>
     <string name="market_context_related_empty">Nuk ka instrumente të lidhura të konfiguruara për %1$s në %2$s.</string>
-    <string name="market_live_connected" formatted="false">Lidhja me përditësimet në kohë reale u vendos.</string>
-    <string name="market_live_connecting" formatted="false">Po lidhet me përditësimet në kohë reale…</string>
-    <string name="market_live_unavailable" formatted="false">Përditësimet në kohë reale nuk janë të disponueshme; po shfaqen pamje të çastit.</string>
-    <string name="market_snapshot_mode" formatted="false">Mënyra e pamjeve të çastit</string>
     <string name="market_context_as_of">Çmimi i mbylljes në cache më %1$s</string>
     <string name="market_cachebanner_message">Cache po ngrohet: %1$s / %2$s qirinj të disponueshëm %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

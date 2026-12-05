@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Pasirinkite instrumentą</string>
     <string name="market_picker_title" formatted="false">Pasirinkite instrumentą</string>
     <string name="market_status_delayed" formatted="false">Su uždelsimu</string>
+    <string name="market_status_live" formatted="false">Tiesioginis</string>
     <string name="market_chart_description">Žvakių grafikas, %1$d žvakių, nuo %2$s iki %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Išvestinės priemonės</string>
     <string name="market_related_type_exact" formatted="false">Tas pats bazinis aktyvas</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Aukščiausia</string>
     <string name="market_context_low" formatted="false">Žemiausia</string>
     <string name="market_context_related_empty">Susijusių instrumentų %1$s biržoje %2$s nesukonfigūruota.</string>
-    <string name="market_live_connected" formatted="false">Prisijungta prie tiesioginių naujinimų.</string>
-    <string name="market_live_connecting" formatted="false">Jungiamasi prie tiesioginių naujinimų…</string>
-    <string name="market_live_unavailable" formatted="false">Tiesioginiai naujinimai nepasiekiami; rodomos momentinės kopijos.</string>
-    <string name="market_snapshot_mode" formatted="false">Momentinės kopijos režimas</string>
     <string name="market_context_as_of">Talpykloje saugoma uždarymo kaina, užfiksuota %1$s</string>
     <string name="market_cachebanner_message">Talpykla šildoma: pasiekiama %1$s / %2$s žvakių %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">בחירת נכס</string>
     <string name="market_picker_title" formatted="false">בחירת נכס</string>
     <string name="market_status_delayed" formatted="false">מושהה</string>
+    <string name="market_status_live" formatted="false">בזמן אמת</string>
     <string name="market_chart_description">גרף נרות, %1$d עמודות, %2$s עד %3$s</string>
     <string name="market_related_type_derivative" formatted="false">נגזרים</string>
     <string name="market_related_type_exact" formatted="false">אותו נכס בסיס</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">גבוה</string>
     <string name="market_context_low" formatted="false">נמוך</string>
     <string name="market_context_related_empty">לא הוגדרו מכשירים קשורים עבור %1$s ב-%2$s.</string>
-    <string name="market_live_connected" formatted="false">מחובר לעדכונים בזמן אמת.</string>
-    <string name="market_live_connecting" formatted="false">מתחבר לעדכונים בזמן אמת…</string>
-    <string name="market_live_unavailable" formatted="false">עדכונים בזמן אמת אינם זמינים; מוצגות תמונות מצב.</string>
-    <string name="market_snapshot_mode" formatted="false">מצב תמונת מצב</string>
     <string name="market_context_as_of">מחיר סגירה במטמון נכון ל-%1$s</string>
     <string name="market_cachebanner_message">החימום של המטמון מתבצע: %1$s / %2$s נרות זמינים %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

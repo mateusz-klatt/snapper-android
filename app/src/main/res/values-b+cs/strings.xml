@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Vyberte instrument</string>
     <string name="market_picker_title" formatted="false">Vyberte instrument</string>
     <string name="market_status_delayed" formatted="false">Zpožděné</string>
+    <string name="market_status_live" formatted="false">Živě</string>
     <string name="market_chart_description">Svíčkový graf, %1$d svíček, %2$s až %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Deriváty</string>
     <string name="market_related_type_exact" formatted="false">Stejné podkladové aktivum</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Maximum</string>
     <string name="market_context_low" formatted="false">Minimum</string>
     <string name="market_context_related_empty">Pro instrument %1$s na burze %2$s nejsou nakonfigurovány žádné související instrumenty.</string>
-    <string name="market_live_connected" formatted="false">Připojeno k živým aktualizacím.</string>
-    <string name="market_live_connecting" formatted="false">Připojování k živým aktualizacím…</string>
-    <string name="market_live_unavailable" formatted="false">Živé aktualizace nejsou dostupné; zobrazují se snímky.</string>
-    <string name="market_snapshot_mode" formatted="false">Režim snímků</string>
     <string name="market_context_as_of">Zavírací cena v mezipaměti k %1$s</string>
     <string name="market_cachebanner_message">Cache se zahřívá: k dispozici %1$s / %2$s svíček %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

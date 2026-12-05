@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">종목 선택</string>
     <string name="market_picker_title" formatted="false">종목 선택</string>
     <string name="market_status_delayed" formatted="false">지연됨</string>
+    <string name="market_status_live" formatted="false">실시간</string>
     <string name="market_chart_description">캔들스틱 차트, %1$d개 봉, %2$s부터 %3$s까지</string>
     <string name="market_related_type_derivative" formatted="false">파생상품</string>
     <string name="market_related_type_exact" formatted="false">동일 기초자산</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">고가</string>
     <string name="market_context_low" formatted="false">저가</string>
     <string name="market_context_related_empty">%2$s의 %1$s에 설정된 관련 종목이 없습니다.</string>
-    <string name="market_live_connected" formatted="false">실시간 업데이트에 연결되었습니다.</string>
-    <string name="market_live_connecting" formatted="false">실시간 업데이트에 연결 중…</string>
-    <string name="market_live_unavailable" formatted="false">실시간 업데이트를 사용할 수 없어 스냅샷을 표시합니다.</string>
-    <string name="market_snapshot_mode" formatted="false">스냅샷 모드</string>
     <string name="market_context_as_of">%1$s 기준 캐시된 종가</string>
     <string name="market_cachebanner_message">캐시 준비 중: 사용 가능한 캔들 %1$s / %2$s %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

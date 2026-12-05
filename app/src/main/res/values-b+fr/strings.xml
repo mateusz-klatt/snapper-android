@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Sélectionner un instrument</string>
     <string name="market_picker_title" formatted="false">Sélectionner un instrument</string>
     <string name="market_status_delayed" formatted="false">Différé</string>
+    <string name="market_status_live" formatted="false">En direct</string>
     <string name="market_chart_description">Graphique en chandeliers, %1$d bougies, %2$s à %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Produits dérivés</string>
     <string name="market_related_type_exact" formatted="false">Même sous-jacent</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Plus haut</string>
     <string name="market_context_low" formatted="false">Plus bas</string>
     <string name="market_context_related_empty">Aucun instrument associé configuré pour %1$s sur %2$s.</string>
-    <string name="market_live_connected" formatted="false">Mises à jour en direct connectées.</string>
-    <string name="market_live_connecting" formatted="false">Connexion aux mises à jour en direct…</string>
-    <string name="market_live_unavailable" formatted="false">Mises à jour en direct indisponibles ; affichage des instantanés.</string>
-    <string name="market_snapshot_mode" formatted="false">Mode instantané</string>
     <string name="market_context_as_of">Clôture en cache au %1$s</string>
     <string name="market_cachebanner_message">Préchauffage du cache : %1$s / %2$s bougies disponibles %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

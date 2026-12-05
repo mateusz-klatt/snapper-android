@@ -2,14 +2,17 @@ package ch.snapper.android.ui
 
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -23,10 +26,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ch.snapper.android.MarketState
 import ch.snapper.android.R
-import ch.snapper.android.features.live.LiveConnectionStatus
 import ch.snapper.android.features.market.MarketCatalogActions
 import ch.snapper.android.features.market.MarketCatalogState
 import ch.snapper.android.features.market.MarketLiveThrottle
@@ -107,33 +110,43 @@ internal fun rememberThrottledMarket(market: MarketState): MarketState {
 
 private fun nowMillis(): Long = System.nanoTime() / 1_000_000L
 
+/**
+ * iOS MarketStatusRow: a loading spinner, the error with retry, or the green "Live" dot once the chart for the
+ * selection has loaded, followed by the trailing "Delayed" capsule.
+ */
 @Composable
 private fun MarketStatusRow(state: MarketState, retry: () -> Unit) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth().testTag("market.loading"))
-        state.error?.let { ErrorCard(it, retry) }
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            MarketConnectionStatus(state, Modifier.weight(1f))
-            if (MarketLiveUpdates.isDelayed(state.tick, state.exchange, state.instrument)) DelayedBadge()
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Box(Modifier.weight(1f)) {
+            when {
+                state.isLoading -> MarketStatusLabel(R.string.loading, "market.loading") {
+                    CircularProgressIndicator(Modifier.size(16.dp), strokeWidth = 2.dp)
+                }
+                state.error != null -> ErrorCard(state.error, retry)
+                state.loaded -> MarketStatusLabel(R.string.market_status_live, "market.live") {
+                    Box(Modifier.size(8.dp).background(FinancialGreen, CircleShape))
+                }
+            }
         }
+        if (MarketLiveUpdates.isDelayed(state.tick, state.exchange, state.instrument)) DelayedBadge()
     }
 }
 
 @Composable
-private fun MarketConnectionStatus(state: MarketState, modifier: Modifier) {
-    val label = when (state.liveStatus) {
-        LiveConnectionStatus.SUBSCRIBED -> R.string.market_live_connected
-        LiveConnectionStatus.CONNECTING, LiveConnectionStatus.AUTHENTICATING, LiveConnectionStatus.RECONNECTING -> R.string.market_live_connecting
-        LiveConnectionStatus.FAILED -> R.string.market_live_unavailable
-        LiveConnectionStatus.STOPPED -> R.string.market_snapshot_mode
+private fun MarketStatusLabel(label: Int, tag: String, indicator: @Composable () -> Unit) {
+    Row(Modifier.testTag(tag).semantics(mergeDescendants = true) {}, verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+        indicator()
+        Text(stringResource(label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
-    Text(stringResource(label), modifier.testTag("market.connection"), style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable
 private fun DelayedBadge() {
-    Surface(Modifier.testTag("market.delayed").semantics(mergeDescendants = true) {}, shape = CircleShape, color = MaterialTheme.colorScheme.errorContainer) {
-        Text(stringResource(R.string.market_status_delayed), Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
-            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onErrorContainer)
+    val red = MaterialTheme.colorScheme.error
+    Surface(Modifier.testTag("market.delayed").semantics(mergeDescendants = true) {}, shape = RoundedCornerShape(6.dp),
+        color = red.copy(alpha = 0.15f)) {
+        Text(stringResource(R.string.market_status_delayed), Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+            style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.SemiBold, color = red)
     }
 }

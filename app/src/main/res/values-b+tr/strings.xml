@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Enstrüman seçin</string>
     <string name="market_picker_title" formatted="false">Enstrüman seçin</string>
     <string name="market_status_delayed" formatted="false">Gecikmeli</string>
+    <string name="market_status_live" formatted="false">Canlı</string>
     <string name="market_chart_description">Mum grafiği, %1$d mum, %2$s - %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Türevler</string>
     <string name="market_related_type_exact" formatted="false">Aynı dayanak</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">En yüksek</string>
     <string name="market_context_low" formatted="false">En düşük</string>
     <string name="market_context_related_empty">%1$s için %2$s üzerinde ilişkili enstrüman yapılandırılmamış.</string>
-    <string name="market_live_connected" formatted="false">Canlı güncellemelere bağlanıldı.</string>
-    <string name="market_live_connecting" formatted="false">Canlı güncellemelere bağlanılıyor…</string>
-    <string name="market_live_unavailable" formatted="false">Canlı güncellemeler kullanılamıyor; anlık görüntüler gösteriliyor.</string>
-    <string name="market_snapshot_mode" formatted="false">Anlık görüntü modu</string>
     <string name="market_context_as_of">%1$s itibarıyla önbellekteki kapanış</string>
     <string name="market_cachebanner_message">Önbellek ısınıyor: %1$s / %2$s mum mevcut %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

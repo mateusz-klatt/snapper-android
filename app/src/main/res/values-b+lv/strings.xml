@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Izvēlieties instrumentu</string>
     <string name="market_picker_title" formatted="false">Izvēlieties instrumentu</string>
     <string name="market_status_delayed" formatted="false">Aizkavēts</string>
+    <string name="market_status_live" formatted="false">Reāllaikā</string>
     <string name="market_chart_description">Sveču diagramma, %1$d sveces, no %2$s līdz %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Atvasinātie instrumenti</string>
     <string name="market_related_type_exact" formatted="false">Tas pats bāzes aktīvs</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Augstākā cena</string>
     <string name="market_context_low" formatted="false">Zemākā cena</string>
     <string name="market_context_related_empty">Saistīti instrumenti priekš %1$s biržā %2$s nav konfigurēti.</string>
-    <string name="market_live_connected" formatted="false">Savienojums ar reāllaika atjauninājumiem izveidots.</string>
-    <string name="market_live_connecting" formatted="false">Savienojas ar reāllaika atjauninājumiem…</string>
-    <string name="market_live_unavailable" formatted="false">Reāllaika atjauninājumi nav pieejami; tiek rādīti momentuzņēmumi.</string>
-    <string name="market_snapshot_mode" formatted="false">Momentuzņēmuma režīms</string>
     <string name="market_context_as_of">Kešatmiņā saglabātā slēgšanas cena uz %1$s</string>
     <string name="market_cachebanner_message">Kešatmiņa iesilst: pieejamas %1$s / %2$s sveces %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

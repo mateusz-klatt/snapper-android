@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Selecteer instrument</string>
     <string name="market_picker_title" formatted="false">Selecteer instrument</string>
     <string name="market_status_delayed" formatted="false">Vertraagd</string>
+    <string name="market_status_live" formatted="false">Live</string>
     <string name="market_chart_description">Candlestickgrafiek, %1$d balken, %2$s tot %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivaten</string>
     <string name="market_related_type_exact" formatted="false">Dezelfde onderliggende waarde</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Hoog</string>
     <string name="market_context_low" formatted="false">Laag</string>
     <string name="market_context_related_empty">Geen gerelateerde instrumenten geconfigureerd voor %1$s op %2$s.</string>
-    <string name="market_live_connected" formatted="false">Live-updates verbonden.</string>
-    <string name="market_live_connecting" formatted="false">Verbinding maken met live-updates…</string>
-    <string name="market_live_unavailable" formatted="false">Live-updates niet beschikbaar; momentopnamen worden getoond.</string>
-    <string name="market_snapshot_mode" formatted="false">Momentopnamemodus</string>
     <string name="market_context_as_of">Slotkoers in cache per %1$s</string>
     <string name="market_cachebanner_message">Cache aan het opwarmen: %1$s / %2$s candles beschikbaar %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

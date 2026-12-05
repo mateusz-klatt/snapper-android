@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Вибрати інструмент</string>
     <string name="market_picker_title" formatted="false">Вибрати інструмент</string>
     <string name="market_status_delayed" formatted="false">Затримано</string>
+    <string name="market_status_live" formatted="false">Наживо</string>
     <string name="market_chart_description">Свічковий графік, %1$d свічок, %2$s до %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Деривативи</string>
     <string name="market_related_type_exact" formatted="false">Той самий базовий актив</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Максимум</string>
     <string name="market_context_low" formatted="false">Мінімум</string>
     <string name="market_context_related_empty">Для %1$s на %2$s не налаштовано пов\'язаних інструментів.</string>
-    <string name="market_live_connected" formatted="false">Оновлення в реальному часі підключено.</string>
-    <string name="market_live_connecting" formatted="false">Підключення до оновлень у реальному часі…</string>
-    <string name="market_live_unavailable" formatted="false">Оновлення в реальному часі недоступні; показано знімки.</string>
-    <string name="market_snapshot_mode" formatted="false">Режим знімків</string>
     <string name="market_context_as_of">Кешована ціна закриття станом на %1$s</string>
     <string name="market_cachebanner_message">Прогрів кешу: доступно %1$s / %2$s свічок %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

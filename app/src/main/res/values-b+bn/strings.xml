@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">ইনস্ট্রুমেন্ট নির্বাচন করুন</string>
     <string name="market_picker_title" formatted="false">ইনস্ট্রুমেন্ট নির্বাচন করুন</string>
     <string name="market_status_delayed" formatted="false">বিলম্বিত</string>
+    <string name="market_status_live" formatted="false">লাইভ</string>
     <string name="market_chart_description">ক্যান্ডেলস্টিক চার্ট, %1$dটি বার, %2$s থেকে %3$s</string>
     <string name="market_related_type_derivative" formatted="false">ডেরিভেটিভস</string>
     <string name="market_related_type_exact" formatted="false">একই অন্তর্নিহিত সম্পদ</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">সর্বোচ্চ</string>
     <string name="market_context_low" formatted="false">সর্বনিম্ন</string>
     <string name="market_context_related_empty">%2$s-এ %1$s-এর জন্য কোনো সম্পর্কিত ইনস্ট্রুমেন্ট কনফিগার করা নেই।</string>
-    <string name="market_live_connected" formatted="false">লাইভ আপডেটের সঙ্গে সংযুক্ত।</string>
-    <string name="market_live_connecting" formatted="false">লাইভ আপডেটের সঙ্গে সংযোগ হচ্ছে…</string>
-    <string name="market_live_unavailable" formatted="false">লাইভ আপডেট উপলভ্য নেই; স্ন্যাপশট দেখানো হচ্ছে।</string>
-    <string name="market_snapshot_mode" formatted="false">স্ন্যাপশট মোড</string>
     <string name="market_context_as_of">%1$s পর্যন্ত ক্যাশে রাখা সমাপনী মূল্য</string>
     <string name="market_cachebanner_message">Cache warm হচ্ছে: %1$s / %2$s ক্যান্ডল উপলভ্য %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

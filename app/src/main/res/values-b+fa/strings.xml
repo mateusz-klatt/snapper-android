@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">انتخاب نماد معاملاتی</string>
     <string name="market_picker_title" formatted="false">انتخاب نماد معاملاتی</string>
     <string name="market_status_delayed" formatted="false">با تأخیر</string>
+    <string name="market_status_live" formatted="false">زنده</string>
     <string name="market_chart_description">نمودار شمعی، %1$d شمع، از %2$s تا %3$s</string>
     <string name="market_related_type_derivative" formatted="false">مشتقات</string>
     <string name="market_related_type_exact" formatted="false">همان دارایی پایه</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">بیشترین</string>
     <string name="market_context_low" formatted="false">کمترین</string>
     <string name="market_context_related_empty">هیچ ابزار مرتبطی برای %1$s در %2$s پیکربندی نشده است.</string>
-    <string name="market_live_connected" formatted="false">به به‌روزرسانی‌های زنده متصل شد.</string>
-    <string name="market_live_connecting" formatted="false">در حال اتصال به به‌روزرسانی‌های زنده…</string>
-    <string name="market_live_unavailable" formatted="false">به‌روزرسانی‌های زنده در دسترس نیستند؛ تصاویر لحظه‌ای نمایش داده می‌شوند.</string>
-    <string name="market_snapshot_mode" formatted="false">حالت تصویر لحظه‌ای</string>
     <string name="market_context_as_of">قیمت پایانی ذخیره‌شده در کش تا %1$s</string>
     <string name="market_cachebanner_message">گرم‌سازی کش: %1$s / %2$s کندل در دسترس است %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

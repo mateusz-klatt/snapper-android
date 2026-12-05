@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Chagua chombo</string>
     <string name="market_picker_title" formatted="false">Chagua chombo</string>
     <string name="market_status_delayed" formatted="false">Imecheleweshwa</string>
+    <string name="market_status_live" formatted="false">Moja kwa moja</string>
     <string name="market_chart_description">Chati ya mishumaa, mishumaa %1$d, %2$s hadi %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivativi</string>
     <string name="market_related_type_exact" formatted="false">Mali msingi sawa</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Juu</string>
     <string name="market_context_low" formatted="false">Chini</string>
     <string name="market_context_related_empty">Hakuna vyombo vya kifedha vinavyohusiana vilivyosanidiwa kwa %1$s kwenye %2$s.</string>
-    <string name="market_live_connected" formatted="false">Imeunganishwa na masasisho ya moja kwa moja.</string>
-    <string name="market_live_connecting" formatted="false">Inaunganisha na masasisho ya moja kwa moja…</string>
-    <string name="market_live_unavailable" formatted="false">Masasisho ya moja kwa moja hayapatikani; picha za data za muda fulani zinaonyeshwa.</string>
-    <string name="market_snapshot_mode" formatted="false">Hali ya picha ya data</string>
     <string name="market_context_as_of">Bei ya kufunga iliyohifadhiwa kwenye cache kufikia %1$s</string>
     <string name="market_cachebanner_message">Cache inaandaliwa: candles %1$s / %2$s zinapatikana %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

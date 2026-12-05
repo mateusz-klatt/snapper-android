@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Velg instrument</string>
     <string name="market_picker_title" formatted="false">Velg instrument</string>
     <string name="market_status_delayed" formatted="false">Forsinket</string>
+    <string name="market_status_live" formatted="false">Live</string>
     <string name="market_chart_description">Lysestakediagram, %1$d stolper, %2$s til %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivater</string>
     <string name="market_related_type_exact" formatted="false">Samme underliggende</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Høyeste</string>
     <string name="market_context_low" formatted="false">Laveste</string>
     <string name="market_context_related_empty">Ingen relaterte instrumenter konfigurert for %1$s på %2$s.</string>
-    <string name="market_live_connected" formatted="false">Sanntidsoppdateringer tilkoblet.</string>
-    <string name="market_live_connecting" formatted="false">Kobler til sanntidsoppdateringer…</string>
-    <string name="market_live_unavailable" formatted="false">Sanntidsoppdateringer utilgjengelige; viser øyeblikksbilder.</string>
-    <string name="market_snapshot_mode" formatted="false">Øyeblikksbildemodus</string>
     <string name="market_context_as_of">Mellomlagret sluttkurs per %1$s</string>
     <string name="market_cachebanner_message">Cache varmes opp: %1$s / %2$s candles tilgjengelig %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

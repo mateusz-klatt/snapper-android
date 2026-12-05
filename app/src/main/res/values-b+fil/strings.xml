@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Pumili ng instrumento</string>
     <string name="market_picker_title" formatted="false">Pumili ng instrumento</string>
     <string name="market_status_delayed" formatted="false">Naantala</string>
+    <string name="market_status_live" formatted="false">Live</string>
     <string name="market_chart_description">Tsart ng kandila, %1$d bar, %2$s hanggang %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Mga derivative</string>
     <string name="market_related_type_exact" formatted="false">Parehong underlying</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Mataas</string>
     <string name="market_context_low" formatted="false">Mababa</string>
     <string name="market_context_related_empty">Walang naka-configure na related instruments para sa %1$s sa %2$s.</string>
-    <string name="market_live_connected" formatted="false">Nakakonekta sa mga live na update.</string>
-    <string name="market_live_connecting" formatted="false">Kumokonekta sa mga live na update…</string>
-    <string name="market_live_unavailable" formatted="false">Hindi available ang mga live na update; nagpapakita ng mga snapshot.</string>
-    <string name="market_snapshot_mode" formatted="false">Mode ng snapshot</string>
     <string name="market_context_as_of">Naka-cache na presyo ng pagsasara noong %1$s</string>
     <string name="market_cachebanner_message">Nagwa-warm up ang cache: %1$s / %2$s candles available %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

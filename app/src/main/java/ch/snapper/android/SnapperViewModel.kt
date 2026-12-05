@@ -916,6 +916,7 @@ class SnapperViewModel(
                 liveStatus = if (value.status == LiveConnectionStatus.SUBSCRIBED && selection.candleTopic !in value.acceptedTopics)
                     LiveConnectionStatus.STOPPED else value.status,
                 tick = value.market.tick,
+                loaded = value.market.snapshotLoaded,
             )
             previous.copy(
                 market = market,
@@ -992,7 +993,7 @@ class SnapperViewModel(
             val candles = client.candles(query.exchange, query.instrument, query.timeframe)
             if (!marketSnapshotCurrent(client, epoch, request)) return
             if (ticket != null) live.snapshotCompleted(ticket, candles)
-            else mutableState.update { it.copy(market = query.copy(candles = candles, isLoading = false)) }
+            else mutableState.update { it.copy(market = query.copy(candles = candles, isLoading = false, loaded = true)) }
         } catch (error: CancellationException) {
             throw error
         } catch (error: Exception) {

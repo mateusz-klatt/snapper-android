@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">इंस्ट्रूमेंट चुनें</string>
     <string name="market_picker_title" formatted="false">इंस्ट्रूमेंट चुनें</string>
     <string name="market_status_delayed" formatted="false">देरी से</string>
+    <string name="market_status_live" formatted="false">लाइव</string>
     <string name="market_chart_description">कैंडलस्टिक चार्ट, %1$d बार्स, %2$s से %3$s</string>
     <string name="market_related_type_derivative" formatted="false">डेरिवेटिव्स</string>
     <string name="market_related_type_exact" formatted="false">समान अंतर्निहित परिसंपत्ति</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">हाई</string>
     <string name="market_context_low" formatted="false">लो</string>
     <string name="market_context_related_empty">%1$s के लिए %2$s पर कोई संबंधित इंस्ट्रूमेंट कॉन्फ़िगर नहीं है।</string>
-    <string name="market_live_connected" formatted="false">लाइव अपडेट से कनेक्ट हो गया।</string>
-    <string name="market_live_connecting" formatted="false">लाइव अपडेट से कनेक्ट किया जा रहा है…</string>
-    <string name="market_live_unavailable" formatted="false">लाइव अपडेट उपलब्ध नहीं हैं; स्नैपशॉट दिखाए जा रहे हैं।</string>
-    <string name="market_snapshot_mode" formatted="false">स्नैपशॉट मोड</string>
     <string name="market_context_as_of">%1$s तक का कैश किया गया बंद भाव</string>
     <string name="market_cachebanner_message">कैश गर्म हो रहा है: %1$s / %2$s कैंडल उपलब्ध %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

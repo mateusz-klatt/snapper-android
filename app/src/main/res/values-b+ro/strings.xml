@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Selectează instrumentul</string>
     <string name="market_picker_title" formatted="false">Selectează instrumentul</string>
     <string name="market_status_delayed" formatted="false">Cu întârziere</string>
+    <string name="market_status_live" formatted="false">În timp real</string>
     <string name="market_chart_description">Grafic cu lumânări, %1$d bare, de la %2$s la %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Instrumente derivate</string>
     <string name="market_related_type_exact" formatted="false">Același activ suport</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Maxim</string>
     <string name="market_context_low" formatted="false">Minim</string>
     <string name="market_context_related_empty">Nu există instrumente asociate configurate pentru %1$s pe %2$s.</string>
-    <string name="market_live_connected" formatted="false">Conectat la actualizările în timp real.</string>
-    <string name="market_live_connecting" formatted="false">Se conectează la actualizările în timp real…</string>
-    <string name="market_live_unavailable" formatted="false">Actualizările în timp real nu sunt disponibile; se afișează instantanee.</string>
-    <string name="market_snapshot_mode" formatted="false">Mod instantaneu</string>
     <string name="market_context_as_of">Preț de închidere din cache la %1$s</string>
     <string name="market_cachebanner_message">Cache în încălzire: %1$s / %2$s lumânări disponibile %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

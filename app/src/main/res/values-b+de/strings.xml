@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Instrument auswählen</string>
     <string name="market_picker_title" formatted="false">Instrument auswählen</string>
     <string name="market_status_delayed" formatted="false">Verzögert</string>
+    <string name="market_status_live" formatted="false">Live</string>
     <string name="market_chart_description">Candlestick-Chart, %1$d Kerzen, %2$s bis %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivate</string>
     <string name="market_related_type_exact" formatted="false">Gleicher Basiswert</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Hoch</string>
     <string name="market_context_low" formatted="false">Tief</string>
     <string name="market_context_related_empty">Keine verwandten Instrumente für %1$s auf %2$s konfiguriert.</string>
-    <string name="market_live_connected" formatted="false">Live-Aktualisierungen verbunden.</string>
-    <string name="market_live_connecting" formatted="false">Verbindung zu Live-Aktualisierungen wird hergestellt…</string>
-    <string name="market_live_unavailable" formatted="false">Live-Aktualisierungen nicht verfügbar; Momentaufnahmen werden angezeigt.</string>
-    <string name="market_snapshot_mode" formatted="false">Momentaufnahmemodus</string>
     <string name="market_context_as_of">Gespeicherter Schlusskurs vom %1$s</string>
     <string name="market_cachebanner_message">Cache wird aufgewärmt: %1$s / %2$s Kerzen verfügbar %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

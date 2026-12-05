@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">Seleziona strumento</string>
     <string name="market_picker_title" formatted="false">Seleziona strumento</string>
     <string name="market_status_delayed" formatted="false">Ritardato</string>
+    <string name="market_status_live" formatted="false">In tempo reale</string>
     <string name="market_chart_description">Grafico a candele, %1$d barre, da %2$s a %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivati</string>
     <string name="market_related_type_exact" formatted="false">Stesso sottostante</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">Massimo</string>
     <string name="market_context_low" formatted="false">Minimo</string>
     <string name="market_context_related_empty">Nessuno strumento correlato configurato per %1$s su %2$s.</string>
-    <string name="market_live_connected" formatted="false">Aggiornamenti in tempo reale connessi.</string>
-    <string name="market_live_connecting" formatted="false">Connessione agli aggiornamenti in tempo reale…</string>
-    <string name="market_live_unavailable" formatted="false">Aggiornamenti in tempo reale non disponibili; vengono mostrate istantanee.</string>
-    <string name="market_snapshot_mode" formatted="false">Modalità istantanea</string>
     <string name="market_context_as_of">Chiusura in cache al %1$s</string>
     <string name="market_cachebanner_message">Riscaldamento cache: %1$s / %2$s candele disponibili %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">選擇交易品種</string>
     <string name="market_picker_title" formatted="false">選擇交易品種</string>
     <string name="market_status_delayed" formatted="false">延遲</string>
+    <string name="market_status_live" formatted="false">即時</string>
     <string name="market_chart_description">K線圖，%1$d 根K線，%2$s 至 %3$s</string>
     <string name="market_related_type_derivative" formatted="false">衍生品</string>
     <string name="market_related_type_exact" formatted="false">相同標的資產</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">最高</string>
     <string name="market_context_low" formatted="false">最低</string>
     <string name="market_context_related_empty">%1$s 在 %2$s 上未配置相關品種。</string>
-    <string name="market_live_connected" formatted="false">已連線至即時更新。</string>
-    <string name="market_live_connecting" formatted="false">正在連線至即時更新…</string>
-    <string name="market_live_unavailable" formatted="false">即時更新無法使用，正在顯示快照。</string>
-    <string name="market_snapshot_mode" formatted="false">快照模式</string>
     <string name="market_context_as_of">截至 %1$s 的快取收盤價</string>
     <string name="market_cachebanner_message">緩存預熱中: %1$s / %2$s 根 K 線可用 %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>

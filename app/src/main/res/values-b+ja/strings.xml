@@ -117,6 +117,7 @@
     <string name="market_instrument_pick" formatted="false">銘柄を選択</string>
     <string name="market_picker_title" formatted="false">銘柄を選択</string>
     <string name="market_status_delayed" formatted="false">遅延</string>
+    <string name="market_status_live" formatted="false">ライブ</string>
     <string name="market_chart_description">ローソク足チャート、%1$d本、%2$sから%3$s</string>
     <string name="market_related_type_derivative" formatted="false">デリバティブ</string>
     <string name="market_related_type_exact" formatted="false">同一原資産</string>
@@ -361,10 +362,6 @@
     <string name="market_context_high" formatted="false">高値</string>
     <string name="market_context_low" formatted="false">安値</string>
     <string name="market_context_related_empty">%2$s上の%1$sに関連銘柄が設定されていません。</string>
-    <string name="market_live_connected" formatted="false">リアルタイム更新に接続しました。</string>
-    <string name="market_live_connecting" formatted="false">リアルタイム更新に接続中…</string>
-    <string name="market_live_unavailable" formatted="false">リアルタイム更新を利用できません。スナップショットを表示しています。</string>
-    <string name="market_snapshot_mode" formatted="false">スナップショットモード</string>
     <string name="market_context_as_of">%1$s 時点のキャッシュ済み終値</string>
     <string name="market_cachebanner_message">キャッシュをウォームアップ中: %1$s / %2$s本のローソク足が利用可能 %3$s</string>
     <string name="market_cachebanner_sources_cache" formatted="false"></string>
