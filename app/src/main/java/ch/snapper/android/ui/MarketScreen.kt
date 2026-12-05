@@ -1,141 +1,139 @@
 package ch.snapper.android.ui
 
-import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.layout.*
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyListScope
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LinearProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import ch.snapper.android.MarketState
 import ch.snapper.android.R
-import ch.snapper.android.data.CandleDto
-import ch.snapper.android.features.market.MarketCatalogState
-import ch.snapper.android.features.market.MarketCatalogActions
-import ch.snapper.android.features.market.MarketCatalogControls
 import ch.snapper.android.features.live.LiveConnectionStatus
-import java.math.BigDecimal
-import java.math.MathContext
+import ch.snapper.android.features.market.MarketCatalogActions
+import ch.snapper.android.features.market.MarketCatalogState
+import ch.snapper.android.features.market.MarketLiveThrottle
+import ch.snapper.android.features.market.MarketLiveUpdates
+import ch.snapper.android.features.market.MarketSelectorBar
+import ch.snapper.android.features.marketcontext.MarketContextSelection
+import ch.snapper.android.features.marketcontext.MarketContextActions
+import ch.snapper.android.features.marketcontext.MarketContextState
+import ch.snapper.android.features.marketdiagnostics.MarketDiagnosticsActions
+import ch.snapper.android.features.marketdiagnostics.MarketDiagnosticsSelection
+import ch.snapper.android.features.marketdiagnostics.MarketDiagnosticsState
+import kotlinx.coroutines.delay
 
+private val NoContextActions = MarketContextActions({}, {}, {})
+private val NoDiagnosticsActions = MarketDiagnosticsActions({}, {}, {})
+
+/** Market screen in the iOS MarketDataView order: selector, related instruments, pair stats, KPI grid, chart card, status. */
 internal fun LazyListScope.marketScreen(
     state: MarketState,
     load: (String, String, String) -> Unit,
-    catalog: MarketCatalogState? = null,
+    catalog: MarketCatalogState = MarketCatalogState(),
     catalogActions: MarketCatalogActions = MarketCatalogActions(),
+    context: MarketContextState = MarketContextState(),
+    contextActions: MarketContextActions = NoContextActions,
+    diagnostics: MarketDiagnosticsState = MarketDiagnosticsState(),
+    diagnosticsActions: MarketDiagnosticsActions = NoDiagnosticsActions,
 ) {
     item {
-        if (catalog == null) MarketControls(state, load) else {
-            MarketCatalogControls(catalog, catalogActions)
-            val request = { load(catalog.exchange, catalog.instrument, catalog.timeframe) }
-            Button(onClick = request, enabled = catalog.canLoad && !state.isLoading, modifier = Modifier.testTag("market.load")) {
-                Text(stringResource(R.string.load_market))
+        val market = MarketLiveUpdates.forSelection(rememberThrottledMarket(state), catalog)
+        val kpiContext = MarketLiveUpdates.forSelection(context, catalog)
+        // A cache probe describes the chart it was made for, so it hides together with a stale chart.
+        val chartDiagnostics = if (diagnostics.selection == MarketDiagnosticsSelection(catalog.exchange, catalog.instrument, catalog.timeframe))
+            diagnostics else diagnostics.copy(cache = null, cacheLoading = false, cacheFailed = false)
+        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            MarketSelectorBar(catalog, catalogActions)
+            // Related instruments and pair stats belong to the market they were loaded for: hide them for any other selection.
+            RelatedInstrumentsRow(
+                if (context.selection == MarketContextSelection(catalog.exchange, catalog.instrument)) context else context.copy(selection = null),
+                contextActions,
+            )
+            PairStatsRow(
+                if (diagnostics.selection?.let { it.exchange == catalog.exchange && it.instrument == catalog.instrument } == true) diagnostics
+                else diagnostics.copy(selection = null),
+                diagnosticsActions,
+            )
+            MarketMetricGrid(kpiContext, contextActions, market.tick)
+            Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface,
+                tonalElevation = 1.dp) {
+                Column {
+                    Column(Modifier.padding(horizontal = 12.dp)) { MarketCacheBanner(chartDiagnostics, diagnosticsActions) }
+                    CandlestickChart(market.candles, market.timeframe)
+                }
             }
-            if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
-            state.error?.let { ErrorCard(it, request) }
-            if (state.candles.isEmpty() && !state.isLoading) Text(stringResource(R.string.no_candles))
+            MarketStatusRow(market) { load(catalog.exchange, catalog.instrument, catalog.timeframe) }
         }
-        MarketLiveStatus(state)
     }
-    if (state.candles.isNotEmpty()) {
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Text("${state.exchange} · ${state.instrument} · ${state.timeframe}", style = MaterialTheme.typography.labelMedium)
-                Text(stringResource(R.string.chart_window), style = MaterialTheme.typography.bodySmall)
-                CandleChart(state.candles)
-            }
+}
+
+/**
+ * Live candles and ticks are presented at most once per [MarketLiveThrottle.WINDOW_MILLIS]; every other change
+ * (selection, loading, error, connection status) is shown at once.
+ */
+@Composable
+internal fun rememberThrottledMarket(market: MarketState): MarketState {
+    var shown by remember { mutableStateOf(market) }
+    var lastEmittedAt by remember { mutableStateOf<Long?>(null) }
+    LaunchedEffect(market) {
+        if (market == shown) return@LaunchedEffect
+        if (MarketLiveThrottle.isLiveOnlyChange(shown, market)) {
+            val wait = MarketLiveThrottle.delayMillis(lastEmittedAt, nowMillis())
+            if (wait > 0L) delay(wait)
         }
-        items(state.candles.asReversed()) { candle ->
-            RecordCard(candle.openAt.displayTimestamp()) {
-                Metric(R.string.open, candle.open.display())
-                Metric(R.string.high, candle.high.display())
-                Metric(R.string.low, candle.low.display())
-                Metric(R.string.close, candle.close.display())
-                Metric(R.string.volume, candle.volume.display())
-            }
+        shown = market
+        lastEmittedAt = nowMillis()
+    }
+    return if (MarketLiveThrottle.isLiveOnlyChange(shown, market)) shown else market
+}
+
+private fun nowMillis(): Long = System.nanoTime() / 1_000_000L
+
+@Composable
+private fun MarketStatusRow(state: MarketState, retry: () -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth().testTag("market.loading"))
+        state.error?.let { ErrorCard(it, retry) }
+        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            MarketConnectionStatus(state, Modifier.weight(1f))
+            if (MarketLiveUpdates.isDelayed(state.tick, state.exchange, state.instrument)) DelayedBadge()
         }
     }
 }
 
 @Composable
-private fun MarketLiveStatus(state: MarketState) {
+private fun MarketConnectionStatus(state: MarketState, modifier: Modifier) {
     val label = when (state.liveStatus) {
         LiveConnectionStatus.SUBSCRIBED -> R.string.market_live_connected
         LiveConnectionStatus.CONNECTING, LiveConnectionStatus.AUTHENTICATING, LiveConnectionStatus.RECONNECTING -> R.string.market_live_connecting
         LiveConnectionStatus.FAILED -> R.string.market_live_unavailable
         LiveConnectionStatus.STOPPED -> R.string.market_snapshot_mode
     }
-    Text(stringResource(label), Modifier.testTag("market.connection"), style = MaterialTheme.typography.bodySmall)
-    state.tick?.last?.let { Metric(R.string.market_context_last, it.display()) }
+    Text(stringResource(label), modifier.testTag("market.connection"), style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable
-private fun MarketControls(state: MarketState, load: (String, String, String) -> Unit) {
-    var exchange by rememberSaveable { mutableStateOf(state.exchange) }
-    var instrument by rememberSaveable { mutableStateOf(state.instrument) }
-    var timeframe by rememberSaveable { mutableStateOf(state.timeframe) }
-    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        OutlinedTextField(exchange, { exchange = it }, label = { Text(stringResource(R.string.exchange)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(instrument, { instrument = it }, label = { Text(stringResource(R.string.instrument)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        OutlinedTextField(timeframe, { timeframe = it }, label = { Text(stringResource(R.string.timeframe)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
-        val request = { load(exchange.trim(), instrument.trim(), timeframe.trim()) }
-        Button(onClick = request, enabled = !state.isLoading && exchange.isNotBlank() && instrument.isNotBlank() && timeframe.isNotBlank(),
-            modifier = Modifier.testTag("market.load")) { Text(stringResource(R.string.load_market)) }
-        if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
-        state.error?.let { ErrorCard(it, request) }
-        Text(stringResource(R.string.snapshot_note), style = MaterialTheme.typography.bodySmall)
-        if (state.candles.isEmpty() && !state.isLoading) Text(stringResource(R.string.no_candles))
-    }
-}
-
-@Composable
-internal fun CandleChart(candles: List<CandleDto>) {
-    val visible = candles.takeLast(100)
-    val minimum = visible.minOf { it.low }
-    val maximum = visible.maxOf { it.high }
-    val padding = if (minimum.compareTo(maximum) == 0) maxOf(minimum.abs().multiply(BigDecimal("0.01")), BigDecimal("0.00000001")) else BigDecimal.ZERO
-    val low = minimum - padding
-    val high = maximum + padding
-    val range = high - low
-    val description = stringResource(R.string.chart_description)
-    val rising = financialColor(BigDecimal.ONE)
-    val falling = financialColor(BigDecimal.ONE.negate())
-    val grid = MaterialTheme.colorScheme.outlineVariant
-    Column(Modifier.semantics { contentDescription = description }) {
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            Column(Modifier.widthIn(max = 96.dp).height(220.dp), verticalArrangement = Arrangement.SpaceBetween) {
-                Text(high.display(), style = MaterialTheme.typography.labelSmall)
-                Text((low + range.divide(BigDecimal(2))).display(), style = MaterialTheme.typography.labelSmall)
-                Text(low.display(), style = MaterialTheme.typography.labelSmall)
-            }
-            Canvas(Modifier.weight(1f).height(220.dp)) {
-                for (step in 0..4) {
-                    val fraction = step / 4f
-                    drawLine(grid, Offset(0f, size.height * fraction), Offset(size.width, size.height * fraction))
-                    drawLine(grid, Offset(size.width * fraction, 0f), Offset(size.width * fraction, size.height))
-                }
-                val stride = size.width / visible.size
-                fun y(value: BigDecimal): Float = size.height * (1f - (value - low).divide(range, MathContext.DECIMAL64).toFloat())
-                visible.forEachIndexed { index, candle ->
-                    val x = (index + 0.5f) * stride
-                    val color = if (candle.close >= candle.open) rising else falling
-                    drawLine(color, Offset(x, y(candle.high)), Offset(x, y(candle.low)), strokeWidth = 2f)
-                    val top = minOf(y(candle.open), y(candle.close))
-                    val height = kotlin.math.abs(y(candle.open) - y(candle.close)).coerceAtLeast(2f)
-                    drawRect(color, Offset(x - stride * 0.3f, top), Size(stride * 0.6f, height))
-                }
-            }
-        }
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(visible.first().openAt.displayTimestamp(), Modifier.weight(1f).testTag("market.axis.start"), style = MaterialTheme.typography.labelSmall)
-            Text(visible.last().openAt.displayTimestamp(), Modifier.weight(1f).testTag("market.axis.end"), style = MaterialTheme.typography.labelSmall)
-        }
+private fun DelayedBadge() {
+    Surface(Modifier.testTag("market.delayed").semantics(mergeDescendants = true) {}, shape = CircleShape, color = MaterialTheme.colorScheme.errorContainer) {
+        Text(stringResource(R.string.market_status_delayed), Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
+            style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onErrorContainer)
     }
 }

@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">Executat</string>
     <string name="status" formatted="false">Stare</string>
     <string name="side" formatted="false">Direcție</string>
-    <string name="open" formatted="false">Deschidere</string>
-    <string name="high" formatted="false">Maxim</string>
-    <string name="low" formatted="false">Minim</string>
-    <string name="close" formatted="false">Închidere</string>
-    <string name="volume" formatted="false">Volum</string>
     <string name="timeframe" formatted="false">Interval</string>
     <string name="no_candles" formatted="false">Nicio lumânare încă</string>
     <string name="backend_warning" formatted="false">Schimbarea backendului te deconectează și șterge starea locală a aplicației. Va trebui să te autentifici din nou la noul URL.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">Salvare</string>
     <string name="refresh" formatted="false">Reîmprospătează</string>
     <string name="exchange" formatted="false">Bursă</string>
-    <string name="load_market" formatted="false">Încarcă lumânări</string>
     <string name="empty" formatted="false">Nu sunt disponibile înregistrări.</string>
     <string name="snapshot_note" formatted="false">Instantaneu al datelor. Reîmprospătează pentru a prelua cele mai recente înregistrări disponibile.</string>
-    <string name="chart_description" formatted="false">Grafic al lumânărilor istorice. Valorile exacte sunt afișate mai jos.</string>
     <string name="error_origin" formatted="false">Introdu o origine HTTPS validă pentru backend.</string>
     <string name="error_credentials" formatted="false">Numele de utilizator sau parola este incorectă.</string>
     <string name="error_session" formatted="false">Sesiunea a expirat. Conectează-te din nou.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">Demo</string>
     <string name="safety_critical" formatted="false">Esențial pentru siguranță</string>
     <string name="snapshot_limit" formatted="false">Această vizualizare afișează pozițiile curente și cel mult 100 de ordine și alerte recente; nu reprezintă istoricul complet.</string>
-    <string name="chart_window" formatted="false">Graficul afișează ultimele 100 de lumânări preluate.</string>
     <string name="local_network_explanation" formatted="false">Pentru un backend din rețeaua locală, permite accesul la rețeaua locală înainte de conectare. Backendurile de pe internetul public nu au nevoie de această permisiune.</string>
     <string name="local_network_allow" formatted="false">Permite rețeaua locală</string>
     <string name="local_network_settings" formatted="false">Deschide setările aplicației</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">Anulează</string>
     <string name="market_search" formatted="false">Caută instrumente</string>
     <string name="market_view_only" formatted="false">Doar vizualizare</string>
+    <string name="market_instrument_pick" formatted="false">Selectează instrumentul</string>
+    <string name="market_picker_title" formatted="false">Selectează instrumentul</string>
+    <string name="market_status_delayed" formatted="false">Cu întârziere</string>
+    <string name="market_chart_description">Grafic cu lumânări, %1$d bare, de la %2$s la %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Instrumente derivate</string>
+    <string name="market_related_type_exact" formatted="false">Același activ suport</string>
+    <string name="market_related_type_proxy" formatted="false">Instrumente proxy</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Reîncearcă</string>
     <string name="market_picker_close" formatted="false">Anulează</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

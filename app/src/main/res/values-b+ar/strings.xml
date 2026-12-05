@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">الكمية المنفذة</string>
     <string name="status" formatted="false">الحالة</string>
     <string name="side" formatted="false">الاتجاه</string>
-    <string name="open" formatted="false">الافتتاح</string>
-    <string name="high" formatted="false">الأعلى</string>
-    <string name="low" formatted="false">الأدنى</string>
-    <string name="close" formatted="false">الإغلاق</string>
-    <string name="volume" formatted="false">حجم التداول</string>
     <string name="timeframe" formatted="false">الإطار الزمني</string>
     <string name="no_candles" formatted="false">لا توجد شموع بعد</string>
     <string name="backend_warning" formatted="false">سيؤدي تغيير الخادم الخلفي إلى تسجيل خروجك ومسح حالة التطبيق المحلية. ستحتاج إلى تسجيل الدخول مرة أخرى على الرابط الجديد.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">حفظ</string>
     <string name="refresh" formatted="false">تحديث</string>
     <string name="exchange" formatted="false">البورصة</string>
-    <string name="load_market" formatted="false">تحميل الشموع</string>
     <string name="empty" formatted="false">لا توجد سجلات متاحة.</string>
     <string name="snapshot_note" formatted="false">بيانات لقطة محفوظة. حدّث لاسترجاع أحدث السجلات المتاحة.</string>
-    <string name="chart_description" formatted="false">مخطط الشموع التاريخية. القيم الدقيقة مدرجة أدناه.</string>
     <string name="error_origin" formatted="false">أدخل عنوان أصل صالحًا للخادم الخلفي يستخدم HTTPS.</string>
     <string name="error_credentials" formatted="false">اسم المستخدم أو كلمة المرور غير صحيحة.</string>
     <string name="error_session" formatted="false">انتهت صلاحية جلستك. يُرجى تسجيل الدخول مجددًا.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">تجريبي</string>
     <string name="safety_critical" formatted="false">حاسم للسلامة</string>
     <string name="snapshot_limit" formatted="false">يعرض هذا القسم المراكز الحالية وما يصل إلى 100 من أحدث الأوامر والتنبيهات؛ ولا يمثّل سجلًا كاملًا.</string>
-    <string name="chart_window" formatted="false">يعرض المخطط آخر 100 شمعة تم استرجاعها.</string>
     <string name="local_network_explanation" formatted="false">للخادم الخلفي الموجود على شبكتك المحلية، اسمح بالوصول إلى الشبكة المحلية قبل تسجيل الدخول. لا تحتاج الخوادم الخلفية على الإنترنت العام إلى هذا الإذن.</string>
     <string name="local_network_allow" formatted="false">السماح بالشبكة المحلية</string>
     <string name="local_network_settings" formatted="false">فتح إعدادات التطبيق</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">إلغاء</string>
     <string name="market_search" formatted="false">بحث في الأدوات</string>
     <string name="market_view_only" formatted="false">للعرض فقط</string>
+    <string name="market_instrument_pick" formatted="false">اختر الأداة</string>
+    <string name="market_picker_title" formatted="false">اختر الأداة</string>
+    <string name="market_status_delayed" formatted="false">بتأخير</string>
+    <string name="market_chart_description">مخطط شموع، %1$d شمعة، من %2$s إلى %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">المشتقات</string>
+    <string name="market_related_type_exact" formatted="false">نفس الأصل الأساسي</string>
+    <string name="market_related_type_proxy" formatted="false">أدوات بديلة</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">إعادة المحاولة</string>
     <string name="market_picker_close" formatted="false">إلغاء</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

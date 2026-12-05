@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">約定済み</string>
     <string name="status" formatted="false">ステータス</string>
     <string name="side" formatted="false">売買区分</string>
-    <string name="open" formatted="false">始値</string>
-    <string name="high" formatted="false">高値</string>
-    <string name="low" formatted="false">安値</string>
-    <string name="close" formatted="false">終値</string>
-    <string name="volume" formatted="false">出来高</string>
     <string name="timeframe" formatted="false">時間足</string>
     <string name="no_candles" formatted="false">ローソク足はまだありません</string>
     <string name="backend_warning" formatted="false">バックエンドを切り替えるとサインアウトされ、ローカルのアプリ状態がクリアされます。新しいURLで再度サインインする必要があります。</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">保存</string>
     <string name="refresh" formatted="false">更新</string>
     <string name="exchange" formatted="false">取引所</string>
-    <string name="load_market" formatted="false">ローソク足を読み込む</string>
     <string name="empty" formatted="false">記録はありません。</string>
     <string name="snapshot_note" formatted="false">スナップショットデータです。最新の記録を取得するには更新してください。</string>
-    <string name="chart_description" formatted="false">過去のローソク足チャートです。正確な値は下に表示されます。</string>
     <string name="error_origin" formatted="false">有効な HTTPS バックエンドのオリジンを入力してください。</string>
     <string name="error_credentials" formatted="false">ユーザー名またはパスワードが正しくありません。</string>
     <string name="error_session" formatted="false">セッションの有効期限が切れました。再度サインインしてください。</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">ペーパー</string>
     <string name="safety_critical" formatted="false">安全上重要</string>
     <string name="snapshot_limit" formatted="false">この画面には現在のポジションと直近 100 件までの注文およびアラートが表示されます。完全な履歴ではありません。</string>
-    <string name="chart_window" formatted="false">チャートには取得した最新のローソク足 100 本が表示されます。</string>
     <string name="local_network_explanation" formatted="false">ローカルネットワーク上のバックエンドを使用する場合は、サインイン前にローカルネットワークへのアクセスを許可してください。公開インターネット上のバックエンドにはこの権限は不要です。</string>
     <string name="local_network_allow" formatted="false">ローカルネットワークを許可</string>
     <string name="local_network_settings" formatted="false">アプリ設定を開く</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">キャンセル</string>
     <string name="market_search" formatted="false">銘柄を検索</string>
     <string name="market_view_only" formatted="false">閲覧のみ</string>
+    <string name="market_instrument_pick" formatted="false">銘柄を選択</string>
+    <string name="market_picker_title" formatted="false">銘柄を選択</string>
+    <string name="market_status_delayed" formatted="false">遅延</string>
+    <string name="market_chart_description">ローソク足チャート、%1$d本、%2$sから%3$s</string>
+    <string name="market_related_type_derivative" formatted="false">デリバティブ</string>
+    <string name="market_related_type_exact" formatted="false">同一原資産</string>
+    <string name="market_related_type_proxy" formatted="false">プロキシ商品</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">再試行</string>
     <string name="market_picker_close" formatted="false">キャンセル</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

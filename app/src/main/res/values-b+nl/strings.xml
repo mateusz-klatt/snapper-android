@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">Uitgevoerd</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Kant</string>
-    <string name="open" formatted="false">Openingskoers</string>
-    <string name="high" formatted="false">Hoog</string>
-    <string name="low" formatted="false">Laag</string>
-    <string name="close" formatted="false">Slotkoers</string>
-    <string name="volume" formatted="false">Volume</string>
     <string name="timeframe" formatted="false">Tijdsinterval</string>
     <string name="no_candles" formatted="false">Nog geen candles</string>
     <string name="backend_warning" formatted="false">Als je van backend wisselt, word je uitgelogd en wordt de lokale appstatus gewist. Je moet opnieuw inloggen op de nieuwe URL.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">Opslaan</string>
     <string name="refresh" formatted="false">Vernieuwen</string>
     <string name="exchange" formatted="false">Beurs</string>
-    <string name="load_market" formatted="false">Candles laden</string>
     <string name="empty" formatted="false">Geen gegevens beschikbaar.</string>
     <string name="snapshot_note" formatted="false">Momentopname. Vernieuw om de nieuwste beschikbare gegevens op te halen.</string>
-    <string name="chart_description" formatted="false">Historische candlegrafiek. De exacte waarden staan hieronder.</string>
     <string name="error_origin" formatted="false">Voer een geldig HTTPS-backendadres in.</string>
     <string name="error_credentials" formatted="false">De gebruikersnaam of het wachtwoord is onjuist.</string>
     <string name="error_session" formatted="false">Je sessie is verlopen. Meld je opnieuw aan.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">Simulatie</string>
     <string name="safety_critical" formatted="false">Veiligheidskritiek</string>
     <string name="snapshot_limit" formatted="false">Deze weergave toont de huidige posities en maximaal 100 recente orders en meldingen; dit is geen volledige geschiedenis.</string>
-    <string name="chart_window" formatted="false">De grafiek toont de laatste 100 opgehaalde candles.</string>
     <string name="local_network_explanation" formatted="false">Sta toegang tot het lokale netwerk toe voordat je je aanmeldt bij een backend op je lokale netwerk. Backends op het openbare internet hebben deze toestemming niet nodig.</string>
     <string name="local_network_allow" formatted="false">Lokaal netwerk toestaan</string>
     <string name="local_network_settings" formatted="false">App-instellingen openen</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">Annuleren</string>
     <string name="market_search" formatted="false">Instrumenten zoeken</string>
     <string name="market_view_only" formatted="false">Alleen bekijken</string>
+    <string name="market_instrument_pick" formatted="false">Selecteer instrument</string>
+    <string name="market_picker_title" formatted="false">Selecteer instrument</string>
+    <string name="market_status_delayed" formatted="false">Vertraagd</string>
+    <string name="market_chart_description">Candlestickgrafiek, %1$d balken, %2$s tot %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivaten</string>
+    <string name="market_related_type_exact" formatted="false">Dezelfde onderliggende waarde</string>
+    <string name="market_related_type_proxy" formatted="false">Proxy-instrumenten</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Opnieuw proberen</string>
     <string name="market_picker_close" formatted="false">Annuleren</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

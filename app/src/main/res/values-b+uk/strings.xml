@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">Виконано</string>
     <string name="status" formatted="false">Статус</string>
     <string name="side" formatted="false">Сторона</string>
-    <string name="open" formatted="false">Відкриття</string>
-    <string name="high" formatted="false">Максимум</string>
-    <string name="low" formatted="false">Мінімум</string>
-    <string name="close" formatted="false">Закриття</string>
-    <string name="volume" formatted="false">Обсяг</string>
     <string name="timeframe" formatted="false">Інтервал</string>
     <string name="no_candles" formatted="false">Ще немає свічок</string>
     <string name="backend_warning" formatted="false">Зміна бекенду призведе до виходу з облікового запису й очистить локальний стан застосунку. Потрібно буде знову увійти за новим URL.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">Зберегти</string>
     <string name="refresh" formatted="false">Оновити</string>
     <string name="exchange" formatted="false">Біржа</string>
-    <string name="load_market" formatted="false">Завантажити свічки</string>
     <string name="empty" formatted="false">Немає доступних записів.</string>
     <string name="snapshot_note" formatted="false">Знімок даних. Оновіть, щоб отримати останні доступні записи.</string>
-    <string name="chart_description" formatted="false">Графік історичних свічок. Точні значення наведено нижче.</string>
     <string name="error_origin" formatted="false">Введіть допустиму HTTPS-адресу джерела бекенду.</string>
     <string name="error_credentials" formatted="false">Неправильне ім’я користувача або пароль.</string>
     <string name="error_session" formatted="false">Термін дії сеансу минув. Увійдіть знову.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">Демо</string>
     <string name="safety_critical" formatted="false">Критично для безпеки</string>
     <string name="snapshot_limit" formatted="false">Тут показано поточні позиції та до 100 останніх ордерів і сповіщень; це не повна історія.</string>
-    <string name="chart_window" formatted="false">На графіку показано останні 100 завантажених свічок.</string>
     <string name="local_network_explanation" formatted="false">Для бекенду в локальній мережі дозвольте доступ до локальної мережі перед входом. Бекендам у загальнодоступному інтернеті цей дозвіл не потрібен.</string>
     <string name="local_network_allow" formatted="false">Дозволити локальну мережу</string>
     <string name="local_network_settings" formatted="false">Відкрити налаштування застосунку</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">Скасувати</string>
     <string name="market_search" formatted="false">Пошук інструментів</string>
     <string name="market_view_only" formatted="false">Лише перегляд</string>
+    <string name="market_instrument_pick" formatted="false">Вибрати інструмент</string>
+    <string name="market_picker_title" formatted="false">Вибрати інструмент</string>
+    <string name="market_status_delayed" formatted="false">Затримано</string>
+    <string name="market_chart_description">Свічковий графік, %1$d свічок, %2$s до %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Деривативи</string>
+    <string name="market_related_type_exact" formatted="false">Той самий базовий актив</string>
+    <string name="market_related_type_proxy" formatted="false">Проксі-інструменти</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Повторити</string>
     <string name="market_picker_close" formatted="false">Скасувати</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

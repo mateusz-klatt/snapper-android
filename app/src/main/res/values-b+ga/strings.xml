@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">Forghníomhaithe</string>
     <string name="status" formatted="false">Stádas</string>
     <string name="side" formatted="false">Taobh</string>
-    <string name="open" formatted="false">Praghas oscailte</string>
-    <string name="high" formatted="false">Ard</string>
-    <string name="low" formatted="false">Íseal</string>
-    <string name="close" formatted="false">Praghas dúnta</string>
-    <string name="volume" formatted="false">Toirt</string>
     <string name="timeframe" formatted="false">Fráma ama</string>
     <string name="no_candles" formatted="false">Gan coinnle fós</string>
     <string name="backend_warning" formatted="false">Síneoidh athrú backend amach thú agus glanfaidh sé staid áitiúil na haipe. Beidh ort síniú isteach arís ag an URL nua.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">Sábháil</string>
     <string name="refresh" formatted="false">Athnuaigh</string>
     <string name="exchange" formatted="false">Malartán</string>
-    <string name="load_market" formatted="false">Luchtaigh coinnle</string>
     <string name="empty" formatted="false">Níl aon taifid ar fáil.</string>
     <string name="snapshot_note" formatted="false">Sonraí ó léargas sealadach. Athnuaigh chun na taifid is déanaí atá ar fáil a fháil.</string>
-    <string name="chart_description" formatted="false">Cairt stairiúil choinneal. Tá na luachanna beachta liostaithe thíos.</string>
     <string name="error_origin" formatted="false">Cuir isteach seoladh tionscnaimh bailí HTTPS don backend.</string>
     <string name="error_credentials" formatted="false">Tá an t-ainm úsáideora nó an pasfhocal mícheart.</string>
     <string name="error_session" formatted="false">Tá do sheisiún imithe in éag. Sínigh isteach arís.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">Ionsamhlaithe</string>
     <string name="safety_critical" formatted="false">Ríthábhachtach don tsábháilteacht</string>
     <string name="snapshot_limit" formatted="false">Taispeánann an t-amharc seo na suíomhanna reatha agus suas le 100 ordú agus foláireamh le déanaí; ní stair iomlán é.</string>
-    <string name="chart_window" formatted="false">Taispeánann an chairt na 100 coinneal dheireanacha a fuarthas.</string>
     <string name="local_network_explanation" formatted="false">Má tá an backend ar do líonra áitiúil, ceadaigh rochtain ar an líonra áitiúil sula síníonn tú isteach. Ní theastaíonn an cead seo ó backends ar an idirlíon poiblí.</string>
     <string name="local_network_allow" formatted="false">Ceadaigh líonra áitiúil</string>
     <string name="local_network_settings" formatted="false">Oscail socruithe na haipe</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">Cealaigh</string>
     <string name="market_search" formatted="false">Cuardaigh ionstraimí</string>
     <string name="market_view_only" formatted="false">Amharc amháin</string>
+    <string name="market_instrument_pick" formatted="false">Roghnaigh ionstraim</string>
+    <string name="market_picker_title" formatted="false">Roghnaigh ionstraim</string>
+    <string name="market_status_delayed" formatted="false">Moillithe</string>
+    <string name="market_chart_description">Cairt choinnleach, %1$d barra, %2$s go %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Díorthaigh</string>
+    <string name="market_related_type_exact" formatted="false">An bhunsócmhainn chéanna</string>
+    <string name="market_related_type_proxy" formatted="false">Ionstraimí ionaid</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Bain triail eile as</string>
     <string name="market_picker_close" formatted="false">Cealaigh</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

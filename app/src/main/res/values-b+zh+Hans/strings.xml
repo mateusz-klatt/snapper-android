@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">已成交</string>
     <string name="status" formatted="false">状态</string>
     <string name="side" formatted="false">方向</string>
-    <string name="open" formatted="false">开盘价</string>
-    <string name="high" formatted="false">最高价</string>
-    <string name="low" formatted="false">最低价</string>
-    <string name="close" formatted="false">收盘价</string>
-    <string name="volume" formatted="false">成交量</string>
     <string name="timeframe" formatted="false">时间周期</string>
     <string name="no_candles" formatted="false">暂无K线</string>
     <string name="backend_warning" formatted="false">切换后端会使你退出登录并清除本地应用状态。你需要在新的 URL 重新登录。</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">保存</string>
     <string name="refresh" formatted="false">刷新</string>
     <string name="exchange" formatted="false">交易所</string>
-    <string name="load_market" formatted="false">加载蜡烛图</string>
     <string name="empty" formatted="false">暂无记录。</string>
     <string name="snapshot_note" formatted="false">快照数据。请刷新以获取最新可用记录。</string>
-    <string name="chart_description" formatted="false">历史蜡烛图。下方列有精确数值。</string>
     <string name="error_origin" formatted="false">请输入有效的 HTTPS 后端源地址。</string>
     <string name="error_credentials" formatted="false">用户名或密码不正确。</string>
     <string name="error_session" formatted="false">会话已过期。请重新登录。</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">模拟</string>
     <string name="safety_critical" formatted="false">安全关键</string>
     <string name="snapshot_limit" formatted="false">此视图显示当前持仓以及最多 100 条近期订单和提醒，并非完整历史记录。</string>
-    <string name="chart_window" formatted="false">图表显示最近获取的 100 根蜡烛。</string>
     <string name="local_network_explanation" formatted="false">使用局域网中的后端时，请在登录前允许访问本地网络。公共互联网后端不需要此权限。</string>
     <string name="local_network_allow" formatted="false">允许本地网络访问</string>
     <string name="local_network_settings" formatted="false">打开应用设置</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">取消</string>
     <string name="market_search" formatted="false">搜索交易品种</string>
     <string name="market_view_only" formatted="false">仅查看</string>
+    <string name="market_instrument_pick" formatted="false">选择交易品种</string>
+    <string name="market_picker_title" formatted="false">选择交易品种</string>
+    <string name="market_status_delayed" formatted="false">延迟</string>
+    <string name="market_chart_description">K 线图，%1$d 根 K 线，%2$s 至 %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">衍生品</string>
+    <string name="market_related_type_exact" formatted="false">相同标的资产</string>
+    <string name="market_related_type_proxy" formatted="false">代理资产</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">重试</string>
     <string name="market_picker_close" formatted="false">取消</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

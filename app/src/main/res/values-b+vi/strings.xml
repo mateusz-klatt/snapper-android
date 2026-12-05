@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">Đã khớp</string>
     <string name="status" formatted="false">Trạng thái</string>
     <string name="side" formatted="false">Chiều lệnh</string>
-    <string name="open" formatted="false">Mở cửa</string>
-    <string name="high" formatted="false">Cao nhất</string>
-    <string name="low" formatted="false">Thấp nhất</string>
-    <string name="close" formatted="false">Đóng cửa</string>
-    <string name="volume" formatted="false">Khối lượng</string>
     <string name="timeframe" formatted="false">Khung thời gian</string>
     <string name="no_candles" formatted="false">Chưa có nến</string>
     <string name="backend_warning" formatted="false">Đổi backend sẽ đăng xuất bạn và xóa trạng thái ứng dụng cục bộ. Bạn cần đăng nhập lại tại URL mới.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">Lưu</string>
     <string name="refresh" formatted="false">Làm mới</string>
     <string name="exchange" formatted="false">Sàn</string>
-    <string name="load_market" formatted="false">Tải nến</string>
     <string name="empty" formatted="false">Không có bản ghi.</string>
     <string name="snapshot_note" formatted="false">Dữ liệu ảnh chụp nhanh. Làm mới để lấy các bản ghi mới nhất hiện có.</string>
-    <string name="chart_description" formatted="false">Biểu đồ nến lịch sử. Các giá trị chính xác được liệt kê bên dưới.</string>
     <string name="error_origin" formatted="false">Nhập địa chỉ gốc HTTPS hợp lệ của backend.</string>
     <string name="error_credentials" formatted="false">Tên người dùng hoặc mật khẩu không đúng.</string>
     <string name="error_session" formatted="false">Phiên đã hết hạn. Vui lòng đăng nhập lại.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">Mô phỏng</string>
     <string name="safety_critical" formatted="false">Quan trọng đối với an toàn</string>
     <string name="snapshot_limit" formatted="false">Màn hình này hiển thị các vị thế hiện tại và tối đa 100 lệnh cùng cảnh báo gần đây; đây không phải toàn bộ lịch sử.</string>
-    <string name="chart_window" formatted="false">Biểu đồ hiển thị 100 nến được truy xuất gần nhất.</string>
     <string name="local_network_explanation" formatted="false">Với backend trên mạng cục bộ, hãy cho phép truy cập mạng cục bộ trước khi đăng nhập. Backend trên Internet công cộng không cần quyền này.</string>
     <string name="local_network_allow" formatted="false">Cho phép mạng cục bộ</string>
     <string name="local_network_settings" formatted="false">Mở cài đặt ứng dụng</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">Hủy</string>
     <string name="market_search" formatted="false">Tìm sản phẩm giao dịch</string>
     <string name="market_view_only" formatted="false">Chỉ xem</string>
+    <string name="market_instrument_pick" formatted="false">Chọn sản phẩm giao dịch</string>
+    <string name="market_picker_title" formatted="false">Chọn sản phẩm giao dịch</string>
+    <string name="market_status_delayed" formatted="false">Có độ trễ</string>
+    <string name="market_chart_description">Biểu đồ nến, %1$d nến, %2$s đến %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Phái sinh</string>
+    <string name="market_related_type_exact" formatted="false">Cùng tài sản cơ sở</string>
+    <string name="market_related_type_proxy" formatted="false">Công cụ proxy</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Thử lại</string>
     <string name="market_picker_close" formatted="false">Hủy</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

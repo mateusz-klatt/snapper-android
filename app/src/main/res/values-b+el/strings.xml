@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">Εκτελεσμένη ποσότητα</string>
     <string name="status" formatted="false">Κατάσταση</string>
     <string name="side" formatted="false">Κατεύθυνση</string>
-    <string name="open" formatted="false">Άνοιγμα</string>
-    <string name="high" formatted="false">Υψηλό</string>
-    <string name="low" formatted="false">Χαμηλό</string>
-    <string name="close" formatted="false">Κλείσιμο</string>
-    <string name="volume" formatted="false">Όγκος</string>
     <string name="timeframe" formatted="false">Χρονικό πλαίσιο</string>
     <string name="no_candles" formatted="false">Δεν υπάρχουν κεριά</string>
     <string name="backend_warning" formatted="false">Η αλλαγή διακομιστή σάς αποσυνδέει και διαγράφει την τοπική κατάσταση της εφαρμογής. Θα χρειαστεί να συνδεθείτε ξανά στη νέα διεύθυνση URL.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">Αποθήκευση</string>
     <string name="refresh" formatted="false">Ανανέωση</string>
     <string name="exchange" formatted="false">Ανταλλακτήριο</string>
-    <string name="load_market" formatted="false">Φόρτωση κεριών</string>
     <string name="empty" formatted="false">Δεν υπάρχουν διαθέσιμες εγγραφές.</string>
     <string name="snapshot_note" formatted="false">Στιγμιότυπο δεδομένων. Ανανεώστε για να λάβετε τις πιο πρόσφατες διαθέσιμες εγγραφές.</string>
-    <string name="chart_description" formatted="false">Ιστορικό διάγραμμα κεριών. Οι ακριβείς τιμές παρατίθενται παρακάτω.</string>
     <string name="error_origin" formatted="false">Εισαγάγετε μια έγκυρη διεύθυνση προέλευσης HTTPS για τον διακομιστή.</string>
     <string name="error_credentials" formatted="false">Το όνομα χρήστη ή ο κωδικός πρόσβασης είναι λανθασμένος.</string>
     <string name="error_session" formatted="false">Η συνεδρία σας έληξε. Συνδεθείτε ξανά.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">Εικονικό</string>
     <string name="safety_critical" formatted="false">Κρίσιμο για την ασφάλεια</string>
     <string name="snapshot_limit" formatted="false">Αυτή η προβολή εμφανίζει τις τρέχουσες θέσεις και έως 100 πρόσφατες εντολές και ειδοποιήσεις· δεν αποτελεί πλήρες ιστορικό.</string>
-    <string name="chart_window" formatted="false">Το διάγραμμα εμφανίζει τα τελευταία 100 κεριά που ανακτήθηκαν.</string>
     <string name="local_network_explanation" formatted="false">Για διακομιστή στο τοπικό σας δίκτυο, επιτρέψτε την πρόσβαση στο τοπικό δίκτυο πριν συνδεθείτε. Οι διακομιστές στο δημόσιο διαδίκτυο δεν χρειάζονται αυτή την άδεια.</string>
     <string name="local_network_allow" formatted="false">Να επιτρέπεται το τοπικό δίκτυο</string>
     <string name="local_network_settings" formatted="false">Άνοιγμα ρυθμίσεων εφαρμογής</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">Ακύρωση</string>
     <string name="market_search" formatted="false">Αναζήτηση μέσων</string>
     <string name="market_view_only" formatted="false">Μόνο προβολή</string>
+    <string name="market_instrument_pick" formatted="false">Επιλογή μέσου</string>
+    <string name="market_picker_title" formatted="false">Επιλογή μέσου</string>
+    <string name="market_status_delayed" formatted="false">Με καθυστέρηση</string>
+    <string name="market_chart_description">Διάγραμμα κεριών, %1$d κεριά, %2$s έως %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Παράγωγα</string>
+    <string name="market_related_type_exact" formatted="false">Ίδιο υποκείμενο</string>
+    <string name="market_related_type_proxy" formatted="false">Υποκατάστατα μέσα</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Επανάληψη</string>
     <string name="market_picker_close" formatted="false">Ακύρωση</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

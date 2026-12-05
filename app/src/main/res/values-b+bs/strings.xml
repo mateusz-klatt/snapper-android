@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">Izvršeno</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Strana</string>
-    <string name="open" formatted="false">Otvaranje</string>
-    <string name="high" formatted="false">Najviša</string>
-    <string name="low" formatted="false">Najniža</string>
-    <string name="close" formatted="false">Zatvaranje</string>
-    <string name="volume" formatted="false">Volumen</string>
     <string name="timeframe" formatted="false">Interval</string>
     <string name="no_candles" formatted="false">Još nema svijeća</string>
     <string name="backend_warning" formatted="false">Promjena backenda će vas odjaviti i očistiti lokalno stanje aplikacije. Morate se ponovo prijaviti na novom URL-u.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">Sačuvaj</string>
     <string name="refresh" formatted="false">Osvježi</string>
     <string name="exchange" formatted="false">Berza</string>
-    <string name="load_market" formatted="false">Učitaj svijeće</string>
     <string name="empty" formatted="false">Nema dostupnih zapisa.</string>
     <string name="snapshot_note" formatted="false">Snimak podataka. Osvježite da preuzmete najnovije dostupne zapise.</string>
-    <string name="chart_description" formatted="false">Grafikon historijskih svijeća. Tačne vrijednosti navedene su ispod.</string>
     <string name="error_origin" formatted="false">Unesite važeće HTTPS ishodište backenda.</string>
     <string name="error_credentials" formatted="false">Korisničko ime ili lozinka nisu tačni.</string>
     <string name="error_session" formatted="false">Vaša sesija je istekla. Prijavite se ponovo.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">Demo</string>
     <string name="safety_critical" formatted="false">Kritično za sigurnost</string>
     <string name="snapshot_limit" formatted="false">Ovaj prikaz sadrži trenutne pozicije i do 100 nedavnih naloga i upozorenja; ne predstavlja potpunu historiju.</string>
-    <string name="chart_window" formatted="false">Grafikon prikazuje posljednjih 100 preuzetih svijeća.</string>
     <string name="local_network_explanation" formatted="false">Za backend na lokalnoj mreži dozvolite pristup lokalnoj mreži prije prijave. Backendima na javnom internetu ova dozvola nije potrebna.</string>
     <string name="local_network_allow" formatted="false">Dozvoli lokalnu mrežu</string>
     <string name="local_network_settings" formatted="false">Otvori postavke aplikacije</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">Otkaži</string>
     <string name="market_search" formatted="false">Pretraži instrumente</string>
     <string name="market_view_only" formatted="false">Samo pregled</string>
+    <string name="market_instrument_pick" formatted="false">Odaberi instrument</string>
+    <string name="market_picker_title" formatted="false">Odaberi instrument</string>
+    <string name="market_status_delayed" formatted="false">Sa zakašnjenjem</string>
+    <string name="market_chart_description">Svijećni grafikon, broj svijeća: %1$d, %2$s do %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivati</string>
+    <string name="market_related_type_exact" formatted="false">Ista osnovna imovina</string>
+    <string name="market_related_type_proxy" formatted="false">Proksi instrumenti</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Pokušaj ponovo</string>
     <string name="market_picker_close" formatted="false">Otkaži</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

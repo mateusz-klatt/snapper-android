@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">Utført</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Side</string>
-    <string name="open" formatted="false">Åpningskurs</string>
-    <string name="high" formatted="false">Høyeste</string>
-    <string name="low" formatted="false">Laveste</string>
-    <string name="close" formatted="false">Sluttkurs</string>
-    <string name="volume" formatted="false">Volum</string>
     <string name="timeframe" formatted="false">Tidsramme</string>
     <string name="no_candles" formatted="false">Ingen lys ennå</string>
     <string name="backend_warning" formatted="false">Bytte av backend logger deg ut og fjerner lokal apptilstand. Du må logge inn på nytt på den nye URL-en.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">Lagre</string>
     <string name="refresh" formatted="false">Oppdater</string>
     <string name="exchange" formatted="false">Børs</string>
-    <string name="load_market" formatted="false">Last inn candles</string>
     <string name="empty" formatted="false">Ingen oppføringer tilgjengelig.</string>
     <string name="snapshot_note" formatted="false">Øyeblikksbilde av data. Oppdater for å hente de nyeste tilgjengelige oppføringene.</string>
-    <string name="chart_description" formatted="false">Historisk candlestickdiagram. Nøyaktige verdier er oppført nedenfor.</string>
     <string name="error_origin" formatted="false">Skriv inn en gyldig HTTPS-adresse til backend.</string>
     <string name="error_credentials" formatted="false">Brukernavnet eller passordet er feil.</string>
     <string name="error_session" formatted="false">Økten din er utløpt. Logg inn igjen.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">Demo</string>
     <string name="safety_critical" formatted="false">Sikkerhetskritisk</string>
     <string name="snapshot_limit" formatted="false">Denne visningen viser gjeldende posisjoner og opptil 100 nylige ordrer og varsler; det er ikke en fullstendig historikk.</string>
-    <string name="chart_window" formatted="false">Diagrammet viser de siste 100 hentede candles.</string>
     <string name="local_network_explanation" formatted="false">For en backend på lokalnettet ditt må du tillate tilgang til lokalnettet før du logger inn. Backender på det offentlige internettet trenger ikke denne tillatelsen.</string>
     <string name="local_network_allow" formatted="false">Tillat lokalnett</string>
     <string name="local_network_settings" formatted="false">Åpne appinnstillinger</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">Avbryt</string>
     <string name="market_search" formatted="false">Søk instrumenter</string>
     <string name="market_view_only" formatted="false">Kun visning</string>
+    <string name="market_instrument_pick" formatted="false">Velg instrument</string>
+    <string name="market_picker_title" formatted="false">Velg instrument</string>
+    <string name="market_status_delayed" formatted="false">Forsinket</string>
+    <string name="market_chart_description">Lysestakediagram, %1$d stolper, %2$s til %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivater</string>
+    <string name="market_related_type_exact" formatted="false">Samme underliggende</string>
+    <string name="market_related_type_proxy" formatted="false">Proxyinstrumenter</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Prøv igjen</string>
     <string name="market_picker_close" formatted="false">Avbryt</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

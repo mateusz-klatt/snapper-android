@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">Imetekelezwa</string>
     <string name="status" formatted="false">Hali</string>
     <string name="side" formatted="false">Upande</string>
-    <string name="open" formatted="false">Bei ya ufunguzi</string>
-    <string name="high" formatted="false">Juu</string>
-    <string name="low" formatted="false">Chini</string>
-    <string name="close" formatted="false">Bei ya kufunga</string>
-    <string name="volume" formatted="false">Kiasi cha mauzo</string>
     <string name="timeframe" formatted="false">Muda</string>
     <string name="no_candles" formatted="false">Bado hakuna mishumaa</string>
     <string name="backend_warning" formatted="false">Kubadilisha seva kutakuondoa kwenye akaunti na kufuta hali ya ndani ya programu. Utahitaji kuingia tena kwenye URL mpya.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">Hifadhi</string>
     <string name="refresh" formatted="false">Onyesha upya</string>
     <string name="exchange" formatted="false">Soko</string>
-    <string name="load_market" formatted="false">Pakia mishumaa</string>
     <string name="empty" formatted="false">Hakuna rekodi zinazopatikana.</string>
     <string name="snapshot_note" formatted="false">Data ya picha ya muda fulani. Onyesha upya ili kupata rekodi za karibuni zinazopatikana.</string>
-    <string name="chart_description" formatted="false">Chati ya mishumaa ya kihistoria. Thamani halisi zimeorodheshwa hapa chini.</string>
     <string name="error_origin" formatted="false">Weka anwani halali ya msingi ya seva inayotumia HTTPS.</string>
     <string name="error_credentials" formatted="false">Jina la mtumiaji au nenosiri si sahihi.</string>
     <string name="error_session" formatted="false">Kipindi chako kimeisha. Tafadhali ingia tena.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">Majaribio</string>
     <string name="safety_critical" formatted="false">Muhimu kwa usalama</string>
     <string name="snapshot_limit" formatted="false">Mwonekano huu unaonyesha nafasi za sasa na hadi oda na arifa 100 za karibuni; si historia kamili.</string>
-    <string name="chart_window" formatted="false">Chati inaonyesha mishumaa 100 ya mwisho iliyopokelewa.</string>
     <string name="local_network_explanation" formatted="false">Kwa seva iliyo kwenye mtandao wako wa ndani, ruhusu ufikiaji wa mtandao wa ndani kabla ya kuingia. Seva za intaneti ya umma hazihitaji ruhusa hii.</string>
     <string name="local_network_allow" formatted="false">Ruhusu mtandao wa ndani</string>
     <string name="local_network_settings" formatted="false">Fungua mipangilio ya programu</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">Ghairi</string>
     <string name="market_search" formatted="false">Tafuta vyombo vya kifedha</string>
     <string name="market_view_only" formatted="false">Tazama tu</string>
+    <string name="market_instrument_pick" formatted="false">Chagua chombo</string>
+    <string name="market_picker_title" formatted="false">Chagua chombo</string>
+    <string name="market_status_delayed" formatted="false">Imecheleweshwa</string>
+    <string name="market_chart_description">Chati ya mishumaa, mishumaa %1$d, %2$s hadi %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivativi</string>
+    <string name="market_related_type_exact" formatted="false">Mali msingi sawa</string>
+    <string name="market_related_type_proxy" formatted="false">Vyombo mbadala</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Jaribu tena</string>
     <string name="market_picker_close" formatted="false">Ghairi</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

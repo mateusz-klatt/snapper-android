@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">Naisagawa</string>
     <string name="status" formatted="false">Katayuan</string>
     <string name="side" formatted="false">Panig</string>
-    <string name="open" formatted="false">Pagbubukas</string>
-    <string name="high" formatted="false">Mataas</string>
-    <string name="low" formatted="false">Mababa</string>
-    <string name="close" formatted="false">Pagsasara</string>
-    <string name="volume" formatted="false">Dami</string>
     <string name="timeframe" formatted="false">Yugto ng panahon</string>
     <string name="no_candles" formatted="false">Wala pang kandila</string>
     <string name="backend_warning" formatted="false">Kapag pinalitan ang server, mala-logout ka at lilinisin ang lokal na estado ng app. Kakailanganin mong mag-login muli sa bagong URL.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">I-save</string>
     <string name="refresh" formatted="false">I-refresh</string>
     <string name="exchange" formatted="false">Palitan</string>
-    <string name="load_market" formatted="false">Mag-load ng mga kandila</string>
     <string name="empty" formatted="false">Walang available na tala.</string>
     <string name="snapshot_note" formatted="false">Snapshot na datos. I-refresh para makuha ang pinakabagong available na mga tala.</string>
-    <string name="chart_description" formatted="false">Tsart ng mga nakaraang kandila. Nakalista sa ibaba ang mga eksaktong halaga.</string>
     <string name="error_origin" formatted="false">Maglagay ng wastong HTTPS origin ng server.</string>
     <string name="error_credentials" formatted="false">Mali ang username o password.</string>
     <string name="error_session" formatted="false">Nag-expire na ang session mo. Mag-login muli.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">Demo</string>
     <string name="safety_critical" formatted="false">Mahalaga sa kaligtasan</string>
     <string name="snapshot_limit" formatted="false">Ipinapakita rito ang kasalukuyang mga posisyon at hanggang 100 kamakailang order at alerto; hindi ito kumpletong kasaysayan.</string>
-    <string name="chart_window" formatted="false">Ipinapakita ng tsart ang huling 100 nakuhang kandila.</string>
     <string name="local_network_explanation" formatted="false">Para sa server sa lokal mong network, payagan ang access sa lokal na network bago mag-login. Hindi kailangan ng mga server sa pampublikong internet ang pahintulot na ito.</string>
     <string name="local_network_allow" formatted="false">Payagan ang lokal na network</string>
     <string name="local_network_settings" formatted="false">Buksan ang mga setting ng app</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">Kanselahin</string>
     <string name="market_search" formatted="false">Maghanap ng instrumento</string>
     <string name="market_view_only" formatted="false">Tingnan lang</string>
+    <string name="market_instrument_pick" formatted="false">Pumili ng instrumento</string>
+    <string name="market_picker_title" formatted="false">Pumili ng instrumento</string>
+    <string name="market_status_delayed" formatted="false">Naantala</string>
+    <string name="market_chart_description">Tsart ng kandila, %1$d bar, %2$s hanggang %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Mga derivative</string>
+    <string name="market_related_type_exact" formatted="false">Parehong underlying</string>
+    <string name="market_related_type_proxy" formatted="false">Mga proxy instrument</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Subukan muli</string>
     <string name="market_picker_close" formatted="false">Kanselahin</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

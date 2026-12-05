@@ -23,16 +23,15 @@ class CandleTimestampAxisTest {
         }
         compose.setContent {
             CompositionLocalProvider(LocalDisplayTimeZone provides zone.value, LocalNumberLocale provides Locale.US) {
-                MaterialTheme { CandleChart(candles) }
+                MaterialTheme { CandlestickChart(candles, "1h") }
             }
         }
-        compose.onNodeWithTag("market.axis.start").assertTextContains("UTC+02:00", substring = true)
-        compose.onNodeWithTag("market.axis.end").assertTextContains("UTC+01:00", substring = true)
+        compose.onNodeWithTag("market.chart").assert(hasContentDescription("UTC+02:00", substring = true))
+            .assert(hasContentDescription("UTC+01:00", substring = true))
         candles.forEach { compose.onNodeWithText(it.openAt).assertDoesNotExist() }
         compose.runOnIdle { zone.value = ZoneId.of("UTC") }
-        compose.onNodeWithTag("market.axis.start").assertTextContains("UTC", substring = true)
-            .assert(!hasText("UTC+02:00", substring = true))
-        compose.onNodeWithTag("market.axis.end").assertTextContains("UTC", substring = true)
-            .assert(!hasText("UTC+01:00", substring = true))
+        compose.onNodeWithTag("market.chart").assert(hasContentDescription("UTC", substring = true))
+            .assert(!hasContentDescription("UTC+02:00", substring = true))
+            .assert(!hasContentDescription("UTC+01:00", substring = true))
     }
 }

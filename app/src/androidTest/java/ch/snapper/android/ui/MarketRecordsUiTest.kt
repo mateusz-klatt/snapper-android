@@ -25,12 +25,12 @@ class MarketRecordsUiTest {
             BigDecimal("1"), BigDecimal("1.0000"), BigDecimal("1.0"), BigDecimal("1.00"), BigDecimal.ZERO)
         var description = ""
         compose.setContent {
-            description = stringResource(R.string.chart_description)
-            MaterialTheme { CandleChart(listOf(candle)) }
+            description = stringResource(R.string.market_chart_description, 1,
+                candle.openAt.displayTimestamp(), candle.openAt.displayTimestamp())
+            MaterialTheme { CandlestickChart(listOf(candle), "1h") }
         }
-        compose.onNodeWithContentDescription(description).assertExists()
-        compose.onNodeWithText("1.01").assertExists()
-        compose.onNodeWithText("0.99").assertExists()
+        compose.onNodeWithTag("market.chart").assertIsDisplayed().assert(hasContentDescription(description))
+        compose.onNodeWithTag("market.chart.empty").assertDoesNotExist()
     }
 
     private fun instrument(symbol: String, market: Boolean = true) =
@@ -45,25 +45,46 @@ class MarketRecordsUiTest {
             search = { catalog.value = catalog.value.copy(query = it) },
             selectInstrument = { catalog.value = MarketSelection.instrument(catalog.value, it) },
         )
-        compose.setContent { MaterialTheme { MarketCatalogControls(catalog.value, actions) } }
+        var viewOnly = ""
+        compose.setContent {
+            viewOnly = stringResource(R.string.market_view_only)
+            MaterialTheme { MarketSelectorBar(catalog.value, actions) }
+        }
+        compose.onNodeWithTag("market.search").assertDoesNotExist()
         compose.onNodeWithTag("market.instrument").performClick()
+        compose.onNodeWithTag("market.picker").assertExists()
         compose.onNodeWithText("HIDDEN").assertDoesNotExist()
         compose.onNodeWithTag("market.search").performTextInput("eth")
-        compose.onNodeWithText("ETH-USD").performClick()
+        compose.onNodeWithTag("market.picker.row.BTC-USD").assertDoesNotExist()
+        compose.onAllNodesWithText(viewOnly).assertCountEquals(1)
+        compose.onNodeWithTag("market.picker.row.ETH-USD").performClick()
         compose.runOnIdle {
             assertEquals("ETH-USD", catalog.value.instrument)
             assertEquals(false, catalog.value.selectedInstrument?.canTrade)
+            assertEquals("", catalog.value.query)
         }
         compose.onNodeWithTag("market.search").assertDoesNotExist()
     }
 
-    @Test fun timeframeChipsDriveExactSupportedSelectionAndInvalidCatalogDisablesLoad() {
+    @Test fun pickerCloseButtonDismissesTheSheetWithoutChangingTheSelection() {
+        val catalog = mutableStateOf(MarketCatalogState(
+            exchanges = listOf("kraken"), exchange = "kraken", instrument = "BTC-USD", instruments = listOf(instrument("BTC-USD")),
+        ))
+        compose.setContent { MaterialTheme { MarketSelectorBar(catalog.value, MarketCatalogActions()) } }
+        compose.onNodeWithTag("market.instrument").performClick()
+        compose.onNodeWithTag("market.picker.close").performClick()
+        compose.onNodeWithTag("market.search").assertDoesNotExist()
+        compose.runOnIdle { assertEquals("BTC-USD", catalog.value.instrument) }
+    }
+
+    @Test fun timeframeSegmentsDriveExactSupportedSelectionAndInvalidCatalogNeverLoads() {
         val catalog = mutableStateOf(MarketCatalogState(exchange = "kraken"))
         val actions = MarketCatalogActions(selectTimeframe = { catalog.value = MarketSelection.timeframe(catalog.value, it) })
         compose.setContent {
             MaterialTheme { LazyColumn { marketScreen(MarketState(), { _, _, _ -> error("Invalid catalog must not load") }, catalog.value, actions) } }
         }
-        compose.onNodeWithTag("market.load").assertIsNotEnabled()
+        compose.onNodeWithTag("market.load").assertDoesNotExist()
+        compose.onNodeWithTag("market.chart.empty").assertExists()
         marketTimeframes.forEach { timeframe ->
             compose.onNodeWithTag("market.timeframe.$timeframe").performScrollTo().performClick().assertIsSelected()
             compose.runOnIdle { assertEquals(timeframe, catalog.value.timeframe) }

@@ -26,11 +26,6 @@
     <string name="filled" formatted="false">Izpildīts</string>
     <string name="status" formatted="false">Statuss</string>
     <string name="side" formatted="false">Puse</string>
-    <string name="open" formatted="false">Atvēršanas cena</string>
-    <string name="high" formatted="false">Augstākā cena</string>
-    <string name="low" formatted="false">Zemākā cena</string>
-    <string name="close" formatted="false">Slēgšanas cena</string>
-    <string name="volume" formatted="false">Apjoms</string>
     <string name="timeframe" formatted="false">Laika intervāls</string>
     <string name="no_candles" formatted="false">Vēl nav sveču</string>
     <string name="backend_warning" formatted="false">Servera maiņa jūs izrakstīs un notīrīs lietotnes lokālos datus. Jaunajā URL būs jāpiesakās vēlreiz.</string>
@@ -40,10 +35,8 @@
     <string name="save" formatted="false">Saglabāt</string>
     <string name="refresh" formatted="false">Atsvaidzināt</string>
     <string name="exchange" formatted="false">Birža</string>
-    <string name="load_market" formatted="false">Ielādēt sveces</string>
     <string name="empty" formatted="false">Nav pieejamu ierakstu.</string>
     <string name="snapshot_note" formatted="false">Datu momentuzņēmums. Atsvaidziniet, lai iegūtu jaunākos pieejamos ierakstus.</string>
-    <string name="chart_description" formatted="false">Vēsturisko sveču diagramma. Precīzas vērtības norādītas tālāk.</string>
     <string name="error_origin" formatted="false">Ievadiet derīgu servera HTTPS pamatadresi.</string>
     <string name="error_credentials" formatted="false">Nepareizs lietotājvārds vai parole.</string>
     <string name="error_session" formatted="false">Jūsu sesija ir beigusies. Pierakstieties vēlreiz.</string>
@@ -54,7 +47,6 @@
     <string name="paper" formatted="false">Demo</string>
     <string name="safety_critical" formatted="false">Kritiski svarīgi drošībai</string>
     <string name="snapshot_limit" formatted="false">Šajā skatā redzamas pašreizējās pozīcijas un līdz 100 jaunākajiem rīkojumiem un brīdinājumiem; tā nav pilna vēsture.</string>
-    <string name="chart_window" formatted="false">Diagrammā redzamas pēdējās 100 saņemtās sveces.</string>
     <string name="local_network_explanation" formatted="false">Ja serveris atrodas lokālajā tīklā, pirms pierakstīšanās atļaujiet piekļuvi lokālajam tīklam. Publiskā interneta serveriem šī atļauja nav vajadzīga.</string>
     <string name="local_network_allow" formatted="false">Atļaut piekļuvi lokālajam tīklam</string>
     <string name="local_network_settings" formatted="false">Atvērt lietotnes iestatījumus</string>
@@ -122,6 +114,15 @@
     <string name="backend_url_cancel" formatted="false">Atcelt</string>
     <string name="market_search" formatted="false">Meklēt instrumentus</string>
     <string name="market_view_only" formatted="false">Tikai skatīšana</string>
+    <string name="market_instrument_pick" formatted="false">Izvēlieties instrumentu</string>
+    <string name="market_picker_title" formatted="false">Izvēlieties instrumentu</string>
+    <string name="market_status_delayed" formatted="false">Aizkavēts</string>
+    <string name="market_chart_description">Sveču diagramma, %1$d sveces, no %2$s līdz %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Atvasinātie instrumenti</string>
+    <string name="market_related_type_exact" formatted="false">Tas pats bāzes aktīvs</string>
+    <string name="market_related_type_proxy" formatted="false">Proxy instrumenti</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Mēģināt vēlreiz</string>
     <string name="market_picker_close" formatted="false">Atcelt</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>
