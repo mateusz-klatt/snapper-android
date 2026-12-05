@@ -23,10 +23,10 @@ jacoco {
     toolVersion = libs.versions.jacoco.get()
 }
 
-val releaseVersionCode = providers.environmentVariable("SNAPPER_VERSION_CODE").orElse("2").get()
+val releaseVersionCode = providers.environmentVariable("SNAPPER_VERSION_CODE").orElse("1008").get()
     .toIntOrNull()?.takeIf { it in 1..2_100_000_000 }
     ?: error("SNAPPER_VERSION_CODE must be an integer between 1 and 2100000000")
-val releaseVersionName = providers.environmentVariable("SNAPPER_VERSION_NAME").orElse("0.2.0").get()
+val releaseVersionName = providers.environmentVariable("SNAPPER_VERSION_NAME").orElse("4.0.0").get()
 require(releaseVersionName.length <= 100 && Regex("""(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)(\.(0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?(\+[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?""").matches(releaseVersionName)) {
     "SNAPPER_VERSION_NAME must be a SemVer string of at most 100 characters"
 }
