@@ -119,6 +119,23 @@ class MarketStreamTest {
         assertEquals(DISCONNECTED, stream.state.value)
     }
 
+    @Test fun aTokenRenewalIsNotAConnectionAttempt() = runTest {
+        val stream = monitor()
+        // Market topics denied: Offline, and a renewal on that acknowledged socket keeps it Offline.
+        stream.connection(CONNECTING, true, false); stream.connection(AUTHENTICATING, true, false)
+        assertEquals(waiting, stream.state.value)
+        stream.connection(SUBSCRIBED, true, false)
+        assertEquals(DISCONNECTED, stream.state.value)
+        stream.connection(AUTHENTICATING, true, false)
+        assertEquals(DISCONNECTED, stream.state.value)
+        stream.connection(SUBSCRIBED, true, false)
+        assertEquals(DISCONNECTED, stream.state.value)
+        // After a drop, the next attempt's initial authentication is an attempt again.
+        stream.connection(RECONNECTING, true, false); stream.connection(CONNECTING, true, false)
+        stream.connection(AUTHENTICATING, true, false)
+        assertEquals(waiting, stream.state.value)
+    }
+
     @Test fun eventOnlyRetriesNeverShowTheMarketReconnecting() = runTest {
         val stream = monitor()
         listOf(CONNECTING, AUTHENTICATING, SUBSCRIBED, RECONNECTING, CONNECTING).forEach { status ->

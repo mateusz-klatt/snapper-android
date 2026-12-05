@@ -21,8 +21,14 @@ object LiveMarketReducer {
     const val MAX_PENDING = 100
     const val MAX_SNAPSHOT_ROWS = 1_000
 
-    fun select(state: LiveMarketState, selection: LiveSelection): LiveMarketState =
-        if (LiveFrameDecoder.validSelection(selection)) LiveMarketState(state.generation + 1, selection, loading = true)
+    /**
+     * Starts a new generation for [selection]. [keepWatermarks] carries the replay watermarks into a REST-only refresh of
+     * the same selection on the same subscription, so a frame the socket already delivered cannot count again; a new
+     * selection or a replaced socket/subscription starts from none.
+     */
+    fun select(state: LiveMarketState, selection: LiveSelection, keepWatermarks: Boolean = false): LiveMarketState =
+        if (LiveFrameDecoder.validSelection(selection)) LiveMarketState(state.generation + 1, selection, loading = true,
+            watermarks = if (keepWatermarks && selection == state.selection) state.watermarks else emptyMap())
         else reset(state)
 
     fun reset(state: LiveMarketState): LiveMarketState = LiveMarketState(generation = state.generation + 1)
@@ -39,6 +45,7 @@ object LiveMarketReducer {
     private fun watermarkKey(frame: LiveMarketFrame): Pair<String, String> =
         frame.stamp.sessionId to (if (frame is LiveMarketFrame.Candle) frame.selection.candleTopic else frame.selection.tickTopic)
 
+    /** Every accepted frame advances its watermark, even when merging it changes nothing, so it cannot be replayed. */
     fun receive(state: LiveMarketState, generation: Long, frame: LiveMarketFrame): LiveMarketState {
         if (!accepts(state, generation, frame)) return state
         val key = watermarkKey(frame)
@@ -46,7 +53,6 @@ object LiveMarketReducer {
             is LiveMarketFrame.Tick -> if (newer(frame.stamp, state.tick?.stamp)) state.copy(tick = frame) else state
             is LiveMarketFrame.Candle -> receiveCandle(state, frame)
         }
-        if (result == state) return state
         val marks = (state.watermarks - key) + (key to frame.stamp.sequenceId)
         return result.copy(watermarks = marks.entries.toList().takeLast(100).associate { it.toPair() })
     }

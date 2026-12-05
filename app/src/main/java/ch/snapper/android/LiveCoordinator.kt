@@ -92,10 +92,12 @@ class LiveCoordinator(
         synchronizeBinding()
         if (!LiveFrameDecoder.validSelection(selection)) return
         if (view.market.selection == selection && !forceRefresh) return
-        view = view.copy(market = LiveMarketReducer.select(view.market, selection).copy(loading = false))
+        // A forced refresh of the same selection keeps its socket, so it keeps the replay watermarks too.
+        val sameSelection = view.market.selection == selection
+        view = view.copy(market = LiveMarketReducer.select(view.market, selection, sameSelection).copy(loading = false))
         emit()
         connectIfNeeded()
-        if (foreground && marketVisible) beginSnapshot()
+        if (foreground && marketVisible) beginSnapshot(keepWatermarks = sameSelection)
     }
 
     fun snapshotCompleted(ticket: MarketLoadTicket, rows: List<CandleDto>) {
@@ -142,11 +144,12 @@ class LiveCoordinator(
         emit()
     }
 
-    private fun beginSnapshot() {
+    /** [keepWatermarks] only for a REST-only refresh on the current subscription; every other caller follows a new socket. */
+    private fun beginSnapshot(keepWatermarks: Boolean = false) {
         val owner = currentBinding() ?: return
         val selection = view.market.selection ?: return
         if (!foreground || !marketVisible || "read:market_data" !in owner.identity.auth.effectivePermissions) return
-        view = view.copy(market = LiveMarketReducer.select(view.market, selection))
+        view = view.copy(market = LiveMarketReducer.select(view.market, selection, keepWatermarks))
         emit()
         pendingSnapshot = MarketLoadTicket(owner.identity, selection, view.market.generation)
         when {

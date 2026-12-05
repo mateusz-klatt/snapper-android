@@ -54,6 +54,7 @@ class MarketStreamMonitor(
     private val mutable = MutableStateFlow(MarketStreamState.DISCONNECTED)
     val state: StateFlow<MarketStreamState> = mutable.asStateFlow()
     private var status = LiveConnectionStatus.STOPPED
+    private var acknowledged = false
     private var requested = false
     private var subscribed = false
     private var delivered = false
@@ -64,6 +65,11 @@ class MarketStreamMonitor(
 
     fun connection(status: LiveConnectionStatus, marketRequested: Boolean, marketSubscribed: Boolean) {
         if (status == this.status && marketRequested == requested && marketSubscribed == subscribed) return
+        acknowledged = when (status) {
+            LiveConnectionStatus.SUBSCRIBED -> true
+            LiveConnectionStatus.AUTHENTICATING -> acknowledged
+            else -> false
+        }
         this.status = status
         requested = marketRequested
         if (marketSubscribed && !subscribed) {
@@ -88,13 +94,20 @@ class MarketStreamMonitor(
     }
 
     private fun publish() {
-        mutable.value = MarketStream.derive(status, requested, subscribed, delivered, stale)
+        mutable.value = MarketStream.derive(effectiveStatus(), requested, subscribed, delivered, stale)
         if (requested && subscribed && !stale) watch(staleAfterMillis)
         else {
             watchdog?.cancel()
             watchdog = null
         }
     }
+
+    /**
+     * A token renewal on an acknowledged socket reports AUTHENTICATING but keeps the socket and its subscription (or its
+     * denial), so it is not a connection attempt. Only the initial authentication of a new attempt is.
+     */
+    private fun effectiveStatus(): LiveConnectionStatus =
+        if (status == LiveConnectionStatus.AUTHENTICATING && acknowledged) LiveConnectionStatus.SUBSCRIBED else status
 
     private fun watch(after: Long) {
         if (watchdog?.isActive == true) return
