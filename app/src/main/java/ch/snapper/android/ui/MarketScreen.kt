@@ -31,6 +31,7 @@ import ch.snapper.android.features.market.MarketCatalogState
 import ch.snapper.android.features.market.MarketLiveThrottle
 import ch.snapper.android.features.market.MarketLiveUpdates
 import ch.snapper.android.features.market.MarketSelectorBar
+import ch.snapper.android.features.marketcontext.MarketContextSelection
 import ch.snapper.android.features.marketcontext.MarketContextActions
 import ch.snapper.android.features.marketcontext.MarketContextState
 import ch.snapper.android.features.marketdiagnostics.MarketDiagnosticsActions
@@ -60,8 +61,16 @@ internal fun LazyListScope.marketScreen(
             diagnostics else diagnostics.copy(cache = null, cacheLoading = false, cacheFailed = false)
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             MarketSelectorBar(catalog, catalogActions)
-            RelatedInstrumentsRow(context, contextActions)
-            PairStatsRow(diagnostics, diagnosticsActions)
+            // Related instruments and pair stats belong to the market they were loaded for: hide them for any other selection.
+            RelatedInstrumentsRow(
+                if (context.selection == MarketContextSelection(catalog.exchange, catalog.instrument)) context else context.copy(selection = null),
+                contextActions,
+            )
+            PairStatsRow(
+                if (diagnostics.selection?.let { it.exchange == catalog.exchange && it.instrument == catalog.instrument } == true) diagnostics
+                else diagnostics.copy(selection = null),
+                diagnosticsActions,
+            )
             MarketMetricGrid(kpiContext, contextActions, market.tick)
             Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 1.dp) {

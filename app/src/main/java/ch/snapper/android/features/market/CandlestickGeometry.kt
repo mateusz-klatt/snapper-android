@@ -25,9 +25,10 @@ object CandlestickGeometry {
 
     /** Lower bound maps to [plotMaxY] (bottom), upper bound to [plotMinY] (top); a zero span maps to the centre. */
     fun pixelY(price: Double, domain: NiceAxis, plotMinY: Float, plotMaxY: Float): Float {
-        val span = domain.upperBound - domain.lowerBound
-        if (span <= 0.0) return (plotMinY + plotMaxY) / 2f
-        val offset = (price - domain.lowerBound) / span
+        // Halve before subtracting so domains near the Double limits cannot overflow to Infinity or NaN.
+        val halfSpan = domain.upperBound / 2 - domain.lowerBound / 2
+        if (!(halfSpan > 0.0) || !halfSpan.isFinite()) return (plotMinY + plotMaxY) / 2f
+        val offset = (price / 2 - domain.lowerBound / 2) / halfSpan
         return plotMaxY - (plotMaxY - plotMinY) * offset.toFloat()
     }
 

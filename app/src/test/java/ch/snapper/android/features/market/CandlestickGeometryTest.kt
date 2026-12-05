@@ -25,6 +25,17 @@ class CandlestickGeometryTest {
         assertEquals(100f, CandlestickGeometry.pixelY(5.0, NiceAxis(5.0, 5.0, 1.0), 0f, 200f), 0.001f)
     }
 
+    @Test fun domainsNearTheDoubleLimitMapToFiniteOrderedPixels() {
+        val huge = NiceAxis(-1e308, 1e308, 1e307)
+        val low = CandlestickGeometry.pixelY(-1e308, huge, 0f, 200f)
+        val mid = CandlestickGeometry.pixelY(0.0, huge, 0f, 200f)
+        val high = CandlestickGeometry.pixelY(1e308, huge, 0f, 200f)
+        assertTrue(low.isFinite() && mid.isFinite() && high.isFinite())
+        assertEquals(200f, low, 0.001f)
+        assertEquals(100f, mid, 0.001f)
+        assertEquals(0f, high, 0.001f)
+    }
+
     @Test fun bodyWidthIsCappedAndFloored() {
         assertEquals(5f, CandlestickGeometry.bodyWidth(300f, 3), 0.001f)
         assertEquals(1f, CandlestickGeometry.bodyWidth(300f, 1000), 0.001f)
