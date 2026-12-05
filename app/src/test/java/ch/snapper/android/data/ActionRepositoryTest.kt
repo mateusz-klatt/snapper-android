@@ -320,6 +320,22 @@ class ActionRepositoryTest {
         assertEquals(6, server.requestCount)
     }
 
+    @Test fun summaryQueuedBehindTheLockIsNotSentAfterReadProcessesIsRevoked() = runBlocking {
+        login()
+        val revoked = profile(caps = permissions.replace("\"read:processes\",", ""))
+        server.enqueue(envelope(revoked).setBodyDelay(1, TimeUnit.SECONDS))
+        val holder = async(Dispatchers.IO) { runCatching { repository.configuredProcesses() } }
+        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
+        val queued = async(Dispatchers.IO) { runCatching { repository.processSummary() } }
+        server.enqueue(envelope(revoked))
+        server.enqueue(envelope("""{"feeds":{"running":0,"total":0},"strategies":{"running":0,"total":0},"executors":{"running":0,"total":0},"brokers":{"running":0,"total":0},"processes":[]}"""))
+        assertTrue(holder.await().isFailure)
+        assertTrue(queued.await().isFailure)
+        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
+        assertNull(withContext(Dispatchers.IO) { server.takeRequest(300, TimeUnit.MILLISECONDS) })
+        assertEquals(3, server.requestCount)
+    }
+
     @Test fun logoutDuringDecisionDropsLateSuccess() = runBlocking {
         login(); decisionReads()
         server.enqueue(response("""{"success":true,"message":"Recorded","details":{}}""").setBodyDelay(2, TimeUnit.SECONDS))
