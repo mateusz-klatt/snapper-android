@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">你的帳戶未連結至任何交易台。</string>
     <string name="desk_load_error" formatted="false">無法載入交易台。請再試一次。</string>
     <string name="settings_account_email" formatted="false">電子郵件</string>
+    <string name="settings_section_language">語言</string>
+    <string name="settings_section_financial_color">金融顏色慣例</string>
+    <string name="settings_section_account">帳戶</string>
+    <string name="settings_section_connection">連線</string>
+    <string name="settings_section_notifications">通知</string>
+    <string name="settings_section_app_info">關於</string>
+    <string name="settings_account_username">用戶名稱</string>
+    <string name="settings_connection_backend">後端</string>
     <string name="settings_account_role">角色：%1$s</string>
     <string name="settings_app_info_version" formatted="false">版本</string>
     <string name="settings_app_info_build" formatted="false">建置版本</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">最低鎖定利潤 (%)</string>
     <string name="position_action_cycle" formatted="false">倉位週期</string>
     <string name="position_action_invalid" formatted="false">請檢查輸入值後再繼續。</string>
-    <string name="display_financial_title" formatted="false">金融顏色慣例</string>
     <string name="display_financial_auto" formatted="false">符合我的地區（自動）</string>
     <string name="display_financial_green" formatted="false">綠色 = 上漲，紅色 = 下跌（西方）</string>
     <string name="display_financial_red" formatted="false">紅色 = 上漲，綠色 = 下跌</string>

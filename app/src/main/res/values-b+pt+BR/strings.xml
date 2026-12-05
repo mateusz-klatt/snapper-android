@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Sua conta não está associada a nenhuma mesa.</string>
     <string name="desk_load_error" formatted="false">Não foi possível carregar as mesas. Tente novamente.</string>
     <string name="settings_account_email" formatted="false">E-mail</string>
+    <string name="settings_section_language">Idioma</string>
+    <string name="settings_section_financial_color">Convenção de cores financeiras</string>
+    <string name="settings_section_account">Conta</string>
+    <string name="settings_section_connection">Conexão</string>
+    <string name="settings_section_notifications">Notificações</string>
+    <string name="settings_section_app_info">Sobre</string>
+    <string name="settings_account_username">Nome de usuário</string>
+    <string name="settings_connection_backend">Servidor</string>
     <string name="settings_account_role">Função: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Versão</string>
     <string name="settings_app_info_build" formatted="false">Compilação</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Lucro mínimo garantido (%)</string>
     <string name="position_action_cycle" formatted="false">Ciclo da posição</string>
     <string name="position_action_invalid" formatted="false">Revise os valores inseridos antes de continuar.</string>
-    <string name="display_financial_title" formatted="false">Convenção de cores financeiras</string>
     <string name="display_financial_auto" formatted="false">Combinar com minha localidade (auto)</string>
     <string name="display_financial_green" formatted="false">Verde = alta, vermelho = baixa (ocidental)</string>
     <string name="display_financial_red" formatted="false">Vermelho = alta, verde = baixa (convenção do Leste Asiático)</string>

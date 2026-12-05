@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Tiliäsi ei ole liitetty yhteenkään kaupankäyntiyksikköön.</string>
     <string name="desk_load_error" formatted="false">Kaupankäyntiyksiköitä ei voitu ladata. Yritä uudelleen.</string>
     <string name="settings_account_email" formatted="false">Sähköposti</string>
+    <string name="settings_section_language">Kieli</string>
+    <string name="settings_section_financial_color">Talouden värikäytäntö</string>
+    <string name="settings_section_account">Tili</string>
+    <string name="settings_section_connection">Yhteys</string>
+    <string name="settings_section_notifications">Ilmoitukset</string>
+    <string name="settings_section_app_info">Tietoja</string>
+    <string name="settings_account_username">Käyttäjänimi</string>
+    <string name="settings_connection_backend">Taustapalvelu</string>
     <string name="settings_account_role">Rooli: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Versio</string>
     <string name="settings_app_info_build" formatted="false">Koontiversio</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Lukittu vähimmäisvoitto (%)</string>
     <string name="position_action_cycle" formatted="false">Position elinkaari</string>
     <string name="position_action_invalid" formatted="false">Tarkista annetut arvot ennen jatkamista.</string>
-    <string name="display_financial_title" formatted="false">Talouden värikäytäntö</string>
     <string name="display_financial_auto" formatted="false">Sovita omaan alueeseen (auto)</string>
     <string name="display_financial_green" formatted="false">Vihreä = ylös, punainen = alas (länsimainen)</string>
     <string name="display_financial_red" formatted="false">Punainen = ylös, vihreä = alas (itäaasialainen käytäntö)</string>

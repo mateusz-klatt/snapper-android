@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">حسابك غير مرتبط بأي مكتب.</string>
     <string name="desk_load_error" formatted="false">تعذر تحميل المكاتب. حاول مرة أخرى.</string>
     <string name="settings_account_email" formatted="false">البريد الإلكتروني</string>
+    <string name="settings_section_language">اللغة</string>
+    <string name="settings_section_financial_color">اصطلاح ألوان الأسواق المالية</string>
+    <string name="settings_section_account">الحساب</string>
+    <string name="settings_section_connection">الاتصال</string>
+    <string name="settings_section_notifications">الإشعارات</string>
+    <string name="settings_section_app_info">حول التطبيق</string>
+    <string name="settings_account_username">اسم المستخدم</string>
+    <string name="settings_connection_backend">الخادم الخلفي</string>
     <string name="settings_account_role">الدور: %1$s</string>
     <string name="settings_app_info_version" formatted="false">الإصدار</string>
     <string name="settings_app_info_build" formatted="false">رقم البناء</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">الحد الأدنى للربح المحمي (%)</string>
     <string name="position_action_cycle" formatted="false">دورة المركز</string>
     <string name="position_action_invalid" formatted="false">راجع القيم المُدخلة قبل المتابعة.</string>
-    <string name="display_financial_title" formatted="false">اصطلاح ألوان الأسواق المالية</string>
     <string name="display_financial_auto" formatted="false">مطابقة منطقتي (تلقائي)</string>
     <string name="display_financial_green" formatted="false">الأخضر = صعود، الأحمر = هبوط (غربي)</string>
     <string name="display_financial_red" formatted="false">الأحمر = صعود، الأخضر = هبوط (اصطلاح شرق آسيوي)</string>

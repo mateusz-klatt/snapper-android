@@ -10,13 +10,12 @@ import androidx.compose.ui.platform.testTag
 import ch.snapper.android.R
 import ch.snapper.android.data.UserDto
 
+/** The iOS Account rows: Username and Email as label/value rows, then the role line. */
 @Composable
-fun AccountSettingsContent(user: UserDto, version: String, build: String) {
-    Text(user.username)
-    user.email?.let { Text(stringResource(R.string.settings_account_email) + ": " + it) }
+fun AccountSettingsContent(user: UserDto) {
+    SettingsValueRow(R.string.settings_account_username, user.username)
+    user.email?.let { SettingsValueRow(R.string.settings_account_email, it) }
     Text(stringResource(R.string.settings_account_role, userRoleLabel(user.role)))
-    Text(stringResource(R.string.settings_app_info_version) + ": " + version)
-    Text(stringResource(R.string.settings_app_info_build) + ": " + build)
 }
 
 enum class AccountConfirmation { LOGOUT, CHANGE_BACKEND }

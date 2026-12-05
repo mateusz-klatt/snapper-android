@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Il tuo account non è associato ad alcun desk.</string>
     <string name="desk_load_error" formatted="false">Impossibile caricare i desk. Riprova.</string>
     <string name="settings_account_email" formatted="false">Email</string>
+    <string name="settings_section_language">Lingua</string>
+    <string name="settings_section_financial_color">Convenzione colori finanziari</string>
+    <string name="settings_section_account">Account</string>
+    <string name="settings_section_connection">Connessione</string>
+    <string name="settings_section_notifications">Notifiche</string>
+    <string name="settings_section_app_info">Informazioni</string>
+    <string name="settings_account_username">Nome utente</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Ruolo: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Versione</string>
     <string name="settings_app_info_build" formatted="false">Build</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Profitto minimo assicurato (%)</string>
     <string name="position_action_cycle" formatted="false">Ciclo della posizione</string>
     <string name="position_action_invalid" formatted="false">Verifica i valori inseriti prima di continuare.</string>
-    <string name="display_financial_title" formatted="false">Convenzione colori finanziari</string>
     <string name="display_financial_auto" formatted="false">Abbina alla mia area geografica (auto)</string>
     <string name="display_financial_green" formatted="false">Verde = rialzo, rosso = ribasso (occidentale)</string>
     <string name="display_financial_red" formatted="false">Rosso = rialzo, verde = ribasso (convenzione dell\'Asia orientale)</string>

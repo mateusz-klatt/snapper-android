@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Akaun anda tidak dilampirkan pada mana-mana meja.</string>
     <string name="desk_load_error" formatted="false">Meja tidak dapat dimuatkan. Cuba lagi.</string>
     <string name="settings_account_email" formatted="false">E-mel</string>
+    <string name="settings_section_language">Bahasa</string>
+    <string name="settings_section_financial_color">Konvensyen warna kewangan</string>
+    <string name="settings_section_account">Akaun</string>
+    <string name="settings_section_connection">Sambungan</string>
+    <string name="settings_section_notifications">Pemberitahuan</string>
+    <string name="settings_section_app_info">Mengenai</string>
+    <string name="settings_account_username">Nama pengguna</string>
+    <string name="settings_connection_backend">Pelayan</string>
     <string name="settings_account_role">Peranan: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Versi</string>
     <string name="settings_app_info_build" formatted="false">Binaan</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Keuntungan terkunci minimum (%)</string>
     <string name="position_action_cycle" formatted="false">Kitaran posisi</string>
     <string name="position_action_invalid" formatted="false">Semak nilai yang dimasukkan sebelum meneruskan.</string>
-    <string name="display_financial_title" formatted="false">Konvensyen warna kewangan</string>
     <string name="display_financial_auto" formatted="false">Padankan dengan rantau saya (auto)</string>
     <string name="display_financial_green" formatted="false">Hijau = naik, merah = turun (Barat)</string>
     <string name="display_financial_red" formatted="false">Merah = naik, hijau = turun (konvensyen Asia Timur)</string>

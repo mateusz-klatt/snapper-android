@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Kontoen din er ikke knyttet til noen desk.</string>
     <string name="desk_load_error" formatted="false">Kunne ikke laste inn desker. Prøv igjen.</string>
     <string name="settings_account_email" formatted="false">E-post</string>
+    <string name="settings_section_language">Språk</string>
+    <string name="settings_section_financial_color">Finansiell fargekonvensjon</string>
+    <string name="settings_section_account">Konto</string>
+    <string name="settings_section_connection">Tilkobling</string>
+    <string name="settings_section_notifications">Varsler</string>
+    <string name="settings_section_app_info">Om</string>
+    <string name="settings_account_username">Brukernavn</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Rolle: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Versjon</string>
     <string name="settings_app_info_build" formatted="false">Build</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Minste sikrede gevinst (%)</string>
     <string name="position_action_cycle" formatted="false">Posisjonssyklus</string>
     <string name="position_action_invalid" formatted="false">Gjennomgå de angitte verdiene før du fortsetter.</string>
-    <string name="display_financial_title" formatted="false">Finansiell fargekonvensjon</string>
     <string name="display_financial_auto" formatted="false">Tilpass til mitt område (auto)</string>
     <string name="display_financial_green" formatted="false">Grønt = opp, rødt = ned (vestlig)</string>
     <string name="display_financial_red" formatted="false">Rødt = opp, grønt = ned (østasiatisk konvensjon)</string>

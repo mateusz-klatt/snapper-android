@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Llogaria juaj nuk është e lidhur me asnjë tryezë tregtimi.</string>
     <string name="desk_load_error" formatted="false">Tryezat e tregtimit nuk mund të ngarkoheshin. Provo përsëri.</string>
     <string name="settings_account_email" formatted="false">Email</string>
+    <string name="settings_section_language">Gjuha</string>
+    <string name="settings_section_financial_color">Skema e ngjyrave financiare</string>
+    <string name="settings_section_account">Llogari</string>
+    <string name="settings_section_connection">Lidhja</string>
+    <string name="settings_section_notifications">Njoftime</string>
+    <string name="settings_section_app_info">Rreth</string>
+    <string name="settings_account_username">Emër përdoruesi</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Roli: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Versioni</string>
     <string name="settings_app_info_build" formatted="false">Versioni i kompilimit</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Fitimi minimal i siguruar (%)</string>
     <string name="position_action_cycle" formatted="false">Cikli i pozicionit</string>
     <string name="position_action_invalid" formatted="false">Rishiko vlerat e vendosura përpara se të vazhdosh.</string>
-    <string name="display_financial_title" formatted="false">Skema e ngjyrave financiare</string>
     <string name="display_financial_auto" formatted="false">Përshtat me rajonin tim (auto)</string>
     <string name="display_financial_green" formatted="false">E gjelbër = rritje, e kuqe = rënie (perëndimore)</string>
     <string name="display_financial_red" formatted="false">E kuqe = rritje, e gjelbër = rënie (konventë e Azisë Lindore)</string>

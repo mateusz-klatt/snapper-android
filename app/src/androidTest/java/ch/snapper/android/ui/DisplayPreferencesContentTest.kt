@@ -26,7 +26,7 @@ class DisplayPreferencesContentTest {
         val calls = mutableListOf<String>()
         compose.setContent {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                DisplayPreferencesContent(state.value, { calls += it; state.value = state.value.copy(countryCode = it) }, {})
+                CountryPreference(state.value.countryCode) { calls += it; state.value = state.value.copy(countryCode = it) }
             }
         }
         compose.onNodeWithTag("display.country").performClick()
@@ -43,7 +43,7 @@ class DisplayPreferencesContentTest {
         var changes = 0
         compose.setContent {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                DisplayPreferencesContent(state.value, {}, {
+                FinancialColorContent(state.value, {
                     changes++; state.value = state.value.copy(financialColor = it)
                 }, Locale.US)
             }

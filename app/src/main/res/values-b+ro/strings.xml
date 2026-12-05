@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Contul tău nu este asociat niciunui birou.</string>
     <string name="desk_load_error" formatted="false">Birourile nu au putut fi încărcate. Încearcă din nou.</string>
     <string name="settings_account_email" formatted="false">Email</string>
+    <string name="settings_section_language">Limbă</string>
+    <string name="settings_section_financial_color">Convenția culorilor financiare</string>
+    <string name="settings_section_account">Cont</string>
+    <string name="settings_section_connection">Conexiune</string>
+    <string name="settings_section_notifications">Notificări</string>
+    <string name="settings_section_app_info">Despre</string>
+    <string name="settings_account_username">Nume de utilizator</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Rol: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Versiune</string>
     <string name="settings_app_info_build" formatted="false">Versiune de compilare</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Profit minim asigurat (%)</string>
     <string name="position_action_cycle" formatted="false">Ciclul poziției</string>
     <string name="position_action_invalid" formatted="false">Verifică valorile introduse înainte de a continua.</string>
-    <string name="display_financial_title" formatted="false">Convenția culorilor financiare</string>
     <string name="display_financial_auto" formatted="false">Potrivește cu regiunea mea (auto)</string>
     <string name="display_financial_green" formatted="false">Verde = creștere, roșu = scădere (occidental)</string>
     <string name="display_financial_red" formatted="false">Roșu = creștere, verde = scădere (convenție est-asiatică)</string>

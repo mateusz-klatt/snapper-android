@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Ваш аккаунт не привязан ни к одной торговой группе.</string>
     <string name="desk_load_error" formatted="false">Не удалось загрузить торговые группы. Попробуйте снова.</string>
     <string name="settings_account_email" formatted="false">Эл. почта</string>
+    <string name="settings_section_language">Язык</string>
+    <string name="settings_section_financial_color">Финансовая цветовая схема</string>
+    <string name="settings_section_account">Аккаунт</string>
+    <string name="settings_section_connection">Соединение</string>
+    <string name="settings_section_notifications">Уведомления</string>
+    <string name="settings_section_app_info">О приложении</string>
+    <string name="settings_account_username">Имя пользователя</string>
+    <string name="settings_connection_backend">Сервер</string>
     <string name="settings_account_role">Роль: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Версия</string>
     <string name="settings_app_info_build" formatted="false">Сборка</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Минимальная защищённая прибыль (%)</string>
     <string name="position_action_cycle" formatted="false">Цикл позиции</string>
     <string name="position_action_invalid" formatted="false">Проверьте введённые значения перед продолжением.</string>
-    <string name="display_financial_title" formatted="false">Финансовая цветовая схема</string>
     <string name="display_financial_auto" formatted="false">Под мой регион (авто)</string>
     <string name="display_financial_green" formatted="false">Зелёный = рост, красный = падение (западная)</string>
     <string name="display_financial_red" formatted="false">Красный = рост, зелёный = падение (восточноазиатская конвенция)</string>

@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Akun Anda tidak terhubung ke desk mana pun.</string>
     <string name="desk_load_error" formatted="false">Desk tidak dapat dimuat. Coba lagi.</string>
     <string name="settings_account_email" formatted="false">Email</string>
+    <string name="settings_section_language">Bahasa</string>
+    <string name="settings_section_financial_color">Konvensi warna finansial</string>
+    <string name="settings_section_account">Akun</string>
+    <string name="settings_section_connection">Koneksi</string>
+    <string name="settings_section_notifications">Notifikasi</string>
+    <string name="settings_section_app_info">Tentang</string>
+    <string name="settings_account_username">Nama pengguna</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Peran: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Versi</string>
     <string name="settings_app_info_build" formatted="false">Build</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Profit terkunci minimum (%)</string>
     <string name="position_action_cycle" formatted="false">Siklus posisi</string>
     <string name="position_action_invalid" formatted="false">Tinjau nilai yang dimasukkan sebelum melanjutkan.</string>
-    <string name="display_financial_title" formatted="false">Konvensi warna finansial</string>
     <string name="display_financial_auto" formatted="false">Cocokkan dengan wilayah saya (auto)</string>
     <string name="display_financial_green" formatted="false">Hijau = naik, merah = turun (Barat)</string>
     <string name="display_financial_red" formatted="false">Merah = naik, hijau = turun (konvensi Asia Timur)</string>

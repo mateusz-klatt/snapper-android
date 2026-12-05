@@ -19,17 +19,14 @@ import ch.snapper.android.R
 import ch.snapper.android.data.*
 import java.util.Locale
 
-/** Independent country/formatting selector; changing it never implicitly changes catalog language. */
+/** The financial-color choice and, for Auto, the effective convention caption, as the iOS inline picker. */
 @Composable
-fun DisplayPreferencesContent(
+fun FinancialColorContent(
     preferences: DisplayPreferences,
-    onCountry: (String) -> Unit,
     onFinancialColor: (FinancialColorPreference) -> Unit,
     deviceLocale: Locale = Locale.getDefault(),
 ) {
     Column(Modifier.testTag("displayPreferences")) {
-        CountryPreference(preferences.countryCode, onCountry)
-        Text(stringResource(R.string.display_financial_title))
         FinancialColorPreference.entries.forEach { preference ->
             FilterChip(selected = preferences.financialColor == preference,
                 onClick = { onFinancialColor(preference) },
@@ -44,8 +41,9 @@ fun DisplayPreferencesContent(
     }
 }
 
+/** Independent country/formatting selector; changing it never implicitly changes catalog language. */
 @Composable
-private fun CountryPreference(code: String, onCountry: (String) -> Unit) {
+internal fun CountryPreference(code: String, onCountry: (String) -> Unit) {
     var expanded by remember(code) { mutableStateOf(false) }
     val name = DisplayCountries.find(code)?.nativeName ?: stringResource(R.string.system_default)
     Box {

@@ -103,6 +103,14 @@
     <string name="desk_empty_message">Twoje konto nie jest przypisane do żadnego desku tradingowego.</string>
     <string name="desk_load_error">Nie udało się wczytać desków tradingowych. Spróbuj ponownie.</string>
     <string name="settings_account_email">Email</string>
+    <string name="settings_section_language">Język</string>
+    <string name="settings_section_financial_color">Konwencja kolorów finansowych</string>
+    <string name="settings_section_account">Konto</string>
+    <string name="settings_section_connection">Połączenie</string>
+    <string name="settings_section_notifications">Powiadomienia</string>
+    <string name="settings_section_app_info">O aplikacji</string>
+    <string name="settings_account_username">Nazwa użytkownika</string>
+    <string name="settings_connection_backend">Serwer</string>
     <string name="settings_account_role">Rola: %1$s</string>
     <string name="settings_app_info_version">Wersja</string>
     <string name="settings_app_info_build">Numer kompilacji</string>
@@ -201,7 +209,7 @@
     <string name="signals_empty">Żadne sygnały transakcyjne nie pasują do bieżących filtrów.</string>
     <string name="signals_export">Eksportuj</string>
     <string name="signals_export_failed">Wysłanie nie powiodło się</string>
-    <string name="venue_accounts_title">Konta na Platformie</string>
+    <string name="venue_accounts_title">Konta na platformie</string>
     <string name="venue_accounts_refresh">Odśwież</string>
     <string name="venue_accounts_failed">Nie udało się wczytać stanu konta na platformie. Konto nie jest puste; dane są obecnie po prostu niedostępne.</string>
     <string name="venue_accounts_authoritative">Prawda na żywo, zaobserwowana w oknie autorytetu.</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock">Minimalny zabezpieczony zysk (%)</string>
     <string name="position_action_cycle">Cykl pozycji</string>
     <string name="position_action_invalid">Sprawdź wprowadzone wartości, zanim przejdziesz dalej.</string>
-    <string name="display_financial_title" formatted="false">Konwencja kolorów finansowych</string>
     <string name="display_financial_auto" formatted="false">Dopasuj do mojego regionu (auto)</string>
     <string name="display_financial_green" formatted="false">Zielony = wzrost, czerwony = spadek (zachodnia)</string>
     <string name="display_financial_red" formatted="false">Czerwony = wzrost, zielony = spadek (konwencja wschodnioazjatycka)</string>

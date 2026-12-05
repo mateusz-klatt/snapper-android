@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">A fiókod nincs egyetlen kereskedési részleghez sem csatolva.</string>
     <string name="desk_load_error" formatted="false">A kereskedési részlegek nem tölthetők be. Próbálja újra.</string>
     <string name="settings_account_email" formatted="false">E-mail</string>
+    <string name="settings_section_language">Nyelv</string>
+    <string name="settings_section_financial_color">Pénzügyi színséma</string>
+    <string name="settings_section_account">Fiók</string>
+    <string name="settings_section_connection">Kapcsolat</string>
+    <string name="settings_section_notifications">Értesítések</string>
+    <string name="settings_section_app_info">Névjegy</string>
+    <string name="settings_account_username">Felhasználónév</string>
+    <string name="settings_connection_backend">Szerver</string>
     <string name="settings_account_role">Szerep: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Verzió</string>
     <string name="settings_app_info_build" formatted="false">Buildszám</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Minimális biztosított nyereség (%)</string>
     <string name="position_action_cycle" formatted="false">Pozícióciklus</string>
     <string name="position_action_invalid" formatted="false">A folytatás előtt ellenőrizze a megadott értékeket.</string>
-    <string name="display_financial_title" formatted="false">Pénzügyi színséma</string>
     <string name="display_financial_auto" formatted="false">Igazítás a régiómhoz (automatikus)</string>
     <string name="display_financial_green" formatted="false">Zöld = emelkedés, piros = csökkenés (nyugati)</string>
     <string name="display_financial_red" formatted="false">Piros = emelkedés, zöld = csökkenés (kelet-ázsiai konvenció)</string>

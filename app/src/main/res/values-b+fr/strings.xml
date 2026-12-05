@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Votre compte n’est rattaché à aucun desk.</string>
     <string name="desk_load_error" formatted="false">Impossible de charger les desks. Réessayez.</string>
     <string name="settings_account_email" formatted="false">E-mail</string>
+    <string name="settings_section_language">Langue</string>
+    <string name="settings_section_financial_color">Code couleur financier</string>
+    <string name="settings_section_account">Compte</string>
+    <string name="settings_section_connection">Connexion</string>
+    <string name="settings_section_notifications">Notifications</string>
+    <string name="settings_section_app_info">À propos</string>
+    <string name="settings_account_username">Nom d\'utilisateur</string>
+    <string name="settings_connection_backend">Serveur</string>
     <string name="settings_account_role">Rôle : %1$s</string>
     <string name="settings_app_info_version" formatted="false">Version</string>
     <string name="settings_app_info_build" formatted="false">Compilation</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Gain minimal verrouillé (%)</string>
     <string name="position_action_cycle" formatted="false">Cycle de la position</string>
     <string name="position_action_invalid" formatted="false">Vérifiez les valeurs saisies avant de continuer.</string>
-    <string name="display_financial_title" formatted="false">Code couleur financier</string>
     <string name="display_financial_auto" formatted="false">Selon ma région (auto)</string>
     <string name="display_financial_green" formatted="false">Vert = hausse, rouge = baisse (occidental)</string>
     <string name="display_financial_red" formatted="false">Rouge = hausse, vert = baisse (convention est-asiatique)</string>

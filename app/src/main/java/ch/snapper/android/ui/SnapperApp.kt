@@ -22,7 +22,6 @@ import androidx.compose.ui.unit.dp
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
 import ch.snapper.android.R
-import ch.snapper.android.BuildConfig
 import ch.snapper.android.data.AlertDto
 import ch.snapper.android.data.OrderScope
 import ch.snapper.android.features.records.OrderSegment
@@ -231,33 +230,5 @@ internal fun NavRow(label: Int, tag: String, icon: Int? = null, onClick: () -> U
         icon?.let { Icon(painterResource(it), contentDescription = null) }
         Text(stringResource(label), Modifier.weight(1f), style = MaterialTheme.typography.bodyLarge)
         Icon(painterResource(R.drawable.ic_chevron_right), contentDescription = null)
-    }
-}
-
-@Composable
-private fun SettingsScreen(state: AppUiState, actions: AppActions, open: (Route) -> Unit) {
-    val sessionScope = state.user?.let { Triple(OrderScope.from(it), it.primaryOperatorPublicId, it.delegatePublicId) }
-    var confirmation by remember(state.backendUrl, sessionScope) { mutableStateOf<AccountConfirmation?>(null) }
-    var pendingBackend by remember(state.backendUrl, state.user?.publicId) { mutableStateOf("") }
-    state.user?.let { AccountSettingsContent(it, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE.toString()) }
-    NavRow(R.string.desk_nav_title, "settings.desks") { open(Route.DESKS) }
-    Text(state.backendUrl)
-    LanguagePicker(state.language, actions.selectLanguage)
-    AccountLanguageStatusContent(state.accountLanguage, actions.retryAccountLanguage)
-    PushSettingsContent(
-        state.push, actions.push,
-        DeviceRuleCatalog(state.desks, state.snapshot?.wallets, state.isLoading, actions.desks.reload, actions.refresh),
-    )
-    NavRow(R.string.settings_notification_preferences, "settings.notificationPreferences") { open(Route.NOTIFICATIONS) }
-    DisplayPreferencesContent(state.displayPreferences, actions.selectCountry, actions.selectFinancialColor)
-    Text(stringResource(R.string.backend_warning), style = MaterialTheme.typography.bodySmall)
-    BackendEditor(state.backendUrl) { value -> pendingBackend = value; confirmation = AccountConfirmation.CHANGE_BACKEND }
-    PrivacyPolicyLink()
-    Button(onClick = { confirmation = AccountConfirmation.LOGOUT }, modifier = Modifier.testTag("settings.logout")) { Text(stringResource(R.string.logout)) }
-    confirmation?.let { kind ->
-        AccountSettingsConfirmation(kind, state.isLoading, { confirmation = null }) {
-            confirmation = null
-            if (kind == AccountConfirmation.LOGOUT) actions.logout() else actions.saveBackend(pendingBackend)
-        }
     }
 }

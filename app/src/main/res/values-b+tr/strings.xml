@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Hesabınız hiçbir masaya bağlı değil.</string>
     <string name="desk_load_error" formatted="false">Masalar yüklenemedi. Tekrar deneyin.</string>
     <string name="settings_account_email" formatted="false">E-posta</string>
+    <string name="settings_section_language">Dil</string>
+    <string name="settings_section_financial_color">Finansal renk düzeni</string>
+    <string name="settings_section_account">Hesap</string>
+    <string name="settings_section_connection">Bağlantı</string>
+    <string name="settings_section_notifications">Bildirimler</string>
+    <string name="settings_section_app_info">Hakkında</string>
+    <string name="settings_account_username">Kullanıcı adı</string>
+    <string name="settings_connection_backend">Sunucu</string>
     <string name="settings_account_role">Rol: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Sürüm</string>
     <string name="settings_app_info_build" formatted="false">Derleme</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Kilitlenen minimum kâr (%)</string>
     <string name="position_action_cycle" formatted="false">Pozisyon döngüsü</string>
     <string name="position_action_invalid" formatted="false">Devam etmeden önce girilen değerleri gözden geçirin.</string>
-    <string name="display_financial_title" formatted="false">Finansal renk düzeni</string>
     <string name="display_financial_auto" formatted="false">Yerel ayarımla eşleştir (otomatik)</string>
     <string name="display_financial_green" formatted="false">Yeşil = yükseliş, kırmızı = düşüş (Batı)</string>
     <string name="display_financial_red" formatted="false">Kırmızı = yükseliş, yeşil = düşüş (Doğu Asya geleneği)</string>

@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">আপনার অ্যাকাউন্ট কোনো ডেস্কে সংযুক্ত নয়।</string>
     <string name="desk_load_error" formatted="false">ডেস্কগুলো লোড করা যায়নি। আবার চেষ্টা করুন।</string>
     <string name="settings_account_email" formatted="false">ইমেল</string>
+    <string name="settings_section_language">ভাষা</string>
+    <string name="settings_section_financial_color">আর্থিক রঙের রীতি</string>
+    <string name="settings_section_account">অ্যাকাউন্ট</string>
+    <string name="settings_section_connection">সংযোগ</string>
+    <string name="settings_section_notifications">নোটিফিকেশন</string>
+    <string name="settings_section_app_info">সম্পর্কে</string>
+    <string name="settings_account_username">ব্যবহারকারীর নাম</string>
+    <string name="settings_connection_backend">ব্যাকএন্ড</string>
     <string name="settings_account_role">ভূমিকা: %1$s</string>
     <string name="settings_app_info_version" formatted="false">ভার্সন</string>
     <string name="settings_app_info_build" formatted="false">বিল্ড</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">ন্যূনতম সুরক্ষিত মুনাফা (%)</string>
     <string name="position_action_cycle" formatted="false">পজিশন চক্র</string>
     <string name="position_action_invalid" formatted="false">এগোনোর আগে লেখা মানগুলো পর্যালোচনা করুন।</string>
-    <string name="display_financial_title" formatted="false">আর্থিক রঙের রীতি</string>
     <string name="display_financial_auto" formatted="false">আমার অঞ্চলের সঙ্গে মিলান (স্বয়ংক্রিয়)</string>
     <string name="display_financial_green" formatted="false">সবুজ = ঊর্ধ্বগতি, লাল = নিম্নগতি (পশ্চিমা)</string>
     <string name="display_financial_red" formatted="false">লাল = ঊর্ধ্বগতি, সবুজ = নিম্নগতি (পূর্ব এশীয় রীতি)</string>

@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">သင့်အကောင့်သည် မည်သည့် ဒက်စ်နှင့်မျှ ချိတ်ဆက်ထားခြင်း မရှိပါ။</string>
     <string name="desk_load_error" formatted="false">ဒက်စ်များကို ဖွင့်၍ မရပါ။ ထပ်မံကြိုးစားပါ။</string>
     <string name="settings_account_email" formatted="false">အီးမေးလ်</string>
+    <string name="settings_section_language">ဘာသာစကား</string>
+    <string name="settings_section_financial_color">ဘဏ္ဍာရေးအရောင် စနစ်</string>
+    <string name="settings_section_account">အကောင့်</string>
+    <string name="settings_section_connection">ချိတ်ဆက်မှု</string>
+    <string name="settings_section_notifications">အသိပေးချက်များ</string>
+    <string name="settings_section_app_info">အကြောင်း</string>
+    <string name="settings_account_username">အသုံးပြုသူအမည်</string>
+    <string name="settings_connection_backend">ဆာဗာ</string>
     <string name="settings_account_role">တာဝန်: %1$s</string>
     <string name="settings_app_info_version" formatted="false">ဗားရှင်း</string>
     <string name="settings_app_info_build" formatted="false">တည်ဆောက်မှု</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">အနည်းဆုံး ထိန်းသိမ်းထားသော အမြတ် (%)</string>
     <string name="position_action_cycle" formatted="false">ပိုဇစ်ရှင် စက်ဝန်း</string>
     <string name="position_action_invalid" formatted="false">မဆက်လုပ်မီ ထည့်ထားသောတန်ဖိုးများကို ပြန်စစ်ပါ။</string>
-    <string name="display_financial_title" formatted="false">ဘဏ္ဍာရေးအရောင် စနစ်</string>
     <string name="display_financial_auto" formatted="false">ကျွန်ုပ်၏ ဒေသနှင့် ကိုက်ညီစေ (အလိုအလျောက်)</string>
     <string name="display_financial_green" formatted="false">အစိမ်း = တက်, အနီ = ကျ (အနောက်တိုင်း)</string>
     <string name="display_financial_red" formatted="false">အနီ = တက်, အစိမ်း = ကျ (အရှေ့အာရှ စနစ်)</string>

@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">आपका खाता किसी डेस्क से जुड़ा नहीं है।</string>
     <string name="desk_load_error" formatted="false">डेस्क लोड नहीं किए जा सके। फिर से कोशिश करें।</string>
     <string name="settings_account_email" formatted="false">ईमेल</string>
+    <string name="settings_section_language">भाषा</string>
+    <string name="settings_section_financial_color">वित्तीय रंग परंपरा</string>
+    <string name="settings_section_account">अकाउंट</string>
+    <string name="settings_section_connection">कनेक्शन</string>
+    <string name="settings_section_notifications">नोटिफिकेशन</string>
+    <string name="settings_section_app_info">ऐप के बारे में</string>
+    <string name="settings_account_username">यूज़रनेम</string>
+    <string name="settings_connection_backend">बैकएंड</string>
     <string name="settings_account_role">भूमिका: %1$s</string>
     <string name="settings_app_info_version" formatted="false">वर्ज़न</string>
     <string name="settings_app_info_build" formatted="false">बिल्ड</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">न्यूनतम सुरक्षित लाभ (%)</string>
     <string name="position_action_cycle" formatted="false">पोज़ीशन चक्र</string>
     <string name="position_action_invalid" formatted="false">जारी रखने से पहले दर्ज किए गए मानों की समीक्षा करें।</string>
-    <string name="display_financial_title" formatted="false">वित्तीय रंग परंपरा</string>
     <string name="display_financial_auto" formatted="false">मेरे क्षेत्र से मिलाएँ (ऑटो)</string>
     <string name="display_financial_green" formatted="false">हरा = ऊपर, लाल = नीचे (पश्चिमी)</string>
     <string name="display_financial_red" formatted="false">लाल = ऊपर, हरा = नीचे (पूर्वी एशियाई परंपरा)</string>

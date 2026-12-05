@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Tài khoản của bạn chưa được gắn với bàn giao dịch nào.</string>
     <string name="desk_load_error" formatted="false">Không thể tải bàn giao dịch. Hãy thử lại.</string>
     <string name="settings_account_email" formatted="false">Email</string>
+    <string name="settings_section_language">Ngôn ngữ</string>
+    <string name="settings_section_financial_color">Quy ước màu tài chính</string>
+    <string name="settings_section_account">Tài khoản</string>
+    <string name="settings_section_connection">Kết nối</string>
+    <string name="settings_section_notifications">Thông báo</string>
+    <string name="settings_section_app_info">Giới thiệu</string>
+    <string name="settings_account_username">Tên đăng nhập</string>
+    <string name="settings_connection_backend">Máy chủ</string>
     <string name="settings_account_role">Vai trò: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Phiên bản</string>
     <string name="settings_app_info_build" formatted="false">Bản dựng</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Lợi nhuận khóa tối thiểu (%)</string>
     <string name="position_action_cycle" formatted="false">Chu kỳ vị thế</string>
     <string name="position_action_invalid" formatted="false">Xem lại các giá trị đã nhập trước khi tiếp tục.</string>
-    <string name="display_financial_title" formatted="false">Quy ước màu tài chính</string>
     <string name="display_financial_auto" formatted="false">Khớp với khu vực của tôi (tự động)</string>
     <string name="display_financial_green" formatted="false">Xanh lá = tăng, đỏ = giảm (phương Tây)</string>
     <string name="display_financial_red" formatted="false">Đỏ = tăng, xanh lá = giảm (quy ước Đông Á)</string>

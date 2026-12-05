@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Jūsu konts nav piesaistīts nevienai tirdzniecības nodaļai.</string>
     <string name="desk_load_error" formatted="false">Neizdevās ielādēt tirdzniecības nodaļas. Mēģiniet vēlreiz.</string>
     <string name="settings_account_email" formatted="false">E-pasts</string>
+    <string name="settings_section_language">Valoda</string>
+    <string name="settings_section_financial_color">Finanšu krāsu shēma</string>
+    <string name="settings_section_account">Konts</string>
+    <string name="settings_section_connection">Savienojums</string>
+    <string name="settings_section_notifications">Paziņojumi</string>
+    <string name="settings_section_app_info">Par lietotni</string>
+    <string name="settings_account_username">Lietotājvārds</string>
+    <string name="settings_connection_backend">Serveris</string>
     <string name="settings_account_role">Loma: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Versija</string>
     <string name="settings_app_info_build" formatted="false">Būvējums</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Minimālā fiksētā peļņa (%)</string>
     <string name="position_action_cycle" formatted="false">Pozīcijas cikls</string>
     <string name="position_action_invalid" formatted="false">Pirms turpināt, pārskatiet ievadītās vērtības.</string>
-    <string name="display_financial_title" formatted="false">Finanšu krāsu shēma</string>
     <string name="display_financial_auto" formatted="false">Pieskaņot manam reģionam (auto)</string>
     <string name="display_financial_green" formatted="false">Zaļš = kāpums, sarkans = kritums (rietumu)</string>
     <string name="display_financial_red" formatted="false">Sarkans = kāpums, zaļš = kritums (Austrumāzijas konvencija)</string>

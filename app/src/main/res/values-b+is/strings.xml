@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Reikningurinn þinn er ekki tengdur neinu viðskiptaborði.</string>
     <string name="desk_load_error" formatted="false">Ekki tókst að hlaða viðskiptaborðum. Reyndu aftur.</string>
     <string name="settings_account_email" formatted="false">Netfang</string>
+    <string name="settings_section_language">Tungumál</string>
+    <string name="settings_section_financial_color">Litakerfi fjármála</string>
+    <string name="settings_section_account">Reikningur</string>
+    <string name="settings_section_connection">Tenging</string>
+    <string name="settings_section_notifications">Tilkynningar</string>
+    <string name="settings_section_app_info">Um appið</string>
+    <string name="settings_account_username">Notandanafn</string>
+    <string name="settings_connection_backend">Þjónn</string>
     <string name="settings_account_role">Hlutverk: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Útgáfa</string>
     <string name="settings_app_info_build" formatted="false">Smíði</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Lágmarks tryggður hagnaður (%)</string>
     <string name="position_action_cycle" formatted="false">Ferill stöðu</string>
     <string name="position_action_invalid" formatted="false">Yfirfarðu innsláttu gildin áður en þú heldur áfram.</string>
-    <string name="display_financial_title" formatted="false">Litakerfi fjármála</string>
     <string name="display_financial_auto" formatted="false">Passa við mitt svæði (sjálfvirkt)</string>
     <string name="display_financial_green" formatted="false">Grænt = hækkun, rautt = lækkun (vestrænt)</string>
     <string name="display_financial_red" formatted="false">Rautt = hækkun, grænt = lækkun (austur-asísk venja)</string>

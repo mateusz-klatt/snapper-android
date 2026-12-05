@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">アカウントはどのデスクにも関連付けられていません。</string>
     <string name="desk_load_error" formatted="false">デスクを読み込めませんでした。もう一度お試しください。</string>
     <string name="settings_account_email" formatted="false">メールアドレス</string>
+    <string name="settings_section_language">言語</string>
+    <string name="settings_section_financial_color">金融カラーの慣例</string>
+    <string name="settings_section_account">アカウント</string>
+    <string name="settings_section_connection">接続</string>
+    <string name="settings_section_notifications">通知</string>
+    <string name="settings_section_app_info">アプリについて</string>
+    <string name="settings_account_username">ユーザー名</string>
+    <string name="settings_connection_backend">バックエンド</string>
     <string name="settings_account_role">役割：%1$s</string>
     <string name="settings_app_info_version" formatted="false">バージョン</string>
     <string name="settings_app_info_build" formatted="false">ビルド</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">最低確保利益 (%)</string>
     <string name="position_action_cycle" formatted="false">ポジションサイクル</string>
     <string name="position_action_invalid" formatted="false">続行する前に入力値を確認してください。</string>
-    <string name="display_financial_title" formatted="false">金融カラーの慣例</string>
     <string name="display_financial_auto" formatted="false">ロケールに合わせる（自動）</string>
     <string name="display_financial_green" formatted="false">緑 = 上昇、赤 = 下落（欧米式）</string>
     <string name="display_financial_red" formatted="false">赤 = 上昇、緑 = 下落</string>

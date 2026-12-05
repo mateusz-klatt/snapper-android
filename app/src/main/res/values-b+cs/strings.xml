@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Váš účet není přiřazen k žádnému desku.</string>
     <string name="desk_load_error" formatted="false">Desky se nepodařilo načíst. Zkuste to znovu.</string>
     <string name="settings_account_email" formatted="false">E-mail</string>
+    <string name="settings_section_language">Jazyk</string>
+    <string name="settings_section_financial_color">Finanční barevná konvence</string>
+    <string name="settings_section_account">Účet</string>
+    <string name="settings_section_connection">Připojení</string>
+    <string name="settings_section_notifications">Oznámení</string>
+    <string name="settings_section_app_info">O aplikaci</string>
+    <string name="settings_account_username">Uživatelské jméno</string>
+    <string name="settings_connection_backend">Server</string>
     <string name="settings_account_role">Role: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Verze</string>
     <string name="settings_app_info_build" formatted="false">Číslo sestavení</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Minimální zajištěný zisk (%)</string>
     <string name="position_action_cycle" formatted="false">Cyklus pozice</string>
     <string name="position_action_invalid" formatted="false">Před pokračováním zkontrolujte zadané hodnoty.</string>
-    <string name="display_financial_title" formatted="false">Finanční barevná konvence</string>
     <string name="display_financial_auto" formatted="false">Přizpůsobit mému regionu (auto)</string>
     <string name="display_financial_green" formatted="false">Zelená = růst, červená = pokles (západní)</string>
     <string name="display_financial_red" formatted="false">Červená = růst, zelená = pokles (východoasijská konvence)</string>

@@ -103,6 +103,14 @@
     <string name="desk_empty_message" formatted="false">Akaunti yako haijaambatishwa kwenye dawati lolote.</string>
     <string name="desk_load_error" formatted="false">Imeshindikana kupakia madawati. Jaribu tena.</string>
     <string name="settings_account_email" formatted="false">Barua pepe</string>
+    <string name="settings_section_language">Lugha</string>
+    <string name="settings_section_financial_color">Mpangilio wa rangi za fedha</string>
+    <string name="settings_section_account">Akaunti</string>
+    <string name="settings_section_connection">Muunganisho</string>
+    <string name="settings_section_notifications">Arifa</string>
+    <string name="settings_section_app_info">Kuhusu</string>
+    <string name="settings_account_username">Jina la mtumiaji</string>
+    <string name="settings_connection_backend">Seva</string>
     <string name="settings_account_role">Jukumu: %1$s</string>
     <string name="settings_app_info_version" formatted="false">Toleo</string>
     <string name="settings_app_info_build" formatted="false">Muundo</string>
@@ -351,7 +359,6 @@
     <string name="position_action_minimum_lock" formatted="false">Faida ya chini iliyolindwa (%)</string>
     <string name="position_action_cycle" formatted="false">Mzunguko wa nafasi</string>
     <string name="position_action_invalid" formatted="false">Kagua thamani ulizoweka kabla ya kuendelea.</string>
-    <string name="display_financial_title" formatted="false">Mpangilio wa rangi za fedha</string>
     <string name="display_financial_auto" formatted="false">Linganishwa na eneo langu (auto)</string>
     <string name="display_financial_green" formatted="false">Kijani = juu, nyekundu = chini (Magharibi)</string>
     <string name="display_financial_red" formatted="false">Nyekundu = juu, kijani = chini (utaratibu wa Asia Mashariki)</string>
