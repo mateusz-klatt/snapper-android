@@ -4,6 +4,8 @@ import ch.snapper.android.R
 import ch.snapper.android.features.market.instrumentKindLabelRes
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
+import java.math.BigDecimal
+import java.util.Locale
 import org.junit.Test
 
 class DisplayLabelMappersTest {
@@ -272,5 +274,21 @@ class DisplayLabelMappersTest {
             "unwitnessed_phantom" to R.string.positions_timeline_executionhistory_reasons_unwitnessed_phantom,
             "unwitnessed_legacy_lineage" to R.string.positions_timeline_executionhistory_reasons_unwitnessed_legacy_lineage,
         ), ::correctionReasonLabelRes)
+    }
+
+    @Test fun healthSeverityClassifiesOnlyTheIosStatuses() {
+        assertEquals(HealthSeverity.HEALTHY, HealthSeverity.of("HEALTHY"))
+        assertEquals(HealthSeverity.WARNING, HealthSeverity.of("warning"))
+        assertEquals(HealthSeverity.ERROR, HealthSeverity.of("error"))
+        assertEquals(HealthSeverity.UNKNOWN, HealthSeverity.of("degraded"))
+        assertEquals(R.string.backtests_status_unknown, HealthSeverity.UNKNOWN.label)
+    }
+
+    @Test fun strategyDisplayNamesAndDelegateCapsFollowIos() {
+        assertEquals("MACD BTC", strategyDisplayName("strategy_macd_btc"))
+        assertEquals("MEAN REV", strategyDisplayName("mean__rev"))
+        assertEquals("strategy_", strategyDisplayName("strategy_"))
+        assertEquals("$988", wholeUsd(BigDecimal("987.5"), Locale.US))
+        assertEquals("$986", wholeUsd(BigDecimal("986.5"), Locale.US))
     }
 }

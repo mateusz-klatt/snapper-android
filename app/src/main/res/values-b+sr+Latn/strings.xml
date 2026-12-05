@@ -565,4 +565,18 @@
     <string name="positions_view_current">Trenutno</string>
     <string name="positions_view_timeline">Vremenska linija P&amp;L-a</string>
     <string name="settings_notification_preferences">Upravljaj podešavanjima</string>
+    <string name="system_load_failed_title">Učitavanje nije uspelo</string>
+    <string name="health_section_connections">Veze</string>
+    <string name="health_section_gap_detection">Otkrivanje praznina</string>
+    <string name="health_empty_title">Nema podataka o stanju</string>
+    <string name="health_empty_message">Detalji o stanju sistema pojaviće se ovde.</string>
+    <string name="backtests_empty_title">Nema bektestova</string>
+    <string name="backtests_empty_message">Izvršavanja bektesta pojaviće se ovde.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Nema strategija</string>
+    <string name="strategies_empty_message">Konfigurisane strategije će se pojaviti ovde.</string>
+    <string name="users_empty_title">Nema korisnika</string>
+    <string name="users_empty_message">Korisnici platforme pojaviće se ovde.</string>
+    <string name="delegates_empty_title">Nema AI delegata</string>
+    <string name="delegates_empty_message">AI delegati će se pojaviti ovde.</string>
 </resources>

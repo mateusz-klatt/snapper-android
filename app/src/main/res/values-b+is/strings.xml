@@ -564,4 +564,18 @@
     <string name="positions_view_current">Núverandi</string>
     <string name="positions_view_timeline">P&amp;L-tímalína</string>
     <string name="settings_notification_preferences">Stjórna stillingum</string>
+    <string name="system_load_failed_title">Ekki tókst að hlaða</string>
+    <string name="health_section_connections">Tengingar</string>
+    <string name="health_section_gap_detection">Eyðugreining</string>
+    <string name="health_empty_title">Engin stöðugögn</string>
+    <string name="health_empty_message">Upplýsingar um stöðu kerfisins birtast hér.</string>
+    <string name="backtests_empty_title">Engar bakprófanir</string>
+    <string name="backtests_empty_message">Bakprófunarkeyrslur birtast hér.</string>
+    <string name="backtests_field_id">Auðkenni</string>
+    <string name="strategies_empty_title">Engar stefnur</string>
+    <string name="strategies_empty_message">Uppsettar stefnur birtast hér.</string>
+    <string name="users_empty_title">Engir notendur</string>
+    <string name="users_empty_message">Notendur vettvangsins birtast hér.</string>
+    <string name="delegates_empty_title">Engir AI-fulltrúar</string>
+    <string name="delegates_empty_message">AI-fulltrúar birtast hér.</string>
 </resources>

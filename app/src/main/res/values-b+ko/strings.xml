@@ -563,4 +563,18 @@
     <string name="positions_view_current">현재</string>
     <string name="positions_view_timeline">P&amp;L 타임라인</string>
     <string name="settings_notification_preferences">환경설정 관리</string>
+    <string name="system_load_failed_title">불러올 수 없습니다</string>
+    <string name="health_section_connections">연결</string>
+    <string name="health_section_gap_detection">갭 감지</string>
+    <string name="health_empty_title">상태 데이터 없음</string>
+    <string name="health_empty_message">시스템 상태 세부 정보가 여기에 표시됩니다.</string>
+    <string name="backtests_empty_title">백테스트 없음</string>
+    <string name="backtests_empty_message">백테스트 실행이 여기에 표시됩니다.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">전략 없음</string>
+    <string name="strategies_empty_message">구성된 전략이 여기에 표시됩니다.</string>
+    <string name="users_empty_title">사용자 없음</string>
+    <string name="users_empty_message">플랫폼 사용자가 여기에 표시됩니다.</string>
+    <string name="delegates_empty_title">AI 대리인 없음</string>
+    <string name="delegates_empty_message">AI 대리인이 여기에 표시됩니다.</string>
 </resources>

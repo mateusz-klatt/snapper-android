@@ -11,3 +11,7 @@ internal val LocalDisplayTimeZone = staticCompositionLocalOf { ZoneId.systemDefa
 /** Does not modify the Android resources locale or translation language. */
 @Composable
 internal fun String?.displayTimestamp(): String = DisplayDates.format(this, LocalNumberLocale.current, LocalDisplayTimeZone.current)
+
+/** Date only, in the display zone, for rows where iOS omits the time. */
+@Composable
+internal fun String?.displayDate(): String = DisplayDates.formatDate(this, LocalNumberLocale.current, LocalDisplayTimeZone.current)

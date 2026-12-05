@@ -564,4 +564,18 @@
     <string name="positions_view_current">Aktuellt</string>
     <string name="positions_view_timeline">P&amp;L-tidslinje</string>
     <string name="settings_notification_preferences">Hantera inställningar</string>
+    <string name="system_load_failed_title">Kunde inte ladda</string>
+    <string name="health_section_connections">Anslutningar</string>
+    <string name="health_section_gap_detection">Luckdetektering</string>
+    <string name="health_empty_title">Inga hälsodata</string>
+    <string name="health_empty_message">Detaljer om systemhälsan visas här.</string>
+    <string name="backtests_empty_title">Inga backtester</string>
+    <string name="backtests_empty_message">Backtestkörningar visas här.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Inga strategier</string>
+    <string name="strategies_empty_message">Konfigurerade strategier visas här.</string>
+    <string name="users_empty_title">Inga användare</string>
+    <string name="users_empty_message">Plattformens användare visas här.</string>
+    <string name="delegates_empty_title">Inga AI-delegater</string>
+    <string name="delegates_empty_message">AI-delegater visas här.</string>
 </resources>

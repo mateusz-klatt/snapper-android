@@ -565,4 +565,18 @@
     <string name="positions_view_current">נוכחי</string>
     <string name="positions_view_timeline">ציר הזמן של P&amp;L</string>
     <string name="settings_notification_preferences">ניהול העדפות</string>
+    <string name="system_load_failed_title">לא ניתן לטעון</string>
+    <string name="health_section_connections">חיבורים</string>
+    <string name="health_section_gap_detection">זיהוי פערים</string>
+    <string name="health_empty_title">אין נתוני תקינות</string>
+    <string name="health_empty_message">פרטי תקינות המערכת יופיעו כאן.</string>
+    <string name="backtests_empty_title">אין בדיקות לאחור</string>
+    <string name="backtests_empty_message">הרצות בדיקה לאחור יופיעו כאן.</string>
+    <string name="backtests_field_id">מזהה</string>
+    <string name="strategies_empty_title">אין אסטרטגיות</string>
+    <string name="strategies_empty_message">אסטרטגיות מוגדרות יופיעו כאן.</string>
+    <string name="users_empty_title">אין משתמשים</string>
+    <string name="users_empty_message">משתמשי הפלטפורמה יופיעו כאן.</string>
+    <string name="delegates_empty_title">אין נציגי AI</string>
+    <string name="delegates_empty_message">נציגי AI יופיעו כאן.</string>
 </resources>

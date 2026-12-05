@@ -567,4 +567,18 @@
     <string name="positions_view_current">Reatha</string>
     <string name="positions_view_timeline">Amlíne P&amp;L</string>
     <string name="settings_notification_preferences">Bainistigh roghanna</string>
+    <string name="system_load_failed_title">Níorbh fhéidir luchtú</string>
+    <string name="health_section_connections">Naisc</string>
+    <string name="health_section_gap_detection">Brath bearnaí</string>
+    <string name="health_empty_title">Gan sonraí sláinte</string>
+    <string name="health_empty_message">Taispeánfar sonraí sláinte an chórais anseo.</string>
+    <string name="backtests_empty_title">Gan tástálacha stairiúla</string>
+    <string name="backtests_empty_message">Taispeánfar rití tástála stairiúla anseo.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Gan straitéisí</string>
+    <string name="strategies_empty_message">Taispeánfar straitéisí cumraithe anseo.</string>
+    <string name="users_empty_title">Gan úsáideoirí</string>
+    <string name="users_empty_message">Taispeánfar úsáideoirí an ardáin anseo.</string>
+    <string name="delegates_empty_title">Gan ionadaithe AI</string>
+    <string name="delegates_empty_message">Taispeánfar ionadaithe AI anseo.</string>
 </resources>

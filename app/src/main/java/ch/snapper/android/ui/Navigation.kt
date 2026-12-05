@@ -17,7 +17,7 @@ internal enum class Route(
     @param:DrawableRes val icon: Int? = null,
     val permission: String? = null,
     val walletScoped: Boolean = false,
-    val feeds: List<SystemFeed> = emptyList(),
+    val feed: SystemFeed? = null,
     @param:StringRes val navLabel: Int = title,
 ) {
     HOME(R.string.home, R.drawable.ic_nav_home, walletScoped = true),
@@ -29,13 +29,13 @@ internal enum class Route(
     SETTINGS(R.string.settings, R.drawable.ic_nav_settings),
     MORE(R.string.nav_more, R.drawable.ic_nav_more),
     MARKET(R.string.market, permission = "read:market_data"),
-    HEALTH(R.string.system_health, feeds = listOf(SystemFeed.STATUS, SystemFeed.HEALTH)),
-    BACKTESTS(R.string.system_backtests, feeds = listOf(SystemFeed.BACKTESTS)),
+    HEALTH(R.string.system_health, feed = SystemFeed.HEALTH),
+    BACKTESTS(R.string.system_backtests, feed = SystemFeed.BACKTESTS),
     PROCESSES(R.string.process_title),
     AI_REVIEWS(R.string.ai_reviews_nav_title),
-    STRATEGIES(R.string.system_strategies, feeds = listOf(SystemFeed.STRATEGIES)),
-    USERS(R.string.system_users, feeds = listOf(SystemFeed.USERS)),
-    DELEGATES(R.string.system_delegates, feeds = listOf(SystemFeed.DELEGATES)),
+    STRATEGIES(R.string.system_strategies, feed = SystemFeed.STRATEGIES),
+    USERS(R.string.system_users, feed = SystemFeed.USERS),
+    DELEGATES(R.string.system_delegates, feed = SystemFeed.DELEGATES),
     DESKS(R.string.desk_nav_title),
     NOTIFICATIONS(R.string.notification_preferences_nav_title);
 
@@ -63,7 +63,7 @@ internal fun Route.isAllowed(user: UserDto?): Boolean {
         Route.PROCESSES -> "read:system_status" in permissions || "read:processes" in permissions
         Route.AI_REVIEWS -> "read:ai_reviews" in permissions || pendingAi
         Route.BACKTESTS -> SystemFeed.BACKTESTS.isAllowed(permissions) && user?.activeWalletPublicId != null
-        else -> if (feeds.isEmpty()) permission == null || permission in permissions else feeds.any { it.isAllowed(permissions) }
+        else -> feed?.isAllowed(permissions) ?: (permission == null || permission in permissions)
     }
 }
 

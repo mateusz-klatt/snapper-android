@@ -564,4 +564,18 @@
     <string name="positions_view_current">Za sasa</string>
     <string name="positions_view_timeline">Mfululizo wa muda wa P&amp;L</string>
     <string name="settings_notification_preferences">Dhibiti mapendeleo</string>
+    <string name="system_load_failed_title">Haikuweza kupakia</string>
+    <string name="health_section_connections">Miunganisho</string>
+    <string name="health_section_gap_detection">Utambuzi wa mapengo</string>
+    <string name="health_empty_title">Hakuna data ya afya</string>
+    <string name="health_empty_message">Maelezo ya afya ya mfumo yataonekana hapa.</string>
+    <string name="backtests_empty_title">Hakuna majaribio ya nyuma</string>
+    <string name="backtests_empty_message">Majaribio ya nyuma yataonekana hapa.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Hakuna mikakati</string>
+    <string name="strategies_empty_message">Mikakati iliyosanidiwa itaonekana hapa.</string>
+    <string name="users_empty_title">Hakuna watumiaji</string>
+    <string name="users_empty_message">Watumiaji wa jukwaa wataonekana hapa.</string>
+    <string name="delegates_empty_title">Hakuna wawakilishi wa AI</string>
+    <string name="delegates_empty_message">Wawakilishi wa AI wataonekana hapa.</string>
 </resources>

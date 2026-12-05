@@ -564,4 +564,18 @@
     <string name="positions_view_current">Aktuell</string>
     <string name="positions_view_timeline">P&amp;L-Zeitverlauf</string>
     <string name="settings_notification_preferences">Einstellungen verwalten</string>
+    <string name="system_load_failed_title">Laden fehlgeschlagen</string>
+    <string name="health_section_connections">Verbindungen</string>
+    <string name="health_section_gap_detection">Lückenerkennung</string>
+    <string name="health_empty_title">Keine Zustandsdaten</string>
+    <string name="health_empty_message">Details zum Systemzustand werden hier angezeigt.</string>
+    <string name="backtests_empty_title">Keine Backtests</string>
+    <string name="backtests_empty_message">Backtest-Läufe werden hier angezeigt.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Keine Strategien</string>
+    <string name="strategies_empty_message">Konfigurierte Strategien werden hier angezeigt.</string>
+    <string name="users_empty_title">Keine Benutzer</string>
+    <string name="users_empty_message">Plattformbenutzer werden hier angezeigt.</string>
+    <string name="delegates_empty_title">Keine KI-Delegierten</string>
+    <string name="delegates_empty_message">KI-Delegierte werden hier angezeigt.</string>
 </resources>

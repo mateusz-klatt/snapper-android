@@ -564,4 +564,18 @@
     <string name="positions_view_current">Aktuale</string>
     <string name="positions_view_timeline">Kronologjia e P&amp;L</string>
     <string name="settings_notification_preferences">Menaxho preferencat</string>
+    <string name="system_load_failed_title">Nuk u ngarkua dot</string>
+    <string name="health_section_connections">Lidhjet</string>
+    <string name="health_section_gap_detection">Zbulimi i boshllëqeve</string>
+    <string name="health_empty_title">Nuk ka të dhëna për gjendjen</string>
+    <string name="health_empty_message">Detajet e gjendjes së sistemit do të shfaqen këtu.</string>
+    <string name="backtests_empty_title">Asnjë test historik</string>
+    <string name="backtests_empty_message">Ekzekutimet e testit historik do të shfaqen këtu.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Asnjë strategji</string>
+    <string name="strategies_empty_message">Strategjitë e konfiguruara do të shfaqen këtu.</string>
+    <string name="users_empty_title">Nuk ka përdorues</string>
+    <string name="users_empty_message">Përdoruesit e platformës do të shfaqen këtu.</string>
+    <string name="delegates_empty_title">Nuk ka delegatë AI</string>
+    <string name="delegates_empty_message">Delegatët AI do të shfaqen këtu.</string>
 </resources>

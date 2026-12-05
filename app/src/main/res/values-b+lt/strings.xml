@@ -566,4 +566,18 @@
     <string name="positions_view_current">Dabartinės</string>
     <string name="positions_view_timeline">P&amp;L laiko skalė</string>
     <string name="settings_notification_preferences">Tvarkyti nuostatas</string>
+    <string name="system_load_failed_title">Nepavyko įkelti</string>
+    <string name="health_section_connections">Ryšiai</string>
+    <string name="health_section_gap_detection">Tarpų aptikimas</string>
+    <string name="health_empty_title">Nėra būklės duomenų</string>
+    <string name="health_empty_message">Sistemos būklės informacija bus rodoma čia.</string>
+    <string name="backtests_empty_title">Nėra backtestų</string>
+    <string name="backtests_empty_message">Backtestų vykdymai bus rodomi čia.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Strategijų nėra</string>
+    <string name="strategies_empty_message">Sukonfigūruotos strategijos bus rodomos čia.</string>
+    <string name="users_empty_title">Nėra naudotojų</string>
+    <string name="users_empty_message">Platformos naudotojai bus rodomi čia.</string>
+    <string name="delegates_empty_title">Nėra AI delegatų</string>
+    <string name="delegates_empty_message">AI delegatai bus rodomi čia.</string>
 </resources>

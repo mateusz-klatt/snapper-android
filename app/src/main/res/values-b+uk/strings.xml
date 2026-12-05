@@ -566,4 +566,18 @@
     <string name="positions_view_current">Поточні</string>
     <string name="positions_view_timeline">Динаміка P&amp;L</string>
     <string name="settings_notification_preferences">Керувати налаштуваннями</string>
+    <string name="system_load_failed_title">Не вдалося завантажити</string>
+    <string name="health_section_connections">З\'єднання</string>
+    <string name="health_section_gap_detection">Виявлення пропусків</string>
+    <string name="health_empty_title">Немає даних про стан</string>
+    <string name="health_empty_message">Відомості про стан системи з\'являться тут.</string>
+    <string name="backtests_empty_title">Немає бектестів</string>
+    <string name="backtests_empty_message">Запуски бектестів з’являться тут.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Немає стратегій</string>
+    <string name="strategies_empty_message">Налаштовані стратегії з\'являться тут.</string>
+    <string name="users_empty_title">Немає користувачів</string>
+    <string name="users_empty_message">Користувачі платформи з\'являться тут.</string>
+    <string name="delegates_empty_title">Немає AI-делегатів</string>
+    <string name="delegates_empty_message">AI-делегати з’являться тут.</string>
 </resources>

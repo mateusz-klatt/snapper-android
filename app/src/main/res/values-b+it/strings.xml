@@ -565,4 +565,18 @@
     <string name="positions_view_current">Correnti</string>
     <string name="positions_view_timeline">Cronologia P&amp;L</string>
     <string name="settings_notification_preferences">Gestisci preferenze</string>
+    <string name="system_load_failed_title">Caricamento non riuscito</string>
+    <string name="health_section_connections">Connessioni</string>
+    <string name="health_section_gap_detection">Rilevamento delle lacune</string>
+    <string name="health_empty_title">Nessun dato sullo stato</string>
+    <string name="health_empty_message">I dettagli sullo stato del sistema verranno visualizzati qui.</string>
+    <string name="backtests_empty_title">Nessun backtest</string>
+    <string name="backtests_empty_message">Le esecuzioni di backtest appariranno qui.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Nessuna strategia</string>
+    <string name="strategies_empty_message">Le strategie configurate appariranno qui.</string>
+    <string name="users_empty_title">Nessun utente</string>
+    <string name="users_empty_message">Gli utenti della piattaforma appariranno qui.</string>
+    <string name="delegates_empty_title">Nessun delegato AI</string>
+    <string name="delegates_empty_message">I delegati AI appariranno qui.</string>
 </resources>

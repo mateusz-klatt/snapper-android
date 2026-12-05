@@ -563,4 +563,18 @@
     <string name="positions_view_current">ปัจจุบัน</string>
     <string name="positions_view_timeline">ไทม์ไลน์ P&amp;L</string>
     <string name="settings_notification_preferences">จัดการการตั้งค่า</string>
+    <string name="system_load_failed_title">โหลดไม่ได้</string>
+    <string name="health_section_connections">การเชื่อมต่อ</string>
+    <string name="health_section_gap_detection">การตรวจจับช่องว่าง</string>
+    <string name="health_empty_title">ไม่มีข้อมูลสถานะ</string>
+    <string name="health_empty_message">รายละเอียดสถานะระบบจะแสดงที่นี่</string>
+    <string name="backtests_empty_title">ไม่มีแบ็กเทสต์</string>
+    <string name="backtests_empty_message">การรันแบ็กเทสต์จะแสดงที่นี่</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">ไม่มีกลยุทธ์</string>
+    <string name="strategies_empty_message">กลยุทธ์ที่กำหนดค่าไว้จะแสดงที่นี่</string>
+    <string name="users_empty_title">ไม่มีผู้ใช้</string>
+    <string name="users_empty_message">ผู้ใช้แพลตฟอร์มจะแสดงที่นี่</string>
+    <string name="delegates_empty_title">ไม่มีตัวแทน AI</string>
+    <string name="delegates_empty_message">ตัวแทน AI จะแสดงที่นี่</string>
 </resources>

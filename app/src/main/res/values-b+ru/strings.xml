@@ -566,4 +566,18 @@
     <string name="positions_view_current">Текущие</string>
     <string name="positions_view_timeline">Динамика P&amp;L</string>
     <string name="settings_notification_preferences">Управлять настройками</string>
+    <string name="system_load_failed_title">Не удалось загрузить</string>
+    <string name="health_section_connections">Соединения</string>
+    <string name="health_section_gap_detection">Обнаружение пропусков</string>
+    <string name="health_empty_title">Нет данных о состоянии</string>
+    <string name="health_empty_message">Сведения о состоянии системы появятся здесь.</string>
+    <string name="backtests_empty_title">Нет бэктестов</string>
+    <string name="backtests_empty_message">Запуски бэктестов появятся здесь.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Нет стратегий</string>
+    <string name="strategies_empty_message">Настроенные стратегии появятся здесь.</string>
+    <string name="users_empty_title">Нет пользователей</string>
+    <string name="users_empty_message">Пользователи платформы появятся здесь.</string>
+    <string name="delegates_empty_title">Нет ИИ-делегатов</string>
+    <string name="delegates_empty_message">ИИ-делегаты появятся здесь.</string>
 </resources>

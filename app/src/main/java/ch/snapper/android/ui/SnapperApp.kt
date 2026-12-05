@@ -109,7 +109,7 @@ private fun AuthenticatedApp(
             Route.SIGNALS -> actions.signals.refresh()
             Route.PROCESSES -> actions.loadProcesses()
             Route.AI_REVIEWS -> actions.loadAiReviews()
-            else -> current.feeds.filter { it.isAllowed(permissions) }.forEach(actions.system::refresh)
+            else -> current.feed?.takeIf { it.isAllowed(permissions) }?.let(actions.system::refresh)
         }
     }
     DisposableEffect(current, state.backendUrl, sessionScope) {
@@ -194,7 +194,11 @@ private fun LazyListScope.routeContent(current: Route, state: AppUiState, action
         }
         Route.MARKET -> marketScreen(state.market, actions.loadMarket, state.marketCatalog, actions.marketCatalog,
             state.marketContext, actions.marketContext, state.marketDiagnostics, actions.marketDiagnostics)
-        Route.HEALTH, Route.BACKTESTS, Route.STRATEGIES, Route.USERS, Route.DELEGATES -> systemScreen(state.system, actions.system, current.feeds)
+        Route.HEALTH -> healthScreen(state.system, actions.system)
+        Route.BACKTESTS -> backtestsScreen(state.system, actions.system)
+        Route.STRATEGIES -> strategiesScreen(state.system, actions.system)
+        Route.USERS -> usersScreen(state.system, actions.system)
+        Route.DELEGATES -> delegatesScreen(state.system, actions.system)
         Route.PROCESSES -> processesScreen(state.processes, actions.processes)
         Route.AI_REVIEWS -> aiReviewsScreen(state.aiReviews, actions.aiReviews)
         Route.DESKS -> item { DeskScreen(state.desks, actions.desks) }

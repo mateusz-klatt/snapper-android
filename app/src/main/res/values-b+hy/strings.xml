@@ -564,4 +564,18 @@
     <string name="positions_view_current">Ընթացիկ</string>
     <string name="positions_view_timeline">P&amp;L-ի ժամանակագիծ</string>
     <string name="settings_notification_preferences">Կառավարել նախապատվությունները</string>
+    <string name="system_load_failed_title">Չհաջողվեց բեռնել</string>
+    <string name="health_section_connections">Կապեր</string>
+    <string name="health_section_gap_detection">Բացերի հայտնաբերում</string>
+    <string name="health_empty_title">Վիճակի տվյալներ չկան</string>
+    <string name="health_empty_message">Համակարգի վիճակի մանրամասները կհայտնվեն այստեղ:</string>
+    <string name="backtests_empty_title">Հետադարձ թեստեր չկան</string>
+    <string name="backtests_empty_message">Հետադարձ թեստի գործարկումները կհայտնվեն այստեղ։</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Ռազմավարություններ չկան</string>
+    <string name="strategies_empty_message">Կարգավորված ռազմավարությունները կհայտնվեն այստեղ։</string>
+    <string name="users_empty_title">Օգտատերեր չկան</string>
+    <string name="users_empty_message">Հարթակի օգտատերերը կհայտնվեն այստեղ։</string>
+    <string name="delegates_empty_title">AI պատվիրակներ չկան</string>
+    <string name="delegates_empty_message">AI պատվիրակներն այստեղ կհայտնվեն։</string>
 </resources>

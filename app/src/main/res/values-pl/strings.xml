@@ -566,4 +566,18 @@
     <string name="positions_view_current">Bieżące</string>
     <string name="positions_view_timeline">Oś czasu P&amp;L</string>
     <string name="settings_notification_preferences">Zarządzaj preferencjami</string>
+    <string name="system_load_failed_title">Nie udało się załadować</string>
+    <string name="health_section_connections">Połączenia</string>
+    <string name="health_section_gap_detection">Wykrywanie luk</string>
+    <string name="health_empty_title">Brak danych o stanie</string>
+    <string name="health_empty_message">Szczegóły stanu systemu pojawią się tutaj.</string>
+    <string name="backtests_empty_title">Brak backtestów</string>
+    <string name="backtests_empty_message">Przebiegi backtestów pojawią się tutaj.</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">Brak strategii</string>
+    <string name="strategies_empty_message">Skonfigurowane strategie pojawią się tutaj.</string>
+    <string name="users_empty_title">Brak użytkowników</string>
+    <string name="users_empty_message">Użytkownicy platformy pojawią się tutaj.</string>
+    <string name="delegates_empty_title">Brak delegatów AI</string>
+    <string name="delegates_empty_message">Delegaci AI pojawią się tutaj.</string>
 </resources>

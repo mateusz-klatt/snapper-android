@@ -54,15 +54,15 @@ class FeatureNavigationTest {
             state.value = state.value.copy(user = viewer.copy(effectivePermissions = permissions.toList()), system = SystemState(permissions = permissions))
         }
         compose.openHomeEntry("health")
-        compose.onNodeWithTag("system.health").assertExists()
-        compose.onNodeWithTag("system.users").assertDoesNotExist()
+        compose.onNodeWithTag("system.health.empty").assertExists()
+        compose.onNodeWithTag("system.users.empty").assertDoesNotExist()
         compose.runOnIdle {
             val permissions = setOf("manage:users")
             state.value = state.value.copy(user = viewer.copy(role = "admin", effectivePermissions = permissions.toList()), system = SystemState(permissions = permissions))
         }
-        compose.onNodeWithTag("system.health").assertDoesNotExist()
+        compose.onNodeWithTag("system.health.empty").assertDoesNotExist()
         compose.onNodeWithTag("home.entry.health").assertDoesNotExist()
         compose.openHomeEntry("users")
-        compose.onNodeWithTag("system.users").assertExists()
+        compose.onNodeWithTag("system.users.empty").assertExists()
     }
 }

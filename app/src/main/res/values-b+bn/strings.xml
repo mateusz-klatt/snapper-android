@@ -564,4 +564,18 @@
     <string name="positions_view_current">বর্তমান</string>
     <string name="positions_view_timeline">P&amp;L টাইমলাইন</string>
     <string name="settings_notification_preferences">পছন্দ পরিচালনা করুন</string>
+    <string name="system_load_failed_title">লোড করা যায়নি</string>
+    <string name="health_section_connections">সংযোগ</string>
+    <string name="health_section_gap_detection">গ্যাপ শনাক্তকরণ</string>
+    <string name="health_empty_title">কোনো স্বাস্থ্য ডেটা নেই</string>
+    <string name="health_empty_message">সিস্টেমের অবস্থার বিবরণ এখানে দেখা যাবে।</string>
+    <string name="backtests_empty_title">কোনো ব্যাকটেস্ট নেই</string>
+    <string name="backtests_empty_message">ব্যাকটেস্ট রান এখানে দেখা যাবে।</string>
+    <string name="backtests_field_id">ID</string>
+    <string name="strategies_empty_title">কোনো কৌশল নেই</string>
+    <string name="strategies_empty_message">কনফিগার করা কৌশলগুলি এখানে প্রদর্শিত হবে।</string>
+    <string name="users_empty_title">কোনো ব্যবহারকারী নেই</string>
+    <string name="users_empty_message">প্ল্যাটফর্মের ব্যবহারকারীরা এখানে প্রদর্শিত হবে।</string>
+    <string name="delegates_empty_title">কোনো AI প্রতিনিধি নেই</string>
+    <string name="delegates_empty_message">AI প্রতিনিধিরা এখানে প্রদর্শিত হবে।</string>
 </resources>
