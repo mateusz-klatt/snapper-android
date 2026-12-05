@@ -581,4 +581,5 @@
     <string name="users_empty_message">Taispeánfar úsáideoirí an ardáin anseo.</string>
     <string name="delegates_empty_title">Gan ionadaithe AI</string>
     <string name="delegates_empty_message">Taispeánfar ionadaithe AI anseo.</string>
+    <string name="strategies_status_stopped">Stoptha</string>
 </resources>

@@ -580,4 +580,5 @@
     <string name="users_empty_message">Пользователи платформы появятся здесь.</string>
     <string name="delegates_empty_title">Нет ИИ-делегатов</string>
     <string name="delegates_empty_message">ИИ-делегаты появятся здесь.</string>
+    <string name="strategies_status_stopped">Остановлен</string>
 </resources>

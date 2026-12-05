@@ -579,4 +579,5 @@
     <string name="users_empty_message">Gli utenti della piattaforma appariranno qui.</string>
     <string name="delegates_empty_title">Nessun delegato AI</string>
     <string name="delegates_empty_message">I delegati AI appariranno qui.</string>
+    <string name="strategies_status_stopped">Arrestato</string>
 </resources>

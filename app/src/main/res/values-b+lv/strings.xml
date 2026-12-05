@@ -579,4 +579,5 @@
     <string name="users_empty_message">Platformas lietotāji tiks rādīti šeit.</string>
     <string name="delegates_empty_title">Nav AI delegātu</string>
     <string name="delegates_empty_message">AI delegāti tiks parādīti šeit.</string>
+    <string name="strategies_status_stopped">Apturēts</string>
 </resources>

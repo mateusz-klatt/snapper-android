@@ -578,4 +578,5 @@
     <string name="users_empty_message">प्लेटफ़ॉर्म उपयोगकर्ता यहाँ दिखाई देंगे।</string>
     <string name="delegates_empty_title">कोई AI प्रतिनिधि नहीं</string>
     <string name="delegates_empty_message">AI प्रतिनिधि यहाँ दिखाई देंगे।</string>
+    <string name="strategies_status_stopped">रुका हुआ</string>
 </resources>

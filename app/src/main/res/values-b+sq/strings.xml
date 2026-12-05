@@ -578,4 +578,5 @@
     <string name="users_empty_message">Përdoruesit e platformës do të shfaqen këtu.</string>
     <string name="delegates_empty_title">Nuk ka delegatë AI</string>
     <string name="delegates_empty_message">Delegatët AI do të shfaqen këtu.</string>
+    <string name="strategies_status_stopped">Ndaluar</string>
 </resources>

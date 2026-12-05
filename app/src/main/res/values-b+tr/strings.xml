@@ -578,4 +578,5 @@
     <string name="users_empty_message">Platform kullanıcıları burada görünecek.</string>
     <string name="delegates_empty_title">AI vekili yok</string>
     <string name="delegates_empty_message">AI vekilleri burada görünecek.</string>
+    <string name="strategies_status_stopped">Durduruldu</string>
 </resources>

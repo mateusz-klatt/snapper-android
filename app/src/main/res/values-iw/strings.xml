@@ -579,4 +579,5 @@
     <string name="users_empty_message">משתמשי הפלטפורמה יופיעו כאן.</string>
     <string name="delegates_empty_title">אין נציגי AI</string>
     <string name="delegates_empty_message">נציגי AI יופיעו כאן.</string>
+    <string name="strategies_status_stopped">מופסק</string>
 </resources>

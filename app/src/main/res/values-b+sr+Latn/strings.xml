@@ -579,4 +579,5 @@
     <string name="users_empty_message">Korisnici platforme pojaviće se ovde.</string>
     <string name="delegates_empty_title">Nema AI delegata</string>
     <string name="delegates_empty_message">AI delegati će se pojaviti ovde.</string>
+    <string name="strategies_status_stopped">Zaustavljeno</string>
 </resources>
