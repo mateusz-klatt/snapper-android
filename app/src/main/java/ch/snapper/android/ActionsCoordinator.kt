@@ -1,5 +1,7 @@
 package ch.snapper.android
 
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Surface
 import ch.snapper.android.data.*
 import ch.snapper.android.features.aireviews.*
 import ch.snapper.android.features.operations.*
@@ -60,11 +62,15 @@ internal class ActionsCoordinator(
         update { it.copy(processes = ProcessesState(), aiReviews = AiReviewsState(), positionActions = PositionActionState()) }
     }
 
-    fun loadProcesses() { processController()?.load() }
-    fun loadAiReviews() { aiController()?.refresh() }
+    /** Every read entry point asks the screen's shared gate first, so a revoked surface makes no request. */
+    private fun open(captured: Context, surface: Surface): Boolean = Capabilities.of(captured.auth, captured.delegate).allows(surface)
+
+    fun loadProcesses() { if (context()?.let { open(it, Surface.PROCESSES) } == true) processController()?.load() }
+    fun loadAiReviews() { if (context()?.let { open(it, Surface.AI_REVIEWS) } == true) aiController()?.refresh() }
 
     suspend fun refreshLive(target: LiveRefreshTarget) {
         val captured = context() ?: return
+        if (!open(captured, Capabilities.surfaceOf(target))) return
         when (target) {
             LiveRefreshTarget.AI_REVIEWS -> aiController()?.takeIf { current(captured) }?.refreshAwaited { current(captured) }
             LiveRefreshTarget.PROCESSES -> processController()?.takeIf { current(captured) }?.refreshAwaited { current(captured) }

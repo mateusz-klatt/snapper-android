@@ -6,6 +6,7 @@ import ch.snapper.android.features.positionactions.PositionActionKind
 import ch.snapper.android.features.operations.ProcessAction
 import ch.snapper.android.features.operations.ProcessOutcome
 import ch.snapper.android.features.aireviews.AiDecisionOutcome
+import ch.snapper.android.features.live.LiveRefreshTarget
 import java.math.BigDecimal
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -142,6 +143,58 @@ class ActionsCoordinatorTest {
         coordinator.invalidate()
         assertNull(state.aiReviews.identity)
         assertNull(state.processes.summary)
+    }
+
+    @Test fun revokedSurfacesMakeZeroFeatureRequestsFromEveryEntryPoint() = runTest {
+        val granted = user.copy(delegatePublicId = "delegate",
+            effectivePermissions = listOf("read:signals", "submit:ai_review_decision", "read:processes", "read:system_status"))
+        val client = ActionClient(granted)
+        var state = initial().copy(user = granted)
+        val coordinator = ActionsCoordinator(backgroundScope, { client }, { state }, { state = it(state) })
+        coordinator.loadAiReviews(); coordinator.loadProcesses(); runCurrent()
+        assertEquals(1, client.pendingReads)
+        assertEquals(1, client.summaryReads)
+        assertEquals(1, client.configuredReads)
+
+        val revoked = granted.copy(effectivePermissions = listOf("read:signals", "read:system_status"))
+        client.user.value = revoked
+        state = state.copy(user = revoked)
+        val before = listOf(client.auditReads, client.pendingReads, client.summaryReads, client.configuredReads)
+        coordinator.loadAiReviews(); coordinator.loadProcesses()
+        coordinator.aiActions.refresh(); coordinator.processActions.refresh()
+        coordinator.refreshLive(LiveRefreshTarget.AI_REVIEWS); coordinator.refreshLive(LiveRefreshTarget.PROCESSES)
+        runCurrent()
+        assertEquals(before, listOf(client.auditReads, client.pendingReads, client.summaryReads, client.configuredReads))
+        assertTrue(state.processes.rows.isEmpty())
+        coordinator.invalidate()
+    }
+
+    @Test fun processesUnderReadProcessesAloneListConfiguredRowsWithoutTheSummary() = runTest {
+        val reader = user.copy(effectivePermissions = listOf("read:processes"))
+        val client = ActionClient(reader).apply { configured = listOf(processTarget()) }
+        var state = initial().copy(user = reader)
+        val coordinator = ActionsCoordinator(backgroundScope, { client }, { state }, { state = it(state) })
+        coordinator.loadProcesses(); runCurrent()
+        assertEquals(0, client.summaryReads)
+        assertEquals(1, client.configuredReads)
+        assertNull(state.processes.shownSummary)
+        assertEquals(listOf("feed"), state.processes.rows.map { it.name })
+        coordinator.invalidate()
+    }
+
+    @Test fun liveInvalidationsFollowTheScreenGates() {
+        fun identity(vararg permissions: String, delegate: String? = null) =
+            LiveIdentity("https://b", OrderScope("u", "u", "w", permissions.toSet()), null, delegate, 1)
+        val routing = LiveEventRouting()
+        val decider = identity("read:signals", "submit:ai_review_decision", delegate = "d")
+        assertTrue(routing.permitted(LiveRefreshTarget.AI_REVIEWS, decider))
+        assertFalse(routing.permitted(LiveRefreshTarget.AI_REVIEWS, identity("read:signals", delegate = "d")))
+        assertFalse("ai_reviews." in routing.topics(identity("read:signals", delegate = "d")))
+        assertFalse(routing.permitted(LiveRefreshTarget.PROCESSES, identity("read:system_status")))
+        assertTrue(routing.topics(identity("read:system_status")).none { it.startsWith("processes.") })
+        assertTrue(routing.permitted(LiveRefreshTarget.PROCESSES, identity("read:processes")))
+        assertTrue(routing.permitted(LiveRefreshTarget.SYSTEM, identity("read:system_status")))
+        assertFalse(routing.permitted(LiveRefreshTarget.STRATEGIES, identity()))
     }
 
     @Test fun processConfirmationCanBeDismissedAndAcceptedStopRefreshesOnce() = runTest {
@@ -286,9 +339,11 @@ private class ActionClient(profile: UserDto) : SessionClient, PositionActionClie
     override suspend fun auditReviews(): List<AiAuditReviewDto> { auditReads++; return emptyList() }
     override suspend fun pendingReviews(): List<AiPendingReviewDto> { pendingReads++; return pendingRows }
     override suspend fun submitDecision(scope: OrderScope, reviewId: String, payload: AiDecisionPayload): AiDecisionResponse { decisions += payload; return decisionReply() }
-    override suspend fun configuredProcesses(): List<ConfiguredProcessDto> = configured
-    override suspend fun processSummary() = ProcessSummaryDto(ProcessCategoryDto(0, 0), ProcessCategoryDto(0, 0), ProcessCategoryDto(0, 0), ProcessCategoryDto(0, 0),
-        configured.map { ProcessSummaryRowDto(it.name, it.running, it.enabled, it.role, "running") })
+    var configuredReads = 0
+    var summaryReads = 0
+    override suspend fun configuredProcesses(): List<ConfiguredProcessDto> { configuredReads++; return configured }
+    override suspend fun processSummary() = also { summaryReads++ }.let { ProcessSummaryDto(ProcessCategoryDto(0, 0), ProcessCategoryDto(0, 0), ProcessCategoryDto(0, 0), ProcessCategoryDto(0, 0),
+        configured.map { ProcessSummaryRowDto(it.name, it.running, it.enabled, it.role, "running") }) }
     override suspend fun startProcess(scope: OrderScope, target: ConfiguredProcessDto): ProcessStartDto = error("Unexpected process mutation")
     override suspend fun stopProcess(scope: OrderScope, target: ConfiguredProcessDto): ProcessStopDto { processStops++; return ProcessStopDto(target.name, "success") }
     override suspend fun processDesiredState(scope: OrderScope, target: ConfiguredProcessDto, payload: ProcessDesiredStatePayload): ProcessDesiredStateDto {

@@ -1,14 +1,19 @@
 package ch.snapper.android.features.aireviews
 
+import ch.snapper.android.features.access.Surface
 import ch.snapper.android.data.*
+import ch.snapper.android.features.access.Capabilities
 import java.time.Instant
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 
 data class AiReviewIdentity(val scope: OrderScope, val delegatePublicId: String?) {
-    val canAudit: Boolean get() = "read:ai_reviews" in scope.effectivePermissions
-    val canPending: Boolean get() = !delegatePublicId.isNullOrBlank() && "read:signals" in scope.effectivePermissions
-    val canDecide: Boolean get() = canPending && "submit:ai_review_decision" in scope.effectivePermissions
+    private val capabilities: Capabilities get() = Capabilities.of(scope, delegatePublicId)
+    /** Every AI Reviews read runs under the screen's [Surface.AI_REVIEWS] gate, so a closed screen fetches nothing. */
+    private val open: Boolean get() = capabilities.allows(Surface.AI_REVIEWS)
+    val canAudit: Boolean get() = open && capabilities.canReadAiReviewAudit
+    val canPending: Boolean get() = open && capabilities.canReadAiReviewInbox
+    val canDecide: Boolean get() = open && capabilities.canDecideAiReview
 }
 
 enum class AiDecisionOutcome { ACCEPTED, PEER_RESOLVED, EXPIRED, MISSING, DENIED, REJECTED, PREPARATION, UNKNOWN }

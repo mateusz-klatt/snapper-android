@@ -1,5 +1,6 @@
 package ch.snapper.android
 
+import ch.snapper.android.features.access.Capabilities
 import ch.snapper.android.features.live.LiveFrameDecoder
 import ch.snapper.android.features.live.LiveRefreshTarget
 import java.nio.ByteBuffer
@@ -41,15 +42,9 @@ internal class LiveEventRouting {
     fun clear() { sequence.clear() }
     fun topics(identity: LiveIdentity): Set<String> = rules.values.filter { allowed(it, identity) }.map { it.root }.toSet()
 
-    fun permitted(target: LiveRefreshTarget, identity: LiveIdentity): Boolean = when (target) {
-        LiveRefreshTarget.ORDERS -> READ_ORDERS in identity.auth.effectivePermissions
-        LiveRefreshTarget.SIGNALS -> READ_SIGNALS in identity.auth.effectivePermissions
-        LiveRefreshTarget.AI_REVIEWS -> "read:ai_reviews" in identity.auth.effectivePermissions ||
-            (!identity.delegatePublicId.isNullOrBlank() && READ_SIGNALS in identity.auth.effectivePermissions)
-        LiveRefreshTarget.PROCESSES -> identity.auth.effectivePermissions.any { it in setOf("read:processes", READ_SYSTEM_STATUS) }
-        LiveRefreshTarget.STRATEGIES -> "read:strategies" in identity.auth.effectivePermissions
-        LiveRefreshTarget.SYSTEM -> READ_SYSTEM_STATUS in identity.auth.effectivePermissions
-    }
+    /** A target refreshes only while the shared [Capabilities] gate of its screen is open for [identity]. */
+    fun permitted(target: LiveRefreshTarget, identity: LiveIdentity): Boolean =
+        Capabilities.of(identity.auth, identity.delegatePublicId).allows(target)
 
     private fun allowed(rule: Rule, identity: LiveIdentity): Boolean {
         if (!permitted(rule.target, identity)) return false

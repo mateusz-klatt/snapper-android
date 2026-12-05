@@ -32,7 +32,7 @@ class HomeScreenUiTest {
     private val base = Instant.parse("2026-10-16T12:00:00Z")
 
     @Test fun glanceRendersStatusBadgePositionsOrdersAlertAndPendingCount() {
-        val permissions = listOf("read:system_status", "read:positions", "read:orders", "read:notifications", "read:signals")
+        val permissions = listOf("read:system_status", "read:positions", "read:orders", "read:notifications", "read:signals", "submit:ai_review_decision")
         val user = UserDto("trader", "operator", "u1", activeWalletPublicId = "w1", delegatePublicId = "del-1", effectivePermissions = permissions)
         val markTime = "2026-10-16T11:58:00Z"
         val snapshot = DashboardSnapshot(
@@ -132,15 +132,28 @@ class HomeScreenUiTest {
 
     @Test fun backtestsCardNeedsAnActiveWallet() = assertGate("backtests", user = fullUser().copy(activeWalletPublicId = null))
 
-    @Test fun processesCardNeedsSystemStatusOrProcesses() =
-        assertGate("processes", revoke = setOf("read:system_status", "read:processes"), alsoHidden = setOf("health"))
+    @Test fun processesCardNeedsProcessesPermissionNotSystemStatus() = assertGate("processes", revoke = setOf("read:processes"))
 
     @Test fun aiReviewsCardNeedsAuditPermissionOrDelegate() =
         assertGate("ai_reviews", user = fullUser(setOf("read:ai_reviews")).copy(delegatePublicId = null))
 
+    @Test fun aiReviewsCardHiddenForDelegateThatCannotDecide() = assertGate("ai_reviews", revoke = setOf("read:ai_reviews"))
+
+    @Test fun aiReviewsCardShownForDelegateThatCanDecide() {
+        show(AppUiState(user = fullUser(setOf("read:ai_reviews")).copy(
+            effectivePermissions = ALL_PERMISSIONS - "read:ai_reviews" + "submit:ai_review_decision"), isRestoring = false))
+        ENTRIES.forEach { compose.onNodeWithTag("home.entry.$it").assertExists() }
+    }
+
     @Test fun strategiesCardNeedsStrategiesPermission() = assertGate("strategies", revoke = setOf("read:strategies"))
 
     @Test fun usersCardNeedsUsersPermission() = assertGate("users", revoke = setOf("read:users", "manage:users"))
+
+    @Test fun usersCardOpensForManageUsersAlone() {
+        show(AppUiState(user = fullUser(setOf("read:users")).copy(effectivePermissions = listOf("manage:users")), isRestoring = false))
+        compose.onNodeWithTag("home.entry.users").assertExists()
+        (ENTRIES - "users").forEach { compose.onNodeWithTag("home.entry.$it").assertDoesNotExist() }
+    }
 
     @Test fun delegatesCardNeedsAiIntegrationPermission() = assertGate("delegates", revoke = setOf("read:ai_integration"))
 

@@ -1,7 +1,12 @@
 package ch.snapper.android.features.operations
 
+import ch.snapper.android.features.access.Permission
+import ch.snapper.android.features.access.Surface
 import ch.snapper.android.data.ConfiguredProcessDto
 import ch.snapper.android.data.ProcessSummaryDto
+import ch.snapper.android.data.ProcessSummaryRowDto
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Capability
 
 enum class ProcessControlMode { NONE, LOCAL, REMOTE }
 enum class ProcessAction { START, STOP, RESTART }
@@ -16,9 +21,21 @@ data class ProcessesState(
     val loading: Boolean = false, val summaryFailed: Boolean = false, val configuredFailed: Boolean = false,
     val operations: Map<String, ProcessOperation> = emptyMap(), val confirmation: ProcessConfirmation? = null,
 ) {
+    private val capabilities: Capabilities get() = Capabilities(permissions)
+    /** The configured list (`GET /api/processes/configured`) is the Processes screen itself, under `read:processes`. */
+    val canReadConfigured: Boolean get() = capabilities.allows(Surface.PROCESSES)
+    /** Summary metrics and runtime rows (`GET /api/processes/summary`) also need `read:system_status`. */
+    val canReadSummary: Boolean get() = canReadConfigured && Permission.READ_SYSTEM_STATUS in permissions
+    val shownSummary: ProcessSummaryDto? get() = summary?.takeIf { canReadSummary }
+
+    /** Runtime summary rows when granted, otherwise the configured rows, so a `read:processes` token never sees a blank screen. */
+    val rows: List<ProcessSummaryRowDto> get() = shownSummary?.processes ?: if (canReadConfigured) {
+        configured.values.map { ProcessSummaryRowDto(it.name, it.running, it.enabled, it.role, lifecycle = "", activePublicId = it.activePublicId) }
+    } else emptyList()
+
     fun mode(name: String): ProcessControlMode = processControlMode(configured[name], permissions)
     fun actions(name: String): List<ProcessAction> {
-        val row = summary?.processes?.find { it.name == name } ?: return emptyList()
+        val row = rows.find { it.name == name } ?: return emptyList()
         if (mode(name) == ProcessControlMode.NONE) return emptyList()
         return buildList {
             add(if (mode(name) == ProcessControlMode.REMOTE) {
@@ -29,7 +46,7 @@ data class ProcessesState(
     }
 }
 fun processControlMode(target: ConfiguredProcessDto?, permissions: Set<String>): ProcessControlMode = when {
-    "manage:processes" !in permissions || target == null -> ProcessControlMode.NONE
+    !Capabilities(permissions).allows(Capability.PROCESS_CONTROL) || target == null -> ProcessControlMode.NONE
     target.role in setOf("strategy", "backtest") || target.kind != "instance" -> ProcessControlMode.NONE
     target.managedRemotely -> ProcessControlMode.REMOTE
     else -> ProcessControlMode.LOCAL

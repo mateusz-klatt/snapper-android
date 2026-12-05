@@ -18,7 +18,7 @@ import ch.snapper.android.features.operations.*
 
 internal fun LazyListScope.processesScreen(state: ProcessesState, actions: ProcessesActions) {
     item { ProcessesHeader(state, actions) }
-    items(state.summary?.processes.orEmpty().sortedBy { it.name }, key = { it.name }) { row -> ProcessRow(row, state, actions) }
+    items(state.rows.sortedBy { it.name }, key = { it.name }) { row -> ProcessRow(row, state, actions) }
 }
 
 @Composable
@@ -28,12 +28,16 @@ private fun ProcessesHeader(state: ProcessesState, actions: ProcessesActions) {
     if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
     if (state.summaryFailed) Text(stringResource(R.string.process_load_failed))
     if (state.configuredFailed) Text(stringResource(R.string.process_config_failed))
-    state.summary?.let { summary ->
-        Metric(R.string.process_feeds, "${summary.feeds.running}/${summary.feeds.total}")
-        Metric(R.string.process_strategies, "${summary.strategies.running}/${summary.strategies.total}")
-        Metric(R.string.process_executors, "${summary.executors.running}/${summary.executors.total}")
-        Metric(R.string.process_brokers, "${summary.brokers.running}/${summary.brokers.total}")
-        if (summary.processes.isEmpty()) Text(stringResource(R.string.process_empty))
+    state.shownSummary?.let { summary ->
+        Column(Modifier.testTag("process.summary")) {
+            Metric(R.string.process_feeds, "${summary.feeds.running}/${summary.feeds.total}")
+            Metric(R.string.process_strategies, "${summary.strategies.running}/${summary.strategies.total}")
+            Metric(R.string.process_executors, "${summary.executors.running}/${summary.executors.total}")
+            Metric(R.string.process_brokers, "${summary.brokers.running}/${summary.brokers.total}")
+        }
+    }
+    if (!state.loading && state.rows.isEmpty() && (state.shownSummary != null || (state.canReadConfigured && !state.configuredFailed))) {
+        Text(stringResource(R.string.process_empty))
     }
 }
 

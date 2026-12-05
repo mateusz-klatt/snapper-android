@@ -170,7 +170,7 @@ class FeatureCoordinatorTest {
     }
 
     @Test fun allSystemFeedsCommitTheirOwnTypedResults() = runTest {
-        val client = FeatureClient(viewer(SystemFeed.entries.map { it.permission }.distinct()))
+        val client = FeatureClient(viewer(SystemFeed.entries.flatMap { it.surface.anyOf }.distinct()).copy(activeWalletPublicId = "w"))
         var state = AppUiState(user = client.user.value)
         val coordinator = FeatureCoordinator(this, { client }, { state }, { state = it(state) })
         SystemFeed.entries.forEach(coordinator.systemActions::refresh)
@@ -182,6 +182,21 @@ class FeatureCoordinatorTest {
         assertEquals(emptyList<SystemUserProfileDto>(), state.system.users.value)
         assertEquals(emptyList<SystemDelegateReadDto>(), state.system.delegates.value)
         assertEquals(1, client.userCalls)
+    }
+
+    @Test fun backtestsRefreshNeedsTheActiveWalletLikeItsScreen() = runTest {
+        val client = FeatureClient(viewer(listOf("read:backtests")))
+        var state = AppUiState(user = client.user.value)
+        val coordinator = FeatureCoordinator(this, { client }, { state }, { state = it(state) })
+        coordinator.systemActions.refresh(SystemFeed.BACKTESTS)
+        runCurrent()
+        assertEquals(0, client.backtestCalls)
+        assertNull(state.system.backtests.value)
+        client.user.value = client.user.value?.copy(activeWalletPublicId = "w")
+        state = state.copy(user = client.user.value)
+        coordinator.systemActions.refresh(SystemFeed.BACKTESTS)
+        runCurrent()
+        assertEquals(1, client.backtestCalls)
     }
 
     @Test fun notificationActionsReachControllerAndSaveObservedPreference() = runTest {
@@ -260,7 +275,8 @@ private class FeatureClient(profile: UserDto) : SessionClient, MarketCatalogClie
     override suspend fun systemStrategies() = strategiesAction()
     override suspend fun systemStatus() = SystemSystemStatusDataDto("status", SystemProcessStatusDto("ready"), emptyMap())
     override suspend fun systemUsers(): List<SystemUserProfileDto> { userCalls++; return emptyList() }
-    override suspend fun systemBacktests(): List<SystemBacktestRunDataDto> = emptyList()
+    var backtestCalls = 0
+    override suspend fun systemBacktests(): List<SystemBacktestRunDataDto> { backtestCalls++; return emptyList() }
     override suspend fun systemDelegates(): List<SystemDelegateReadDto> = emptyList()
     override suspend fun systemHealth() = SystemHealthCheckDataDto("health", "healthy", "1", SystemConnectionStatsDto(), SystemHealthTopicsDto(0), SystemGapDetectionStatsDto(SystemGapStatsDto()))
     override suspend fun restore() = user.value

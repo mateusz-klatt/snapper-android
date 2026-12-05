@@ -1,5 +1,8 @@
 package ch.snapper.android.ui
 
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Capability
+import ch.snapper.android.features.access.Surface
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -38,9 +41,10 @@ import ch.snapper.android.data.WalletDto
  */
 @Composable
 internal fun NewOrderButton(state: AppUiState, actions: OrderActions) {
-    if (state.user?.hasPermission("create:orders") != true) return
-    val wallet = state.snapshot?.wallets?.firstOrNull { it.publicId == state.user.activeWalletPublicId }
-    val canReadCatalogue = state.user.hasPermission("read:market_data")
+    val capabilities = Capabilities.of(state.user)
+    if (!capabilities.allows(Capability.ORDER_CREATE)) return
+    val wallet = state.snapshot?.wallets?.firstOrNull { it.publicId == capabilities.activeWalletPublicId }
+    val canReadCatalogue = capabilities.allows(Surface.MARKET)
     IconButton(onClick = actions.open, enabled = wallet != null && canReadCatalogue && !state.orders.isSubmitting && !state.isLoading &&
         state.orders.unresolved == null, modifier = Modifier.testTag("order.new")) {
         Icon(painterResource(R.drawable.ic_add), stringResource(R.string.orders_neworder_button))
@@ -51,9 +55,10 @@ internal fun NewOrderButton(state: AppUiState, actions: OrderActions) {
 @Composable
 internal fun OrderControls(state: AppUiState, actions: OrderActions) {
     val wallet = state.snapshot?.wallets?.firstOrNull { it.publicId == state.user?.activeWalletPublicId }
-    val canReadCatalogue = state.user?.hasPermission("read:market_data") == true
+    val capabilities = Capabilities.of(state.user)
+    val canReadCatalogue = capabilities.allows(Surface.MARKET)
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        if (state.user?.hasPermission("create:orders") == true) {
+        if (capabilities.allows(Capability.ORDER_CREATE)) {
             if (wallet == null) {
                 val walletPrompt = if (state.snapshot?.wallets.isNullOrEmpty()) R.string.device_rules_no_wallets else R.string.wallet_picker_select_wallet
                 Text(stringResource(walletPrompt), modifier = Modifier.testTag("order.selectWallet"))
@@ -74,7 +79,7 @@ internal fun OrderDialogs(state: AppUiState, actions: OrderActions) {
     if (flow.isDismissed) return
     val scope = OrderScope.from(user)
     key(state.backendUrl, scope) {
-        if (flow.draft != null && wallet != null && user.hasPermission("create:orders") && user.hasPermission("read:market_data") &&
+        if (flow.draft != null && wallet != null && Capabilities.of(user).let { it.allows(Capability.ORDER_CREATE) && it.allows(Surface.MARKET) } &&
             (flow.review == null || flow.review.scope == scope)) {
             NewOrderDialog(flow, wallet, actions, state.isLoading)
         }

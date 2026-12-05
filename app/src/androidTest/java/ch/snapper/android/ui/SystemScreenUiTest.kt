@@ -48,7 +48,7 @@ class SystemScreenUiTest {
             SystemDelegateCapsBodyDto(maxOpenOrders = 7, maxDailyNotionalUsd = BigDecimal("987.123456789"))),
     )
 
-    private fun populated(permissions: Set<String> = SystemFeed.entries.map { it.permission }.toSet()) = SystemState(
+    private fun populated(permissions: Set<String> = SystemFeed.entries.flatMap { it.surface.anyOf }.toSet()) = SystemState(
         permissions = permissions,
         status = SystemFeedState(SystemSystemStatusDataDto("status", SystemProcessStatusDto("trader-ready"), emptyMap(), emptyList())),
         health = SystemFeedState(health),
@@ -135,7 +135,7 @@ class SystemScreenUiTest {
     }
 
     @Test fun pendingBacktestCancellationIsNeitherCancelledNorUnknown() {
-        val state = SystemState(permissions = setOf(SystemFeed.BACKTESTS.permission),
+        val state = SystemState(permissions = SystemFeed.BACKTESTS.surface.anyOf,
             backtests = SystemFeedState(listOf(backtest.copy(status = "cancel_requested", error = null))))
         render { backtestsScreen(state, SystemActions {}) }
         compose.onNodeWithText(text(R.string.backtests_status_cancel_requested)).assertExists()
