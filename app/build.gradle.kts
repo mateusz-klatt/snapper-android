@@ -1,3 +1,5 @@
+import java.io.StringReader
+import java.util.Locale
 import java.util.Properties
 import org.gradle.api.tasks.compile.JavaCompile
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
@@ -95,10 +97,73 @@ android {
 
     androidResources {
         generateLocaleConfig = true
-        localeFilters += file("src/main/res").listFiles().orEmpty()
+        val resDir = file("src/main/res")
+        val supportedLanguagesFile = layout.projectDirectory.file("supported-languages.txt")
+        val rawCatalog = providers.fileContents(supportedLanguagesFile).asText.get()
+        val bcp47Pattern = Regex("""^[a-z]{2,3}(?:-[A-Z][a-z]{3})?(?:-(?:[A-Z]{2}|\d{3}))?$""")
+        val supportedLocaleTags = StringReader(rawCatalog).readLines().mapIndexed { index, line ->
+            require(line.isNotEmpty() && line == line.trim()) {
+                "Invalid blank line or surrounding whitespace at line ${index + 1} in ${supportedLanguagesFile.asFile}"
+            }
+            require(bcp47Pattern.matches(line) && Locale.Builder().setLanguageTag(line).build().toLanguageTag() == line) {
+                "Invalid BCP-47 tag '$line' at line ${index + 1} in ${supportedLanguagesFile.asFile}"
+            }
+            line
+        }
+        require(supportedLocaleTags.isNotEmpty() && supportedLocaleTags.distinct().size == supportedLocaleTags.size) {
+            "Expected non-empty unique BCP-47 tags in ${supportedLanguagesFile.asFile}"
+        }
+        val matchedFoldersByTag = supportedLocaleTags.associateWith { tag ->
+            val candidates = when (tag) {
+                "en" -> listOf("values")
+                "id" -> listOf("values-in", "values-b+id")
+                "he" -> listOf("values-iw", "values-b+he")
+                else -> buildList {
+                    val parts = tag.split('-')
+                    if (parts.size == 1) {
+                        add("values-$tag")
+                        add("values-b+$tag")
+                    } else {
+                        if (parts.size == 2 && parts[1].length == 2 && parts[1].all(Char::isUpperCase)) {
+                            add("values-${parts[0]}-r${parts[1]}")
+                        }
+                        add("values-b+${tag.replace('-', '+')}")
+                    }
+                }
+            }
+            val matches = candidates.filter { resDir.resolve("$it/strings.xml").isFile }
+            require(matches.size == 1) {
+                "Expected exactly 1 strings.xml catalog folder for '$tag' (candidates: ${candidates.joinToString()}), found ${matches.size}: ${matches.joinToString()}"
+            }
+            matches.single()
+        }
+        val expectedFolders = matchedFoldersByTag.values.toSet()
+        require(expectedFolders.size == supportedLocaleTags.size) {
+            "Catalog folder mapping must be one-to-one with supported-languages.txt"
+        }
+        val actualLocaleFolders = resDir.listFiles().orEmpty()
             .filter { it.isDirectory && it.name.startsWith("values-") && it.resolve("strings.xml").isFile }
-            .map { it.name.removePrefix("values-") }
-            .plus("en")
+            .map { it.name }
+            .toSet()
+        val unmappedFolders = actualLocaleFolders - expectedFolders
+        require(unmappedFolders.isEmpty()) {
+            "Resource folders map to no tag in supported-languages.txt: ${unmappedFolders.sorted().joinToString()}"
+        }
+        // AGP passes localeFilters verbatim to `aapt2 link -c`, so derive each filter from the matched folder
+        // (preserving `b+...` for multi-subtag qualifiers and legacy `in`/`iw` where those directories exist).
+        localeFilters += supportedLocaleTags.map { tag ->
+            val folder = matchedFoldersByTag.getValue(tag)
+            if (folder == "values") {
+                tag
+            } else {
+                val qualifier = folder.removePrefix("values-")
+                if (qualifier.startsWith("b+") && '+' !in qualifier.removePrefix("b+")) {
+                    qualifier.removePrefix("b+")
+                } else {
+                    qualifier
+                }
+            }
+        }
     }
 
     bundle {
