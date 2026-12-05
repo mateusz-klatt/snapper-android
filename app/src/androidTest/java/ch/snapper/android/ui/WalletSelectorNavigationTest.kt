@@ -10,9 +10,8 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
-import androidx.compose.ui.test.hasAnyDescendant
-import androidx.compose.ui.test.hasScrollAction
 import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -21,7 +20,6 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.ViewModelStore
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
@@ -365,29 +363,11 @@ class WalletSelectorNavigationTest {
     }
 
     private fun selectTab(tag: String) {
-        val tabMatcher = hasTestTag(tag)
-        // Material 3 ScrollableTabRowImpl accumulates dp-to-px rounding across many tabs when edgePadding is 0,
-        // placing the rightmost tab a few pixels past maxValue; performScrollTo() spins forever once clamped.
-        for (attempt in 0 until 8) {
-            val tabBounds = compose.onNode(tabMatcher).fetchSemanticsNode("Tab $tag not found").boundsInRoot
-            val scroller = compose.onNode(hasScrollAction() and hasAnyDescendant(tabMatcher))
-                .fetchSemanticsNode("Scrollable tab bar for $tag not found")
-            val viewport = scroller.boundsInRoot
-            val rawDx = when {
-                tabBounds.left < viewport.left -> tabBounds.left - viewport.left
-                tabBounds.right > viewport.right -> tabBounds.right - viewport.right
-                else -> 0f
-            }
-            if (rawDx == 0f) break
-            val scrollBy = scroller.config[SemanticsActions.ScrollBy].action
-                ?: error("Scrollable tab bar does not expose ScrollBy")
-            val dx = if (scroller.layoutInfo.layoutDirection == LayoutDirection.Rtl) -rawDx else rawDx
-            compose.runOnUiThread { scrollBy(dx, 0f) }
-            compose.waitForIdle()
-            val updatedBounds = compose.onNode(tabMatcher).fetchSemanticsNode("Tab $tag not found").boundsInRoot
-            if (updatedBounds.left == tabBounds.left) break
-        }
-        compose.onNode(tabMatcher).performClick()
+        // Material 3 ScrollableTabRowImpl places the last of many tabs a few pixels past the scroll range, so
+        // performScrollTo() spins forever once clamped. Selection does not depend on scrolling: invoke the tab's
+        // semantic click directly, as accessibility services do.
+        compose.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
+        compose.waitForIdle()
     }
 
     private fun selectWalletFromBar(publicId: String, expectedLabel: String) {
