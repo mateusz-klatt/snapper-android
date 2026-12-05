@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">세션 또는 지갑이 변경되었습니다. 현재 계정에서 새 주문을 여세요.</string>
     <string name="order_enabled" formatted="false">사용 중</string>
     <string name="order_disabled" formatted="false">사용 안 함</string>
-    <string name="system_tools" formatted="false">개요</string>
     <string name="desk_attach_button" formatted="false">뷰어 추가</string>
     <string name="desk_attach_desk_label" formatted="false">데스크</string>
     <string name="desk_nav_title" formatted="false">내 데스크</string>
@@ -539,4 +538,10 @@
     <string name="wallet_picker_paper_label">%1$s (모의)</string>
     <string name="wallet_picker_select_wallet" formatted="false">지갑 선택</string>
     <string name="wallet_error_load_failed" formatted="false">지갑을 불러오지 못했습니다</string>
+    <string name="nav_more">더보기</string>
+    <string name="nav_back">뒤로</string>
+    <string name="nav_accounts">계정</string>
+    <string name="positions_view_current">현재</string>
+    <string name="positions_view_timeline">P&amp;L 타임라인</string>
+    <string name="settings_notification_preferences">환경설정 관리</string>
 </resources>

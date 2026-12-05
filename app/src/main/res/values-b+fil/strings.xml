@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">Nagbago ang session o pitaka. Magbukas ng bagong order mula sa kasalukuyang account.</string>
     <string name="order_enabled" formatted="false">Naka-enable</string>
     <string name="order_disabled" formatted="false">Naka-disable</string>
-    <string name="system_tools" formatted="false">Pangkalahatang-ideya</string>
     <string name="desk_attach_button" formatted="false">Magdagdag ng tagapanood</string>
     <string name="desk_attach_desk_label" formatted="false">Desk</string>
     <string name="desk_nav_title" formatted="false">Mga desk ko</string>
@@ -540,4 +539,10 @@
     <string name="wallet_picker_paper_label">%1$s (demo)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Pumili ng pitaka</string>
     <string name="wallet_error_load_failed" formatted="false">Hindi makuha ang mga pitaka</string>
+    <string name="nav_more">Higit pa</string>
+    <string name="nav_back">Bumalik</string>
+    <string name="nav_accounts">Mga account</string>
+    <string name="positions_view_current">Kasalukuyan</string>
+    <string name="positions_view_timeline">Timeline ng P&amp;L</string>
+    <string name="settings_notification_preferences">Pamahalaan ang mga kagustuhan</string>
 </resources>

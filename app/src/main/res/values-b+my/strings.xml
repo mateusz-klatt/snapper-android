@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">ဆက်ရှင် သို့မဟုတ် ဝေါလက် ပြောင်းသွားသည်။ လက်ရှိအကောင့်မှ အော်ဒါအသစ် ဖွင့်ပါ။</string>
     <string name="order_enabled" formatted="false">ဖွင့်ထားသည်</string>
     <string name="order_disabled" formatted="false">ပိတ်ထားသည်</string>
-    <string name="system_tools" formatted="false">ခြုံငုံသုံးသပ်ချက်</string>
     <string name="desk_attach_button" formatted="false">ကြည့်ရှုသူ ထည့်ရန်</string>
     <string name="desk_attach_desk_label" formatted="false">ဒက်စ်</string>
     <string name="desk_nav_title" formatted="false">ကျွန်ုပ်၏ ဒက်စ်များ</string>
@@ -539,4 +538,10 @@
     <string name="wallet_picker_paper_label">%1$s (စမ်းသပ်)</string>
     <string name="wallet_picker_select_wallet" formatted="false">ဝေါလက်ကို ရွေးပါ</string>
     <string name="wallet_error_load_failed" formatted="false">ဝေါလက်များကို တင်၍မရပါ</string>
+    <string name="nav_more">နောက်ထပ်</string>
+    <string name="nav_back">နောက်သို့</string>
+    <string name="nav_accounts">အကောင့်များ</string>
+    <string name="positions_view_current">လက်ရှိ</string>
+    <string name="positions_view_timeline">P&amp;L အချိန်လိုင်း</string>
+    <string name="settings_notification_preferences">နှစ်သက်ရာ သတ်မှတ်ချက်များ စီမံပါ</string>
 </resources>

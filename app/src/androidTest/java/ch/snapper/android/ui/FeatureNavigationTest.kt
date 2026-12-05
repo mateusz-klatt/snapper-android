@@ -1,6 +1,7 @@
 package ch.snapper.android.ui
 
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
@@ -24,7 +25,7 @@ class FeatureNavigationTest {
         var logouts = 0
         val state = mutableStateOf(AppUiState(user = viewer, isRestoring = false))
         compose.setContent { SnapperTheme { SnapperApp(state.value, actions { logouts++ }) } }
-        compose.onNodeWithTag("nav.settings").performScrollTo().performClick()
+        compose.openTab("settings")
         compose.onNodeWithTag("settings.logout").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(0, logouts) }
         compose.onNodeWithTag("settings.dismiss").performClick()
@@ -32,6 +33,8 @@ class FeatureNavigationTest {
         compose.onNodeWithTag("settings.logout").performScrollTo().performClick()
         compose.runOnIdle { state.value = state.value.copy(user = viewer.copy(publicId = "other")) }
         compose.onNodeWithTag("settings.confirm").assertDoesNotExist()
+        compose.onNodeWithTag("nav.home").assertIsSelected()
+        compose.openTab("settings")
         compose.onNodeWithTag("settings.logout").performScrollTo().performClick()
         compose.onNodeWithTag("settings.confirm").performClick()
         compose.runOnIdle { assertEquals(1, logouts) }
@@ -41,22 +44,25 @@ class FeatureNavigationTest {
         val state = mutableStateOf(AppUiState(user = viewer, isRestoring = false,
             desks = DeskState(desks = listOf(DeskDto("desk", "Desk")), loaded = true)))
         compose.setContent { SnapperTheme { SnapperApp(state.value, actions()) } }
-        compose.onNodeWithTag("nav.system").assertDoesNotExist()
-        compose.onNodeWithTag("nav.desks").performScrollTo().performClick()
+        compose.onNodeWithTag("home.entry.health").assertDoesNotExist()
+        compose.openTab("settings")
+        compose.onNodeWithTag("settings.desks").performScrollTo().performClick()
         compose.onNodeWithTag("desk.attach").assertDoesNotExist()
         compose.onNodeWithTag("desk.username").assertDoesNotExist()
         compose.runOnIdle {
             val permissions = setOf("read:system_status")
             state.value = state.value.copy(user = viewer.copy(effectivePermissions = permissions.toList()), system = SystemState(permissions = permissions))
         }
-        compose.onNodeWithTag("nav.system").performScrollTo().performClick()
+        compose.openHomeEntry("health")
         compose.onNodeWithTag("system.health").assertExists()
         compose.onNodeWithTag("system.users").assertDoesNotExist()
         compose.runOnIdle {
             val permissions = setOf("manage:users")
             state.value = state.value.copy(user = viewer.copy(role = "admin", effectivePermissions = permissions.toList()), system = SystemState(permissions = permissions))
         }
-        compose.onNodeWithTag("system.users").assertExists()
         compose.onNodeWithTag("system.health").assertDoesNotExist()
+        compose.onNodeWithTag("home.entry.health").assertDoesNotExist()
+        compose.openHomeEntry("users")
+        compose.onNodeWithTag("system.users").assertExists()
     }
 }

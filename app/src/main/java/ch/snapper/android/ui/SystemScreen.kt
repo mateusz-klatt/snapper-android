@@ -22,14 +22,17 @@ import ch.snapper.android.features.system.SystemFeedState
 import ch.snapper.android.features.system.SystemState
 import java.util.Locale
 
-/** Stateless, permission-gated feeds. Session scope and request generations belong to the caller. */
-internal fun LazyListScope.systemScreen(state: SystemState, actions: SystemActions) {
-    statusSection(state, actions)
-    healthSection(state, actions)
-    strategiesSection(state, actions)
-    backtestsSection(state, actions)
-    usersSection(state, actions)
-    delegatesSection(state, actions)
+/**
+ * Stateless, permission-gated feeds, limited to [feeds] so each Home entry can show its own section. Session scope and
+ * request generations belong to the caller.
+ */
+internal fun LazyListScope.systemScreen(state: SystemState, actions: SystemActions, feeds: Collection<SystemFeed> = SystemFeed.entries) {
+    if (SystemFeed.STATUS in feeds) statusSection(state, actions)
+    if (SystemFeed.HEALTH in feeds) healthSection(state, actions)
+    if (SystemFeed.STRATEGIES in feeds) strategiesSection(state, actions)
+    if (SystemFeed.BACKTESTS in feeds) backtestsSection(state, actions)
+    if (SystemFeed.USERS in feeds) usersSection(state, actions)
+    if (SystemFeed.DELEGATES in feeds) delegatesSection(state, actions)
 }
 
 private fun LazyListScope.statusSection(state: SystemState, actions: SystemActions) {

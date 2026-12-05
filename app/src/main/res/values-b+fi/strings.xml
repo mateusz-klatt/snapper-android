@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">Istunto tai lompakko on vaihtunut. Avaa uusi toimeksianto nykyiseltä tililtä.</string>
     <string name="order_enabled" formatted="false">Käytössä</string>
     <string name="order_disabled" formatted="false">Pois käytöstä</string>
-    <string name="system_tools" formatted="false">Yleiskatsaus</string>
     <string name="desk_attach_button" formatted="false">Lisää katselija</string>
     <string name="desk_attach_desk_label" formatted="false">Kaupankäyntiyksikkö</string>
     <string name="desk_nav_title" formatted="false">Omat kaupankäyntiyksiköt</string>
@@ -540,4 +539,10 @@
     <string name="wallet_picker_paper_label">%1$s (simuloitu)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Valitse lompakko</string>
     <string name="wallet_error_load_failed" formatted="false">Lompakoiden lataaminen epäonnistui</string>
+    <string name="nav_more">Lisää</string>
+    <string name="nav_back">Takaisin</string>
+    <string name="nav_accounts">Tilit</string>
+    <string name="positions_view_current">Nykyiset</string>
+    <string name="positions_view_timeline">P&amp;L-aikajana</string>
+    <string name="settings_notification_preferences">Hallinnoi asetuksia</string>
 </resources>

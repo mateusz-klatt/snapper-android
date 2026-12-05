@@ -116,10 +116,10 @@ class SnapperAppTest {
         val user = UserDto(username = "reader", role = "viewer", effectivePermissions = listOf("read:positions"))
         val state = mutableStateOf(AppUiState(user = user, isRestoring = false))
         compose.setContent { SnapperTheme { SnapperApp(state.value, actions()) } }
-        compose.onNodeWithTag("nav.positions").assertExists().performClick()
+        compose.tapNav("nav.positions")
         compose.onNodeWithTag("nav.orders").assertDoesNotExist()
         compose.onNodeWithTag("nav.alerts").assertDoesNotExist()
-        compose.onNodeWithTag("nav.market").assertDoesNotExist()
+        compose.onNodeWithTag("home.entry.market").assertDoesNotExist()
         compose.runOnIdle { state.value = state.value.copy(user = user.copy(effectivePermissions = emptyList())) }
         compose.onNodeWithTag("nav.positions").assertDoesNotExist()
         compose.onNodeWithTag("wallet.picker").assertExists()
@@ -139,7 +139,7 @@ class SnapperAppTest {
         }
         compose.onNodeWithTag("privacy.policy").performScrollTo().performClick()
         compose.runOnIdle { state.value = state.value.copy(user = UserDto("reader", "viewer")) }
-        compose.onNodeWithTag("nav.settings").performClick()
+        compose.tapNav("nav.settings")
         compose.onNodeWithTag("privacy.policy").performScrollTo().performClick()
         compose.runOnIdle {
             assertEquals(List(2) { "https://snapper.ch/android-privacy-policy.html" }, opened)
@@ -158,7 +158,7 @@ class SnapperAppTest {
                 }))
             }
         }
-        compose.onNodeWithTag("nav.settings").performScrollTo().performClick()
+        compose.openTab("settings")
         compose.onNodeWithText("English").assertDoesNotExist()
         compose.onNodeWithText("Polski").assertDoesNotExist()
         compose.onNodeWithTag("language.menu").performScrollTo().performClick()

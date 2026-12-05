@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">Setan eða veskið hefur breyst. Opnaðu ný fyrirmæli af núverandi reikningi.</string>
     <string name="order_enabled" formatted="false">Virkt</string>
     <string name="order_disabled" formatted="false">Óvirkt</string>
-    <string name="system_tools" formatted="false">Yfirlit</string>
     <string name="desk_attach_button" formatted="false">Bæta við skoðanda</string>
     <string name="desk_attach_desk_label" formatted="false">Viðskiptaborð</string>
     <string name="desk_nav_title" formatted="false">Viðskiptaborðin mín</string>
@@ -540,4 +539,10 @@
     <string name="wallet_picker_paper_label">%1$s (sýndarviðskipti)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Veldu veski</string>
     <string name="wallet_error_load_failed" formatted="false">Ekki tókst að hlaða veskjum</string>
+    <string name="nav_more">Meira</string>
+    <string name="nav_back">Til baka</string>
+    <string name="nav_accounts">Reikningar</string>
+    <string name="positions_view_current">Núverandi</string>
+    <string name="positions_view_timeline">P&amp;L-tímalína</string>
+    <string name="settings_notification_preferences">Stjórna stillingum</string>
 </resources>

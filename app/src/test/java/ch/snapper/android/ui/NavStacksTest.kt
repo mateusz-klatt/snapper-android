@@ -1,0 +1,157 @@
+package ch.snapper.android.ui
+
+import ch.snapper.android.data.UserDto
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class NavStacksTest {
+    @Test
+    fun pushPopAndReselectBehaveLikeIosNavigationStacks() {
+        val home = NavStacks().push(Route.MARKET).push(Route.MARKET)
+        assertEquals(listOf(Route.HOME, Route.MARKET), home.stack())
+        assertTrue(home.canPop)
+        val switched = home.select(Route.MORE).push(Route.SETTINGS).push(Route.DESKS)
+        assertEquals(Route.DESKS, switched.current)
+        assertEquals(Route.MARKET, switched.select(Route.HOME).current)
+        assertEquals(Route.SETTINGS, switched.pop().current)
+        assertEquals(Route.MORE, switched.select(Route.MORE).current)
+        assertEquals(Route.MARKET, switched.select(Route.MORE).select(Route.HOME).current)
+        assertEquals(Route.HOME, home.pop().pop().current)
+        assertFalse(NavStacks().canPop)
+    }
+
+    @Test
+    fun encodedStacksRestoreAndIgnoreUnknownRoutes() {
+        val nav = NavStacks().push(Route.HEALTH).select(Route.MORE).push(Route.SETTINGS).push(Route.NOTIFICATIONS)
+        assertEquals(nav, NavStacks.decode(nav.encode()))
+        assertEquals(NavStacks(Route.HOME), NavStacks.decode("GONE;x;GONE:3,MARKET:4"))
+        assertEquals(Route.ALERTS, NavStacks(Route.ALERTS, mapOf(Route.ALERTS to listOf(NavStacks.root(Route.HOME)))).current)
+    }
+
+    @Test
+    fun overflowMatchesIphoneMoreTab() {
+        assertEquals(listOf(Route.HOME, Route.POSITIONS, Route.ORDERS, Route.ALERTS, Route.MORE), Route.bar(Route.TABS))
+        assertEquals(listOf(Route.ACCOUNTS, Route.SIGNALS, Route.SETTINGS), Route.overflow(Route.TABS))
+        val five = Route.TABS - Route.ACCOUNTS - Route.SIGNALS
+        assertEquals(five, Route.bar(five))
+        assertEquals(emptyList<Route>(), Route.overflow(five))
+    }
+
+    @Test
+    fun normalizationDropsHiddenTabsAndRevokedScreens() {
+        val nav = NavStacks().push(Route.MARKET).select(Route.MORE).push(Route.SIGNALS)
+        val narrowed = nav.normalized(listOf(Route.HOME, Route.SETTINGS), emptyList(), setOf(Route.HOME, Route.SETTINGS))
+        assertEquals(Route.HOME, narrowed.selected)
+        assertEquals(listOf(Route.HOME), narrowed.stack())
+        assertEquals(setOf(Route.HOME), narrowed.stacks.keys)
+        assertEquals(Route.HOME, narrowed.current)
+        assertEquals(Route.SETTINGS, NavStacks(Route.MORE).normalized(listOf(Route.SETTINGS), emptyList(), emptySet()).selected)
+    }
+
+    @Test
+    fun normalizationIsStableSoItCanBeWrittenBack() {
+        val nav = NavStacks().push(Route.MARKET).push(Route.HEALTH)
+        val allowed = setOf(Route.HOME, Route.HEALTH, Route.SETTINGS)
+        val pruned = nav.normalized(listOf(Route.HOME, Route.SETTINGS), emptyList(), allowed)
+        assertEquals(Route.HOME, pruned.current)
+        assertEquals(pruned, pruned.normalized(listOf(Route.HOME, Route.SETTINGS), emptyList(), allowed + Route.MARKET))
+    }
+
+    @Test
+    fun tabLeavingTheOverflowIsRehomedOntoTheBar() {
+        val all = Route.entries.toSet()
+        val nav = NavStacks(Route.MORE).push(Route.ACCOUNTS)
+        val visible = Route.TABS - Route.POSITIONS
+        val rehomed = nav.normalized(Route.bar(visible), Route.overflow(visible), all)
+        assertEquals(Route.ACCOUNTS, rehomed.selected)
+        assertEquals(Route.ACCOUNTS, rehomed.current)
+        assertFalse(rehomed.canPop)
+        val background = nav.select(Route.HOME).normalized(Route.bar(visible), Route.overflow(visible), all)
+        assertEquals(Route.HOME, background.selected)
+        assertEquals(listOf(Route.MORE), background.stack(Route.MORE))
+        assertEquals(nav.stacks, nav.normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all).stacks)
+    }
+
+    @Test
+    fun everyPushGetsAFreshIdAndDroppedEntriesLeaveTheLiveSet() {
+        val first = NavStacks().push(Route.MARKET)
+        val firstId = first.currentEntry.id
+        assertTrue(firstId in first.liveIds)
+        val again = first.select(Route.HOME).push(Route.MARKET)
+        assertTrue(again.currentEntry.id > firstId)
+        assertFalse(firstId in again.liveIds)
+        assertFalse(firstId in first.pop().liveIds)
+        val pruned = first.normalized(listOf(Route.HOME), emptyList(), setOf(Route.HOME))
+        assertFalse(firstId in pruned.liveIds)
+        assertEquals(again.nextId, NavStacks.decode(again.encode()).nextId)
+        assertEquals(NavStacks.root(Route.HOME).id, NavStacks().currentEntry.id)
+    }
+
+    @Test
+    fun sessionBelongsToOneIdentityAndOwnsOnlyLiveScrollKeys() {
+        val session = NavSession("alice|https://a", NavStacks().push(Route.MARKET), timeline = true)
+        assertEquals(session, NavSession.decode(session.encode()))
+        assertEquals(session, session.forIdentity("alice|https://a"))
+        assertEquals(NavSession("bob|https://a"), session.forIdentity("bob|https://a"))
+        assertTrue(session.isLive(session.listKey))
+        val popped = session.copy(nav = session.nav.pop())
+        assertFalse(popped.isLive(session.listKey))
+        assertTrue(popped.isLive(popped.listKey))
+        assertFalse(session.forIdentity("bob|https://a").isLive(popped.listKey))
+        assertFalse(session.isLive("garbage"))
+    }
+
+    @Test
+    fun aTabLeavingTheBarLosesItsRootAndTheTimelineSegmentResetsWithPositions() {
+        val all = Route.entries.toSet()
+        val withSignals = listOf(Route.HOME, Route.POSITIONS, Route.SIGNALS, Route.SETTINGS)
+        val session = NavSession("a", NavStacks(Route.SIGNALS), timeline = true).normalized(withSignals, all)
+        val signalsKey = session.listKey
+        assertTrue(session.isLive(signalsKey))
+        val revoked = session.normalized(withSignals - Route.SIGNALS - Route.POSITIONS, all)
+        assertFalse(revoked.isLive(signalsKey))
+        assertFalse(revoked.nav.liveIds.contains(NavStacks.root(Route.POSITIONS).id))
+        assertFalse(revoked.timeline)
+        assertEquals(Route.HOME, revoked.nav.selected)
+        val regranted = revoked.normalized(withSignals, all)
+        assertFalse(regranted.timeline)
+        assertTrue(regranted.isLive(signalsKey))
+        val overflowed = NavStacks(Route.MORE).push(Route.SETTINGS).normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all)
+        assertFalse(NavStacks.root(Route.SETTINGS).id in overflowed.liveIds)
+        assertTrue(overflowed.currentEntry.id in overflowed.liveIds)
+        val noMore = overflowed.normalized(listOf(Route.HOME, Route.SETTINGS), emptyList(), all)
+        assertFalse(overflowed.currentEntry.id in noMore.liveIds)
+        assertFalse(NavStacks.root(Route.MORE).id in noMore.liveIds)
+    }
+
+    @Test
+    fun gatesFollowIosHomeEntries() {
+        fun user(vararg permissions: String, wallet: String? = null, delegate: String? = null) =
+            UserDto("u", "viewer", "id", activeWalletPublicId = wallet, effectivePermissions = permissions.toList(), delegatePublicId = delegate)
+        assertTrue(Route.SETTINGS.isAllowed(user()))
+        assertFalse(Route.MARKET.isAllowed(user()))
+        assertTrue(Route.HEALTH.isAllowed(user("read:system_status")))
+        assertFalse(Route.BACKTESTS.isAllowed(user("read:backtests")))
+        assertTrue(Route.BACKTESTS.isAllowed(user("read:backtests", wallet = "w")))
+        assertTrue(Route.USERS.isAllowed(user("manage:users")))
+        assertTrue(Route.PROCESSES.isAllowed(user("read:processes")))
+        assertTrue(Route.AI_REVIEWS.isAllowed(user("read:signals", delegate = "d")))
+        assertFalse(Route.AI_REVIEWS.isAllowed(user("read:signals")))
+    }
+
+    @Test fun navIdentityChangesWithUserDelegateAndBackendButNotDeskOrWallet() {
+        val base = UserDto("u", "trader", "user-1", primaryOperatorPublicId = "op-1", delegatePublicId = "del-1")
+        val id = navIdentity(base, "https://a")
+        assertEquals(id, navIdentity(base.copy(activeWalletPublicId = "w-2", username = "renamed"), "https://a"))
+        assertEquals(id, navIdentity(base.copy(primaryOperatorPublicId = "op-2"), "https://a"))
+        assertEquals(id, navIdentity(base.copy(primaryOperatorPublicId = null), "https://a"))
+        listOf(
+            navIdentity(base.copy(publicId = "user-2"), "https://a"),
+            navIdentity(base.copy(delegatePublicId = "del-2"), "https://a"),
+            navIdentity(base.copy(delegatePublicId = null), "https://a"),
+            navIdentity(base, "https://b"),
+        ).forEach { assertTrue(it != id) }
+    }
+}

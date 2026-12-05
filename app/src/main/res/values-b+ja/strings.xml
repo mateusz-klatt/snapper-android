@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">セッションまたはウォレットが変更されました。現在の口座から新しい注文を開いてください。</string>
     <string name="order_enabled" formatted="false">有効</string>
     <string name="order_disabled" formatted="false">無効</string>
-    <string name="system_tools" formatted="false">概要</string>
     <string name="desk_attach_button" formatted="false">閲覧者を追加</string>
     <string name="desk_attach_desk_label" formatted="false">デスク</string>
     <string name="desk_nav_title" formatted="false">マイデスク</string>
@@ -539,4 +538,10 @@
     <string name="wallet_picker_paper_label">%1$s（ペーパー）</string>
     <string name="wallet_picker_select_wallet" formatted="false">ウォレットを選択</string>
     <string name="wallet_error_load_failed" formatted="false">ウォレットを読み込めませんでした</string>
+    <string name="nav_more">その他</string>
+    <string name="nav_back">戻る</string>
+    <string name="nav_accounts">アカウント</string>
+    <string name="positions_view_current">現在</string>
+    <string name="positions_view_timeline">P&amp;L推移</string>
+    <string name="settings_notification_preferences">設定を管理</string>
 </resources>

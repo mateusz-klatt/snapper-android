@@ -28,8 +28,8 @@ class ActionNavigationTest {
     @Test fun administrativeRoleDoesNotExposeUnauthorizedCommands() {
         val user = UserDto("admin", "admin", "u", effectivePermissions = listOf("read:positions"))
         compose.setContent { SnapperTheme { SnapperApp(AppUiState(user = user, isRestoring = false), actions()) } }
-        compose.onNodeWithTag("nav.processes").assertDoesNotExist()
-        compose.onNodeWithTag("nav.ai_reviews").assertDoesNotExist()
+        compose.onNodeWithTag("home.entry.processes").assertDoesNotExist()
+        compose.onNodeWithTag("home.aiReviews").assertDoesNotExist()
     }
 
     @Test fun delegateCanOpenPendingReviewsWithoutAuditPermission() {
@@ -38,7 +38,7 @@ class ActionNavigationTest {
         compose.setContent { SnapperTheme {
             SnapperApp(AppUiState(user = user, isRestoring = false), actions().copy(loadAiReviews = { reads++ }))
         } }
-        compose.onNodeWithTag("nav.ai_reviews").performScrollTo().performClick()
+        compose.openHomeEntry("ai_reviews")
         compose.runOnIdle { assertEquals(1, reads) }
     }
 
@@ -55,7 +55,7 @@ class ActionNavigationTest {
             staleMarkLabel = stringResource(R.string.positions_mark_stale)
             SnapperTheme { SnapperApp(state.value, actions().copy(openPositionAction = { _, kind -> selected += kind })) }
         }
-        compose.onNodeWithTag("nav.positions").performScrollTo().performClick()
+        compose.openTab("positions")
         compose.onNodeWithTag("position.p.mark-staleness").performScrollTo().assertTextEquals(staleMarkLabel)
         compose.onNodeWithTag("position.p.close").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(listOf(PositionActionKind.CLOSE), selected) }

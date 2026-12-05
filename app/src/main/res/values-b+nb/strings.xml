@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">Økten eller lommeboken er endret. Åpne en ny ordre fra gjeldende konto.</string>
     <string name="order_enabled" formatted="false">Aktivert</string>
     <string name="order_disabled" formatted="false">Deaktivert</string>
-    <string name="system_tools" formatted="false">Oversikt</string>
     <string name="desk_attach_button" formatted="false">Legg til observatør</string>
     <string name="desk_attach_desk_label" formatted="false">Desk</string>
     <string name="desk_nav_title" formatted="false">Mine desker</string>
@@ -540,4 +539,10 @@
     <string name="wallet_picker_paper_label">%1$s (demo)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Velg lommebok</string>
     <string name="wallet_error_load_failed" formatted="false">Kunne ikke laste lommebøker</string>
+    <string name="nav_more">Mer</string>
+    <string name="nav_back">Tilbake</string>
+    <string name="nav_accounts">Kontoer</string>
+    <string name="positions_view_current">Gjeldende</string>
+    <string name="positions_view_timeline">P&amp;L-tidslinje</string>
+    <string name="settings_notification_preferences">Administrer innstillinger</string>
 </resources>
