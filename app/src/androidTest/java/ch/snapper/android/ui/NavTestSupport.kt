@@ -23,8 +23,8 @@ internal fun SemanticsNodeInteractionsProvider.openTab(tab: String) {
     onNodeWithTag("more.$tab").performClick()
 }
 
-/** Opens a Home drill-down; the AI reviews entry keeps the summary card's tag. */
+/** Opens a Home drill-down entry card through its semantic click. */
 internal fun SemanticsNodeInteractionsProvider.openHomeEntry(entry: String) {
     openTab("home")
-    onNodeWithTag(if (entry == "ai_reviews") "home.aiReviews" else "home.entry.$entry").performScrollTo().performClick()
+    onNodeWithTag("home.entry.$entry").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
 }

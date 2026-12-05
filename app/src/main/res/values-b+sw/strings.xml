@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Onyesha upya</string>
     <string name="exchange" formatted="false">Soko</string>
     <string name="empty" formatted="false">Hakuna rekodi zinazopatikana.</string>
-    <string name="snapshot_note" formatted="false">Data ya picha ya muda fulani. Onyesha upya ili kupata rekodi za karibuni zinazopatikana.</string>
     <string name="error_origin" formatted="false">Weka anwani halali ya msingi ya seva inayotumia HTTPS.</string>
     <string name="error_credentials" formatted="false">Jina la mtumiaji au nenosiri si sahihi.</string>
     <string name="error_session" formatted="false">Kipindi chako kimeisha. Tafadhali ingia tena.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Oda zinazoendelea</string>
     <string name="home_section_latest_alert">Arifa ya mwisho</string>
     <string name="home_section_recent_orders">Oda za hivi karibuni</string>
+    <string name="home_entry_market_subtitle" formatted="false">Mishumaa ya moja kwa moja - kwenye masoko mbalimbali</string>
+    <string name="home_entry_health_subtitle" formatted="false">Miunganisho, mada na utambuzi wa mapengo</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Majaribio ya nyuma ya mkakati</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Hali ya huduma na matumizi ya rasilimali</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Maamuzi ya wakala wa AI</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Mikakati ya biashara iliyosanidiwa</string>
+    <string name="home_entry_users_subtitle" formatted="false">Akaunti za watumiaji wa jukwaa</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">Ufikiaji wa MCP kwa mawakala wa AI</string>
+    <string name="home_ai_reviews_pending_badge">Mapitio yanayosubiri: %d</string>
     <string name="home_position_qty_at_price">Kiasi: %1$s kwa %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">sekunde %1$d iliyopita</item>

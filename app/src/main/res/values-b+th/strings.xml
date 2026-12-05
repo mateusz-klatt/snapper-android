@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">รีเฟรช</string>
     <string name="exchange" formatted="false">ตลาดซื้อขาย</string>
     <string name="empty" formatted="false">ไม่มีรายการ</string>
-    <string name="snapshot_note" formatted="false">ข้อมูลสแนปช็อต รีเฟรชเพื่อรับรายการล่าสุดที่มี</string>
     <string name="error_origin" formatted="false">ป้อนที่อยู่ต้นทางแบ็กเอนด์ HTTPS ที่ถูกต้อง</string>
     <string name="error_credentials" formatted="false">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</string>
     <string name="error_session" formatted="false">เซสชันหมดอายุแล้ว โปรดเข้าสู่ระบบอีกครั้ง</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">คำสั่งที่ใช้งานอยู่</string>
     <string name="home_section_latest_alert">การแจ้งเตือนล่าสุด</string>
     <string name="home_section_recent_orders">คำสั่งล่าสุด</string>
+    <string name="home_entry_market_subtitle" formatted="false">แท่งเทียนเรียลไทม์ · ข้ามเอ็กซ์เชนจ์</string>
+    <string name="home_entry_health_subtitle" formatted="false">การเชื่อมต่อ หัวข้อ และการตรวจจับช่องว่าง</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">การรันแบ็กเทสต์กลยุทธ์</string>
+    <string name="home_entry_processes_subtitle" formatted="false">สถานะบริการและการใช้ทรัพยากร</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">การตัดสินใจของตัวแทน AI</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">กลยุทธ์การเทรดที่กำหนดค่าไว้</string>
+    <string name="home_entry_users_subtitle" formatted="false">บัญชีผู้ใช้แพลตฟอร์ม</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">การเข้าถึง MCP สำหรับเอเจนต์ AI</string>
+    <string name="home_ai_reviews_pending_badge">การตรวจทานที่รอดำเนินการ: %d</string>
     <string name="home_position_qty_at_price">จำนวน: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="other">%1$d วินาทีที่แล้ว</item>

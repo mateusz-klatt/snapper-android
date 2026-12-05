@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">更新</string>
     <string name="exchange" formatted="false">取引所</string>
     <string name="empty" formatted="false">記録はありません。</string>
-    <string name="snapshot_note" formatted="false">スナップショットデータです。最新の記録を取得するには更新してください。</string>
     <string name="error_origin" formatted="false">有効な HTTPS バックエンドのオリジンを入力してください。</string>
     <string name="error_credentials" formatted="false">ユーザー名またはパスワードが正しくありません。</string>
     <string name="error_session" formatted="false">セッションの有効期限が切れました。再度サインインしてください。</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">有効注文</string>
     <string name="home_section_latest_alert">最新アラート</string>
     <string name="home_section_recent_orders">最近の注文</string>
+    <string name="home_entry_market_subtitle" formatted="false">リアルタイムローソク足・複数取引所</string>
+    <string name="home_entry_health_subtitle" formatted="false">接続、トピック、ギャップ検出</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">戦略バックテストの実行</string>
+    <string name="home_entry_processes_subtitle" formatted="false">サービスの状態とリソース使用状況</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">AIデリゲートの判定</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">設定済みの取引戦略</string>
+    <string name="home_entry_users_subtitle" formatted="false">プラットフォームのユーザーアカウント</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">AI エージェント向けの MCP アクセス</string>
+    <string name="home_ai_reviews_pending_badge">保留中のレビュー：%d</string>
     <string name="home_position_qty_at_price">数量：%1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="other">%1$d秒前</item>

@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">रीफ़्रेश करें</string>
     <string name="exchange" formatted="false">एक्सचेंज</string>
     <string name="empty" formatted="false">कोई रिकॉर्ड उपलब्ध नहीं है।</string>
-    <string name="snapshot_note" formatted="false">स्नैपशॉट डेटा। नवीनतम उपलब्ध रिकॉर्ड पाने के लिए रीफ़्रेश करें।</string>
     <string name="error_origin" formatted="false">मान्य HTTPS बैकएंड ओरिजिन दर्ज करें।</string>
     <string name="error_credentials" formatted="false">यूज़रनेम या पासवर्ड गलत है।</string>
     <string name="error_session" formatted="false">आपका सत्र समाप्त हो गया है। कृपया फिर से साइन इन करें।</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">एक्टिव ऑर्डर</string>
     <string name="home_section_latest_alert">नवीनतम अलर्ट</string>
     <string name="home_section_recent_orders">हालिया ऑर्डर</string>
+    <string name="home_entry_market_subtitle" formatted="false">लाइव कैंडल्स · क्रॉस-एक्सचेंज</string>
+    <string name="home_entry_health_subtitle" formatted="false">कनेक्शन, विषय और गैप डिटेक्शन</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">रणनीति बैकटेस्ट रन</string>
+    <string name="home_entry_processes_subtitle" formatted="false">सेवा स्थिति और संसाधन उपयोग</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">AI प्रतिनिधि के निर्णय</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">कॉन्फ़िगर की गई ट्रेडिंग रणनीतियाँ</string>
+    <string name="home_entry_users_subtitle" formatted="false">प्लेटफ़ॉर्म उपयोगकर्ता खाते</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">AI एजेंट के लिए MCP एक्सेस</string>
+    <string name="home_ai_reviews_pending_badge">लंबित समीक्षाएँ: %d</string>
     <string name="home_position_qty_at_price">मात्रा: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d सेकंड पहले</item>

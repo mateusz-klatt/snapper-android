@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">تحديث</string>
     <string name="exchange" formatted="false">البورصة</string>
     <string name="empty" formatted="false">لا توجد سجلات متاحة.</string>
-    <string name="snapshot_note" formatted="false">بيانات لقطة محفوظة. حدّث لاسترجاع أحدث السجلات المتاحة.</string>
     <string name="error_origin" formatted="false">أدخل عنوان أصل صالحًا للخادم الخلفي يستخدم HTTPS.</string>
     <string name="error_credentials" formatted="false">اسم المستخدم أو كلمة المرور غير صحيحة.</string>
     <string name="error_session" formatted="false">انتهت صلاحية جلستك. يُرجى تسجيل الدخول مجددًا.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">الأوامر النشطة</string>
     <string name="home_section_latest_alert">آخر تنبيه</string>
     <string name="home_section_recent_orders">الأوامر الحديثة</string>
+    <string name="home_entry_market_subtitle" formatted="false">شموع مباشرة · عبر البورصات</string>
+    <string name="home_entry_health_subtitle" formatted="false">الاتصالات والمواضيع واكتشاف الفجوات</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">عمليات تشغيل الاختبار الرجعي للاستراتيجية</string>
+    <string name="home_entry_processes_subtitle" formatted="false">حالة الخدمة واستخدام الموارد</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">قرارات وكيل الذكاء الاصطناعي</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">استراتيجيات التداول المُعدَّة</string>
+    <string name="home_entry_users_subtitle" formatted="false">حسابات مستخدمي المنصة</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">وصول MCP لوكلاء AI</string>
+    <string name="home_ai_reviews_pending_badge">المراجعات المعلقة: %d</string>
     <string name="home_position_qty_at_price">الكمية: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="zero">قبل %1$d ثانية</item>

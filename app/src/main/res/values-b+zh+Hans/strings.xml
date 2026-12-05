@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">刷新</string>
     <string name="exchange" formatted="false">交易所</string>
     <string name="empty" formatted="false">暂无记录。</string>
-    <string name="snapshot_note" formatted="false">快照数据。请刷新以获取最新可用记录。</string>
     <string name="error_origin" formatted="false">请输入有效的 HTTPS 后端源地址。</string>
     <string name="error_credentials" formatted="false">用户名或密码不正确。</string>
     <string name="error_session" formatted="false">会话已过期。请重新登录。</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">活动订单</string>
     <string name="home_section_latest_alert">最新提醒</string>
     <string name="home_section_recent_orders">近期订单</string>
+    <string name="home_entry_market_subtitle" formatted="false">实时K线 · 跨交易所</string>
+    <string name="home_entry_health_subtitle" formatted="false">连接、主题和间隙检测</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">策略回测运行</string>
+    <string name="home_entry_processes_subtitle" formatted="false">服务状态和资源使用情况</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">AI 委托决策</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">已配置的交易策略</string>
+    <string name="home_entry_users_subtitle" formatted="false">平台用户账户</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">为 AI 智能体提供 MCP 访问</string>
+    <string name="home_ai_reviews_pending_badge">待处理审核：%d</string>
     <string name="home_position_qty_at_price">数量: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="other">%1$d 秒前</item>

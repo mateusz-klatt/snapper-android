@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Vernieuwen</string>
     <string name="exchange" formatted="false">Beurs</string>
     <string name="empty" formatted="false">Geen gegevens beschikbaar.</string>
-    <string name="snapshot_note" formatted="false">Momentopname. Vernieuw om de nieuwste beschikbare gegevens op te halen.</string>
     <string name="error_origin" formatted="false">Voer een geldig HTTPS-backendadres in.</string>
     <string name="error_credentials" formatted="false">De gebruikersnaam of het wachtwoord is onjuist.</string>
     <string name="error_session" formatted="false">Je sessie is verlopen. Meld je opnieuw aan.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Actieve orders</string>
     <string name="home_section_latest_alert">Laatste alert</string>
     <string name="home_section_recent_orders">Recente orders</string>
+    <string name="home_entry_market_subtitle" formatted="false">Live candles · over meerdere beurzen</string>
+    <string name="home_entry_health_subtitle" formatted="false">Verbindingen, topics en gapdetectie</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Strategie-backtestruns</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Servicestatus en resourcegebruik</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Beslissingen van AI-gedelegeerde</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Geconfigureerde handelsstrategieën</string>
+    <string name="home_entry_users_subtitle" formatted="false">Gebruikersaccounts van het platform</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">MCP-toegang voor AI-agents</string>
+    <string name="home_ai_reviews_pending_badge">Openstaande beoordelingen: %d</string>
     <string name="home_position_qty_at_price">Aantal: %1$s tegen %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d seconde geleden</item>

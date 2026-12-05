@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Osveži</string>
     <string name="exchange" formatted="false">Berza</string>
     <string name="empty" formatted="false">Nema dostupnih zapisa.</string>
-    <string name="snapshot_note" formatted="false">Snimak podataka. Osvežite da preuzmete najnovije dostupne zapise.</string>
     <string name="error_origin" formatted="false">Unesite važeće HTTPS ishodište backenda.</string>
     <string name="error_credentials" formatted="false">Korisničko ime ili lozinka nisu tačni.</string>
     <string name="error_session" formatted="false">Vaša sesija je istekla. Prijavite se ponovo.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Aktivni nalozi</string>
     <string name="home_section_latest_alert">Poslednje upozorenje</string>
     <string name="home_section_recent_orders">Nedavni nalozi</string>
+    <string name="home_entry_market_subtitle" formatted="false">Sveće uživo · više berzi</string>
+    <string name="home_entry_health_subtitle" formatted="false">Veze, teme i otkrivanje praznina</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Izvršavanja bektesta strategije</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Status usluga i upotreba resursa</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Odluke AI delegata</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Konfigurisane strategije trgovanja</string>
+    <string name="home_entry_users_subtitle" formatted="false">Korisnički nalozi platforme</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">MCP pristup za AI agente</string>
+    <string name="home_ai_reviews_pending_badge">Pregledi na čekanju: %d</string>
     <string name="home_position_qty_at_price">Kol.: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">pre %1$d sekundu</item>

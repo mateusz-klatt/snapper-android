@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Yenile</string>
     <string name="exchange" formatted="false">Borsa</string>
     <string name="empty" formatted="false">Kayıt bulunmuyor.</string>
-    <string name="snapshot_note" formatted="false">Anlık görüntü verileri. Mevcut en son kayıtları almak için yenileyin.</string>
     <string name="error_origin" formatted="false">Geçerli bir HTTPS sunucu kök adresi girin.</string>
     <string name="error_credentials" formatted="false">Kullanıcı adı veya parola yanlış.</string>
     <string name="error_session" formatted="false">Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Aktif emirler</string>
     <string name="home_section_latest_alert">Son uyarı</string>
     <string name="home_section_recent_orders">Son emirler</string>
+    <string name="home_entry_market_subtitle" formatted="false">Canlı mumlar · borsalar arası</string>
+    <string name="home_entry_health_subtitle" formatted="false">Bağlantılar, konular ve boşluk algılama</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Strateji geriye dönük test çalıştırmaları</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Servis durumu ve kaynak kullanımı</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Yapay zekâ temsilcisi kararları</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Yapılandırılmış işlem stratejileri</string>
+    <string name="home_entry_users_subtitle" formatted="false">Platform kullanıcı hesapları</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">AI aracıları için MCP erişimi</string>
+    <string name="home_ai_reviews_pending_badge">Bekleyen incelemeler: %d</string>
     <string name="home_position_qty_at_price">Miktar: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d saniye önce</item>

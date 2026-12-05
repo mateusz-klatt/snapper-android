@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Muat semula</string>
     <string name="exchange" formatted="false">Bursa</string>
     <string name="empty" formatted="false">Tiada rekod tersedia.</string>
-    <string name="snapshot_note" formatted="false">Data snapshot. Muat semula untuk mendapatkan rekod terkini yang tersedia.</string>
     <string name="error_origin" formatted="false">Masukkan asal backend HTTPS yang sah.</string>
     <string name="error_credentials" formatted="false">Nama pengguna atau kata laluan tidak betul.</string>
     <string name="error_session" formatted="false">Sesi anda telah tamat tempoh. Sila log masuk semula.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Pesanan Aktif</string>
     <string name="home_section_latest_alert">Amaran terkini</string>
     <string name="home_section_recent_orders">Pesanan terkini</string>
+    <string name="home_entry_market_subtitle" formatted="false">Candlestick masa nyata · merentas bursa</string>
+    <string name="home_entry_health_subtitle" formatted="false">Sambungan, topik dan pengesanan jurang</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Larian backtest strategi</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Status perkhidmatan dan penggunaan sumber</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Keputusan delegat AI</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Strategi dagangan yang dikonfigurasikan</string>
+    <string name="home_entry_users_subtitle" formatted="false">Akaun pengguna platform</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">Akses MCP untuk ejen AI</string>
+    <string name="home_ai_reviews_pending_badge">Semakan tertunda: %d</string>
     <string name="home_position_qty_at_price">Kuantiti: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="other">%1$d saat lalu</item>

@@ -7,6 +7,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import ch.snapper.android.AppActions
@@ -22,6 +23,7 @@ import java.time.Instant
 import java.time.ZoneOffset
 import java.util.Locale
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -80,7 +82,7 @@ class HomeScreenUiTest {
         compose.onNodeWithTag("home.latestAlert").assertTextContains("Order filled")
         compose.onNodeWithTag("home.traderStatus").assertTextContains(runningLabel)
         compose.onNodeWithTag("home.aiReviews.pendingCount").assertTextEquals("4")
-        compose.onNodeWithTag("home.aiReviews").performScrollTo().performClick()
+        compose.onNodeWithTag("home.entry.ai_reviews").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle { assertEquals(1, openedAiReviews) }
         compose.onNodeWithTag("home.positions").assertExists()
         val positionRows = compose.onAllNodesWithTag("home.positions.row").assertCountEquals(2)
@@ -97,5 +99,76 @@ class HomeScreenUiTest {
             state.value = state.value.copy(home = state.value.home.copy(status = LiveConnectionStatus.STOPPED, lastHeartbeatAt = null, connectedAt = null))
         }
         compose.onNodeWithTag("home.connection").performScrollTo().assertTextEquals("Disconnected")
+    }
+
+    @Test fun sectionsFollowTheIosHomeOrder() {
+        val user = fullUser()
+        val position = PositionDto("p1", "BTC-USD", "kraken", BigDecimal.ONE, BigDecimal.ZERO, BigDecimal("50000"), BigDecimal.TEN, walletPublicId = "w1")
+        val order = OrderDto("o1", "c1", "ETH-USD", "kraken", "buy", "open", "limit", BigDecimal.ONE, BigDecimal.ZERO, "2026-10-16T11:59:00Z", walletPublicId = "w1")
+        val alert = AlertDto("a1", "2026-10-16T11:58:00Z", "order_fill_full", "high", true, "Order filled", "Bought ETH")
+        val status = SystemSystemStatusDataDto("s1", SystemProcessStatusDto("running"), emptyMap(), emptyList())
+        show(
+            AppUiState(
+                user = user,
+                snapshot = DashboardSnapshot(user, listOf(WalletDto("w1", "Primary", isPaper = true)), listOf(position), listOf(order), listOf(alert)),
+                isRestoring = false,
+                system = SystemState(user.effectivePermissions.orEmpty().toSet(), status = SystemFeedState(status)),
+                home = HomeState(pendingAiReviewCount = 2),
+            ),
+        )
+        val tags = listOf("wallet.picker", "home.latestAlert", "home.entry.market", "home.connection", "home.traderStatus") +
+            ENTRIES.drop(1).map { "home.entry.$it" } + listOf("home.positions", "home.orders")
+        val tops = tags.map { tag -> compose.onNodeWithTag(tag).fetchSemanticsNode().positionInRoot.y }
+        tops.zipWithNext().forEachIndexed { index, (above, below) ->
+            assertTrue("${tags[index]} should sit above ${tags[index + 1]}", above < below)
+        }
+    }
+
+    @Test fun marketCardNeedsMarketData() = assertGate("market", revoke = setOf("read:market_data"))
+
+    @Test fun healthCardNeedsSystemStatus() = assertGate("health", revoke = setOf("read:system_status"))
+
+    @Test fun backtestsCardNeedsBacktestsPermission() = assertGate("backtests", revoke = setOf("read:backtests"))
+
+    @Test fun backtestsCardNeedsAnActiveWallet() = assertGate("backtests", user = fullUser().copy(activeWalletPublicId = null))
+
+    @Test fun processesCardNeedsSystemStatusOrProcesses() =
+        assertGate("processes", revoke = setOf("read:system_status", "read:processes"), alsoHidden = setOf("health"))
+
+    @Test fun aiReviewsCardNeedsAuditPermissionOrDelegate() =
+        assertGate("ai_reviews", user = fullUser(setOf("read:ai_reviews")).copy(delegatePublicId = null))
+
+    @Test fun strategiesCardNeedsStrategiesPermission() = assertGate("strategies", revoke = setOf("read:strategies"))
+
+    @Test fun usersCardNeedsUsersPermission() = assertGate("users", revoke = setOf("read:users", "manage:users"))
+
+    @Test fun delegatesCardNeedsAiIntegrationPermission() = assertGate("delegates", revoke = setOf("read:ai_integration"))
+
+    private fun fullUser(revoke: Set<String> = emptySet()) =
+        UserDto("admin", "admin", "u1", activeWalletPublicId = "w1", delegatePublicId = "del-1", effectivePermissions = ALL_PERMISSIONS - revoke)
+
+    /** Shows Home without [entry]'s permission: only that card (and [alsoHidden] ones sharing the gate) disappear. */
+    private fun assertGate(entry: String, revoke: Set<String> = emptySet(), user: UserDto = fullUser(revoke), alsoHidden: Set<String> = emptySet()) {
+        show(AppUiState(user = user, isRestoring = false))
+        compose.onNodeWithTag("home.entry.$entry").assertDoesNotExist()
+        (ENTRIES - entry - alsoHidden).forEach { compose.onNodeWithTag("home.entry.$it").assertExists() }
+    }
+
+    private fun show(state: AppUiState) {
+        val actions = AppActions({ _, _ -> }, {}, {}, {}, {}, {}, {}, { _, _, _ -> })
+        compose.setContent {
+            CompositionLocalProvider(LocalNumberLocale provides Locale.ROOT, LocalDisplayTimeZone provides ZoneOffset.UTC) {
+                SnapperTheme { Column(Modifier.verticalScroll(rememberScrollState())) { HomeScreen(state, actions) } }
+            }
+        }
+    }
+
+    private companion object {
+        /** Entry tags in the iOS `HomeView.swift` order. */
+        val ENTRIES = listOf("market", "health", "backtests", "processes", "ai_reviews", "strategies", "users", "delegates")
+        val ALL_PERMISSIONS = listOf(
+            "read:system_status", "read:positions", "read:orders", "read:notifications", "read:signals", "read:market_data",
+            "read:backtests", "read:processes", "read:ai_reviews", "read:strategies", "read:users", "read:ai_integration",
+        )
     }
 }

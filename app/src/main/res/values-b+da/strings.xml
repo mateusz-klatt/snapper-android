@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Opdatér</string>
     <string name="exchange" formatted="false">Børs</string>
     <string name="empty" formatted="false">Ingen poster tilgængelige.</string>
-    <string name="snapshot_note" formatted="false">Øjebliksbillede af data. Opdatér for at hente de seneste tilgængelige poster.</string>
     <string name="error_origin" formatted="false">Indtast en gyldig HTTPS-adresse til backend.</string>
     <string name="error_credentials" formatted="false">Brugernavnet eller adgangskoden er forkert.</string>
     <string name="error_session" formatted="false">Din session er udløbet. Log ind igen.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Aktive ordrer</string>
     <string name="home_section_latest_alert">Seneste alarm</string>
     <string name="home_section_recent_orders">Seneste ordrer</string>
+    <string name="home_entry_market_subtitle" formatted="false">Live candles · på tværs af børser</string>
+    <string name="home_entry_health_subtitle" formatted="false">Forbindelser, emner og huldetektering</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Backtestkørsler for strategi</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Tjenestestatus og ressourceforbrug</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Beslutninger fra AI-delegat</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Konfigurerede handelsstrategier</string>
+    <string name="home_entry_users_subtitle" formatted="false">Brugerkonti på platformen</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">MCP-adgang til AI-agenter</string>
+    <string name="home_ai_reviews_pending_badge">Ventende reviews: %d</string>
     <string name="home_position_qty_at_price">Antal: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="one">%1$d sekund siden</item>

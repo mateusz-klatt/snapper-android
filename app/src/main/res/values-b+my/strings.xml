@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">ပြန်လည်မွမ်းမံပါ</string>
     <string name="exchange" formatted="false">အိတ်ချိန်း</string>
     <string name="empty" formatted="false">မှတ်တမ်း မရှိပါ။</string>
-    <string name="snapshot_note" formatted="false">အချိန်တစ်ခု၏ ဒေတာမှတ်တမ်းဖြစ်သည်။ ရရှိနိုင်သည့် နောက်ဆုံးမှတ်တမ်းများကို ရယူရန် ပြန်လည်မွမ်းမံပါ။</string>
     <string name="error_origin" formatted="false">မှန်ကန်သော HTTPS ဆာဗာ မူလလိပ်စာကို ထည့်ပါ။</string>
     <string name="error_credentials" formatted="false">အသုံးပြုသူအမည် သို့မဟုတ် စကားဝှက် မမှန်ပါ။</string>
     <string name="error_session" formatted="false">သင့်ဆက်ရှင် သက်တမ်းကုန်သွားပြီ။ ပြန်လည်ဝင်ရောက်ပါ။</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">လုပ်ဆောင်နေသော အော်ဒါများ</string>
     <string name="home_section_latest_alert">နောက်ဆုံးအချက်ပေးချက်</string>
     <string name="home_section_recent_orders">မကြာသေးမီ အော်ဒါများ</string>
+    <string name="home_entry_market_subtitle" formatted="false">တိုက်ရိုက် မီးတိုင်များ · ဈေးကွက်များအကြား</string>
+    <string name="home_entry_health_subtitle" formatted="false">ချိတ်ဆက်မှုများ၊ ခေါင်းစဉ်များနှင့် ကွက်လပ်ရှာဖွေမှု</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">မဟာဗျူဟာ နောက်ကြောင်းပြန် စမ်းသပ်မှု လုပ်ဆောင်ချက်များ</string>
+    <string name="home_entry_processes_subtitle" formatted="false">ဝန်ဆောင်မှုအခြေအနေနှင့် အရင်းအမြစ်အသုံးပြုမှု</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">AI ကိုယ်စားလှယ် ဆုံးဖြတ်ချက်များ</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">ပြင်ဆင်သတ်မှတ်ထားသော ကုန်သွယ်မှုနည်းဗျူဟာများ</string>
+    <string name="home_entry_users_subtitle" formatted="false">ပလက်ဖောင်း အသုံးပြုသူ အကောင့်များ</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">AI ကိုယ်စားလှယ်များအတွက် MCP ဝင်ရောက်ခွင့်</string>
+    <string name="home_ai_reviews_pending_badge">စောင့်ဆိုင်းနေသည့် ပြန်လည်သုံးသပ်မှုများ: %d</string>
     <string name="home_position_qty_at_price">အရေအတွက်: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="other">လွန်ခဲ့သော %1$d စက္ကန့်</item>

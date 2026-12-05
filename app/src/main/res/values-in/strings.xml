@@ -36,7 +36,6 @@
     <string name="refresh" formatted="false">Segarkan</string>
     <string name="exchange" formatted="false">Bursa</string>
     <string name="empty" formatted="false">Tidak ada catatan tersedia.</string>
-    <string name="snapshot_note" formatted="false">Data snapshot. Segarkan untuk mengambil catatan terbaru yang tersedia.</string>
     <string name="error_origin" formatted="false">Masukkan origin backend HTTPS yang valid.</string>
     <string name="error_credentials" formatted="false">Nama pengguna atau kata sandi salah.</string>
     <string name="error_session" formatted="false">Sesi Anda kedaluwarsa. Silakan masuk lagi.</string>
@@ -408,6 +407,15 @@
     <string name="home_active_orders">Pesanan aktif</string>
     <string name="home_section_latest_alert">Peringatan terbaru</string>
     <string name="home_section_recent_orders">Pesanan terbaru</string>
+    <string name="home_entry_market_subtitle" formatted="false">Candle real-time · lintas bursa</string>
+    <string name="home_entry_health_subtitle" formatted="false">Koneksi, topik, dan deteksi celah</string>
+    <string name="home_entry_backtests_subtitle" formatted="false">Eksekusi backtest strategi</string>
+    <string name="home_entry_processes_subtitle" formatted="false">Status layanan dan penggunaan sumber daya</string>
+    <string name="home_entry_ai_reviews_subtitle" formatted="false">Keputusan delegat AI</string>
+    <string name="home_entry_strategies_subtitle" formatted="false">Strategi trading yang dikonfigurasi</string>
+    <string name="home_entry_users_subtitle" formatted="false">Akun pengguna platform</string>
+    <string name="home_entry_delegates_subtitle" formatted="false">Akses MCP untuk agen AI</string>
+    <string name="home_ai_reviews_pending_badge">Tinjauan tertunda: %d</string>
     <string name="home_position_qty_at_price">Jumlah: %1$s @ %2$s</string>
     <plurals name="home_heartbeat_age_seconds">
         <item quantity="other">%1$d detik yang lalu</item>
