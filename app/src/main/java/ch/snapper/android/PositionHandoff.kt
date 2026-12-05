@@ -8,11 +8,14 @@ import ch.snapper.android.features.records.RecordFilters
 import java.math.BigDecimal
 
 /**
- * What a position action is offered for: the row, its cycle, wallet, mode, size and entry. A refresh that changes any of
+ * What a position action is offered for: the row, its instrument and venue, cycle, wallet, mode, size and entry. A refresh that changes any of
  * these under the same public ID is a different position, and an action offered for the old one must not reach it.
  */
 internal data class PositionBinding(
     val publicId: String,
+    val instrumentPublicId: String,
+    val instrument: String,
+    val exchange: String,
     val cyclePublicId: String?,
     val walletPublicId: String?,
     val mode: String,
@@ -20,7 +23,8 @@ internal data class PositionBinding(
     val averagePrice: BigDecimal?,
 ) {
     companion object {
-        fun of(position: PositionDto) = PositionBinding(position.publicId, position.positionCyclePublicId, position.walletPublicId,
+        fun of(position: PositionDto) = PositionBinding(position.publicId, position.instrumentPublicId, position.instrument,
+            position.exchange, position.positionCyclePublicId, position.walletPublicId,
             position.mode, position.quantity.stripTrailingZeros(), position.averagePrice?.stripTrailingZeros())
     }
 }

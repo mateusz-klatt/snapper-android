@@ -32,7 +32,8 @@ class PositionHandoffTest {
 
     @Test fun resolveRefusesANewCycleSizeOrEntryUnderTheSameId() {
         listOf(offered.copy(positionCyclePublicId = "cycle-2"), offered.copy(quantity = BigDecimal("1")),
-            offered.copy(averagePrice = BigDecimal("101")), offered.copy(mode = "live")).forEach { current ->
+            offered.copy(averagePrice = BigDecimal("101")), offered.copy(mode = "live"),
+            offered.copy(instrumentPublicId = "instrument-2"), offered.copy(instrument = "ETH-USD"), offered.copy(exchange = "other")).forEach { current ->
             assertNull(current.toString(), resolvePositionAction(offered, PositionActionKind.CLOSE, state(current)))
         }
     }
@@ -56,6 +57,7 @@ class PositionHandoffTest {
         val key = positionSheetKey(offered, state())
         assertEquals(key, positionSheetKey(offered.copy(unrealizedPnl = BigDecimal.ONE, markStale = true), state()))
         assertNotEquals(key, positionSheetKey(offered.copy(positionCyclePublicId = "cycle-2"), state()))
+        assertNotEquals(key, positionSheetKey(offered.copy(instrumentPublicId = "instrument-2"), state()))
         assertNotEquals(key, positionSheetKey(offered, state(user = user.copy(activeWalletPublicId = "w2"))))
         assertNotEquals(key, positionSheetKey(offered, state(user = user.copy(effectivePermissions = trader - "create:orders"))))
         assertNotEquals(key, positionSheetKey(offered, state(user = user.copy(publicId = "u2"))))
