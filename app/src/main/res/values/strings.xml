@@ -91,7 +91,6 @@
     <string name="order_session_changed">The session or wallet changed. Open a new order from the current account.</string>
     <string name="order_enabled">Enabled</string>
     <string name="order_disabled">Disabled</string>
-    <string name="system_tools">Overview</string>
     <string name="desk_attach_button">Add viewer</string>
     <string name="desk_attach_desk_label">Desk</string>
     <string name="desk_nav_title">My desks</string>
@@ -543,4 +542,10 @@
     <string name="wallet_picker_paper_label">%1$s (paper)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Select wallet</string>
     <string name="wallet_error_load_failed" formatted="false">Couldn\'t load wallets</string>
+    <string name="nav_more">More</string>
+    <string name="nav_back">Back</string>
+    <string name="nav_accounts">Accounts</string>
+    <string name="positions_view_current">Current</string>
+    <string name="positions_view_timeline">P&amp;L Timeline</string>
+    <string name="settings_notification_preferences">Manage preferences</string>
 </resources>

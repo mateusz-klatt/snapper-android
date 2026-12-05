@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">Sessionen eller plånboken har ändrats. Öppna en ny order från det aktuella kontot.</string>
     <string name="order_enabled" formatted="false">Aktiverad</string>
     <string name="order_disabled" formatted="false">Inaktiverad</string>
-    <string name="system_tools" formatted="false">Översikt</string>
     <string name="desk_attach_button" formatted="false">Lägg till läsare</string>
     <string name="desk_attach_desk_label" formatted="false">Desk</string>
     <string name="desk_nav_title" formatted="false">Mina deskar</string>
@@ -540,4 +539,10 @@
     <string name="wallet_picker_paper_label">%1$s (simulerad)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Välj plånbok</string>
     <string name="wallet_error_load_failed" formatted="false">Kunde inte ladda plånböcker</string>
+    <string name="nav_more">Mer</string>
+    <string name="nav_back">Tillbaka</string>
+    <string name="nav_accounts">Konton</string>
+    <string name="positions_view_current">Aktuellt</string>
+    <string name="positions_view_timeline">P&amp;L-tidslinje</string>
+    <string name="settings_notification_preferences">Hantera inställningar</string>
 </resources>

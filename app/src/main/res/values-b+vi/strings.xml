@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">Phiên hoặc ví đã thay đổi. Mở lệnh mới từ tài khoản hiện tại.</string>
     <string name="order_enabled" formatted="false">Đã bật</string>
     <string name="order_disabled" formatted="false">Đã tắt</string>
-    <string name="system_tools" formatted="false">Tổng quan</string>
     <string name="desk_attach_button" formatted="false">Thêm người xem</string>
     <string name="desk_attach_desk_label" formatted="false">Bàn giao dịch</string>
     <string name="desk_nav_title" formatted="false">Bàn giao dịch của tôi</string>
@@ -539,4 +538,10 @@
     <string name="wallet_picker_paper_label">%1$s (mô phỏng)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Chọn ví</string>
     <string name="wallet_error_load_failed" formatted="false">Không thể tải ví</string>
+    <string name="nav_more">Thêm</string>
+    <string name="nav_back">Quay lại</string>
+    <string name="nav_accounts">Tài khoản</string>
+    <string name="positions_view_current">Hiện tại</string>
+    <string name="positions_view_timeline">Dòng thời gian P&amp;L</string>
+    <string name="settings_notification_preferences">Quản lý tùy chọn</string>
 </resources>

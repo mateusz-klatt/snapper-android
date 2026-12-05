@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">Kipindi au pochi imebadilika. Fungua oda mpya kutoka kwenye akaunti ya sasa.</string>
     <string name="order_enabled" formatted="false">Imewashwa</string>
     <string name="order_disabled" formatted="false">Imezimwa</string>
-    <string name="system_tools" formatted="false">Muhtasari</string>
     <string name="desk_attach_button" formatted="false">Ongeza mtazamaji</string>
     <string name="desk_attach_desk_label" formatted="false">Dawati</string>
     <string name="desk_nav_title" formatted="false">Madawati yangu</string>
@@ -540,4 +539,10 @@
     <string name="wallet_picker_paper_label">%1$s (majaribio)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Chagua pochi</string>
     <string name="wallet_error_load_failed" formatted="false">Haikuweza kupakia pochi</string>
+    <string name="nav_more">Zaidi</string>
+    <string name="nav_back">Rudi</string>
+    <string name="nav_accounts">Akaunti</string>
+    <string name="positions_view_current">Za sasa</string>
+    <string name="positions_view_timeline">Mfululizo wa muda wa P&amp;L</string>
+    <string name="settings_notification_preferences">Dhibiti mapendeleo</string>
 </resources>

@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">Sessionen eller din wallet er ændret. Åbn en ny ordre fra den aktuelle konto.</string>
     <string name="order_enabled" formatted="false">Aktiveret</string>
     <string name="order_disabled" formatted="false">Deaktiveret</string>
-    <string name="system_tools" formatted="false">Oversigt</string>
     <string name="desk_attach_button" formatted="false">Tilføj læser</string>
     <string name="desk_attach_desk_label" formatted="false">Desk</string>
     <string name="desk_nav_title" formatted="false">Mine deske</string>
@@ -540,4 +539,10 @@
     <string name="wallet_picker_paper_label">%1$s (demo)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Vælg wallet</string>
     <string name="wallet_error_load_failed" formatted="false">Kunne ikke indlæse wallets</string>
+    <string name="nav_more">Mere</string>
+    <string name="nav_back">Tilbage</string>
+    <string name="nav_accounts">Konti</string>
+    <string name="positions_view_current">Aktuel</string>
+    <string name="positions_view_timeline">P&amp;L-tidslinje</string>
+    <string name="settings_notification_preferences">Administrer indstillinger</string>
 </resources>

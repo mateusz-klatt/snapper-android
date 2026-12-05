@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">A munkamenet vagy a pénztárca megváltozott. Nyisson új megbízást az aktuális fiókból.</string>
     <string name="order_enabled" formatted="false">Engedélyezve</string>
     <string name="order_disabled" formatted="false">Letiltva</string>
-    <string name="system_tools" formatted="false">Áttekintés</string>
     <string name="desk_attach_button" formatted="false">Megfigyelő hozzáadása</string>
     <string name="desk_attach_desk_label" formatted="false">Kereskedési részleg</string>
     <string name="desk_nav_title" formatted="false">Saját kereskedési részlegeim</string>
@@ -540,4 +539,10 @@
     <string name="wallet_picker_paper_label">%1$s (demó)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Pénztárca kiválasztása</string>
     <string name="wallet_error_load_failed" formatted="false">A pénztárcákat nem sikerült betölteni</string>
+    <string name="nav_more">Továbbiak</string>
+    <string name="nav_back">Vissza</string>
+    <string name="nav_accounts">Fiókok</string>
+    <string name="positions_view_current">Aktuális</string>
+    <string name="positions_view_timeline">P&amp;L-idővonal</string>
+    <string name="settings_notification_preferences">Beállítások kezelése</string>
 </resources>

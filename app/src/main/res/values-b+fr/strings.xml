@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">La session ou le portefeuille a changé. Ouvrez un nouvel ordre depuis le compte actuel.</string>
     <string name="order_enabled" formatted="false">Activé</string>
     <string name="order_disabled" formatted="false">Désactivé</string>
-    <string name="system_tools" formatted="false">Vue d’ensemble</string>
     <string name="desk_attach_button" formatted="false">Ajouter un observateur</string>
     <string name="desk_attach_desk_label" formatted="false">Desk</string>
     <string name="desk_nav_title" formatted="false">Mes desks</string>
@@ -541,4 +540,10 @@
     <string name="wallet_picker_paper_label">%1$s (simulé)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Sélectionner un portefeuille</string>
     <string name="wallet_error_load_failed" formatted="false">Impossible de charger les portefeuilles</string>
+    <string name="nav_more">Plus</string>
+    <string name="nav_back">Retour</string>
+    <string name="nav_accounts">Comptes</string>
+    <string name="positions_view_current">Actuelles</string>
+    <string name="positions_view_timeline">Chronologie du P&amp;L</string>
+    <string name="settings_notification_preferences">Gérer les préférences</string>
 </resources>

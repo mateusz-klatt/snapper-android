@@ -1,0 +1,184 @@
+package ch.snapper.android.ui
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import ch.snapper.android.R
+import ch.snapper.android.data.UserDto
+import ch.snapper.android.features.system.SystemFeed
+
+/**
+ * Every screen the shell can show. The first seven are the iOS tab order (`MainTabView.swift`); [MORE] is the overflow
+ * list; the rest are pushed onto a tab's stack. [title] names the top bar, [navLabel] the bottom item or row.
+ */
+internal enum class Route(
+    @param:StringRes val title: Int,
+    @param:DrawableRes val icon: Int? = null,
+    val permission: String? = null,
+    val walletScoped: Boolean = false,
+    val feeds: List<SystemFeed> = emptyList(),
+    @param:StringRes val navLabel: Int = title,
+) {
+    HOME(R.string.home, R.drawable.ic_nav_home, walletScoped = true),
+    POSITIONS(R.string.positions, R.drawable.ic_nav_positions, "read:positions", walletScoped = true),
+    ORDERS(R.string.orders, R.drawable.ic_nav_orders, "read:orders", walletScoped = true),
+    ALERTS(R.string.alerts, R.drawable.ic_nav_alerts, "read:notifications"),
+    ACCOUNTS(R.string.venue_accounts_title, R.drawable.ic_nav_accounts, "read:account_state", walletScoped = true, navLabel = R.string.nav_accounts),
+    SIGNALS(R.string.signals_title, R.drawable.ic_nav_signals, "read:signals", walletScoped = true),
+    SETTINGS(R.string.settings, R.drawable.ic_nav_settings),
+    MORE(R.string.nav_more, R.drawable.ic_nav_more),
+    MARKET(R.string.market, permission = "read:market_data"),
+    HEALTH(R.string.system_health, feeds = listOf(SystemFeed.STATUS, SystemFeed.HEALTH)),
+    BACKTESTS(R.string.system_backtests, feeds = listOf(SystemFeed.BACKTESTS)),
+    PROCESSES(R.string.process_title),
+    AI_REVIEWS(R.string.ai_reviews_decisions_title),
+    STRATEGIES(R.string.system_strategies, feeds = listOf(SystemFeed.STRATEGIES)),
+    USERS(R.string.system_users, feeds = listOf(SystemFeed.USERS)),
+    DELEGATES(R.string.system_delegates, feeds = listOf(SystemFeed.DELEGATES)),
+    DESKS(R.string.desk_nav_title),
+    NOTIFICATIONS(R.string.notification_defaults_title);
+
+    val tag: String get() = name.lowercase()
+
+    companion object {
+        val TABS = listOf(HOME, POSITIONS, ORDERS, ALERTS, ACCOUNTS, SIGNALS, SETTINGS)
+        /** iOS `HomeView.swift` entry order. */
+        val HOME_ENTRIES = listOf(MARKET, HEALTH, BACKTESTS, PROCESSES, AI_REVIEWS, STRATEGIES, USERS, DELEGATES)
+        private const val MAX_BAR_ITEMS = 5
+
+        /** Bottom bar items: all visible tabs, or the first four plus [MORE] when more than five are visible, as on iPhone. */
+        fun bar(visible: List<Route>): List<Route> = if (visible.size > MAX_BAR_ITEMS) visible.take(MAX_BAR_ITEMS - 1) + MORE else visible
+
+        /** Tabs listed by the [MORE] screen. */
+        fun overflow(visible: List<Route>): List<Route> = if (visible.size > MAX_BAR_ITEMS) visible.drop(MAX_BAR_ITEMS - 1) else emptyList()
+    }
+}
+
+/** Permission gate per screen. Backtests also need an active wallet, as on iOS. */
+internal fun Route.isAllowed(user: UserDto?): Boolean {
+    val permissions = user?.effectivePermissions.orEmpty().toSet()
+    val pendingAi = !user?.delegatePublicId.isNullOrBlank() && "read:signals" in permissions
+    return when (this) {
+        Route.PROCESSES -> "read:system_status" in permissions || "read:processes" in permissions
+        Route.AI_REVIEWS -> "read:ai_reviews" in permissions || pendingAi
+        Route.BACKTESTS -> SystemFeed.BACKTESTS.isAllowed(permissions) && user?.activeWalletPublicId != null
+        else -> if (feeds.isEmpty()) permission == null || permission in permissions else feeds.any { it.isAllowed(permissions) }
+    }
+}
+
+/** One screen on a stack. [id] is unique per pushed entry, so its saved scroll state never leaks to a later push. */
+internal data class NavEntry(val route: Route, val id: Long)
+
+/**
+ * Per-tab back stacks, kept free of Compose so it can be unit tested and saved as a string. Each stack starts with its
+ * tab's root entry; a missing stack means the tab shows its root. Pushed entries take ids from [nextId], which only grows.
+ */
+internal data class NavStacks(
+    val selected: Route = Route.HOME,
+    val stacks: Map<Route, List<NavEntry>> = emptyMap(),
+    val nextId: Long = 1,
+    val tabs: Set<Route> = Route.TABS.toSet() + Route.MORE,
+) {
+    fun entries(tab: Route = selected): List<NavEntry> = stacks[tab]?.takeIf { it.firstOrNull() == root(tab) } ?: listOf(root(tab))
+
+    fun stack(tab: Route = selected): List<Route> = entries(tab).map { it.route }
+
+    val currentEntry: NavEntry get() = entries().last()
+
+    val current: Route get() = currentEntry.route
+
+    val canPop: Boolean get() = entries().size > 1
+
+    /**
+     * Ids still reachable: the roots of the tabs on the bar ([tabs], set by [normalized]) and the entries on their stacks.
+     * A tab that leaves the bar loses its root's id, so its scroll state is dropped and it reopens at the top.
+     */
+    val liveIds: Set<Long> get() = tabs.map { root(it).id }.toSet() + stacks.filterKeys { it in tabs }.values.flatten().map { it.id }
+
+    /** Selecting the current tab again pops it to its root, like iOS. */
+    fun select(tab: Route): NavStacks = if (tab == selected) copy(stacks = stacks - tab) else copy(selected = tab)
+
+    fun push(route: Route): NavStacks = if (route == current) this else copy(
+        stacks = stacks + (selected to entries() + NavEntry(route, nextId)),
+        nextId = nextId + 1,
+    )
+
+    fun pop(): NavStacks = if (canPop) copy(stacks = stacks + (selected to entries().dropLast(1))) else this
+
+    /**
+     * Drops tabs that left the bar and cuts each stack at its first screen the session may no longer open. A tab opened
+     * under [Route.MORE] that is no longer in [overflow] is re-homed: More resets to its list and, if More was showing,
+     * the tab is selected directly when it moved onto the bar.
+     */
+    fun normalized(bar: List<Route>, overflow: List<Route>, allowed: Set<Route>): NavStacks {
+        val moreTab = stack(Route.MORE).getOrNull(1)
+        val rehome = moreTab != null && moreTab !in overflow
+        val wanted = if (rehome && selected == Route.MORE && moreTab in bar) moreTab else selected
+        val kept = if (rehome) stacks - Route.MORE else stacks
+        return copy(
+            selected = if (wanted in bar) wanted else bar.firstOrNull() ?: Route.HOME,
+            stacks = kept.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it.route in allowed } },
+            tabs = bar.toSet(),
+        )
+    }
+
+    fun encode(): String = (listOf(selected.name, nextId.toString()) +
+        stacks.values.map { stack -> stack.joinToString(",") { "${it.route.name}:${it.id}" } }).joinToString(";")
+
+    companion object {
+        /** Tab roots use fixed negative ids, so pushed ids never collide with them. */
+        fun root(tab: Route): NavEntry = NavEntry(tab, -(tab.ordinal + 1L))
+
+        fun decode(raw: String): NavStacks {
+            val parts = raw.split(";")
+            val stacks = parts.drop(2).map { part -> part.split(",").map(::entryOf).takeWhile { it != null }.filterNotNull() }
+                .filter { it.isNotEmpty() }
+            val nextId = maxOf(parts.getOrNull(1)?.toLongOrNull() ?: 1, (stacks.flatten().maxOfOrNull { it.id } ?: 0) + 1)
+            return NavStacks(routeOf(parts.first()) ?: Route.HOME, stacks.associateBy { it.first().route }, nextId)
+        }
+
+        private fun entryOf(raw: String): NavEntry? {
+            val route = routeOf(raw.substringBefore(":")) ?: return null
+            return raw.substringAfter(":", "").toLongOrNull()?.let { NavEntry(route, it) }
+        }
+
+        private fun routeOf(name: String): Route? = Route.entries.firstOrNull { it.name == name }
+    }
+}
+
+/**
+ * Everything the shell saves for one signed-in [identity]. Restoring or composing under another identity discards it, so
+ * a different user or backend always starts from fresh roots.
+ */
+internal data class NavSession(val identity: String, val nav: NavStacks = NavStacks(), val timeline: Boolean = false) {
+    fun forIdentity(current: String): NavSession = if (identity == current) this else NavSession(current)
+
+    /** Prunes the stacks against the [visible] tabs and [allowed] screens; the Timeline segment resets with Positions. */
+    fun normalized(visible: List<Route>, allowed: Set<Route>): NavSession {
+        val bar = Route.bar(visible)
+        return copy(nav = nav.normalized(bar, Route.overflow(visible), allowed), timeline = timeline && Route.POSITIONS in bar)
+    }
+
+    /** Scroll-state key of the screen on top of the selected stack. */
+    val listKey: String get() = listKey(nav.currentEntry.id, nav.current == Route.POSITIONS && timeline)
+
+    fun listKey(id: Long, timeline: Boolean): String = "$identity|$id|$timeline"
+
+    /** Whether a saved scroll-state [key] still belongs to an entry of this session. */
+    fun isLive(key: String): Boolean {
+        val id = key.substringBeforeLast("|").substringAfterLast("|").toLongOrNull()
+        return key.startsWith("$identity|") && id != null && id in nav.liveIds
+    }
+
+    fun encode(): List<String> = listOf(identity, nav.encode(), timeline.toString())
+
+    companion object {
+        fun decode(saved: List<String>): NavSession = NavSession(saved[0], NavStacks.decode(saved[1]), saved[2].toBoolean())
+    }
+}
+
+/**
+ * The acting identity that saved navigation belongs to: the user, the primary operator and the delegate it acts as,
+ * on one backend. A change in any of them starts navigation from fresh roots.
+ */
+internal fun navIdentity(user: UserDto?, backendUrl: String): String =
+    listOf(user?.publicId, user?.primaryOperatorPublicId, user?.delegatePublicId, backendUrl).joinToString("|") { it.orEmpty() }

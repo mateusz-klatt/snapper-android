@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">تغيّرت الجلسة أو المحفظة. افتح أمرًا جديدًا من الحساب الحالي.</string>
     <string name="order_enabled" formatted="false">مفعّل</string>
     <string name="order_disabled" formatted="false">معطّل</string>
-    <string name="system_tools" formatted="false">نظرة عامة</string>
     <string name="desk_attach_button" formatted="false">إضافة عارض</string>
     <string name="desk_attach_desk_label" formatted="false">مكتب</string>
     <string name="desk_nav_title" formatted="false">مكاتبي</string>
@@ -544,4 +543,10 @@
     <string name="wallet_picker_paper_label">%1$s (تجريبية)</string>
     <string name="wallet_picker_select_wallet" formatted="false">اختر محفظة</string>
     <string name="wallet_error_load_failed" formatted="false">تعذر تحميل المحافظ</string>
+    <string name="nav_more">المزيد</string>
+    <string name="nav_back">رجوع</string>
+    <string name="nav_accounts">الحسابات</string>
+    <string name="positions_view_current">الحالية</string>
+    <string name="positions_view_timeline">المخطط الزمني لـ P&amp;L</string>
+    <string name="settings_notification_preferences">إدارة التفضيلات</string>
 </resources>

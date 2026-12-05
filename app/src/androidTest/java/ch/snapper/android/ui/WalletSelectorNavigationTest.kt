@@ -4,14 +4,12 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasTestTag
-import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -94,35 +92,25 @@ class WalletSelectorNavigationTest {
             }
         }
 
-        val scopedTabs = listOf(
-            "nav.home",
-            "nav.positions",
-            "nav.orders",
-            "nav.accounts",
-            "nav.signals",
-            "nav.pnl",
-        )
-        scopedTabs.forEach { tag ->
-            selectTab(tag)
-            compose.onNodeWithTag(tag).assertIsSelected()
+        val timeline = { compose.openTab("positions"); compose.tapNav("positions.segment.timeline") }
+        val current = { compose.tapNav("positions.segment.current") }
+        val scopedScreens = listOf("home", "positions", "orders", "accounts", "signals").map { tab -> { compose.openTab(tab) } } +
+            listOf(timeline, current)
+        scopedScreens.forEach { open ->
+            open()
             compose.onNodeWithTag("wallet.picker")
                 .assertIsDisplayed()
                 .assert(hasText("Practice (paper)"))
         }
 
-        val unscopedTabs = listOf(
-            "nav.alerts",
-            "nav.market",
-            "nav.system",
-            "nav.desks",
-            "nav.processes",
-            "nav.ai_reviews",
-            "nav.notifications",
-            "nav.settings",
-        )
-        unscopedTabs.forEach { tag ->
-            selectTab(tag)
-            compose.onNodeWithTag(tag).assertIsSelected()
+        val homeEntries = listOf("market", "health", "processes", "ai_reviews").map { entry -> { compose.openHomeEntry(entry) } }
+        val settingsRows = listOf("settings.desks", "settings.notificationPreferences").map<String, () -> Unit> { row ->
+            { compose.openTab("settings"); compose.onNodeWithTag(row).performScrollTo().performClick() }
+        }
+        val unscopedScreens = listOf({ compose.openTab("alerts") }, { compose.tapNav("nav.more"); compose.tapNav("nav.more") }) +
+            homeEntries + settingsRows + listOf({ compose.openTab("settings") })
+        unscopedScreens.forEach { open ->
+            open()
             compose.onNodeWithTag("wallet.picker").assertDoesNotExist()
         }
     }
@@ -148,7 +136,8 @@ class WalletSelectorNavigationTest {
         }
 
         // Open P&L directly without touching the Home wallet selector
-        compose.onNodeWithTag("nav.pnl").performScrollTo().performClick()
+        compose.openTab("positions")
+        compose.tapNav("positions.segment.timeline")
         compose.onNodeWithTag("wallet.picker").assert(hasText("Practice (paper)"))
         compose.onNodeWithTag("pnl.noWallet").assertDoesNotExist()
         compose.waitUntil(timeoutMillis = 5_000) {
@@ -157,14 +146,15 @@ class WalletSelectorNavigationTest {
         compose.onNodeWithText("Practice · Paper").assertExists()
 
         // Open Orders directly and start an order for the auto-selected wallet
-        compose.onNodeWithTag("nav.orders").performScrollTo().performClick()
+        compose.openTab("orders")
         compose.onNodeWithTag("order.selectWallet").assertDoesNotExist()
         compose.onNodeWithTag("order.new").assertIsEnabled().performClick()
         compose.onNodeWithText("Practice").assertExists()
         compose.onNodeWithTag("order.dismiss").performClick()
 
         // Open Positions directly and submit a Close position action
-        compose.onNodeWithTag("nav.positions").performScrollTo().performClick()
+        compose.openTab("positions")
+        compose.tapNav("positions.segment.current")
         compose.onNodeWithTag("position.pos-w1.close").performScrollTo().performClick()
         compose.onNodeWithTag("position.confirm").performClick()
         compose.onNodeWithTag("position.confirm").performClick()
@@ -195,7 +185,7 @@ class WalletSelectorNavigationTest {
         }
 
         // Positions tab: auto-selected wallet-one shows BTC-USD; switch to wallet-two shows ETH-USD
-        compose.onNodeWithTag("nav.positions").performScrollTo().performClick()
+        compose.openTab("positions")
         compose.onNodeWithText("BTC-USD").assertExists()
         compose.onNodeWithText("ETH-USD").assertDoesNotExist()
         selectWalletFromBar("wallet-two", "Live")
@@ -206,7 +196,7 @@ class WalletSelectorNavigationTest {
 
         // Orders tab: Open shows wallet-two order, switching to wallet-one shows wallet-one order,
         // and Fills keeps its segment and reloads executions on wallet switch
-        compose.onNodeWithTag("nav.orders").performScrollTo().performClick()
+        compose.openTab("orders")
         compose.onNodeWithText("SOL-USD").assertExists()
         selectWalletFromBar("wallet-one", "Practice (paper)")
         compose.waitUntil(timeoutMillis = 5_000) {
@@ -223,7 +213,8 @@ class WalletSelectorNavigationTest {
         compose.onNodeWithText("FILL-W1").assertDoesNotExist()
 
         // P&L tab: currently wallet-two ("Live · Live"); switching back to wallet-one updates to "Practice · Paper"
-        compose.onNodeWithTag("nav.pnl").performScrollTo().performClick()
+        compose.openTab("positions")
+        compose.tapNav("positions.segment.timeline")
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("Live · Live").fetchSemanticsNodes().isNotEmpty()
         }
@@ -233,7 +224,7 @@ class WalletSelectorNavigationTest {
         }
 
         // Signals tab: wallet-one shows SIG-W1; switching to wallet-two shows SIG-W2
-        compose.onNodeWithTag("nav.signals").performScrollTo().performClick()
+        compose.openTab("signals")
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("SIG-W1").fetchSemanticsNodes().isNotEmpty()
         }
@@ -244,7 +235,7 @@ class WalletSelectorNavigationTest {
         compose.onNodeWithText("SIG-W1").assertDoesNotExist()
 
         // Accounts tab: wallet-two shows bybit; switching to wallet-one shows kraken
-        compose.onNodeWithTag("nav.accounts").performScrollTo().performClick()
+        compose.openTab("accounts")
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("bybit · Live").fetchSemanticsNodes().isNotEmpty()
         }
@@ -275,15 +266,16 @@ class WalletSelectorNavigationTest {
             }
         }
 
-        compose.onNodeWithTag("nav.signals").performScrollTo().performClick()
-        compose.onNodeWithTag("nav.signals").assertIsSelected()
+        compose.openTab("signals")
+        compose.onNodeWithTag("nav.more").assertIsSelected()
 
         compose.runOnIdle { languageReady = false }
         compose.onNodeWithTag("accountLanguage.preparing").assertExists()
-        compose.onNodeWithTag("nav.signals").assertDoesNotExist()
+        compose.onNodeWithTag("nav.more").assertDoesNotExist()
 
         compose.runOnIdle { languageReady = true }
-        compose.onNodeWithTag("nav.signals").assertIsSelected()
+        compose.onNodeWithTag("nav.more").assertIsSelected()
+        compose.onNodeWithTag("nav.back").assertExists()
         compose.onNodeWithTag("nav.home").assertIsNotSelected()
     }
 
@@ -307,7 +299,7 @@ class WalletSelectorNavigationTest {
                 model.state.value.snapshot != null &&
                 !model.state.value.isLoading
         }
-        compose.onNodeWithTag("nav.signals").performScrollTo().performClick()
+        compose.openTab("signals")
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("SIG-W1").fetchSemanticsNodes().isNotEmpty()
         }
@@ -326,13 +318,13 @@ class WalletSelectorNavigationTest {
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("SIG-W2").fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag("nav.signals").assertIsSelected()
+        compose.onNodeWithTag("nav.more").assertIsSelected()
         compose.onNodeWithTag("nav.home").assertIsNotSelected()
         compose.onNodeWithText("SIG-W1").assertDoesNotExist()
         compose.onNodeWithTag("wallet.picker").assert(hasText("Live"))
 
         // Order entry after the switch must target the newly selected wallet.
-        compose.onNodeWithTag("nav.orders").performScrollTo().performClick()
+        compose.openTab("orders")
         compose.onNodeWithTag("order.new").assertIsEnabled().performClick()
         compose.waitUntil(timeoutMillis = 5_000) { model.state.value.orders.instruments.isNotEmpty() }
         compose.runOnIdle {
@@ -360,14 +352,6 @@ class WalletSelectorNavigationTest {
         compose.onNodeWithTag("wallet.picker").performClick()
         compose.onNodeWithTag("wallet.retry").assertExists().performClick()
         compose.runOnIdle { assertEquals(1, refreshes) }
-    }
-
-    private fun selectTab(tag: String) {
-        // Material 3 ScrollableTabRowImpl places the last of many tabs a few pixels past the scroll range, so
-        // performScrollTo() spins forever once clamped. Selection does not depend on scrolling: invoke the tab's
-        // semantic click directly, as accessibility services do.
-        compose.onNodeWithTag(tag).performSemanticsAction(SemanticsActions.OnClick)
-        compose.waitForIdle()
     }
 
     private fun selectWalletFromBar(publicId: String, expectedLabel: String) {
