@@ -69,6 +69,7 @@ class SnapperViewModel(
     private var sessionEpoch = 0L
     private var marketRevision = 0L
     private var orderRevision = 0L
+    private var cancelTokens = 0L
     private var catalogRevision = 0L
     private var catalogRequest: Job? = null
     private var orderMutation: Job? = null
@@ -436,7 +437,7 @@ class SnapperViewModel(
     }
 
     fun selectWallet(publicId: String?) {
-        if (state.value.isLoading || state.value.user == null) return
+        if (state.value.isLoading || state.value.user == null || state.value.orders.isSubmitting) return
         if (publicId == state.value.user?.activeWalletPublicId && state.value.snapshot != null && state.value.error == null) return
         allowWalletAutoSelect = false
         clearWalletScope(
@@ -460,7 +461,9 @@ class SnapperViewModel(
         preserveOrderSegment: Boolean,
         retirePushRegistration: Boolean,
     ) {
-        resetOrderFlow()
+        val current = state.value.user
+        resetOrderFlow(keepIntent = profile != null && current != null &&
+            OrderScope.from(profile).copy(activeWalletPublicId = null) == OrderScope.from(current).copy(activeWalletPublicId = null))
         resetPushScope(retireRegistration = retirePushRegistration)
         invalidateLanguage()
         invalidateHomePending()
@@ -681,12 +684,22 @@ class SnapperViewModel(
         }
     }
 
-    private fun resetOrderFlow() {
+    /**
+     * Drops the order flow. With [keepIntent] (only the wallet changed: same user, delegate, desk and permissions), a create that is
+     * in flight or whose outcome is unknown keeps its frozen review and idempotency key as an unknown outcome, so a later
+     * retry from that wallet reuses the same key and cannot place a duplicate order.
+     */
+    private fun resetOrderFlow(keepIntent: Boolean = false) {
+        val flow = state.value.orders
+        val retained = keepIntent && flow.review != null && (flow.isSubmitting || flow.outcome == OrderOutcome.UNKNOWN)
         orderRevision++
         catalogRevision++
         catalogRequest?.cancel()
         orderMutation?.cancel()
-        mutableState.update { it.copy(orders = OrderFlowState()) }
+        mutableState.update {
+            it.copy(orders = if (!retained) OrderFlowState() else flow.copy(isSubmitting = false, outcome = OrderOutcome.UNKNOWN,
+                isDismissed = true, loadingCatalog = false, pendingCancel = null, cancelScope = null, cancelToken = null, issue = null))
+        }
     }
 
     private fun dismissOrder() {
@@ -714,7 +727,7 @@ class SnapperViewModel(
         if (orderWallet() == null || state.value.isLoading || state.value.orders.isSubmitting ||
             !scope.effectivePermissions.containsAll(listOf("create:orders", "read:market_data"))) return
         if (state.value.orders.outcome == OrderOutcome.UNKNOWN) {
-            updateOrders { it.copy(isDismissed = false) }
+            if (state.value.orders.review?.scope.let { it == null || it == scope }) updateOrders { it.copy(isDismissed = false) }
             return
         }
         resetOrderFlow()
@@ -797,7 +810,10 @@ class SnapperViewModel(
         val review = flow.review ?: return
         if (flow.isSubmitting || (flow.outcome == OrderOutcome.UNKNOWN) != retry) return
         val request = orderRevision
-        if (!orderCurrent(client, review.scope, request)) { resetOrderFlow(); return }
+        if (!orderCurrent(client, review.scope, request)) {
+            if (!retry) resetOrderFlow()
+            return
+        }
         updateOrders { it.copy(isSubmitting = true, issue = null, isDismissed = false) }
         orderMutation = viewModelScope.launch {
             try {
@@ -811,27 +827,37 @@ class SnapperViewModel(
         }
     }
 
-    fun requestOrderCancel(order: OrderDto) {
+    /**
+     * Opens the cancel dialog for the row [offered] by a swipe, under the backend and scope captured when it was swiped. A
+     * cancel already pending is never replaced. A key from another backend, identity or scope, or a row that is gone,
+     * changed or no longer cancellable, opens nothing and leaves the stale-cancel feedback.
+     */
+    fun requestOrderCancel(offered: OrderCancelKey) {
+        val client = session ?: return
         val flow = state.value.orders
         val scope = orderScope() ?: return
-        if (flow.isSubmitting || flow.draft != null || flow.outcome == OrderOutcome.UNKNOWN || state.value.isLoading) return
-        val current = resolveOrderCancel(order, state.value)
+        if (flow.isSubmitting || flow.draft != null || flow.pendingCancel != null || flow.outcome == OrderOutcome.UNKNOWN ||
+            state.value.isLoading) return
+        val sameSession = offered.backendUrl == state.value.backendUrl && offered.scope == scope &&
+            client.user.value?.let(OrderScope::from) == scope
+        val current = if (sameSession) resolveOrderCancel(offered.order, state.value) else null
         resetOrderFlow()
         if (current == null) { updateOrders { it.copy(issue = OrderIssue.STALE_CANCEL) }; return }
-        updateOrders { it.copy(pendingCancel = current, cancelScope = scope) }
+        updateOrders { it.copy(pendingCancel = current, cancelScope = scope, cancelToken = ++cancelTokens) }
     }
 
-    fun confirmOrderCancel() {
+    /** Cancels the pending order only for the [token] of the dialog that shows it, once; the row is re-resolved first. */
+    fun confirmOrderCancel(token: Long) {
         val client = session ?: return
         val flow = state.value.orders
         val offered = flow.pendingCancel ?: return
         val scope = flow.cancelScope ?: return
-        if (flow.isSubmitting || flow.outcome == OrderOutcome.UNKNOWN) return
+        if (flow.cancelToken != token || flow.isSubmitting || flow.outcome == OrderOutcome.UNKNOWN) return
         val request = orderRevision
         if (!orderCurrent(client, scope, request)) { resetOrderFlow(); return }
         val order = resolveOrderCancel(offered, state.value)
         if (order == null) { resetOrderFlow(); updateOrders { it.copy(issue = OrderIssue.STALE_CANCEL) }; return }
-        updateOrders { it.copy(isSubmitting = true, outcome = null, issue = null) }
+        updateOrders { it.copy(isSubmitting = true, outcome = null, issue = null, cancelToken = null) }
         orderMutation = viewModelScope.launch {
             try {
                 client.cancelOrder(scope, order)

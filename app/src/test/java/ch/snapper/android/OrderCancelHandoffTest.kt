@@ -42,7 +42,7 @@ class OrderCancelHandoffTest {
     @Test fun anAmendmentOrOtherIntentChangeRefuses() {
         listOf(offered.copy(price = BigDecimal("49000")), offered.copy(price = null), offered.copy(size = BigDecimal("1")),
             offered.copy(side = "sell"), offered.copy(orderType = "market"), offered.copy(instrument = "ETH-USD"),
-            offered.copy(exchange = "other")).forEach { current ->
+            offered.copy(exchange = "other"), offered.copy(planPublicId = "plan-2")).forEach { current ->
             assertNull(current.toString(), resolveOrderCancel(offered, state(current)))
         }
     }

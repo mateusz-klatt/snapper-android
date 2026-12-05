@@ -171,6 +171,7 @@ private fun AuthenticatedApp(
             bar.forEach { tab ->
                 NavigationBarItem(
                     selected = tab == nav.selected,
+                    enabled = !state.orders.isSubmitting,
                     onClick = {
                         if (focusedAlert != null && tab != Route.ALERTS) actions.push.dismissAlert()
                         onNav(nav.select(tab))

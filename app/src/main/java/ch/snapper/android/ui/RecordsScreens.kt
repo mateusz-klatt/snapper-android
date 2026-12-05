@@ -55,7 +55,7 @@ internal fun LazyListScope.ordersScreen(
         val orders = RecordFilters.orders(state.snapshot?.orders.orEmpty(), records.segment, state.user?.activeWalletPublicId)
         orderListStatus(records.segment, orders.isEmpty(), state.isLoading, state.error, refresh)
         val enabled = !state.isLoading && !state.orders.isSubmitting && state.orders.draft == null &&
-            state.orders.outcome != OrderOutcome.UNKNOWN
+            state.orders.pendingCancel == null && state.orders.outcome != OrderOutcome.UNKNOWN
         items(orders, key = { "order.${it.publicId}" }) { order ->
             val cancellable = records.segment == OrderSegment.OPEN && OrderForm.canCancel(order, state.user)
             SwipeableOrderRow(order, orderCancelKey(order, state), cancellable, enabled, actions.requestCancel)
@@ -115,13 +115,13 @@ private fun LazyListScope.orderRefresh(empty: Boolean, loading: Boolean, error: 
 
 /**
  * A row in a card. A [cancellable] row reveals Cancel on an end-to-start swipe and offers the same as an accessibility
- * action. Either hands the offered row to [onCancel], which re-resolves it and opens the confirmation dialog; nothing is
- * cancelled here. The reveal is reset whenever the row's [key] (row, backend or trade scope) changes, and is off while
- * another order action is pending ([enabled]).
+ * action. Either hands the row's [key] (its binding, backend and trade scope, captured now) to [onCancel], which checks it
+ * against the current session, re-resolves the row and opens the confirmation dialog; nothing is cancelled here. The
+ * reveal is reset whenever the key changes, and both are off while another order action or cancel is pending ([enabled]).
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun SwipeableOrderRow(order: OrderDto, key: OrderCancelKey, cancellable: Boolean, enabled: Boolean, onCancel: (OrderDto) -> Unit) {
+private fun SwipeableOrderRow(order: OrderDto, key: OrderCancelKey, cancellable: Boolean, enabled: Boolean, onCancel: (OrderCancelKey) -> Unit) {
     val tag = "orders.row.${order.publicId}"
     if (!cancellable) {
         Card(Modifier.fillMaxWidth().testTag(tag)) { OrderRow(order) }
@@ -131,7 +131,7 @@ private fun SwipeableOrderRow(order: OrderDto, key: OrderCancelKey, cancellable:
         val swipe = rememberSwipeToDismissBoxState()
         val scope = rememberCoroutineScope()
         val spoken = stringResource(R.string.order_cancel_confirm)
-        val offered = rememberUpdatedState(if (enabled) order else null)
+        val offered = rememberUpdatedState(if (enabled) key else null)
         SwipeToDismissBox(
             state = swipe,
             enableDismissFromStartToEnd = false,
@@ -143,7 +143,7 @@ private fun SwipeableOrderRow(order: OrderDto, key: OrderCancelKey, cancellable:
             },
             backgroundContent = { SwipeCancelBackground() },
             modifier = Modifier.testTag(tag).semantics {
-                if (enabled) customActions = listOf(CustomAccessibilityAction(spoken) { onCancel(order); true })
+                if (enabled) customActions = listOf(CustomAccessibilityAction(spoken) { onCancel(key); true })
             },
         ) { Card(Modifier.fillMaxWidth()) { OrderRow(order) } }
     }

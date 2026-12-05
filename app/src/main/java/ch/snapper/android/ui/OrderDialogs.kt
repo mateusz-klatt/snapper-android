@@ -8,6 +8,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -27,6 +28,7 @@ import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.OrderScope
 import ch.snapper.android.data.WalletDto
 import ch.snapper.android.resolveOrderCancel
+import kotlinx.coroutines.delay
 
 /** Whether the signed-in user may start an order now: the "+" enablement, unchanged from the former New order button. */
 internal fun canStartOrder(state: AppUiState): Boolean {
@@ -58,7 +60,7 @@ internal fun OrderNotices(state: AppUiState, actions: OrderActions) {
             if (state.user.hasPermission("read:market_data") != true) Text(stringResource(R.string.order_forbidden))
         }
         if (state.orders.isDismissed || (state.orders.draft == null && state.orders.pendingCancel == null)) {
-            OrderFeedback(state.orders, actions, state.isLoading)
+            OrderFeedback(state.orders, actions, state.isLoading, state.orders.review?.scope == state.user?.let(OrderScope::from), showWallet = true)
         }
     }
 }
@@ -121,12 +123,30 @@ internal fun LazyListScope.newOrderScreen(state: AppUiState, actions: OrderActio
     item(key = "order.form.feedback") {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             OrderFeedback(flow, actions, state.isLoading)
-            if (flow.review != null && flow.outcome != OrderOutcome.UNKNOWN) {
-                TextButton(onClick = actions.back, enabled = !flow.isSubmitting, modifier = Modifier.testTag("order.back")) {
-                    Text(stringResource(R.string.order_back))
-                }
-            }
+            if (flow.review != null && flow.outcome != OrderOutcome.UNKNOWN) ReviewButtons(flow, actions)
         }
+    }
+}
+
+/**
+ * The review step's Confirm, at the bottom of the form and away from the top-bar Review, with Back below it. Confirm is
+ * armed only once this review has been composed and has settled for a double-tap timeout, so the gesture that pressed
+ * Review can never also confirm.
+ */
+@Composable
+private fun ReviewButtons(flow: OrderFlowState, actions: OrderActions) {
+    var armed by remember(flow.review) { mutableStateOf(false) }
+    val settle = LocalViewConfiguration.current.doubleTapTimeoutMillis
+    LaunchedEffect(flow.review) {
+        withFrameNanos {}
+        delay(settle)
+        armed = true
+    }
+    Button(onClick = actions.confirm, enabled = armed && !flow.isSubmitting, modifier = Modifier.fillMaxWidth().testTag("order.confirm")) {
+        Text(stringResource(if (flow.isSubmitting) R.string.order_submitting else R.string.order_submit))
+    }
+    TextButton(onClick = actions.back, enabled = !flow.isSubmitting, modifier = Modifier.testTag("order.back")) {
+        Text(stringResource(R.string.order_back))
     }
 }
 
@@ -138,19 +158,13 @@ internal fun NewOrderCancel(state: AppUiState, actions: OrderActions) {
     }
 }
 
-/** The New order top bar trailing action: Review while editing, Confirm on the review step, none once the outcome is unknown. */
+/** The New order top bar trailing action: Review while editing. Confirm is never here (see [ReviewButtons]). */
 @Composable
 internal fun NewOrderTopBarActions(state: AppUiState, actions: OrderActions) {
     val flow = state.orders
-    if (!orderFormVisible(state) || flow.outcome == OrderOutcome.UNKNOWN) return
-    if (flow.review == null) {
-        TextButton(onClick = actions.review, enabled = flow.canReview && !flow.loadingCatalog && !flow.isSubmitting,
-            modifier = Modifier.testTag("order.review")) { Text(stringResource(R.string.order_review)) }
-    } else {
-        TextButton(onClick = actions.confirm, enabled = !flow.isSubmitting, modifier = Modifier.testTag("order.confirm")) {
-            Text(stringResource(if (flow.isSubmitting) R.string.order_submitting else R.string.order_submit), fontWeight = FontWeight.SemiBold)
-        }
-    }
+    if (!orderFormVisible(state) || flow.outcome == OrderOutcome.UNKNOWN || flow.review != null) return
+    TextButton(onClick = actions.review, enabled = flow.canReview && !flow.loadingCatalog && !flow.isSubmitting,
+        modifier = Modifier.testTag("order.review")) { Text(stringResource(R.string.order_review), fontWeight = FontWeight.SemiBold) }
 }
 
 /** A grouped form section with an optional iOS-style uppercase header. */
@@ -206,7 +220,8 @@ private fun CancelOrderDialog(order: OrderDto, state: AppUiState, actions: Order
         }
         OrderFeedback(flow, actions, state.isLoading)
         if (flow.outcome != OrderOutcome.UNKNOWN) {
-            Button(onClick = actions.confirmCancel, enabled = !flow.isSubmitting && current, modifier = Modifier.testTag("order.cancel.confirm")) {
+            val token = flow.cancelToken
+            Button(onClick = { token?.let(actions.confirmCancel) }, enabled = !flow.isSubmitting && current && token != null, modifier = Modifier.testTag("order.cancel.confirm")) {
                 Text(stringResource(R.string.order_cancel_confirm))
             }
         }
@@ -217,7 +232,7 @@ private fun CancelOrderDialog(order: OrderDto, state: AppUiState, actions: Order
 }
 
 @Composable
-private fun OrderFeedback(flow: OrderFlowState, actions: OrderActions, checking: Boolean) {
+private fun OrderFeedback(flow: OrderFlowState, actions: OrderActions, checking: Boolean, canRetry: Boolean = true, showWallet: Boolean = false) {
     flow.issue?.let { Text(stringResource(issueLabel(it)), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("order.issue")) }
     flow.outcome?.let { outcome ->
         val label = when (outcome) {
@@ -230,7 +245,8 @@ private fun OrderFeedback(flow: OrderFlowState, actions: OrderActions, checking:
         if (outcome == OrderOutcome.UNKNOWN) {
             OutlinedButton(onClick = actions.checkStatus, enabled = !checking && !flow.isSubmitting,
                 modifier = Modifier.testTag("order.checkStatus")) { Text(stringResource(R.string.order_check_status)) }
-            if (flow.review != null) {
+            flow.review?.takeIf { showWallet }?.let { Metric(R.string.wallet, it.walletLabel) }
+            if (flow.review != null && canRetry) {
                 OutlinedButton(onClick = actions.retry, enabled = !flow.isSubmitting && !checking,
                     modifier = Modifier.testTag("order.retry")) { Text(stringResource(R.string.order_retry_intent)) }
             }

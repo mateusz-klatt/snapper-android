@@ -511,16 +511,19 @@ class SnapperViewModelTest {
         val model = model()
         advanceUntilIdle()
         val order = requireNotNull(model.state.value.snapshot).orders.single()
-        model.requestOrderCancel(order.copy(status = "filled", planPublicId = null))
+        model.requestOrderCancel(orderCancelKey(order.copy(status = "filled", filledSize = BigDecimal("0.5")), model.state.value))
         assertEquals("The checks run on the current row, not the offered copy", order, model.state.value.orders.pendingCancel)
-        model.requestOrderCancel(order.copy(side = "sell"))
+        model.actions.orders.dismissCancel()
+        model.requestOrderCancel(orderCancelKey(order.copy(planPublicId = "plan-other"), model.state.value))
         assertNull(model.state.value.orders.pendingCancel)
-        model.requestOrderCancel(order)
+        model.requestOrderCancel(orderCancelKey(order.copy(side = "sell"), model.state.value))
+        assertNull(model.state.value.orders.pendingCancel)
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
         assertEquals(order, model.state.value.orders.pendingCancel)
         assertTrue(client.cancelled.isEmpty())
         client.cancelAction = { delay(100); plan() }
-        model.confirmOrderCancel()
-        model.confirmOrderCancel()
+        model.confirmOrderCancel(model.state.value.orders.cancelToken ?: -1)
+        model.confirmOrderCancel(model.state.value.orders.cancelToken ?: -1)
         advanceUntilIdle()
         assertEquals(listOf(order), client.cancelled)
         assertEquals(OrderOutcome.CANCEL_REQUESTED, model.state.value.orders.outcome)
@@ -532,26 +535,26 @@ class SnapperViewModelTest {
         val model = model()
         advanceUntilIdle()
         val order = requireNotNull(model.state.value.snapshot).orders.single()
-        model.requestOrderCancel(order)
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
         client.orderStatus = "filled"
         model.refresh()
         advanceUntilIdle()
-        model.confirmOrderCancel()
+        model.confirmOrderCancel(model.state.value.orders.cancelToken ?: -1)
         assertTrue(client.cancelled.isEmpty())
         assertNull(model.state.value.orders.pendingCancel)
         assertEquals(OrderIssue.STALE_CANCEL, model.state.value.orders.issue)
-        model.requestOrderCancel(order)
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
         assertNull(model.state.value.orders.pendingCancel)
         assertEquals(OrderIssue.STALE_CANCEL, model.state.value.orders.issue)
         client.orderStatus = "open"
         model.refresh()
         advanceUntilIdle()
-        model.requestOrderCancel(order)
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
         client.cancelAction = { throw OrderOutcomeUnknownException(IOException("No reply")) }
-        model.confirmOrderCancel()
+        model.confirmOrderCancel(model.state.value.orders.cancelToken ?: -1)
         advanceUntilIdle()
         assertEquals(OrderOutcome.UNKNOWN, model.state.value.orders.outcome)
-        model.confirmOrderCancel()
+        model.confirmOrderCancel(model.state.value.orders.cancelToken ?: -1)
         model.submitOrder(retry = true)
         advanceUntilIdle()
         assertEquals(1, client.cancelled.size)
@@ -563,26 +566,145 @@ class SnapperViewModelTest {
         val model = model()
         advanceUntilIdle()
         val order = requireNotNull(model.state.value.snapshot).orders.single()
-        model.requestOrderCancel(order)
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
         client.orderStatus = "partially_filled"
         client.orderFilled = BigDecimal("0.4")
         model.refresh()
         advanceUntilIdle()
-        model.confirmOrderCancel()
+        model.confirmOrderCancel(model.state.value.orders.cancelToken ?: -1)
         advanceUntilIdle()
         val current = order.copy(status = "partially_filled", filledSize = BigDecimal("0.4"))
         assertEquals(listOf(current), client.cancelled)
         assertEquals(OrderOutcome.CANCEL_REQUESTED, model.state.value.orders.outcome)
         model.actions.orders.clearResult()
         val partial = requireNotNull(model.state.value.snapshot).orders.single()
-        model.requestOrderCancel(partial)
+        model.requestOrderCancel(orderCancelKey(partial, model.state.value))
         client.orderPrice = BigDecimal("49000")
         model.refresh()
         advanceUntilIdle()
-        model.confirmOrderCancel()
+        model.confirmOrderCancel(model.state.value.orders.cancelToken ?: -1)
         advanceUntilIdle()
         assertEquals(1, client.cancelled.size)
         assertEquals(OrderIssue.STALE_CANCEL, model.state.value.orders.issue)
+    }
+
+    @Test
+    fun cancelKeyFromAnotherBackendOrScopeIsRefused() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        val order = requireNotNull(model.state.value.snapshot).orders.single()
+        val key = orderCancelKey(order, model.state.value)
+        listOf(key.copy(backendUrl = "https://other.example"), key.copy(scope = key.scope?.copy(publicId = "someone-else")),
+            key.copy(scope = key.scope?.copy(activeWalletPublicId = "wallet-b")), key.copy(scope = null)).forEach { stale ->
+            model.requestOrderCancel(stale)
+            assertNull(stale.toString(), model.state.value.orders.pendingCancel)
+            assertEquals(OrderIssue.STALE_CANCEL, model.state.value.orders.issue)
+        }
+        model.requestOrderCancel(key)
+        assertEquals(order, model.state.value.orders.pendingCancel)
+        advanceUntilIdle()
+        assertTrue(client.cancelled.isEmpty())
+    }
+
+    @Test
+    fun pendingCancelIsSingleFlightAndConfirmNeedsItsOwnTokenOnce() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        val order = requireNotNull(model.state.value.snapshot).orders.single()
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
+        val token = requireNotNull(model.state.value.orders.cancelToken)
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
+        assertEquals(token, model.state.value.orders.cancelToken)
+        model.confirmOrderCancel(token + 1)
+        advanceUntilIdle()
+        assertTrue(client.cancelled.isEmpty())
+        model.actions.orders.dismissCancel()
+        assertNull(model.state.value.orders.cancelToken)
+        model.confirmOrderCancel(token)
+        advanceUntilIdle()
+        assertTrue(client.cancelled.isEmpty())
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
+        val second = requireNotNull(model.state.value.orders.cancelToken)
+        assertTrue(second != token)
+        client.cancelAction = { delay(100); plan() }
+        model.confirmOrderCancel(second)
+        model.confirmOrderCancel(second)
+        advanceUntilIdle()
+        assertEquals(listOf(order), client.cancelled)
+    }
+
+    @Test
+    fun unknownCreateKeepsItsKeyAcrossWalletSwitchesAndRetryReusesIt() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        client.selectionAction = { tradingProfile().copy(activeWalletPublicId = it) }
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        val review = requireNotNull(model.state.value.orders.review)
+        client.createAction = { throw OrderOutcomeUnknownException(IOException("Lost response")) }
+        model.submitOrder()
+        advanceUntilIdle()
+        assertEquals(OrderOutcome.UNKNOWN, model.state.value.orders.outcome)
+        model.selectWallet("wallet-b")
+        advanceUntilIdle()
+        assertEquals("wallet-b", model.state.value.user?.activeWalletPublicId)
+        assertEquals(review, model.state.value.orders.review)
+        assertEquals(OrderOutcome.UNKNOWN, model.state.value.orders.outcome)
+        model.submitOrder(retry = true)
+        model.submitOrder()
+        model.openOrder()
+        advanceUntilIdle()
+        assertEquals(1, client.created.size)
+        assertEquals(review, model.state.value.orders.review)
+        model.selectWallet(review.body.walletPublicId)
+        advanceUntilIdle()
+        assertEquals(review, model.state.value.orders.review)
+        client.createAction = { plan() }
+        model.submitOrder(retry = true)
+        advanceUntilIdle()
+        assertEquals(listOf(review.body, review.body), client.created)
+        assertEquals(OrderOutcome.CREATED, model.state.value.orders.outcome)
+    }
+
+    @Test
+    fun walletSwitchIsBlockedWhileACreateIsInFlight() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        val review = requireNotNull(model.state.value.orders.review)
+        val wallet = model.state.value.user?.activeWalletPublicId
+        val requests = client.selectionRequests
+        client.createAction = { delay(100); plan() }
+        model.submitOrder()
+        runCurrent()
+        model.selectWallet("wallet-b")
+        runCurrent()
+        assertEquals(requests, client.selectionRequests)
+        assertEquals(wallet, model.state.value.user?.activeWalletPublicId)
+        assertTrue(model.state.value.orders.isSubmitting)
+        advanceUntilIdle()
+        assertEquals(listOf(review.body), client.created)
+        assertEquals(OrderOutcome.CREATED, model.state.value.orders.outcome)
+    }
+
+    @Test
+    fun scopeChangeDuringAnInFlightCreateKeepsItsKeyAsAnUnknownOutcome() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        val review = requireNotNull(model.state.value.orders.review)
+        client.createAction = { delay(100); plan() }
+        model.submitOrder()
+        runCurrent()
+        client.user.value = tradingProfile().copy(activeWalletPublicId = "wallet-b")
+        runCurrent()
+        assertEquals(review, model.state.value.orders.review)
+        assertEquals(OrderOutcome.UNKNOWN, model.state.value.orders.outcome)
+        assertFalse(model.state.value.orders.isSubmitting)
     }
 
     @Test
@@ -631,9 +753,9 @@ class SnapperViewModelTest {
         model.refresh()
         advanceUntilIdle()
         val order = requireNotNull(model.state.value.snapshot).orders.single()
-        model.requestOrderCancel(order)
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
         client.user.value = tradingProfile().copy(effectivePermissions = emptyList())
-        model.confirmOrderCancel()
+        model.confirmOrderCancel(model.state.value.orders.cancelToken ?: -1)
         assertEquals(OrderFlowState(), model.state.value.orders)
         advanceUntilIdle()
         assertTrue(client.cancelled.isEmpty())
@@ -701,6 +823,7 @@ private class FakeSessionClient : SessionClient {
     override val user = MutableStateFlow<UserDto?>(null)
     var restoredUser: UserDto? = null
     var loginAction: suspend () -> UserDto = { profile() }
+    var selectionRequests = 0
     var selectionAction: suspend (String?) -> UserDto = { profile().copy(activeWalletPublicId = it) }
     var logoutAction: suspend () -> Unit = {}
     var candleAction: suspend (String) -> List<CandleDto> = { listOf(candle(it)) }
@@ -724,7 +847,10 @@ private class FakeSessionClient : SessionClient {
     override suspend fun restore(): UserDto? = restoredUser.also { user.value = it }
     override suspend fun login(username: String, password: String, rememberMe: Boolean): UserDto =
         loginAction().also { user.value = it }
-    override suspend fun selectWallet(publicId: String?): UserDto = selectionAction(publicId).also { user.value = it }
+    override suspend fun selectWallet(publicId: String?): UserDto {
+        selectionRequests++
+        return selectionAction(publicId).also { user.value = it }
+    }
     override suspend fun logout() {
         logoutCalls++
         logoutAction()

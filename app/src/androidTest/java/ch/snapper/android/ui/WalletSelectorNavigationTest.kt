@@ -18,6 +18,7 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performSemanticsAction
 import androidx.lifecycle.ViewModelStore
@@ -334,6 +335,11 @@ class WalletSelectorNavigationTest {
             val draft = checkNotNull(model.state.value.orders.draft)
             model.actions.orders.updateDraft(draft.copy(instrumentPublicId = "inst-btc", quantity = "1", price = "100"))
             model.actions.orders.review()
+        }
+        compose.onNodeWithTag("nav.list").performScrollToKey("order.form.feedback")
+        compose.waitUntil(timeoutMillis = 5_000) {
+            compose.onAllNodesWithTag("order.confirm").fetchSemanticsNodes().singleOrNull()
+                ?.config?.contains(androidx.compose.ui.semantics.SemanticsProperties.Disabled) == false
         }
         compose.onNodeWithTag("order.confirm").performClick()
         compose.waitUntil(timeoutMillis = 5_000) { client.createdOrderWallets.toList() == listOf("wallet-two") }
