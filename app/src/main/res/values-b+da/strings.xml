@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Udført</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Side</string>
-    <string name="open" formatted="false">Åbningskurs</string>
-    <string name="high" formatted="false">Højeste</string>
-    <string name="low" formatted="false">Laveste</string>
-    <string name="close" formatted="false">Lukkekurs</string>
-    <string name="volume" formatted="false">Volumen</string>
     <string name="timeframe" formatted="false">Tidsramme</string>
     <string name="no_candles" formatted="false">Ingen candles endnu</string>
     <string name="backend_warning" formatted="false">Ved skift af backend bliver du logget ud, og den lokale apptilstand ryddes. Du skal logge ind igen på den nye URL.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Gem</string>
     <string name="refresh" formatted="false">Opdatér</string>
     <string name="exchange" formatted="false">Børs</string>
-    <string name="load_market" formatted="false">Indlæs candles</string>
     <string name="empty" formatted="false">Ingen poster tilgængelige.</string>
     <string name="snapshot_note" formatted="false">Øjebliksbillede af data. Opdatér for at hente de seneste tilgængelige poster.</string>
-    <string name="chart_description" formatted="false">Historisk candlestickdiagram. De præcise værdier er angivet nedenfor.</string>
     <string name="error_origin" formatted="false">Indtast en gyldig HTTPS-adresse til backend.</string>
     <string name="error_credentials" formatted="false">Brugernavnet eller adgangskoden er forkert.</string>
     <string name="error_session" formatted="false">Din session er udløbet. Log ind igen.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Demo</string>
     <string name="safety_critical" formatted="false">Sikkerhedskritisk</string>
     <string name="snapshot_limit" formatted="false">Denne visning viser aktuelle positioner og op til 100 nylige ordrer og alarmer; det er ikke en komplet historik.</string>
-    <string name="chart_window" formatted="false">Diagrammet viser de seneste 100 hentede candles.</string>
     <string name="local_network_explanation" formatted="false">Hvis din backend er på dit lokale netværk, skal du tillade adgang til det lokale netværk, før du logger ind. Backends på det offentlige internet behøver ikke denne tilladelse.</string>
     <string name="local_network_allow" formatted="false">Tillad lokalt netværk</string>
     <string name="local_network_settings" formatted="false">Åbn appindstillinger</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Annullér</string>
     <string name="market_search" formatted="false">Søg efter instrumenter</string>
     <string name="market_view_only" formatted="false">Kun visning</string>
+    <string name="market_instrument_pick" formatted="false">Vælg instrument</string>
+    <string name="market_picker_title" formatted="false">Vælg instrument</string>
+    <string name="market_status_delayed" formatted="false">Forsinket</string>
+    <string name="market_chart_description">Candlestick-graf, %1$d candles, %2$s til %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivater</string>
+    <string name="market_related_type_exact" formatted="false">Samme underliggende</string>
+    <string name="market_related_type_proxy" formatted="false">Proxyinstrumenter</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Prøv igen</string>
     <string name="market_picker_close" formatted="false">Annullér</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

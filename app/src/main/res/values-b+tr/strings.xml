@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Gerçekleşen</string>
     <string name="status" formatted="false">Durum</string>
     <string name="side" formatted="false">Yön</string>
-    <string name="open" formatted="false">Açılış</string>
-    <string name="high" formatted="false">En yüksek</string>
-    <string name="low" formatted="false">En düşük</string>
-    <string name="close" formatted="false">Kapanış</string>
-    <string name="volume" formatted="false">Hacim</string>
     <string name="timeframe" formatted="false">Zaman aralığı</string>
     <string name="no_candles" formatted="false">Henüz mum yok</string>
     <string name="backend_warning" formatted="false">Sunucu değiştirildiğinde oturumunuz kapatılır ve yerel uygulama durumu temizlenir. Yeni URL\'de tekrar giriş yapmanız gerekir.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Kaydet</string>
     <string name="refresh" formatted="false">Yenile</string>
     <string name="exchange" formatted="false">Borsa</string>
-    <string name="load_market" formatted="false">Mumları yükle</string>
     <string name="empty" formatted="false">Kayıt bulunmuyor.</string>
     <string name="snapshot_note" formatted="false">Anlık görüntü verileri. Mevcut en son kayıtları almak için yenileyin.</string>
-    <string name="chart_description" formatted="false">Geçmiş mum grafiği. Kesin değerler aşağıda listelenmiştir.</string>
     <string name="error_origin" formatted="false">Geçerli bir HTTPS sunucu kök adresi girin.</string>
     <string name="error_credentials" formatted="false">Kullanıcı adı veya parola yanlış.</string>
     <string name="error_session" formatted="false">Oturumunuzun süresi doldu. Lütfen tekrar giriş yapın.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Demo</string>
     <string name="safety_critical" formatted="false">Güvenlik açısından kritik</string>
     <string name="snapshot_limit" formatted="false">Bu görünüm mevcut pozisyonları ve en fazla 100 son emir ve uyarıyı gösterir; tam geçmişi içermez.</string>
-    <string name="chart_window" formatted="false">Grafik, alınan son 100 mumu gösterir.</string>
     <string name="local_network_explanation" formatted="false">Yerel ağınızdaki bir sunucu için giriş yapmadan önce yerel ağ erişimine izin verin. Genel internetteki sunucular bu izne ihtiyaç duymaz.</string>
     <string name="local_network_allow" formatted="false">Yerel ağ erişimine izin ver</string>
     <string name="local_network_settings" formatted="false">Uygulama ayarlarını aç</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">İptal</string>
     <string name="market_search" formatted="false">Enstrüman ara</string>
     <string name="market_view_only" formatted="false">Yalnızca görüntüleme</string>
+    <string name="market_instrument_pick" formatted="false">Enstrüman seçin</string>
+    <string name="market_picker_title" formatted="false">Enstrüman seçin</string>
+    <string name="market_status_delayed" formatted="false">Gecikmeli</string>
+    <string name="market_chart_description">Mum grafiği, %1$d mum, %2$s - %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Türevler</string>
+    <string name="market_related_type_exact" formatted="false">Aynı dayanak</string>
+    <string name="market_related_type_proxy" formatted="false">Proxy araçlar</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Yeniden dene</string>
     <string name="market_picker_close" formatted="false">İptal</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

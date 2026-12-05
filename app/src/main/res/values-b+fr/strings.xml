@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Exécuté</string>
     <string name="status" formatted="false">Statut</string>
     <string name="side" formatted="false">Sens</string>
-    <string name="open" formatted="false">Ouverture</string>
-    <string name="high" formatted="false">Plus haut</string>
-    <string name="low" formatted="false">Plus bas</string>
-    <string name="close" formatted="false">Clôture</string>
-    <string name="volume" formatted="false">Volume</string>
     <string name="timeframe" formatted="false">Intervalle</string>
     <string name="no_candles" formatted="false">Aucune bougie pour l\'instant</string>
     <string name="backend_warning" formatted="false">Changer de backend vous déconnecte et efface l\'état local de l\'application. Vous devrez vous reconnecter à la nouvelle URL.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Enregistrer</string>
     <string name="refresh" formatted="false">Actualiser</string>
     <string name="exchange" formatted="false">Plateforme d’échange</string>
-    <string name="load_market" formatted="false">Charger les bougies</string>
     <string name="empty" formatted="false">Aucun enregistrement disponible.</string>
     <string name="snapshot_note" formatted="false">Données instantanées. Actualisez pour récupérer les derniers enregistrements disponibles.</string>
-    <string name="chart_description" formatted="false">Graphique historique en bougies. Les valeurs exactes figurent ci-dessous.</string>
     <string name="error_origin" formatted="false">Saisissez une adresse de backend HTTPS valide.</string>
     <string name="error_credentials" formatted="false">Le nom d’utilisateur ou le mot de passe est incorrect.</string>
     <string name="error_session" formatted="false">Votre session a expiré. Veuillez vous reconnecter.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Démo</string>
     <string name="safety_critical" formatted="false">Critique pour la sécurité</string>
     <string name="snapshot_limit" formatted="false">Cette vue affiche les positions actuelles et jusqu’à 100 ordres et alertes récents ; ce n’est pas un historique complet.</string>
-    <string name="chart_window" formatted="false">Le graphique affiche les 100 dernières bougies récupérées.</string>
     <string name="local_network_explanation" formatted="false">Pour un backend sur votre réseau local, autorisez l’accès au réseau local avant de vous connecter. Les backends sur Internet public ne nécessitent pas cette autorisation.</string>
     <string name="local_network_allow" formatted="false">Autoriser le réseau local</string>
     <string name="local_network_settings" formatted="false">Ouvrir les paramètres de l’application</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Annuler</string>
     <string name="market_search" formatted="false">Rechercher des instruments</string>
     <string name="market_view_only" formatted="false">Lecture seule</string>
+    <string name="market_instrument_pick" formatted="false">Sélectionner un instrument</string>
+    <string name="market_picker_title" formatted="false">Sélectionner un instrument</string>
+    <string name="market_status_delayed" formatted="false">Différé</string>
+    <string name="market_chart_description">Graphique en chandeliers, %1$d bougies, %2$s à %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Produits dérivés</string>
+    <string name="market_related_type_exact" formatted="false">Même sous-jacent</string>
+    <string name="market_related_type_proxy" formatted="false">Instruments proxy</string>
+    <string name="market_related_label_separator">%1$s :</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Réessayer</string>
     <string name="market_picker_close" formatted="false">Annuler</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

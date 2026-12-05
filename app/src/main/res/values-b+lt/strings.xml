@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Įvykdyta</string>
     <string name="status" formatted="false">Būsena</string>
     <string name="side" formatted="false">Kryptis</string>
-    <string name="open" formatted="false">Atidarymo kaina</string>
-    <string name="high" formatted="false">Aukščiausia kaina</string>
-    <string name="low" formatted="false">Žemiausia kaina</string>
-    <string name="close" formatted="false">Uždarymo kaina</string>
-    <string name="volume" formatted="false">Apyvarta</string>
     <string name="timeframe" formatted="false">Intervalas</string>
     <string name="no_candles" formatted="false">Žvakių dar nėra</string>
     <string name="backend_warning" formatted="false">Pakeitus serverį būsite atjungti, o vietinė programos būsena bus išvalyta. Nauju URL reikės prisijungti iš naujo.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Išsaugoti</string>
     <string name="refresh" formatted="false">Atnaujinti</string>
     <string name="exchange" formatted="false">Birža</string>
-    <string name="load_market" formatted="false">Įkelti žvakes</string>
     <string name="empty" formatted="false">Nėra pasiekiamų įrašų.</string>
     <string name="snapshot_note" formatted="false">Duomenų momentinė kopija. Atnaujinkite, kad gautumėte naujausius pasiekiamus įrašus.</string>
-    <string name="chart_description" formatted="false">Istorinių žvakių grafikas. Tikslios reikšmės pateiktos toliau.</string>
     <string name="error_origin" formatted="false">Įveskite galiojantį serverio HTTPS šakninį adresą.</string>
     <string name="error_credentials" formatted="false">Neteisingas naudotojo vardas arba slaptažodis.</string>
     <string name="error_session" formatted="false">Jūsų sesija baigėsi. Prisijunkite iš naujo.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Demonstracinė</string>
     <string name="safety_critical" formatted="false">Svarbu saugai</string>
     <string name="snapshot_limit" formatted="false">Šiame rodinyje pateikiamos dabartinės pozicijos ir iki 100 naujausių pavedimų bei įspėjimų; tai nėra visa istorija.</string>
-    <string name="chart_window" formatted="false">Grafike rodomos paskutinės 100 gautų žvakių.</string>
     <string name="local_network_explanation" formatted="false">Jei serveris yra vietiniame tinkle, prieš prisijungdami leiskite prieigą prie vietinio tinklo. Viešame internete esantiems serveriams šio leidimo nereikia.</string>
     <string name="local_network_allow" formatted="false">Leisti prieigą prie vietinio tinklo</string>
     <string name="local_network_settings" formatted="false">Atidaryti programos nustatymus</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Atšaukti</string>
     <string name="market_search" formatted="false">Ieškoti instrumentų</string>
     <string name="market_view_only" formatted="false">Tik peržiūrai</string>
+    <string name="market_instrument_pick" formatted="false">Pasirinkite instrumentą</string>
+    <string name="market_picker_title" formatted="false">Pasirinkite instrumentą</string>
+    <string name="market_status_delayed" formatted="false">Su uždelsimu</string>
+    <string name="market_chart_description">Žvakių grafikas, %1$d žvakių, nuo %2$s iki %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Išvestinės priemonės</string>
+    <string name="market_related_type_exact" formatted="false">Tas pats bazinis aktyvas</string>
+    <string name="market_related_type_proxy" formatted="false">Pakaitiniai instrumentai</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Bandyti dar kartą</string>
     <string name="market_picker_close" formatted="false">Atšaukti</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

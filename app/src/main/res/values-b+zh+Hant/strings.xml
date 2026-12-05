@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">已成交</string>
     <string name="status" formatted="false">狀態</string>
     <string name="side" formatted="false">方向</string>
-    <string name="open" formatted="false">開盤價</string>
-    <string name="high" formatted="false">最高價</string>
-    <string name="low" formatted="false">最低價</string>
-    <string name="close" formatted="false">收盤價</string>
-    <string name="volume" formatted="false">成交量</string>
     <string name="timeframe" formatted="false">時間週期</string>
     <string name="no_candles" formatted="false">暫無K線</string>
     <string name="backend_warning" formatted="false">切換後端會將你登出，並清除本機 App 狀態。你需要在新的 URL 重新登入。</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">儲存</string>
     <string name="refresh" formatted="false">重新整理</string>
     <string name="exchange" formatted="false">交易所</string>
-    <string name="load_market" formatted="false">載入蠟燭圖</string>
     <string name="empty" formatted="false">目前沒有紀錄。</string>
     <string name="snapshot_note" formatted="false">快照資料。請重新整理以取得最新可用紀錄。</string>
-    <string name="chart_description" formatted="false">歷史蠟燭圖。下方列有精確數值。</string>
     <string name="error_origin" formatted="false">請輸入有效的 HTTPS 後端來源位址。</string>
     <string name="error_credentials" formatted="false">使用者名稱或密碼不正確。</string>
     <string name="error_session" formatted="false">工作階段已過期。請重新登入。</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">模擬</string>
     <string name="safety_critical" formatted="false">安全關鍵</string>
     <string name="snapshot_limit" formatted="false">此檢視顯示目前倉位以及最多 100 筆近期訂單和警示，並非完整歷史紀錄。</string>
-    <string name="chart_window" formatted="false">圖表顯示最近取得的 100 根蠟燭。</string>
     <string name="local_network_explanation" formatted="false">使用區域網路中的後端時，請在登入前允許存取區域網路。公共網際網路後端不需要此權限。</string>
     <string name="local_network_allow" formatted="false">允許區域網路存取</string>
     <string name="local_network_settings" formatted="false">開啟應用程式設定</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">取消</string>
     <string name="market_search" formatted="false">搜尋交易品種</string>
     <string name="market_view_only" formatted="false">只供檢視</string>
+    <string name="market_instrument_pick" formatted="false">選擇交易品種</string>
+    <string name="market_picker_title" formatted="false">選擇交易品種</string>
+    <string name="market_status_delayed" formatted="false">延遲</string>
+    <string name="market_chart_description">K線圖，%1$d 根K線，%2$s 至 %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">衍生品</string>
+    <string name="market_related_type_exact" formatted="false">相同標的資產</string>
+    <string name="market_related_type_proxy" formatted="false">代理資產</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">重試</string>
     <string name="market_picker_close" formatted="false">取消</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">E ekzekutuar</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Anë</string>
-    <string name="open" formatted="false">Hapja</string>
-    <string name="high" formatted="false">I lartë</string>
-    <string name="low" formatted="false">I ulët</string>
-    <string name="close" formatted="false">Mbyllja</string>
-    <string name="volume" formatted="false">Volum</string>
     <string name="timeframe" formatted="false">Interval kohor</string>
     <string name="no_candles" formatted="false">Ende nuk ka qirinj</string>
     <string name="backend_warning" formatted="false">Ndërrimi i backend-it të nxjerr nga llogaria dhe pastron gjendjen lokale të aplikacionit. Do të duhet të hysh përsëri në URL-në e re.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Ruaj</string>
     <string name="refresh" formatted="false">Rifresko</string>
     <string name="exchange" formatted="false">Bursë</string>
-    <string name="load_market" formatted="false">Ngarko qirinjtë</string>
     <string name="empty" formatted="false">Nuk ka regjistrime të disponueshme.</string>
     <string name="snapshot_note" formatted="false">Pamje e çastit e të dhënave. Rifresko për të marrë regjistrimet më të fundit të disponueshme.</string>
-    <string name="chart_description" formatted="false">Grafiku i qirinjve historikë. Vlerat e sakta renditen më poshtë.</string>
     <string name="error_origin" formatted="false">Vendos një origjinë të vlefshme HTTPS për backend-in.</string>
     <string name="error_credentials" formatted="false">Emri i përdoruesit ose fjalëkalimi është i pasaktë.</string>
     <string name="error_session" formatted="false">Sesioni yt ka skaduar. Identifikohu përsëri.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Demo</string>
     <string name="safety_critical" formatted="false">Kritike për sigurinë</string>
     <string name="snapshot_limit" formatted="false">Kjo pamje tregon pozicionet aktuale dhe deri në 100 urdhra e sinjalizime të fundit; nuk është historiku i plotë.</string>
-    <string name="chart_window" formatted="false">Grafiku tregon 100 qirinjtë e fundit të marrë.</string>
     <string name="local_network_explanation" formatted="false">Për një backend në rrjetin lokal, lejo qasjen në rrjetin lokal para identifikimit. Backend-et në internetin publik nuk kanë nevojë për këtë leje.</string>
     <string name="local_network_allow" formatted="false">Lejo rrjetin lokal</string>
     <string name="local_network_settings" formatted="false">Hap cilësimet e aplikacionit</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Anulo</string>
     <string name="market_search" formatted="false">Kërko instrumente</string>
     <string name="market_view_only" formatted="false">Vetëm shikim</string>
+    <string name="market_instrument_pick" formatted="false">Zgjidh instrumentin</string>
+    <string name="market_picker_title" formatted="false">Zgjidh instrumentin</string>
+    <string name="market_status_delayed" formatted="false">Me vonesë</string>
+    <string name="market_chart_description">Grafik me qirinj, %1$d qirinj, %2$s deri %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivate</string>
+    <string name="market_related_type_exact" formatted="false">I njëjti aktiv bazë</string>
+    <string name="market_related_type_proxy" formatted="false">Instrumente proxy</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Provo përsëri</string>
     <string name="market_picker_close" formatted="false">Anulo</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

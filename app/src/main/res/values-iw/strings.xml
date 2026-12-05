@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">כמות שבוצעה</string>
     <string name="status" formatted="false">סטטוס</string>
     <string name="side" formatted="false">צד</string>
-    <string name="open" formatted="false">פתיחה</string>
-    <string name="high" formatted="false">גבוה</string>
-    <string name="low" formatted="false">נמוך</string>
-    <string name="close" formatted="false">סגירה</string>
-    <string name="volume" formatted="false">ווליום</string>
     <string name="timeframe" formatted="false">טווח זמן</string>
     <string name="no_candles" formatted="false">עדיין אין נרות</string>
     <string name="backend_warning" formatted="false">החלפת בקאנד תנתק אותך ותנקה את מצב האפליקציה המקומי. תצטרך להיכנס שוב ב-URL החדש.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">שמור</string>
     <string name="refresh" formatted="false">רענון</string>
     <string name="exchange" formatted="false">בורסה</string>
-    <string name="load_market" formatted="false">טעינת נרות</string>
     <string name="empty" formatted="false">אין רשומות זמינות.</string>
     <string name="snapshot_note" formatted="false">נתוני תמונת מצב. יש לרענן כדי לקבל את הרשומות העדכניות הזמינות.</string>
-    <string name="chart_description" formatted="false">תרשים נרות היסטורי. הערכים המדויקים מפורטים למטה.</string>
     <string name="error_origin" formatted="false">יש להזין כתובת מקור תקינה של בקאנד בפרוטוקול HTTPS.</string>
     <string name="error_credentials" formatted="false">שם המשתמש או הסיסמה שגויים.</string>
     <string name="error_session" formatted="false">תוקף ההפעלה פג. יש להיכנס שוב.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">הדגמה</string>
     <string name="safety_critical" formatted="false">חיוני לבטיחות</string>
     <string name="snapshot_limit" formatted="false">תצוגה זו מציגה פוזיציות נוכחיות ועד 100 פקודות והתראות אחרונות; זו אינה היסטוריה מלאה.</string>
-    <string name="chart_window" formatted="false">התרשים מציג את 100 הנרות האחרונים שהתקבלו.</string>
     <string name="local_network_explanation" formatted="false">עבור בקאנד ברשת המקומית, יש לאפשר גישה לרשת המקומית לפני הכניסה. בקאנדים באינטרנט הציבורי אינם זקוקים להרשאה זו.</string>
     <string name="local_network_allow" formatted="false">מתן גישה לרשת המקומית</string>
     <string name="local_network_settings" formatted="false">פתיחת הגדרות האפליקציה</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">ביטול</string>
     <string name="market_search" formatted="false">חיפוש נכסים</string>
     <string name="market_view_only" formatted="false">צפייה בלבד</string>
+    <string name="market_instrument_pick" formatted="false">בחירת נכס</string>
+    <string name="market_picker_title" formatted="false">בחירת נכס</string>
+    <string name="market_status_delayed" formatted="false">מושהה</string>
+    <string name="market_chart_description">גרף נרות, %1$d עמודות, %2$s עד %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">נגזרים</string>
+    <string name="market_related_type_exact" formatted="false">אותו נכס בסיס</string>
+    <string name="market_related_type_proxy" formatted="false">מכשירי פרוקסי</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">נסה שוב</string>
     <string name="market_picker_close" formatted="false">ביטול</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

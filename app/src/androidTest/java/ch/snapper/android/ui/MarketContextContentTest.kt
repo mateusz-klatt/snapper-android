@@ -3,6 +3,7 @@ package ch.snapper.android.ui
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsNotEnabled
@@ -21,6 +22,12 @@ import org.junit.Test
 class MarketContextContentTest {
     @get:Rule val compose = createComposeRule()
 
+    @Composable
+    private fun ContextSections(state: MarketContextState, actions: MarketContextActions) {
+        MarketMetricGrid(state, actions)
+        RelatedInstrumentsRow(state, actions)
+    }
+
     @Test fun exactMetricsRelatedNavigationAndIndependentRetry() {
         val item = RelatedMarketInstrumentDto("peer", "ETH-USD", "kraken", "crypto", "proxy", isSelected = false)
         val selected = item.copy(instrumentPublicId = "current", nativeSymbol = "BTC-USD", isSelected = true)
@@ -32,7 +39,7 @@ class MarketContextContentTest {
         var target = ""
         var retries = 0
         val actions = MarketContextActions({ retries++ }, {}, { target = it.instrumentPublicId })
-        compose.setContent { Column(Modifier.verticalScroll(rememberScrollState())) { MarketContextContent(state.value, actions) } }
+        compose.setContent { Column(Modifier.verticalScroll(rememberScrollState())) { ContextSections(state.value, actions) } }
         compose.onNodeWithTag("marketContext.metric.last").assertTextContains("1.000000000000000001", substring = true)
         compose.onNodeWithTag("marketContext.metric.high").assertTextContains("—", substring = true)
         compose.onNodeWithTag("marketContext.related.current").performScrollTo().assertIsNotEnabled()
@@ -48,7 +55,7 @@ class MarketContextContentTest {
     @Test fun loadingAndEmptyRemainDifferentFromFailure() {
         val state = mutableStateOf(MarketContextState(MarketContextSelection("kraken", "BTC-USD"), permitted = true,
             metricsLoading = true, relatedLoading = true))
-        compose.setContent { MarketContextContent(state.value, MarketContextActions({}, {}, {})) }
+        compose.setContent { ContextSections(state.value, MarketContextActions({}, {}, {})) }
         compose.onNodeWithTag("marketContext.related.loading").assertExists()
         compose.onNodeWithTag("marketContext.related.empty").assertDoesNotExist()
         compose.runOnIdle { state.value = state.value.copy(metricsLoading = false, relatedLoading = false,

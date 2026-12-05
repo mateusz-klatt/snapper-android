@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">निष्पादित</string>
     <string name="status" formatted="false">स्टेटस</string>
     <string name="side" formatted="false">साइड</string>
-    <string name="open" formatted="false">ओपन</string>
-    <string name="high" formatted="false">उच्चतम</string>
-    <string name="low" formatted="false">न्यूनतम</string>
-    <string name="close" formatted="false">बंद भाव</string>
-    <string name="volume" formatted="false">वॉल्यूम</string>
     <string name="timeframe" formatted="false">टाइमफ्रेम</string>
     <string name="no_candles" formatted="false">अभी कोई कैंडल नहीं</string>
     <string name="backend_warning" formatted="false">बैकएंड स्विच करने पर आप साइन आउट हो जाएंगे और स्थानीय ऐप स्टेट साफ हो जाएगा। आपको नए यूआरएल पर फिर से साइन इन करना होगा।</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">सेव करें</string>
     <string name="refresh" formatted="false">रीफ़्रेश करें</string>
     <string name="exchange" formatted="false">एक्सचेंज</string>
-    <string name="load_market" formatted="false">कैंडल लोड करें</string>
     <string name="empty" formatted="false">कोई रिकॉर्ड उपलब्ध नहीं है।</string>
     <string name="snapshot_note" formatted="false">स्नैपशॉट डेटा। नवीनतम उपलब्ध रिकॉर्ड पाने के लिए रीफ़्रेश करें।</string>
-    <string name="chart_description" formatted="false">पुराना कैंडल चार्ट। सटीक मान नीचे दिए गए हैं।</string>
     <string name="error_origin" formatted="false">मान्य HTTPS बैकएंड ओरिजिन दर्ज करें।</string>
     <string name="error_credentials" formatted="false">यूज़रनेम या पासवर्ड गलत है।</string>
     <string name="error_session" formatted="false">आपका सत्र समाप्त हो गया है। कृपया फिर से साइन इन करें।</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">पेपर</string>
     <string name="safety_critical" formatted="false">सुरक्षा के लिए महत्वपूर्ण</string>
     <string name="snapshot_limit" formatted="false">यह दृश्य मौजूदा पोज़ीशन और हाल के अधिकतम 100 ऑर्डर तथा अलर्ट दिखाता है; यह पूरा इतिहास नहीं है।</string>
-    <string name="chart_window" formatted="false">चार्ट में प्राप्त की गई अंतिम 100 कैंडल दिखाई जाती हैं।</string>
     <string name="local_network_explanation" formatted="false">स्थानीय नेटवर्क के बैकएंड के लिए साइन इन करने से पहले स्थानीय नेटवर्क की अनुमति दें। सार्वजनिक इंटरनेट के बैकएंड के लिए इस अनुमति की ज़रूरत नहीं है।</string>
     <string name="local_network_allow" formatted="false">स्थानीय नेटवर्क की अनुमति दें</string>
     <string name="local_network_settings" formatted="false">ऐप सेटिंग खोलें</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">रद्द करें</string>
     <string name="market_search" formatted="false">इंस्ट्रूमेंट खोजें</string>
     <string name="market_view_only" formatted="false">केवल देखने के लिए</string>
+    <string name="market_instrument_pick" formatted="false">इंस्ट्रूमेंट चुनें</string>
+    <string name="market_picker_title" formatted="false">इंस्ट्रूमेंट चुनें</string>
+    <string name="market_status_delayed" formatted="false">देरी से</string>
+    <string name="market_chart_description">कैंडलस्टिक चार्ट, %1$d बार्स, %2$s से %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">डेरिवेटिव्स</string>
+    <string name="market_related_type_exact" formatted="false">समान अंतर्निहित परिसंपत्ति</string>
+    <string name="market_related_type_proxy" formatted="false">प्रॉक्सी साधन</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">पुनः प्रयास करें</string>
     <string name="market_picker_close" formatted="false">रद्द करें</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

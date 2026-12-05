@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Framkvæmt</string>
     <string name="status" formatted="false">Staða</string>
     <string name="side" formatted="false">Kaup/sala</string>
-    <string name="open" formatted="false">Opnunarverð</string>
-    <string name="high" formatted="false">Hæsta</string>
-    <string name="low" formatted="false">Lægsta</string>
-    <string name="close" formatted="false">Lokaverð</string>
-    <string name="volume" formatted="false">Velta</string>
     <string name="timeframe" formatted="false">Tímarammi</string>
     <string name="no_candles" formatted="false">Engin kerti enn</string>
     <string name="backend_warning" formatted="false">Að skipta um bakenda skráir þig út og hreinsar staðbundin gögn appsins. Þú þarft að skrá þig inn aftur á nýju slóðinni.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Vista</string>
     <string name="refresh" formatted="false">Endurhlaða</string>
     <string name="exchange" formatted="false">Kauphöll</string>
-    <string name="load_market" formatted="false">Hlaða kertum</string>
     <string name="empty" formatted="false">Engar færslur tiltækar.</string>
     <string name="snapshot_note" formatted="false">Skyndimynd af gögnum. Endurhladdu til að sækja nýjustu tiltæku færslurnar.</string>
-    <string name="chart_description" formatted="false">Sögulegt kertarit. Nákvæm gildi eru skráð hér að neðan.</string>
     <string name="error_origin" formatted="false">Sláðu inn gilt HTTPS-upprunavistfang bakenda.</string>
     <string name="error_credentials" formatted="false">Notandanafnið eða lykilorðið er rangt.</string>
     <string name="error_session" formatted="false">Setan þín er útrunnin. Skráðu þig inn aftur.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Sýndarviðskipti</string>
     <string name="safety_critical" formatted="false">Öryggisviðkvæmt</string>
     <string name="snapshot_limit" formatted="false">Þessi sýn sýnir núverandi stöður og allt að 100 nýleg fyrirmæli og viðvaranir; hún er ekki tæmandi saga.</string>
-    <string name="chart_window" formatted="false">Ritið sýnir síðustu 100 kertin sem voru sótt.</string>
     <string name="local_network_explanation" formatted="false">Fyrir bakenda á staðarnetinu þínu skaltu leyfa aðgang að staðarnetinu áður en þú skráir þig inn. Bakendar á almennu interneti þurfa ekki þessa heimild.</string>
     <string name="local_network_allow" formatted="false">Leyfa staðarnet</string>
     <string name="local_network_settings" formatted="false">Opna stillingar apps</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Hætta við</string>
     <string name="market_search" formatted="false">Leita að gerningum</string>
     <string name="market_view_only" formatted="false">Aðeins skoðun</string>
+    <string name="market_instrument_pick" formatted="false">Veldu gerning</string>
+    <string name="market_picker_title" formatted="false">Veldu gerning</string>
+    <string name="market_status_delayed" formatted="false">Seinkað</string>
+    <string name="market_chart_description">Kertastjakarit, %1$d kerti, %2$s til %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Afleiður</string>
+    <string name="market_related_type_exact" formatted="false">Sama undirliggjandi</string>
+    <string name="market_related_type_proxy" formatted="false">Staðgenglar</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Reyna aftur</string>
     <string name="market_picker_close" formatted="false">Hætta við</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">ဖြည့်ပြီး</string>
     <string name="status" formatted="false">အခြေအနေ</string>
     <string name="side" formatted="false">ဘက်</string>
-    <string name="open" formatted="false">အဖွင့်ဈေး</string>
-    <string name="high" formatted="false">အမြင့်ဆုံး</string>
-    <string name="low" formatted="false">အနိမ့်ဆုံး</string>
-    <string name="close" formatted="false">အပိတ်ဈေး</string>
-    <string name="volume" formatted="false">အရောင်းအဝယ်ပမာဏ</string>
     <string name="timeframe" formatted="false">အချိန်ကာလ</string>
     <string name="no_candles" formatted="false">မီးတိုင်များ မရှိသေးပါ</string>
     <string name="backend_warning" formatted="false">ဆာဗာ ပြောင်းပါက သင့်ကို ထွက်စေပြီး စက်တွင်း အက်ပ်အခြေအနေကို ရှင်းလင်းပါမည်။ URL အသစ်တွင် ပြန်လည် ဝင်ရောက်ရန် လိုအပ်ပါမည်။</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">သိမ်းဆည်းပါ</string>
     <string name="refresh" formatted="false">ပြန်လည်မွမ်းမံပါ</string>
     <string name="exchange" formatted="false">အိတ်ချိန်း</string>
-    <string name="load_market" formatted="false">မီးတိုင်များ ဖွင့်ပါ</string>
     <string name="empty" formatted="false">မှတ်တမ်း မရှိပါ။</string>
     <string name="snapshot_note" formatted="false">အချိန်တစ်ခု၏ ဒေတာမှတ်တမ်းဖြစ်သည်။ ရရှိနိုင်သည့် နောက်ဆုံးမှတ်တမ်းများကို ရယူရန် ပြန်လည်မွမ်းမံပါ။</string>
-    <string name="chart_description" formatted="false">ယခင် မီးတိုင်ဇယားဖြစ်သည်။ တိကျသောတန်ဖိုးများကို အောက်တွင် ဖော်ပြထားသည်။</string>
     <string name="error_origin" formatted="false">မှန်ကန်သော HTTPS ဆာဗာ မူလလိပ်စာကို ထည့်ပါ။</string>
     <string name="error_credentials" formatted="false">အသုံးပြုသူအမည် သို့မဟုတ် စကားဝှက် မမှန်ပါ။</string>
     <string name="error_session" formatted="false">သင့်ဆက်ရှင် သက်တမ်းကုန်သွားပြီ။ ပြန်လည်ဝင်ရောက်ပါ။</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">စမ်းသပ်</string>
     <string name="safety_critical" formatted="false">လုံခြုံရေးအတွက် အရေးကြီး</string>
     <string name="snapshot_limit" formatted="false">ဤမြင်ကွင်းတွင် လက်ရှိပိုဇစ်ရှင်များနှင့် လတ်တလော အော်ဒါနှင့် အချက်ပေးချက် 100 အထိ ပြထားသည်။ မှတ်တမ်းအပြည့်အစုံ မဟုတ်ပါ။</string>
-    <string name="chart_window" formatted="false">ဇယားတွင် နောက်ဆုံးရယူထားသော မီးတိုင် 100 ကို ပြထားသည်။</string>
     <string name="local_network_explanation" formatted="false">သင့်ဒေသတွင်းကွန်ရက်ရှိ ဆာဗာအတွက် ဝင်ရောက်ခြင်းမပြုမီ ဒေသတွင်းကွန်ရက် အသုံးပြုခွင့်ပေးပါ။ အများသုံးအင်တာနက်ရှိ ဆာဗာများအတွက် ဤခွင့်ပြုချက် မလိုအပ်ပါ။</string>
     <string name="local_network_allow" formatted="false">ဒေသတွင်းကွန်ရက် ခွင့်ပြုပါ</string>
     <string name="local_network_settings" formatted="false">အက်ပ်ဆက်တင်များ ဖွင့်ပါ</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">ပယ်ဖျက်ပါ</string>
     <string name="market_search" formatted="false">ကုန်သွယ်ပစ္စည်းများ ရှာပါ</string>
     <string name="market_view_only" formatted="false">ကြည့်ရန်သာ</string>
+    <string name="market_instrument_pick" formatted="false">ကုန်သွယ်ပစ္စည်း ရွေးပါ</string>
+    <string name="market_picker_title" formatted="false">ကုန်သွယ်ပစ္စည်း ရွေးပါ</string>
+    <string name="market_status_delayed" formatted="false">နှောင့်နှေးနေသည်</string>
+    <string name="market_chart_description">မီးတိုင်ဇယား၊ %1$d တိုင်၊ %2$s မှ %3$s အထိ</string>
+    <string name="market_related_type_derivative" formatted="false">Derivative များ</string>
+    <string name="market_related_type_exact" formatted="false">တူညီသော Underlying</string>
+    <string name="market_related_type_proxy" formatted="false">Proxy Instrument များ</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">ပြန်လည်ကြိုးစားပါ</string>
     <string name="market_picker_close" formatted="false">ပယ်ဖျက်ပါ</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

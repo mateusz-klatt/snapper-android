@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">مقدار اجراشده</string>
     <string name="status" formatted="false">وضعیت</string>
     <string name="side" formatted="false">جهت</string>
-    <string name="open" formatted="false">بازگشایی</string>
-    <string name="high" formatted="false">بیشترین</string>
-    <string name="low" formatted="false">کمترین</string>
-    <string name="close" formatted="false">بسته‌شدن</string>
-    <string name="volume" formatted="false">حجم</string>
     <string name="timeframe" formatted="false">بازه زمانی</string>
     <string name="no_candles" formatted="false">هنوز کندلی نیست</string>
     <string name="backend_warning" formatted="false">تغییر بک‌اند شما را از حساب خارج می‌کند و وضعیت محلی برنامه را پاک می‌کند. باید دوباره با نشانی جدید وارد شوید.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">ذخیره</string>
     <string name="refresh" formatted="false">تازه‌سازی</string>
     <string name="exchange" formatted="false">صرافی</string>
-    <string name="load_market" formatted="false">بارگیری کندل‌ها</string>
     <string name="empty" formatted="false">هیچ سابقه‌ای در دسترس نیست.</string>
     <string name="snapshot_note" formatted="false">داده‌های تصویر لحظه‌ای. برای دریافت آخرین سوابق موجود، تازه‌سازی کنید.</string>
-    <string name="chart_description" formatted="false">نمودار کندل‌های تاریخی. مقادیر دقیق در زیر آمده است.</string>
     <string name="error_origin" formatted="false">یک مبدأ معتبر HTTPS برای بک‌اند وارد کنید.</string>
     <string name="error_credentials" formatted="false">نام کاربری یا گذرواژه نادرست است.</string>
     <string name="error_session" formatted="false">نشست شما منقضی شده است. دوباره وارد شوید.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">آزمایشی</string>
     <string name="safety_critical" formatted="false">حیاتی برای ایمنی</string>
     <string name="snapshot_limit" formatted="false">این نما موقعیت‌های فعلی و حداکثر 100 سفارش و هشدار اخیر را نشان می‌دهد؛ این تاریخچه کامل نیست.</string>
-    <string name="chart_window" formatted="false">نمودار آخرین 100 کندل دریافت‌شده را نشان می‌دهد.</string>
     <string name="local_network_explanation" formatted="false">برای بک‌اندی در شبکهٔ محلی، پیش از ورود، دسترسی به شبکهٔ محلی را مجاز کنید. بک‌اندهای اینترنت عمومی به این مجوز نیاز ندارند.</string>
     <string name="local_network_allow" formatted="false">اجازهٔ دسترسی به شبکهٔ محلی</string>
     <string name="local_network_settings" formatted="false">باز کردن تنظیمات برنامه</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">لغو</string>
     <string name="market_search" formatted="false">جستجوی نمادها</string>
     <string name="market_view_only" formatted="false">فقط مشاهده</string>
+    <string name="market_instrument_pick" formatted="false">انتخاب نماد معاملاتی</string>
+    <string name="market_picker_title" formatted="false">انتخاب نماد معاملاتی</string>
+    <string name="market_status_delayed" formatted="false">با تأخیر</string>
+    <string name="market_chart_description">نمودار شمعی، %1$d شمع، از %2$s تا %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">مشتقات</string>
+    <string name="market_related_type_exact" formatted="false">همان دارایی پایه</string>
+    <string name="market_related_type_proxy" formatted="false">ابزارهای جایگزین</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">تلاش مجدد</string>
     <string name="market_picker_close" formatted="false">لغو</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

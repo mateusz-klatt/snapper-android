@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Provedeno</string>
     <string name="status" formatted="false">Stav</string>
     <string name="side" formatted="false">Směr</string>
-    <string name="open" formatted="false">Otevírací cena</string>
-    <string name="high" formatted="false">Maximum</string>
-    <string name="low" formatted="false">Minimum</string>
-    <string name="close" formatted="false">Zavírací cena</string>
-    <string name="volume" formatted="false">Objem</string>
     <string name="timeframe" formatted="false">Interval</string>
     <string name="no_candles" formatted="false">Zatím žádné svíčky</string>
     <string name="backend_warning" formatted="false">Změna backendu vás odhlásí a vymaže lokální stav aplikace. Budete se muset znovu přihlásit na nové URL.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Uložit</string>
     <string name="refresh" formatted="false">Obnovit</string>
     <string name="exchange" formatted="false">Burza</string>
-    <string name="load_market" formatted="false">Načíst svíčky</string>
     <string name="empty" formatted="false">Nejsou k dispozici žádné záznamy.</string>
     <string name="snapshot_note" formatted="false">Snímek dat. Obnovením načtete nejnovější dostupné záznamy.</string>
-    <string name="chart_description" formatted="false">Graf historických svíček. Přesné hodnoty jsou uvedeny níže.</string>
     <string name="error_origin" formatted="false">Zadejte platný HTTPS origin backendu.</string>
     <string name="error_credentials" formatted="false">Uživatelské jméno nebo heslo není správné.</string>
     <string name="error_session" formatted="false">Platnost relace vypršela. Přihlaste se znovu.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Demo</string>
     <string name="safety_critical" formatted="false">Kritické pro bezpečnost</string>
     <string name="snapshot_limit" formatted="false">Tento přehled zobrazuje aktuální pozice a až 100 nedávných pokynů a upozornění; nejde o úplnou historii.</string>
-    <string name="chart_window" formatted="false">Graf zobrazuje posledních 100 načtených svíček.</string>
     <string name="local_network_explanation" formatted="false">U backendu v místní síti povolte před přihlášením přístup k místní síti. Backendy na veřejném internetu toto oprávnění nepotřebují.</string>
     <string name="local_network_allow" formatted="false">Povolit místní síť</string>
     <string name="local_network_settings" formatted="false">Otevřít nastavení aplikace</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Zrušit</string>
     <string name="market_search" formatted="false">Hledat instrumenty</string>
     <string name="market_view_only" formatted="false">Pouze prohlížení</string>
+    <string name="market_instrument_pick" formatted="false">Vyberte instrument</string>
+    <string name="market_picker_title" formatted="false">Vyberte instrument</string>
+    <string name="market_status_delayed" formatted="false">Zpožděné</string>
+    <string name="market_chart_description">Svíčkový graf, %1$d svíček, %2$s až %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Deriváty</string>
+    <string name="market_related_type_exact" formatted="false">Stejné podkladové aktivum</string>
+    <string name="market_related_type_proxy" formatted="false">Proxy nástroje</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Zkusit znovu</string>
     <string name="market_picker_close" formatted="false">Zrušit</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

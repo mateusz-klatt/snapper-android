@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Teljesült</string>
     <string name="status" formatted="false">Állapot</string>
     <string name="side" formatted="false">Irány</string>
-    <string name="open" formatted="false">Nyitóár</string>
-    <string name="high" formatted="false">Maximum</string>
-    <string name="low" formatted="false">Minimum</string>
-    <string name="close" formatted="false">Záróár</string>
-    <string name="volume" formatted="false">Forgalom</string>
     <string name="timeframe" formatted="false">Idősík</string>
     <string name="no_candles" formatted="false">Még nincsenek gyertyák</string>
     <string name="backend_warning" formatted="false">A backend váltása kijelentkezteti Önt és törli a helyi alkalmazásállapotot. Az új URL-en újra be kell jelentkeznie.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Mentés</string>
     <string name="refresh" formatted="false">Frissítés</string>
     <string name="exchange" formatted="false">Tőzsde</string>
-    <string name="load_market" formatted="false">Gyertyák betöltése</string>
     <string name="empty" formatted="false">Nincsenek elérhető rekordok.</string>
     <string name="snapshot_note" formatted="false">Pillanatkép. Frissítsen a legújabb elérhető rekordok lekéréséhez.</string>
-    <string name="chart_description" formatted="false">Korábbi gyertyák grafikonja. A pontos értékek alább láthatók.</string>
     <string name="error_origin" formatted="false">Adjon meg érvényes HTTPS backend eredetcímet.</string>
     <string name="error_credentials" formatted="false">A felhasználónév vagy a jelszó helytelen.</string>
     <string name="error_session" formatted="false">A munkamenet lejárt. Jelentkezzen be újra.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Demó</string>
     <string name="safety_critical" formatted="false">Biztonsági szempontból kritikus</string>
     <string name="snapshot_limit" formatted="false">Ez a nézet az aktuális pozíciókat és legfeljebb 100 közelmúltbeli megbízást és riasztást mutatja; nem teljes előzménylista.</string>
-    <string name="chart_window" formatted="false">A grafikon az utolsó 100 lekért gyertyát mutatja.</string>
     <string name="local_network_explanation" formatted="false">Helyi hálózaton működő backend esetén bejelentkezés előtt engedélyezze a helyi hálózat elérését. A nyilvános interneten működő backendeknek nincs szükségük erre az engedélyre.</string>
     <string name="local_network_allow" formatted="false">Helyi hálózat engedélyezése</string>
     <string name="local_network_settings" formatted="false">Alkalmazásbeállítások megnyitása</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Mégse</string>
     <string name="market_search" formatted="false">Instrumentumok keresése</string>
     <string name="market_view_only" formatted="false">Csak megtekinthető</string>
+    <string name="market_instrument_pick" formatted="false">Instrumentum választása</string>
+    <string name="market_picker_title" formatted="false">Instrumentum választása</string>
+    <string name="market_status_delayed" formatted="false">Késleltetett</string>
+    <string name="market_chart_description">Gyertyagrafikon, %1$d gyertya, %2$s és %3$s között</string>
+    <string name="market_related_type_derivative" formatted="false">Derivatívák</string>
+    <string name="market_related_type_exact" formatted="false">Azonos alaptermék</string>
+    <string name="market_related_type_proxy" formatted="false">Proxy instrumentumok</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Újra</string>
     <string name="market_picker_close" formatted="false">Mégse</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

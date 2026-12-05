@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Dilaksanakan sepenuhnya</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Sisi</string>
-    <string name="open" formatted="false">Buka</string>
-    <string name="high" formatted="false">Tertinggi</string>
-    <string name="low" formatted="false">Terendah</string>
-    <string name="close" formatted="false">Tutup</string>
-    <string name="volume" formatted="false">Volum</string>
     <string name="timeframe" formatted="false">Jangka masa</string>
     <string name="no_candles" formatted="false">Tiada candle lagi</string>
     <string name="backend_warning" formatted="false">Menukar backend akan melog anda keluar dan mengosongkan keadaan aplikasi tempatan. Anda perlu log masuk semula di URL baharu.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Simpan</string>
     <string name="refresh" formatted="false">Muat semula</string>
     <string name="exchange" formatted="false">Bursa</string>
-    <string name="load_market" formatted="false">Muatkan lilin</string>
     <string name="empty" formatted="false">Tiada rekod tersedia.</string>
     <string name="snapshot_note" formatted="false">Data snapshot. Muat semula untuk mendapatkan rekod terkini yang tersedia.</string>
-    <string name="chart_description" formatted="false">Carta lilin sejarah. Nilai tepat disenaraikan di bawah.</string>
     <string name="error_origin" formatted="false">Masukkan asal backend HTTPS yang sah.</string>
     <string name="error_credentials" formatted="false">Nama pengguna atau kata laluan tidak betul.</string>
     <string name="error_session" formatted="false">Sesi anda telah tamat tempoh. Sila log masuk semula.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Simulasi</string>
     <string name="safety_critical" formatted="false">Penting untuk keselamatan</string>
     <string name="snapshot_limit" formatted="false">Paparan ini menunjukkan posisi semasa dan sehingga 100 pesanan serta amaran terkini; ini bukan sejarah lengkap.</string>
-    <string name="chart_window" formatted="false">Carta menunjukkan 100 lilin terakhir yang diperoleh.</string>
     <string name="local_network_explanation" formatted="false">Untuk backend pada rangkaian setempat, benarkan akses rangkaian setempat sebelum log masuk. Backend internet awam tidak memerlukan kebenaran ini.</string>
     <string name="local_network_allow" formatted="false">Benarkan rangkaian setempat</string>
     <string name="local_network_settings" formatted="false">Buka tetapan aplikasi</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Batal</string>
     <string name="market_search" formatted="false">Cari instrumen</string>
     <string name="market_view_only" formatted="false">Lihat sahaja</string>
+    <string name="market_instrument_pick" formatted="false">Pilih instrumen</string>
+    <string name="market_picker_title" formatted="false">Pilih instrumen</string>
+    <string name="market_status_delayed" formatted="false">Tertangguh</string>
+    <string name="market_chart_description">Carta candlestick, %1$d bar, %2$s hingga %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivatif</string>
+    <string name="market_related_type_exact" formatted="false">Aset pendasar yang sama</string>
+    <string name="market_related_type_proxy" formatted="false">Instrumen proksi</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Cuba Lagi</string>
     <string name="market_picker_close" formatted="false">Batal</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

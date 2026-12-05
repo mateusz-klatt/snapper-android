@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Eseguito</string>
     <string name="status" formatted="false">Stato</string>
     <string name="side" formatted="false">Direzione</string>
-    <string name="open" formatted="false">Apertura</string>
-    <string name="high" formatted="false">Massimo</string>
-    <string name="low" formatted="false">Minimo</string>
-    <string name="close" formatted="false">Chiusura</string>
-    <string name="volume" formatted="false">Volume</string>
     <string name="timeframe" formatted="false">Intervallo</string>
     <string name="no_candles" formatted="false">Nessuna candela disponibile</string>
     <string name="backend_warning" formatted="false">Cambiare backend ti disconnetterà e azzererà lo stato locale dell\'app. Dovrai accedere di nuovo al nuovo URL.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Salva</string>
     <string name="refresh" formatted="false">Aggiorna</string>
     <string name="exchange" formatted="false">Exchange</string>
-    <string name="load_market" formatted="false">Carica candele</string>
     <string name="empty" formatted="false">Nessun dato disponibile.</string>
     <string name="snapshot_note" formatted="false">Dati istantanei. Aggiorna per recuperare gli ultimi dati disponibili.</string>
-    <string name="chart_description" formatted="false">Grafico storico a candele. I valori esatti sono elencati di seguito.</string>
     <string name="error_origin" formatted="false">Inserisci un indirizzo di origine HTTPS valido per il backend.</string>
     <string name="error_credentials" formatted="false">Nome utente o password non corretti.</string>
     <string name="error_session" formatted="false">La sessione è scaduta. Accedi di nuovo.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Demo</string>
     <string name="safety_critical" formatted="false">Critico per la sicurezza</string>
     <string name="snapshot_limit" formatted="false">Questa vista mostra le posizioni attuali e fino a 100 ordini e avvisi recenti; non è una cronologia completa.</string>
-    <string name="chart_window" formatted="false">Il grafico mostra le ultime 100 candele recuperate.</string>
     <string name="local_network_explanation" formatted="false">Per un backend sulla rete locale, consenti l’accesso alla rete locale prima di accedere. I backend su Internet pubblico non richiedono questa autorizzazione.</string>
     <string name="local_network_allow" formatted="false">Consenti rete locale</string>
     <string name="local_network_settings" formatted="false">Apri impostazioni dell’app</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Annulla</string>
     <string name="market_search" formatted="false">Cerca strumenti</string>
     <string name="market_view_only" formatted="false">Solo visualizzazione</string>
+    <string name="market_instrument_pick" formatted="false">Seleziona strumento</string>
+    <string name="market_picker_title" formatted="false">Seleziona strumento</string>
+    <string name="market_status_delayed" formatted="false">Ritardato</string>
+    <string name="market_chart_description">Grafico a candele, %1$d barre, da %2$s a %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivati</string>
+    <string name="market_related_type_exact" formatted="false">Stesso sottostante</string>
+    <string name="market_related_type_proxy" formatted="false">Strumenti proxy</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Riprova</string>
     <string name="market_picker_close" formatted="false">Annulla</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

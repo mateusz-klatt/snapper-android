@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Ausgeführt</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Richtung</string>
-    <string name="open" formatted="false">Eröffnungskurs</string>
-    <string name="high" formatted="false">Hoch</string>
-    <string name="low" formatted="false">Tief</string>
-    <string name="close" formatted="false">Schlusskurs</string>
-    <string name="volume" formatted="false">Volumen</string>
     <string name="timeframe" formatted="false">Zeitrahmen</string>
     <string name="no_candles" formatted="false">Noch keine Kerzen</string>
     <string name="backend_warning" formatted="false">Beim Wechsel des Backends wirst du abgemeldet und der lokale App-Zustand wird gelöscht. Du musst dich unter der neuen URL erneut anmelden.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Speichern</string>
     <string name="refresh" formatted="false">Aktualisieren</string>
     <string name="exchange" formatted="false">Börse</string>
-    <string name="load_market" formatted="false">Kerzen laden</string>
     <string name="empty" formatted="false">Keine Einträge verfügbar.</string>
     <string name="snapshot_note" formatted="false">Momentaufnahme. Aktualisiere die Ansicht, um die neuesten verfügbaren Einträge abzurufen.</string>
-    <string name="chart_description" formatted="false">Historischer Kerzenchart. Die genauen Werte sind unten aufgeführt.</string>
     <string name="error_origin" formatted="false">Gib eine gültige HTTPS-Backend-Adresse ein.</string>
     <string name="error_credentials" formatted="false">Benutzername oder Passwort ist falsch.</string>
     <string name="error_session" formatted="false">Deine Sitzung ist abgelaufen. Bitte melde dich erneut an.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Simulation</string>
     <string name="safety_critical" formatted="false">Sicherheitskritisch</string>
     <string name="snapshot_limit" formatted="false">Diese Ansicht zeigt aktuelle Positionen und bis zu 100 der neuesten Orders und Meldungen; sie enthält keinen vollständigen Verlauf.</string>
-    <string name="chart_window" formatted="false">Der Chart zeigt die letzten 100 abgerufenen Kerzen.</string>
     <string name="local_network_explanation" formatted="false">Erlaube vor der Anmeldung den Zugriff auf das lokale Netzwerk, wenn sich dein Backend dort befindet. Backends im öffentlichen Internet benötigen diese Berechtigung nicht.</string>
     <string name="local_network_allow" formatted="false">Lokales Netzwerk erlauben</string>
     <string name="local_network_settings" formatted="false">App-Einstellungen öffnen</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Abbrechen</string>
     <string name="market_search" formatted="false">Instrumente suchen</string>
     <string name="market_view_only" formatted="false">Nur anzeigen</string>
+    <string name="market_instrument_pick" formatted="false">Instrument auswählen</string>
+    <string name="market_picker_title" formatted="false">Instrument auswählen</string>
+    <string name="market_status_delayed" formatted="false">Verzögert</string>
+    <string name="market_chart_description">Candlestick-Chart, %1$d Kerzen, %2$s bis %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivate</string>
+    <string name="market_related_type_exact" formatted="false">Gleicher Basiswert</string>
+    <string name="market_related_type_proxy" formatted="false">Proxy-Instrumente</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Erneut versuchen</string>
     <string name="market_picker_close" formatted="false">Abbrechen</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

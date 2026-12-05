@@ -29,6 +29,8 @@ import androidx.compose.ui.unit.dp
 import ch.snapper.android.R
 import ch.snapper.android.data.DisplayNumbers
 import ch.snapper.android.data.PnlTimelinePointDto
+import ch.snapper.android.features.market.ChartEdge
+import ch.snapper.android.features.market.ChartRtlBehavior
 import ch.snapper.android.features.pnl.*
 import java.time.Instant
 import java.time.ZoneId
@@ -78,7 +80,7 @@ private fun PnlPlot(model: PnlChartModel, colors: List<Color>, locale: Locale, z
     val measurer = rememberTextMeasurer()
     val style = MaterialTheme.typography.labelSmall.copy(color = MaterialTheme.colorScheme.onSurfaceVariant)
     val grid = MaterialTheme.colorScheme.outlineVariant
-    val axisLeading = LocalLayoutDirection.current == LayoutDirection.Rtl || locale.country.uppercase(Locale.ROOT) in setOf("AE", "IL", "IR")
+    val axisLeading = ChartRtlBehavior.yAxisEdge(locale.country, LocalLayoutDirection.current == LayoutDirection.Rtl) == ChartEdge.LEADING
     val labels = remember(model, locale, zone) { PnlPlotLabels(model.domain.ticks.map { DisplayNumbers.format(it, locale) },
         PnlChartTimeLabels.format(model.times.map { it.time }, locale, zone)) }
     Canvas(Modifier.fillMaxWidth().height(300.dp).testTag("pnl.chart.canvas").semantics { contentDescription = description }) {

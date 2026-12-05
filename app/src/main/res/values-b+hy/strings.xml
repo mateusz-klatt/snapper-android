@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Կատարված</string>
     <string name="status" formatted="false">Կարգավիճակ</string>
     <string name="side" formatted="false">Ուղղություն</string>
-    <string name="open" formatted="false">Բացման գին</string>
-    <string name="high" formatted="false">Առավելագույն գին</string>
-    <string name="low" formatted="false">Նվազագույն գին</string>
-    <string name="close" formatted="false">Փակման գին</string>
-    <string name="volume" formatted="false">Ծավալ</string>
     <string name="timeframe" formatted="false">Ժամանակային միջակայք</string>
     <string name="no_candles" formatted="false">Դեռ մոմեր չկան</string>
     <string name="backend_warning" formatted="false">Սերվերային մասի փոփոխությունը ձեզ դուրս կբերի և կջնջի հավելվածի տեղային վիճակը։ Նոր URL-ով պետք է կրկին մուտք գործեք։</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Պահպանել</string>
     <string name="refresh" formatted="false">Թարմացնել</string>
     <string name="exchange" formatted="false">Բորսա</string>
-    <string name="load_market" formatted="false">Բեռնել մոմերը</string>
     <string name="empty" formatted="false">Հասանելի գրառումներ չկան։</string>
     <string name="snapshot_note" formatted="false">Տվյալների պահապատկեր։ Թարմացրեք՝ վերջին հասանելի գրառումները ստանալու համար։</string>
-    <string name="chart_description" formatted="false">Պատմական մոմերի գծապատկեր։ Ճշգրիտ արժեքները նշված են ստորև։</string>
     <string name="error_origin" formatted="false">Մուտքագրեք սերվերային մասի վավեր HTTPS սկզբնաղբյուրի հասցե։</string>
     <string name="error_credentials" formatted="false">Օգտանունը կամ գաղտնաբառը սխալ է։</string>
     <string name="error_session" formatted="false">Ձեր աշխատաշրջանն ավարտվել է։ Կրկին մուտք գործեք։</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Փորձնական</string>
     <string name="safety_critical" formatted="false">Անվտանգության համար կարևոր</string>
     <string name="snapshot_limit" formatted="false">Այս տեսքում ցուցադրվում են ընթացիկ դիրքերը և մինչև 100 վերջին հանձնարարականներն ու ծանուցումները․ սա ամբողջական պատմություն չէ։</string>
-    <string name="chart_window" formatted="false">Գծապատկերը ցույց է տալիս վերջին 100 ստացված մոմերը։</string>
     <string name="local_network_explanation" formatted="false">Տեղային ցանցում գտնվող սերվերային մասի դեպքում մուտք գործելուց առաջ թույլատրեք տեղային ցանցի հասանելիությունը։ Հանրային ինտերնետում գտնվող սերվերային մասերին այս թույլտվությունը պետք չէ։</string>
     <string name="local_network_allow" formatted="false">Թույլատրել տեղային ցանցը</string>
     <string name="local_network_settings" formatted="false">Բացել հավելվածի կարգավորումները</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Չեղարկել</string>
     <string name="market_search" formatted="false">Որոնել գործիքներ</string>
     <string name="market_view_only" formatted="false">Միայն դիտում</string>
+    <string name="market_instrument_pick" formatted="false">Ընտրել գործիքը</string>
+    <string name="market_picker_title" formatted="false">Ընտրել գործիքը</string>
+    <string name="market_status_delayed" formatted="false">Ուշացված</string>
+    <string name="market_chart_description">Մոմային գրաֆիկ, %1$d մոմ, %2$s-ից մինչև %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Ածանցյալ գործիքներ</string>
+    <string name="market_related_type_exact" formatted="false">Նույն հիմքային ակտիվը</string>
+    <string name="market_related_type_proxy" formatted="false">Փոխարինող գործիքներ</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Կրկին փորձել</string>
     <string name="market_picker_close" formatted="false">Չեղարկել</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

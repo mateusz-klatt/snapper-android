@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Terisi</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Arah</string>
-    <string name="open" formatted="false">Pembukaan</string>
-    <string name="high" formatted="false">Tertinggi</string>
-    <string name="low" formatted="false">Terendah</string>
-    <string name="close" formatted="false">Penutupan</string>
-    <string name="volume" formatted="false">Volume</string>
     <string name="timeframe" formatted="false">Kerangka waktu</string>
     <string name="no_candles" formatted="false">Belum ada candle</string>
     <string name="backend_warning" formatted="false">Mengubah backend akan membuat Anda keluar dan menghapus status aplikasi lokal. Anda harus masuk lagi di URL baru.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Simpan</string>
     <string name="refresh" formatted="false">Segarkan</string>
     <string name="exchange" formatted="false">Bursa</string>
-    <string name="load_market" formatted="false">Muat candle</string>
     <string name="empty" formatted="false">Tidak ada catatan tersedia.</string>
     <string name="snapshot_note" formatted="false">Data snapshot. Segarkan untuk mengambil catatan terbaru yang tersedia.</string>
-    <string name="chart_description" formatted="false">Grafik candle historis. Nilai persisnya tercantum di bawah.</string>
     <string name="error_origin" formatted="false">Masukkan origin backend HTTPS yang valid.</string>
     <string name="error_credentials" formatted="false">Nama pengguna atau kata sandi salah.</string>
     <string name="error_session" formatted="false">Sesi Anda kedaluwarsa. Silakan masuk lagi.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Simulasi</string>
     <string name="safety_critical" formatted="false">Penting untuk keselamatan</string>
     <string name="snapshot_limit" formatted="false">Tampilan ini menunjukkan posisi saat ini dan hingga 100 order serta peringatan terbaru; ini bukan riwayat lengkap.</string>
-    <string name="chart_window" formatted="false">Grafik menampilkan 100 candle terakhir yang diambil.</string>
     <string name="local_network_explanation" formatted="false">Untuk backend di jaringan lokal, izinkan akses jaringan lokal sebelum masuk. Backend internet publik tidak memerlukan izin ini.</string>
     <string name="local_network_allow" formatted="false">Izinkan jaringan lokal</string>
     <string name="local_network_settings" formatted="false">Buka pengaturan aplikasi</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Batal</string>
     <string name="market_search" formatted="false">Cari instrumen</string>
     <string name="market_view_only" formatted="false">Hanya lihat</string>
+    <string name="market_instrument_pick" formatted="false">Pilih instrumen</string>
+    <string name="market_picker_title" formatted="false">Pilih instrumen</string>
+    <string name="market_status_delayed" formatted="false">Tertunda</string>
+    <string name="market_chart_description">Grafik candlestick, %1$d bar, %2$s hingga %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivatif</string>
+    <string name="market_related_type_exact" formatted="false">Aset dasar yang sama</string>
+    <string name="market_related_type_proxy" formatted="false">Instrumen proxy</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Coba lagi</string>
     <string name="market_picker_close" formatted="false">Batal</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Utförd</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Köp/sälj</string>
-    <string name="open" formatted="false">Öppningskurs</string>
-    <string name="high" formatted="false">Högsta</string>
-    <string name="low" formatted="false">Lägsta</string>
-    <string name="close" formatted="false">Stängningskurs</string>
-    <string name="volume" formatted="false">Volym</string>
     <string name="timeframe" formatted="false">Tidsintervall</string>
     <string name="no_candles" formatted="false">Inga ljus än</string>
     <string name="backend_warning" formatted="false">Att byta backend loggar ut dig och rensar lokala appdata. Du måste logga in igen på den nya URL:en.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Spara</string>
     <string name="refresh" formatted="false">Uppdatera</string>
     <string name="exchange" formatted="false">Börs</string>
-    <string name="load_market" formatted="false">Läs in candles</string>
     <string name="empty" formatted="false">Inga poster tillgängliga.</string>
     <string name="snapshot_note" formatted="false">Ögonblicksbild av data. Uppdatera för att hämta de senaste tillgängliga posterna.</string>
-    <string name="chart_description" formatted="false">Historiskt candlestickdiagram. Exakta värden anges nedan.</string>
     <string name="error_origin" formatted="false">Ange en giltig HTTPS-adress till backend.</string>
     <string name="error_credentials" formatted="false">Användarnamnet eller lösenordet är felaktigt.</string>
     <string name="error_session" formatted="false">Din session har löpt ut. Logga in igen.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Simulerat</string>
     <string name="safety_critical" formatted="false">Säkerhetskritisk</string>
     <string name="snapshot_limit" formatted="false">Den här vyn visar aktuella positioner och upp till 100 senaste ordrar och larm; det är inte en fullständig historik.</string>
-    <string name="chart_window" formatted="false">Diagrammet visar de 100 senast hämtade candles.</string>
     <string name="local_network_explanation" formatted="false">För en backend på ditt lokala nätverk måste du tillåta åtkomst till det lokala nätverket innan du loggar in. Backends på det offentliga internet behöver inte den här behörigheten.</string>
     <string name="local_network_allow" formatted="false">Tillåt lokalt nätverk</string>
     <string name="local_network_settings" formatted="false">Öppna appinställningar</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Avbryt</string>
     <string name="market_search" formatted="false">Sök instrument</string>
     <string name="market_view_only" formatted="false">Endast visning</string>
+    <string name="market_instrument_pick" formatted="false">Välj instrument</string>
+    <string name="market_picker_title" formatted="false">Välj instrument</string>
+    <string name="market_status_delayed" formatted="false">Fördröjd</string>
+    <string name="market_chart_description">Candlestickdiagram, %1$d ljus, %2$s till %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivat</string>
+    <string name="market_related_type_exact" formatted="false">Samma underliggande</string>
+    <string name="market_related_type_proxy" formatted="false">Proxyinstrument</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Försök igen</string>
     <string name="market_picker_close" formatted="false">Avbryt</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

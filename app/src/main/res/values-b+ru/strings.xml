@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Исполнено</string>
     <string name="status" formatted="false">Статус</string>
     <string name="side" formatted="false">Сторона</string>
-    <string name="open" formatted="false">Открытие</string>
-    <string name="high" formatted="false">Максимум</string>
-    <string name="low" formatted="false">Минимум</string>
-    <string name="close" formatted="false">Закрытие</string>
-    <string name="volume" formatted="false">Объём</string>
     <string name="timeframe" formatted="false">Интервал</string>
     <string name="no_candles" formatted="false">Пока нет свечей</string>
     <string name="backend_warning" formatted="false">При смене бэкенда будет выполнен выход, а локальное состояние приложения будет очищено. Нужно будет снова войти по новому URL.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Сохранить</string>
     <string name="refresh" formatted="false">Обновить</string>
     <string name="exchange" formatted="false">Биржа</string>
-    <string name="load_market" formatted="false">Загрузить свечи</string>
     <string name="empty" formatted="false">Нет доступных записей.</string>
     <string name="snapshot_note" formatted="false">Снимок данных. Обновите, чтобы получить последние доступные записи.</string>
-    <string name="chart_description" formatted="false">График исторических свечей. Точные значения приведены ниже.</string>
     <string name="error_origin" formatted="false">Введите допустимый HTTPS-адрес источника бэкенда.</string>
     <string name="error_credentials" formatted="false">Неверное имя пользователя или пароль.</string>
     <string name="error_session" formatted="false">Срок действия сеанса истёк. Войдите снова.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Демо</string>
     <string name="safety_critical" formatted="false">Критично для безопасности</string>
     <string name="snapshot_limit" formatted="false">Здесь показаны текущие позиции и до 100 последних заявок и оповещений; это не полная история.</string>
-    <string name="chart_window" formatted="false">На графике показаны последние 100 загруженных свечей.</string>
     <string name="local_network_explanation" formatted="false">Для бэкенда в локальной сети разрешите доступ к локальной сети перед входом. Бэкендам в общедоступном интернете это разрешение не нужно.</string>
     <string name="local_network_allow" formatted="false">Разрешить локальную сеть</string>
     <string name="local_network_settings" formatted="false">Открыть настройки приложения</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Отмена</string>
     <string name="market_search" formatted="false">Поиск инструментов</string>
     <string name="market_view_only" formatted="false">Только просмотр</string>
+    <string name="market_instrument_pick" formatted="false">Выберите инструмент</string>
+    <string name="market_picker_title" formatted="false">Выберите инструмент</string>
+    <string name="market_status_delayed" formatted="false">С задержкой</string>
+    <string name="market_chart_description">Свечной график, количество свечей: %1$d, %2$s — %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Деривативы</string>
+    <string name="market_related_type_exact" formatted="false">Тот же базовый актив</string>
+    <string name="market_related_type_proxy" formatted="false">Прокси-инструменты</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Повторить</string>
     <string name="market_picker_close" formatted="false">Отмена</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

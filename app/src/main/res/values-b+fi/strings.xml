@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Toteutettu</string>
     <string name="status" formatted="false">Tila</string>
     <string name="side" formatted="false">Suunta</string>
-    <string name="open" formatted="false">Avauskurssi</string>
-    <string name="high" formatted="false">Ylin</string>
-    <string name="low" formatted="false">Alin</string>
-    <string name="close" formatted="false">Päätöskurssi</string>
-    <string name="volume" formatted="false">Volyymi</string>
     <string name="timeframe" formatted="false">Aikaväli</string>
     <string name="no_candles" formatted="false">Ei vielä kynttilöitä</string>
     <string name="backend_warning" formatted="false">Taustapalvelun vaihtaminen kirjaa sinut ulos ja tyhjentää sovelluksen paikallisen tilan. Sinun on kirjauduttava sisään uudelleen uudessa URL-osoitteessa.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Tallenna</string>
     <string name="refresh" formatted="false">Päivitä</string>
     <string name="exchange" formatted="false">Pörssi</string>
-    <string name="load_market" formatted="false">Lataa kynttilät</string>
     <string name="empty" formatted="false">Tietueita ei ole saatavilla.</string>
     <string name="snapshot_note" formatted="false">Tilannekuvan tiedot. Hae uusimmat saatavilla olevat tietueet päivittämällä.</string>
-    <string name="chart_description" formatted="false">Historiallinen kynttiläkaavio. Tarkat arvot on lueteltu alla.</string>
     <string name="error_origin" formatted="false">Anna kelvollinen taustapalvelun HTTPS-alkuperäosoite.</string>
     <string name="error_credentials" formatted="false">Käyttäjänimi tai salasana on väärä.</string>
     <string name="error_session" formatted="false">Istuntosi on vanhentunut. Kirjaudu uudelleen.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Demo</string>
     <string name="safety_critical" formatted="false">Turvallisuuskriittinen</string>
     <string name="snapshot_limit" formatted="false">Tämä näkymä näyttää nykyiset positiot ja enintään 100 viimeisintä toimeksiantoa ja hälytystä. Se ei ole täydellinen historia.</string>
-    <string name="chart_window" formatted="false">Kaavio näyttää viimeiset 100 haettua kynttilää.</string>
     <string name="local_network_explanation" formatted="false">Jos taustapalvelu on lähiverkossasi, salli lähiverkon käyttö ennen kirjautumista. Julkisessa internetissä olevat taustapalvelut eivät tarvitse tätä lupaa.</string>
     <string name="local_network_allow" formatted="false">Salli lähiverkko</string>
     <string name="local_network_settings" formatted="false">Avaa sovelluksen asetukset</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Peruuta</string>
     <string name="market_search" formatted="false">Hae instrumentteja</string>
     <string name="market_view_only" formatted="false">Vain katselu</string>
+    <string name="market_instrument_pick" formatted="false">Valitse instrumentti</string>
+    <string name="market_picker_title" formatted="false">Valitse instrumentti</string>
+    <string name="market_status_delayed" formatted="false">Viivästetty</string>
+    <string name="market_chart_description">Kynttiläkaavio, %1$d kynttilää, %2$s – %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Johdannaiset</string>
+    <string name="market_related_type_exact" formatted="false">Sama kohde-etuus</string>
+    <string name="market_related_type_proxy" formatted="false">Proxy-instrumentit</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Yritä uudelleen</string>
     <string name="market_picker_close" formatted="false">Peruuta</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

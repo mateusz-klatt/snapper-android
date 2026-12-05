@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">จับคู่แล้ว</string>
     <string name="status" formatted="false">สถานะ</string>
     <string name="side" formatted="false">ฝั่ง</string>
-    <string name="open" formatted="false">ราคาเปิด</string>
-    <string name="high" formatted="false">สูงสุด</string>
-    <string name="low" formatted="false">ต่ำสุด</string>
-    <string name="close" formatted="false">ราคาปิด</string>
-    <string name="volume" formatted="false">ปริมาณ</string>
     <string name="timeframe" formatted="false">กรอบเวลา</string>
     <string name="no_candles" formatted="false">ยังไม่มีแท่งเทียน</string>
     <string name="backend_warning" formatted="false">การเปลี่ยนแบ็กเอนด์จะทำให้คุณออกจากระบบและล้างสถานะในเครื่องของแอป คุณต้องเข้าสู่ระบบอีกครั้งที่ URL ใหม่</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">บันทึก</string>
     <string name="refresh" formatted="false">รีเฟรช</string>
     <string name="exchange" formatted="false">ตลาดซื้อขาย</string>
-    <string name="load_market" formatted="false">โหลดแท่งเทียน</string>
     <string name="empty" formatted="false">ไม่มีรายการ</string>
     <string name="snapshot_note" formatted="false">ข้อมูลสแนปช็อต รีเฟรชเพื่อรับรายการล่าสุดที่มี</string>
-    <string name="chart_description" formatted="false">กราฟแท่งเทียนย้อนหลัง ค่าที่แน่นอนแสดงไว้ด้านล่าง</string>
     <string name="error_origin" formatted="false">ป้อนที่อยู่ต้นทางแบ็กเอนด์ HTTPS ที่ถูกต้อง</string>
     <string name="error_credentials" formatted="false">ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง</string>
     <string name="error_session" formatted="false">เซสชันหมดอายุแล้ว โปรดเข้าสู่ระบบอีกครั้ง</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">จำลอง</string>
     <string name="safety_critical" formatted="false">สำคัญต่อความปลอดภัย</string>
     <string name="snapshot_limit" formatted="false">มุมมองนี้แสดงสถานะปัจจุบันและคำสั่งกับการแจ้งเตือนล่าสุดสูงสุด 100 รายการ ไม่ใช่ประวัติทั้งหมด</string>
-    <string name="chart_window" formatted="false">กราฟแสดงแท่งเทียน 100 แท่งล่าสุดที่ดึงมา</string>
     <string name="local_network_explanation" formatted="false">หากใช้แบ็กเอนด์ในเครือข่ายภายใน โปรดอนุญาตการเข้าถึงเครือข่ายภายในก่อนเข้าสู่ระบบ แบ็กเอนด์บนอินเทอร์เน็ตสาธารณะไม่ต้องใช้สิทธิ์นี้</string>
     <string name="local_network_allow" formatted="false">อนุญาตเครือข่ายภายใน</string>
     <string name="local_network_settings" formatted="false">เปิดการตั้งค่าแอป</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">ยกเลิก</string>
     <string name="market_search" formatted="false">ค้นหาตราสาร</string>
     <string name="market_view_only" formatted="false">ดูเท่านั้น</string>
+    <string name="market_instrument_pick" formatted="false">เลือกตราสาร</string>
+    <string name="market_picker_title" formatted="false">เลือกตราสาร</string>
+    <string name="market_status_delayed" formatted="false">ล่าช้า</string>
+    <string name="market_chart_description">กราฟแท่งเทียน %1$d แท่ง %2$s ถึง %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">ตราสารอนุพันธ์</string>
+    <string name="market_related_type_exact" formatted="false">สินทรัพย์อ้างอิงเดียวกัน</string>
+    <string name="market_related_type_proxy" formatted="false">ตราสารตัวแทน</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">ลองอีกครั้ง</string>
     <string name="market_picker_close" formatted="false">ยกเลิก</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>

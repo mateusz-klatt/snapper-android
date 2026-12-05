@@ -40,8 +40,8 @@ class MarketDiagnosticsContentTest {
         val hourly = mutableStateOf(MarketContextState(selection = MarketContextSelection("venue", "BTC"), permitted = true,
             metrics = MarketMetrics(lastPrice = BigDecimal("12.25"))))
         compose.setContent { Column(Modifier.verticalScroll(rememberScrollState())) {
-            MarketContextContent(hourly.value, MarketContextActions({}, {}, {}))
-            MarketDiagnosticsContent(diagnostics.value, MarketDiagnosticsActions({}, {}, {}))
+            MarketMetricGrid(hourly.value, MarketContextActions({}, {}, {}))
+            MarketCacheBanner(diagnostics.value, MarketDiagnosticsActions({}, {}, {}))
         } }
         compose.onNodeWithTag("marketDiagnostics.cache.cold").performScrollTo().assertTextContains("3 / 19", substring = true)
         compose.runOnIdle { hourly.value = hourly.value.copy(metrics = null, metricsFailed = true) }
@@ -55,7 +55,7 @@ class MarketDiagnosticsContentTest {
     @Test fun nullableStatsRemainUnavailableAndClickPassesExactPeer() {
         val state = MarketDiagnosticsState(permitted = true, selection = selection, pairs = listOf(pair("ETH/USD:PERP")), pairsLoaded = true)
         var peer: MarketPairChip? = null
-        compose.setContent { MarketDiagnosticsContent(state, MarketDiagnosticsActions({}, {}, { peer = it })) }
+        compose.setContent { PairStatsRow(state, MarketDiagnosticsActions({}, {}, { peer = it })) }
         compose.onNodeWithText("ρ — · p —").assertExists()
         compose.onNodeWithTag("marketDiagnostics.peer.other.ETH/USD:PERP").performClick()
         compose.runOnIdle {
@@ -69,7 +69,11 @@ class MarketDiagnosticsContentTest {
     @Test fun cacheAndPairErrorRetriesRemainIndependent() {
         val state = mutableStateOf(MarketDiagnosticsState(permitted = true, selection = selection, cacheFailed = true, pairsFailed = true))
         var pairs = 0; var cache = 0
-        compose.setContent { MarketDiagnosticsContent(state.value, MarketDiagnosticsActions({ pairs++ }, { cache++ }, {})) }
+        compose.setContent {
+            val actions = MarketDiagnosticsActions({ pairs++ }, { cache++ }, {})
+            MarketCacheBanner(state.value, actions)
+            PairStatsRow(state.value, actions)
+        }
         compose.onAllNodesWithTag("error.action")[0].performClick()
         compose.runOnIdle { assertEquals(1, cache); assertEquals(0, pairs); state.value = state.value.copy(cacheFailed = false) }
         compose.onNodeWithTag("error.action").performClick()
@@ -82,7 +86,7 @@ class MarketDiagnosticsContentTest {
             pairs = listOf(pair("COLD", "-0.75", "0.001", false), pair("WARM", "0.5", "0.01", true)))
         compose.setContent {
             CompositionLocalProvider(LocalNumberLocale provides locale.value) {
-                MarketDiagnosticsContent(state, MarketDiagnosticsActions({}, {}, {}))
+                PairStatsRow(state, MarketDiagnosticsActions({}, {}, {}))
             }
         }
         compose.onNodeWithText("ρ -0.75 · p 0.001").assertExists()
@@ -93,6 +97,6 @@ class MarketDiagnosticsContentTest {
         compose.onNodeWithTag("marketDiagnostics.peer.other.WARM").assert(hasContentDescription(significant, substring = true))
         compose.runOnIdle { locale.value = DisplayPreferences("pl").formattingLocale(Locale.US) }
         compose.onNodeWithText("ρ -0,75 · p 0,001").assertExists()
-        compose.onNodeWithText(cold).assertExists()
+        compose.onNodeWithTag("marketDiagnostics.peer.other.COLD").assert(hasContentDescription(cold, substring = true))
     }
 }

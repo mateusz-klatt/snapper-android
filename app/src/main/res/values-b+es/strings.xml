@@ -27,11 +27,6 @@
     <string name="filled" formatted="false">Ejecutado</string>
     <string name="status" formatted="false">Estado</string>
     <string name="side" formatted="false">Operación</string>
-    <string name="open" formatted="false">Apertura</string>
-    <string name="high" formatted="false">Máximo</string>
-    <string name="low" formatted="false">Mínimo</string>
-    <string name="close" formatted="false">Cierre</string>
-    <string name="volume" formatted="false">Volumen</string>
     <string name="timeframe" formatted="false">Intervalo</string>
     <string name="no_candles" formatted="false">Aún no hay velas</string>
     <string name="backend_warning" formatted="false">Cambiar de backend cerrará tu sesión y borrará el estado local de la app. Tendrás que iniciar sesión de nuevo con la nueva URL.</string>
@@ -41,10 +36,8 @@
     <string name="save" formatted="false">Guardar</string>
     <string name="refresh" formatted="false">Actualizar</string>
     <string name="exchange" formatted="false">Plataforma de intercambio</string>
-    <string name="load_market" formatted="false">Cargar velas</string>
     <string name="empty" formatted="false">No hay registros disponibles.</string>
     <string name="snapshot_note" formatted="false">Datos de una instantánea. Actualiza para obtener los últimos registros disponibles.</string>
-    <string name="chart_description" formatted="false">Gráfico histórico de velas. Los valores exactos se muestran a continuación.</string>
     <string name="error_origin" formatted="false">Introduce una dirección de origen HTTPS válida para el backend.</string>
     <string name="error_credentials" formatted="false">El nombre de usuario o la contraseña son incorrectos.</string>
     <string name="error_session" formatted="false">Tu sesión ha caducado. Vuelve a iniciar sesión.</string>
@@ -55,7 +48,6 @@
     <string name="paper" formatted="false">Simulado</string>
     <string name="safety_critical" formatted="false">Crítico para la seguridad</string>
     <string name="snapshot_limit" formatted="false">Esta vista muestra las posiciones actuales y hasta 100 órdenes y alertas recientes; no es un historial completo.</string>
-    <string name="chart_window" formatted="false">El gráfico muestra las últimas 100 velas obtenidas.</string>
     <string name="local_network_explanation" formatted="false">Si el backend está en tu red local, permite el acceso a la red local antes de iniciar sesión. Los backends en Internet público no necesitan este permiso.</string>
     <string name="local_network_allow" formatted="false">Permitir red local</string>
     <string name="local_network_settings" formatted="false">Abrir ajustes de la aplicación</string>
@@ -124,6 +116,15 @@
     <string name="backend_url_cancel" formatted="false">Cancelar</string>
     <string name="market_search" formatted="false">Buscar instrumentos</string>
     <string name="market_view_only" formatted="false">Solo lectura</string>
+    <string name="market_instrument_pick" formatted="false">Seleccionar instrumento</string>
+    <string name="market_picker_title" formatted="false">Seleccionar instrumento</string>
+    <string name="market_status_delayed" formatted="false">Con retraso</string>
+    <string name="market_chart_description">Gráfico de velas, %1$d velas, de %2$s a %3$s</string>
+    <string name="market_related_type_derivative" formatted="false">Derivados</string>
+    <string name="market_related_type_exact" formatted="false">Mismo subyacente</string>
+    <string name="market_related_type_proxy" formatted="false">Instrumentos proxy</string>
+    <string name="market_related_label_separator">%1$s:</string>
+    <string name="market_related_exchange_separator">· %1$s</string>
     <string name="market_catalog_retry" formatted="false">Reintentar</string>
     <string name="market_picker_close" formatted="false">Cancelar</string>
     <string name="market_no_matches" formatted="false">\@string/empty</string>
