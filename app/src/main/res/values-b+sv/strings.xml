@@ -578,5 +578,16 @@
     <string name="users_empty_message">Plattformens användare visas här.</string>
     <string name="delegates_empty_title">Inga AI-delegater</string>
     <string name="delegates_empty_message">AI-delegater visas här.</string>
+    <string name="positions_loading">Laddar positioner…</string>
+    <string name="positions_error_loadfailed_title">Kunde inte ladda positioner</string>
+    <string name="positions_empty_title">Inga öppna positioner</string>
+    <string name="positions_empty_message">Positioner visas här när du har öppna positioner.</string>
+    <string name="positions_row_actions_close">Stäng</string>
+    <string name="positions_row_actions_reduce">Reducera</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s på %2$s</string>
+    <string name="positions_direction_long">Lång</string>
+    <string name="positions_direction_short">Kort</string>
+    <string name="positions_direction_flat">Ingen position</string>
+    <string name="positions_row_avgprice">Snitt %1$s</string>
     <string name="strategies_status_stopped">Stoppad</string>
 </resources>

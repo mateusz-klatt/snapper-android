@@ -577,5 +577,16 @@
     <string name="users_empty_message">Pengguna platform akan muncul di sini.</string>
     <string name="delegates_empty_title">Tidak ada delegat AI</string>
     <string name="delegates_empty_message">Delegat AI akan muncul di sini.</string>
+    <string name="positions_loading">Memuat posisi…</string>
+    <string name="positions_error_loadfailed_title">Gagal memuat posisi</string>
+    <string name="positions_empty_title">Tidak ada posisi terbuka</string>
+    <string name="positions_empty_message">Posisi akan muncul di sini ketika Anda memiliki pesanan terbuka.</string>
+    <string name="positions_row_actions_close">Tutup</string>
+    <string name="positions_row_actions_reduce">Kurangi</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s di %2$s</string>
+    <string name="positions_direction_long">Long</string>
+    <string name="positions_direction_short">Short</string>
+    <string name="positions_direction_flat">Tanpa posisi</string>
+    <string name="positions_row_avgprice">Rata-rata %1$s</string>
     <string name="strategies_status_stopped">Dihentikan</string>
 </resources>

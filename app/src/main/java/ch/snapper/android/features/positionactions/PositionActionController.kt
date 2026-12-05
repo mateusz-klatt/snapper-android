@@ -8,7 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-enum class PositionActionIssue { INVALID, PREPARATION, REJECTED, UNKNOWN }
+enum class PositionActionIssue { INVALID, PREPARATION, REJECTED, UNKNOWN, STALE }
 data class PositionActionReview(val scope: OrderScope, val wallet: WalletDto, val intent: PositionActionIntent)
 data class PositionActionState(
     val target: PositionActionTarget? = null,
@@ -54,6 +54,12 @@ class PositionActionController(private val coroutineScope: CoroutineScope, priva
         }
         if (!PositionActionForm.eligible(scope, wallet, target, kind)) return
         mutable.value = PositionActionState(target = target, wallet = wallet, draft = PositionActionDraft(kind))
+    }
+
+    /** The offered position changed before its dialog opened: nothing opens, and the list shows the stale feedback. */
+    fun stale() {
+        if (state.value.submitting || state.value.issue == PositionActionIssue.UNKNOWN) return
+        mutable.value = PositionActionState(dismissed = true, issue = PositionActionIssue.STALE)
     }
 
     private fun edit(draft: PositionActionDraft) {

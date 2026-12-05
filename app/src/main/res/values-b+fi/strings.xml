@@ -578,5 +578,16 @@
     <string name="users_empty_message">Alustan käyttäjät näkyvät tässä.</string>
     <string name="delegates_empty_title">Ei AI-valtuutettuja</string>
     <string name="delegates_empty_message">AI-valtuutetut näkyvät tässä.</string>
+    <string name="positions_loading">Ladataan positioita…</string>
+    <string name="positions_error_loadfailed_title">Positioiden lataaminen epäonnistui</string>
+    <string name="positions_empty_title">Ei avoimia positioita</string>
+    <string name="positions_empty_message">Positiot näkyvät täällä, kun sinulla on avoimia positioita.</string>
+    <string name="positions_row_actions_close">Sulje</string>
+    <string name="positions_row_actions_reduce">Pienennä</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s pörssissä %2$s</string>
+    <string name="positions_direction_long">Pitkä</string>
+    <string name="positions_direction_short">Lyhyt</string>
+    <string name="positions_direction_flat">Ei positiota</string>
+    <string name="positions_row_avgprice">Keskihinta %1$s</string>
     <string name="strategies_status_stopped">Pysäytetty</string>
 </resources>

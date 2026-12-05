@@ -577,5 +577,16 @@
     <string name="users_empty_message">ผู้ใช้แพลตฟอร์มจะแสดงที่นี่</string>
     <string name="delegates_empty_title">ไม่มีตัวแทน AI</string>
     <string name="delegates_empty_message">ตัวแทน AI จะแสดงที่นี่</string>
+    <string name="positions_loading">กำลังโหลดสถานะ…</string>
+    <string name="positions_error_loadfailed_title">โหลดสถานะไม่ได้</string>
+    <string name="positions_empty_title">ไม่มีสถานะเปิด</string>
+    <string name="positions_empty_message">สถานะจะแสดงที่นี่เมื่อคุณมีสถานะเปิด</string>
+    <string name="positions_row_actions_close">ปิด</string>
+    <string name="positions_row_actions_reduce">ลด</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s บน %2$s</string>
+    <string name="positions_direction_long">Long</string>
+    <string name="positions_direction_short">Short</string>
+    <string name="positions_direction_flat">ไม่มีสถานะ</string>
+    <string name="positions_row_avgprice">เฉลี่ย %1$s</string>
     <string name="strategies_status_stopped">หยุดทำงาน</string>
 </resources>

@@ -578,5 +578,16 @@
     <string name="users_empty_message">Lalabas dito ang mga user ng platform.</string>
     <string name="delegates_empty_title">Walang AI delegate</string>
     <string name="delegates_empty_message">Lalabas dito ang mga AI delegate.</string>
+    <string name="positions_loading">Kinukuha ang mga posisyon…</string>
+    <string name="positions_error_loadfailed_title">Hindi makuha ang mga posisyon</string>
+    <string name="positions_empty_title">Walang bukas na posisyon</string>
+    <string name="positions_empty_message">Lalabas dito ang mga posisyon kapag mayroon kang mga bukas na posisyon.</string>
+    <string name="positions_row_actions_close">Isara</string>
+    <string name="positions_row_actions_reduce">Bawasan</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s sa %2$s</string>
+    <string name="positions_direction_long">Long</string>
+    <string name="positions_direction_short">Short</string>
+    <string name="positions_direction_flat">Walang posisyon</string>
+    <string name="positions_row_avgprice">Karaniwan %1$s</string>
     <string name="strategies_status_stopped">Nakahinto</string>
 </resources>

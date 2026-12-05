@@ -580,5 +580,16 @@
     <string name="users_empty_message">Používatelia platformy sa zobrazia tu.</string>
     <string name="delegates_empty_title">Žiadni AI delegáti</string>
     <string name="delegates_empty_message">AI delegáti sa zobrazia tu.</string>
+    <string name="positions_loading">Načítavanie pozícií…</string>
+    <string name="positions_error_loadfailed_title">Nepodarilo sa načítať pozície</string>
+    <string name="positions_empty_title">Žiadne otvorené pozície</string>
+    <string name="positions_empty_message">Pozície sa zobrazia tu, keď budete mať otvorené pokyny.</string>
+    <string name="positions_row_actions_close">Zatvoriť</string>
+    <string name="positions_row_actions_reduce">Zredukovať</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s na %2$s</string>
+    <string name="positions_direction_long">Dlhá</string>
+    <string name="positions_direction_short">Krátka</string>
+    <string name="positions_direction_flat">Bez pozície</string>
+    <string name="positions_row_avgprice">Priem. %1$s</string>
     <string name="strategies_status_stopped">Zastavené</string>
 </resources>

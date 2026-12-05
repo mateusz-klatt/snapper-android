@@ -578,5 +578,16 @@
     <string name="users_empty_message">Οι χρήστες της πλατφόρμας θα εμφανιστούν εδώ.</string>
     <string name="delegates_empty_title">Δεν υπάρχουν εκπρόσωποι AI</string>
     <string name="delegates_empty_message">Οι εκπρόσωποι AI θα εμφανιστούν εδώ.</string>
+    <string name="positions_loading">Φόρτωση θέσεων…</string>
+    <string name="positions_error_loadfailed_title">Δεν ήταν δυνατή η φόρτωση θέσεων</string>
+    <string name="positions_empty_title">Καμία ανοιχτή θέση</string>
+    <string name="positions_empty_message">Οι θέσεις θα εμφανιστούν εδώ όταν έχετε ανοιχτές εντολές.</string>
+    <string name="positions_row_actions_close">Κλείσιμο</string>
+    <string name="positions_row_actions_reduce">Μείωση</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s στο %2$s</string>
+    <string name="positions_direction_long">Αγοραστική</string>
+    <string name="positions_direction_short">Πωλητική</string>
+    <string name="positions_direction_flat">Χωρίς θέση</string>
+    <string name="positions_row_avgprice">Μέσ. %1$s</string>
     <string name="strategies_status_stopped">Διακόπηκε</string>
 </resources>

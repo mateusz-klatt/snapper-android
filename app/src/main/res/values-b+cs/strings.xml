@@ -580,5 +580,16 @@
     <string name="users_empty_message">Uživatelé platformy se zobrazí zde.</string>
     <string name="delegates_empty_title">Žádní AI delegáti</string>
     <string name="delegates_empty_message">AI delegáti se zobrazí zde.</string>
+    <string name="positions_loading">Načítání pozic…</string>
+    <string name="positions_error_loadfailed_title">Pozice se nepodařilo načíst</string>
+    <string name="positions_empty_title">Žádné otevřené pozice</string>
+    <string name="positions_empty_message">Pozice se zde objeví, jakmile budete mít otevřené pozice.</string>
+    <string name="positions_row_actions_close">Zavřít</string>
+    <string name="positions_row_actions_reduce">Snížit</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s na %2$s</string>
+    <string name="positions_direction_long">Dlouhá</string>
+    <string name="positions_direction_short">Krátká</string>
+    <string name="positions_direction_flat">Bez pozice</string>
+    <string name="positions_row_avgprice">Pr. %1$s</string>
     <string name="strategies_status_stopped">Zastaveno</string>
 </resources>

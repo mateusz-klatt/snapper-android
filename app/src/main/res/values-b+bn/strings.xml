@@ -578,5 +578,16 @@
     <string name="users_empty_message">প্ল্যাটফর্মের ব্যবহারকারীরা এখানে প্রদর্শিত হবে।</string>
     <string name="delegates_empty_title">কোনো AI প্রতিনিধি নেই</string>
     <string name="delegates_empty_message">AI প্রতিনিধিরা এখানে প্রদর্শিত হবে।</string>
+    <string name="positions_loading">পজিশন লোড হচ্ছে…</string>
+    <string name="positions_error_loadfailed_title">পজিশন লোড করা যায়নি</string>
+    <string name="positions_empty_title">কোনো ওপেন পজিশন নেই</string>
+    <string name="positions_empty_message">ওপেন পজিশন থাকলে পজিশন এখানে দেখা যাবে।</string>
+    <string name="positions_row_actions_close">ক্লোজ</string>
+    <string name="positions_row_actions_reduce">কমান</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s, এক্সচেঞ্জ: %2$s</string>
+    <string name="positions_direction_long">লং</string>
+    <string name="positions_direction_short">শর্ট</string>
+    <string name="positions_direction_flat">পজিশন নেই</string>
+    <string name="positions_row_avgprice">গড় %1$s</string>
     <string name="strategies_status_stopped">বন্ধ</string>
 </resources>

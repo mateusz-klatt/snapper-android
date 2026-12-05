@@ -579,5 +579,16 @@
     <string name="users_empty_message">Korisnici platforme pojavit će se ovdje.</string>
     <string name="delegates_empty_title">Nema AI delegata</string>
     <string name="delegates_empty_message">AI delegati pojavit će se ovdje.</string>
+    <string name="positions_loading">Učitavanje pozicija…</string>
+    <string name="positions_error_loadfailed_title">Nije moguće učitati pozicije</string>
+    <string name="positions_empty_title">Nema otvorenih pozicija</string>
+    <string name="positions_empty_message">Pozicije će se pojaviti ovdje kad imate otvorene pozicije.</string>
+    <string name="positions_row_actions_close">Zatvori</string>
+    <string name="positions_row_actions_reduce">Smanji</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s na %2$s</string>
+    <string name="positions_direction_long">Duga</string>
+    <string name="positions_direction_short">Kratka</string>
+    <string name="positions_direction_flat">Bez pozicije</string>
+    <string name="positions_row_avgprice">Pros. %1$s</string>
     <string name="strategies_status_stopped">Zaustavljeno</string>
 </resources>

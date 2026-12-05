@@ -578,5 +578,16 @@
     <string name="users_empty_message">A platform felhasználói itt jelennek meg.</string>
     <string name="delegates_empty_title">Nincsenek AI-megbízottak</string>
     <string name="delegates_empty_message">Az AI-megbízottak itt jelennek meg.</string>
+    <string name="positions_loading">Pozíciók betöltése…</string>
+    <string name="positions_error_loadfailed_title">A pozíciókat nem sikerült betölteni</string>
+    <string name="positions_empty_title">Nincsenek nyitott pozíciók</string>
+    <string name="positions_empty_message">A nyitott pozícióid itt jelennek meg.</string>
+    <string name="positions_row_actions_close">Zárás</string>
+    <string name="positions_row_actions_reduce">Csökkentés</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s ezen a tőzsdén: %2$s</string>
+    <string name="positions_direction_long">Long</string>
+    <string name="positions_direction_short">Short</string>
+    <string name="positions_direction_flat">Nincs pozíció</string>
+    <string name="positions_row_avgprice">Átl. %1$s</string>
     <string name="strategies_status_stopped">Leállítva</string>
 </resources>

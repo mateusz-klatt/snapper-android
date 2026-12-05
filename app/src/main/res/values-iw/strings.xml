@@ -579,5 +579,16 @@
     <string name="users_empty_message">משתמשי הפלטפורמה יופיעו כאן.</string>
     <string name="delegates_empty_title">אין נציגי AI</string>
     <string name="delegates_empty_message">נציגי AI יופיעו כאן.</string>
+    <string name="positions_loading">טוען פוזיציות…</string>
+    <string name="positions_error_loadfailed_title">לא ניתן לטעון פוזיציות</string>
+    <string name="positions_empty_title">אין פוזיציות פתוחות</string>
+    <string name="positions_empty_message">פוזיציות יופיעו כאן כשיהיו לך פקודות פתוחות.</string>
+    <string name="positions_row_actions_close">סגירה</string>
+    <string name="positions_row_actions_reduce">הקטנה</string>
+    <string name="positions_row_actions_instrumentexchange">%1$s ב־%2$s</string>
+    <string name="positions_direction_long">לונג</string>
+    <string name="positions_direction_short">שורט</string>
+    <string name="positions_direction_flat">ללא פוזיציה</string>
+    <string name="positions_row_avgprice">ממוצע %1$s</string>
     <string name="strategies_status_stopped">מופסק</string>
 </resources>
