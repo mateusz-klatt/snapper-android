@@ -293,7 +293,12 @@ class OrderFlowUiTest {
         compose.setContent { SnapperTheme { SnapperApp(current.value, actions()) } }
         compose.onNodeWithTag("order.cancel.confirm").assertIsEnabled()
         compose.runOnIdle { current.value = cancelState(pending, listOf(order.copy(status = "partially_filled", filledSize = BigDecimal("0.1")))) }
+        compose.onNodeWithTag("order.cancel.stale").assertDoesNotExist()
+        compose.onNodeWithTag("order.cancel.confirm").assertIsEnabled()
+        compose.runOnIdle { current.value = cancelState(pending, listOf(order.copy(price = BigDecimal("49000")))) }
         compose.onNodeWithTag("order.cancel.stale").assertTextEquals(text(R.string.orders_error_cancelfailed))
+        compose.onNodeWithTag("order.cancel.confirm").assertIsNotEnabled()
+        compose.runOnIdle { current.value = cancelState(pending, listOf(order.copy(status = "filled", filledSize = order.size))) }
         compose.onNodeWithTag("order.cancel.confirm").assertIsNotEnabled()
         compose.runOnIdle { current.value = cancelState(pending, emptyList()) }
         compose.onNodeWithTag("order.cancel.confirm").assertIsNotEnabled()

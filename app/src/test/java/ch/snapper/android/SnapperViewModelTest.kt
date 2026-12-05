@@ -511,9 +511,9 @@ class SnapperViewModelTest {
         val model = model()
         advanceUntilIdle()
         val order = requireNotNull(model.state.value.snapshot).orders.single()
-        model.requestOrderCancel(order.copy(planPublicId = null))
-        assertNull(model.state.value.orders.pendingCancel)
-        model.requestOrderCancel(order.copy(status = "filled"))
+        model.requestOrderCancel(order.copy(status = "filled", planPublicId = null))
+        assertEquals("The checks run on the current row, not the offered copy", order, model.state.value.orders.pendingCancel)
+        model.requestOrderCancel(order.copy(side = "sell"))
         assertNull(model.state.value.orders.pendingCancel)
         model.requestOrderCancel(order)
         assertEquals(order, model.state.value.orders.pendingCancel)
@@ -555,6 +555,34 @@ class SnapperViewModelTest {
         model.submitOrder(retry = true)
         advanceUntilIdle()
         assertEquals(1, client.cancelled.size)
+    }
+
+    @Test
+    fun partialFillBetweenSwipeAndConfirmCancelsTheCurrentRowButAnAmendmentRefuses() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        val order = requireNotNull(model.state.value.snapshot).orders.single()
+        model.requestOrderCancel(order)
+        client.orderStatus = "partially_filled"
+        client.orderFilled = BigDecimal("0.4")
+        model.refresh()
+        advanceUntilIdle()
+        model.confirmOrderCancel()
+        advanceUntilIdle()
+        val current = order.copy(status = "partially_filled", filledSize = BigDecimal("0.4"))
+        assertEquals(listOf(current), client.cancelled)
+        assertEquals(OrderOutcome.CANCEL_REQUESTED, model.state.value.orders.outcome)
+        model.actions.orders.clearResult()
+        val partial = requireNotNull(model.state.value.snapshot).orders.single()
+        model.requestOrderCancel(partial)
+        client.orderPrice = BigDecimal("49000")
+        model.refresh()
+        advanceUntilIdle()
+        model.confirmOrderCancel()
+        advanceUntilIdle()
+        assertEquals(1, client.cancelled.size)
+        assertEquals(OrderIssue.STALE_CANCEL, model.state.value.orders.issue)
     }
 
     @Test
@@ -682,6 +710,8 @@ private class FakeSessionClient : SessionClient {
     var createAction: suspend () -> ExecutionPlanDto = { plan() }
     var cancelAction: suspend () -> ExecutionPlanDto = { plan() }
     var orderStatus = "open"
+    var orderFilled: BigDecimal = BigDecimal.ZERO
+    var orderPrice: BigDecimal? = null
     var exchangeCalls = 0
     val instrumentRequests = mutableListOf<String>()
     val created = mutableListOf<CreateOrderPayload>()
@@ -707,7 +737,7 @@ private class FakeSessionClient : SessionClient {
         val wallet = WalletDto(requireNotNull(current.activeWalletPublicId), "Selected wallet", isPaper = true)
         val order = OrderDto(
             "order-a", "client-order-a", "BTC-USD", "kraken", "buy", orderStatus, "limit",
-            BigDecimal.ONE, BigDecimal.ZERO, "2026-10-15T00:00:00Z", walletPublicId = wallet.publicId, planPublicId = "plan-a",
+            BigDecimal.ONE, orderFilled, "2026-10-15T00:00:00Z", price = orderPrice, walletPublicId = wallet.publicId, planPublicId = "plan-a",
         )
         return DashboardSnapshot(current, listOf(wallet), emptyList(), listOf(order), emptyList())
     }

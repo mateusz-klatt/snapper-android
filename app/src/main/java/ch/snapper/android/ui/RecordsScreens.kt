@@ -131,7 +131,7 @@ private fun SwipeableOrderRow(order: OrderDto, key: OrderCancelKey, cancellable:
         val swipe = rememberSwipeToDismissBoxState()
         val scope = rememberCoroutineScope()
         val spoken = stringResource(R.string.order_cancel_confirm)
-        val offered = rememberUpdatedState(if (enabled) key.order else null)
+        val offered = rememberUpdatedState(if (enabled) order else null)
         SwipeToDismissBox(
             state = swipe,
             enableDismissFromStartToEnd = false,
@@ -143,7 +143,7 @@ private fun SwipeableOrderRow(order: OrderDto, key: OrderCancelKey, cancellable:
             },
             backgroundContent = { SwipeCancelBackground() },
             modifier = Modifier.testTag(tag).semantics {
-                if (enabled) customActions = listOf(CustomAccessibilityAction(spoken) { onCancel(key.order); true })
+                if (enabled) customActions = listOf(CustomAccessibilityAction(spoken) { onCancel(order); true })
             },
         ) { Card(Modifier.fillMaxWidth()) { OrderRow(order) } }
     }

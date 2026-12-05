@@ -27,10 +27,22 @@ class OrderCancelHandoffTest {
         assertSame(current, resolveOrderCancel(offered, state(offered.copy(publicId = "other"), current)))
     }
 
-    @Test fun resolveRefusesAnyChangeUnderTheSameId() {
-        listOf(offered.copy(status = "partially_filled"), offered.copy(filledSize = BigDecimal("0.1")), offered.copy(price = BigDecimal("49000")),
-            offered.copy(size = BigDecimal("1")), offered.copy(side = "sell"), offered.copy(planPublicId = "plan-2"),
-            offered.copy(clientOrderId = "client-2"), offered.copy(instrument = "ETH-USD")).forEach { current ->
+    @Test fun aPartialFillBetweenSwipeAndConfirmStillResolvesToTheCurrentRow() {
+        val current = offered.copy(status = "partially_filled", filledSize = BigDecimal("0.1"), averagePrice = BigDecimal("49990"),
+            size = BigDecimal("0.250"), price = BigDecimal("50000.00"))
+        assertSame(current, resolveOrderCancel(offered, state(current)))
+    }
+
+    @Test fun aTerminalStatusRefuses() {
+        listOf("filled", "cancelled", "canceled", "rejected", "expired").forEach { status ->
+            assertNull(status, resolveOrderCancel(offered, state(offered.copy(status = status, filledSize = offered.size))))
+        }
+    }
+
+    @Test fun anAmendmentOrOtherIntentChangeRefuses() {
+        listOf(offered.copy(price = BigDecimal("49000")), offered.copy(price = null), offered.copy(size = BigDecimal("1")),
+            offered.copy(side = "sell"), offered.copy(orderType = "market"), offered.copy(instrument = "ETH-USD"),
+            offered.copy(exchange = "other")).forEach { current ->
             assertNull(current.toString(), resolveOrderCancel(offered, state(current)))
         }
     }
@@ -54,7 +66,8 @@ class OrderCancelHandoffTest {
     @Test fun cancelKeyFollowsTheRowBackendAndTradeScope() {
         val key = orderCancelKey(offered, state(offered))
         assertEquals(key, orderCancelKey(offered.copy(), state(offered)))
-        assertNotEquals(key, orderCancelKey(offered.copy(status = "partially_filled"), state(offered)))
+        assertEquals(key, orderCancelKey(offered.copy(status = "partially_filled", filledSize = BigDecimal("0.1")), state(offered)))
+        assertNotEquals(key, orderCancelKey(offered.copy(price = BigDecimal("49000")), state(offered)))
         assertNotEquals(key, orderCancelKey(offered, state(offered, backend = "https://b")))
         assertNotEquals(key, orderCancelKey(offered, state(offered, user = user.copy(activeWalletPublicId = "w2"))))
         assertNotEquals(key, orderCancelKey(offered, state(offered, user = user.copy(delegatePublicId = "delegate"))))
