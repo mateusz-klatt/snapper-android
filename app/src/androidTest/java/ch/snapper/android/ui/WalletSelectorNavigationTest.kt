@@ -145,7 +145,7 @@ class WalletSelectorNavigationTest {
         compose.waitUntil(timeoutMillis = 5_000) {
             client.pnlWalletRequests.contains("wallet-one")
         }
-        compose.onNodeWithText("Practice · Paper").assertExists()
+        compose.onNode(hasText("Practice · Paper") and !hasTestTag("wallet.picker")).assertExists()
 
         // Open Orders directly and start an order for the auto-selected wallet
         compose.openTab("orders")
