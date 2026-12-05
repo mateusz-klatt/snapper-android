@@ -552,7 +552,7 @@
     <string name="alert_title_order_unknown" formatted="false">Stare ordin necunoscută</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss declanșat</string>
     <string name="wallet_picker_loading" formatted="false">Se încarcă portofelele…</string>
-    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Selectați portofelul</string>
     <string name="wallet_error_load_failed" formatted="false">Nu s-au putut încărca portofelele</string>
     <string name="nav_more">Mai multe</string>
@@ -599,4 +599,5 @@
     <string name="alerts_detail_thread">Fir</string>
     <string name="alerts_detail_sourcetopic">Topic sursă</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioritate: %3$s.</string>
+    <string name="login_advanced">Avansat (backend personalizat)</string>
 </resources>

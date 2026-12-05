@@ -551,7 +551,7 @@
     <string name="alert_title_order_unknown" formatted="false">Hindi alam ang status ng order</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Na-activate ang stop-loss</string>
     <string name="wallet_picker_loading" formatted="false">Kinukuha ang mga pitaka…</string>
-    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Pumili ng pitaka</string>
     <string name="wallet_error_load_failed" formatted="false">Hindi makuha ang mga pitaka</string>
     <string name="nav_more">Higit pa</string>
@@ -598,4 +598,5 @@
     <string name="alerts_detail_thread">Talakayan</string>
     <string name="alerts_detail_sourcetopic">Paksa ng pinagmulan</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Priyoridad: %3$s.</string>
+    <string name="login_advanced">Karagdagang opsyon (sariling server)</string>
 </resources>

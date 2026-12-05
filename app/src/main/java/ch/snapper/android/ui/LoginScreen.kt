@@ -51,8 +51,34 @@ internal fun LoginScreen(state: AppUiState, actions: AppActions) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth(),
         )
-        BackendEditor(state.backendUrl, actions.saveBackend)
+        AdvancedBackendSection(state.backendUrl, actions.saveBackend)
         PrivacyPolicyLink()
+    }
+}
+
+/**
+ * iOS parity: the backend URL editor sits in a disclosure that always starts collapsed.
+ * The draft is hoisted here so collapsing the section does not drop unsaved input; it resets when the saved URL changes.
+ */
+@Composable
+private fun AdvancedBackendSection(backend: String, save: (String) -> Unit) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    var draft by rememberSaveable(backend) { mutableStateOf(backend) }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth().testTag("login.advanced")) {
+            Text(
+                stringResource(R.string.login_advanced),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(
+                painterResource(if (expanded) R.drawable.ic_chevron_down else R.drawable.ic_chevron_right),
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+        if (expanded) BackendEditor(backend, draft, { draft = it }, save)
     }
 }
 
@@ -85,9 +111,14 @@ internal fun LanguagePicker(language: String, onSelect: (String) -> Unit) {
 
 @Composable
 internal fun BackendEditor(backend: String, save: (String) -> Unit) {
-    LocalNetworkAccess()
     var draft by rememberSaveable(backend) { mutableStateOf(backend) }
-    OutlinedTextField(draft, { draft = it }, label = { Text(stringResource(R.string.backend)) },
+    BackendEditor(backend, draft, { draft = it }, save)
+}
+
+@Composable
+internal fun BackendEditor(backend: String, draft: String, onDraftChange: (String) -> Unit, save: (String) -> Unit) {
+    LocalNetworkAccess()
+    OutlinedTextField(draft, onDraftChange, label = { Text(stringResource(R.string.backend)) },
         singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri),
         modifier = Modifier.fillMaxWidth().testTag("settings.backend"))
     TextButton(onClick = { save(draft.trim()) }, enabled = draft.trim() != backend) {

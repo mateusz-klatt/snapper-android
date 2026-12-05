@@ -553,7 +553,7 @@
     <string name="alert_title_order_unknown" formatted="false">Стан ордера невідомий</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Стоп-лос спрацював</string>
     <string name="wallet_picker_loading" formatted="false">Завантаження гаманців…</string>
-    <string name="wallet_picker_paper_label">%1$s (демо)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Виберіть гаманець</string>
     <string name="wallet_error_load_failed" formatted="false">Не вдалося завантажити гаманці</string>
     <string name="nav_more">Більше</string>
@@ -600,4 +600,5 @@
     <string name="alerts_detail_thread">Потік</string>
     <string name="alerts_detail_sourcetopic">Тема джерела</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Пріоритет: %3$s.</string>
+    <string name="login_advanced">Розширені налаштування (власний бекенд)</string>
 </resources>

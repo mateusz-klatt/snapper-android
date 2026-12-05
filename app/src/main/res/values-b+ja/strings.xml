@@ -550,7 +550,7 @@
     <string name="alert_title_order_unknown" formatted="false">注文状態不明</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">ストップロス発動</string>
     <string name="wallet_picker_loading" formatted="false">ウォレットを読み込み中…</string>
-    <string name="wallet_picker_paper_label">%1$s（ペーパー）</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">ウォレットを選択</string>
     <string name="wallet_error_load_failed" formatted="false">ウォレットを読み込めませんでした</string>
     <string name="nav_more">その他</string>
@@ -597,4 +597,5 @@
     <string name="alerts_detail_thread">スレッド</string>
     <string name="alerts_detail_sourcetopic">送信元トピック</string>
     <string name="alerts_accessibility_label_row">%1$s。%2$s。優先度：%3$s。</string>
+    <string name="login_advanced">詳細設定（カスタムバックエンド）</string>
 </resources>

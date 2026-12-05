@@ -550,7 +550,7 @@
     <string name="alert_title_order_unknown" formatted="false">Status pesanan tidak diketahui</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Henti rugi dicetuskan</string>
     <string name="wallet_picker_loading" formatted="false">Memuatkan dompet…</string>
-    <string name="wallet_picker_paper_label">%1$s (simulasi)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Pilih dompet</string>
     <string name="wallet_error_load_failed" formatted="false">Tidak dapat memuatkan dompet</string>
     <string name="nav_more">Lagi</string>
@@ -597,4 +597,5 @@
     <string name="alerts_detail_thread">Bebenang</string>
     <string name="alerts_detail_sourcetopic">Topik sumber</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Keutamaan: %3$s.</string>
+    <string name="login_advanced">Lanjutan (backend tersuai)</string>
 </resources>

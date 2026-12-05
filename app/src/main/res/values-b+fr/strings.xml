@@ -552,7 +552,7 @@
     <string name="alert_title_order_unknown" formatted="false">État de l\'ordre inconnu</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop loss déclenché</string>
     <string name="wallet_picker_loading" formatted="false">Chargement des portefeuilles…</string>
-    <string name="wallet_picker_paper_label">%1$s (simulé)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Sélectionner un portefeuille</string>
     <string name="wallet_error_load_failed" formatted="false">Impossible de charger les portefeuilles</string>
     <string name="nav_more">Plus</string>
@@ -599,4 +599,5 @@
     <string name="alerts_detail_thread">Fil</string>
     <string name="alerts_detail_sourcetopic">Sujet source</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Priorité : %3$s.</string>
+    <string name="login_advanced">Avancé (backend personnalisé)</string>
 </resources>

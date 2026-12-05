@@ -551,7 +551,7 @@
     <string name="alert_title_order_unknown" formatted="false">Staða fyrirmæla óþekkt</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss virkjað</string>
     <string name="wallet_picker_loading" formatted="false">Hleður veskjum…</string>
-    <string name="wallet_picker_paper_label">%1$s (sýndarviðskipti)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Veldu veski</string>
     <string name="wallet_error_load_failed" formatted="false">Ekki tókst að hlaða veskjum</string>
     <string name="nav_more">Meira</string>
@@ -598,4 +598,5 @@
     <string name="alerts_detail_thread">Þráður</string>
     <string name="alerts_detail_sourcetopic">Upprunarás</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Forgangur: %3$s.</string>
+    <string name="login_advanced">Ítarlegt (sérsniðið backend)</string>
 </resources>

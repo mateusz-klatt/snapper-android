@@ -553,7 +553,7 @@
     <string name="alert_title_order_unknown" formatted="false">Stav pokynu neznámy</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss spustený</string>
     <string name="wallet_picker_loading" formatted="false">Načítavajú sa peňaženky…</string>
-    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Vyberte peňaženku</string>
     <string name="wallet_error_load_failed" formatted="false">Nepodarilo sa načítať peňaženky</string>
     <string name="nav_more">Viac</string>
@@ -600,4 +600,5 @@
     <string name="alerts_detail_thread">Vlákno</string>
     <string name="alerts_detail_sourcetopic">Zdrojová téma</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Priorita: %3$s.</string>
+    <string name="login_advanced">Pokročilé (vlastný backend)</string>
 </resources>

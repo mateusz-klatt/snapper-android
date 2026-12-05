@@ -550,7 +550,7 @@
     <string name="alert_title_order_unknown" formatted="false">Trạng thái lệnh không xác định</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Cắt lỗ đã kích hoạt</string>
     <string name="wallet_picker_loading" formatted="false">Đang tải ví…</string>
-    <string name="wallet_picker_paper_label">%1$s (mô phỏng)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Chọn ví</string>
     <string name="wallet_error_load_failed" formatted="false">Không thể tải ví</string>
     <string name="nav_more">Thêm</string>
@@ -597,4 +597,5 @@
     <string name="alerts_detail_thread">Luồng</string>
     <string name="alerts_detail_sourcetopic">Chủ đề nguồn</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Mức ưu tiên: %3$s.</string>
+    <string name="login_advanced">Nâng cao (backend tùy chỉnh)</string>
 </resources>

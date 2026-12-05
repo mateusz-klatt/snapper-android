@@ -552,7 +552,7 @@
     <string name="alert_title_order_unknown" formatted="false">Status naloga nepoznat</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss aktiviran</string>
     <string name="wallet_picker_loading" formatted="false">Učitavanje novčanika…</string>
-    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Odaberite novčanik</string>
     <string name="wallet_error_load_failed" formatted="false">Nije moguće učitati novčanike</string>
     <string name="nav_more">Više</string>
@@ -599,4 +599,5 @@
     <string name="alerts_detail_thread">Nit</string>
     <string name="alerts_detail_sourcetopic">Tema izvora</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioritet: %3$s.</string>
+    <string name="login_advanced">Napredno (vlastiti backend)</string>
 </resources>

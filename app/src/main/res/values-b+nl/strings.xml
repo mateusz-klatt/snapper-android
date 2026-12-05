@@ -551,7 +551,7 @@
     <string name="alert_title_order_unknown" formatted="false">Orderstatus onbekend</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss geactiveerd</string>
     <string name="wallet_picker_loading" formatted="false">Wallets laden…</string>
-    <string name="wallet_picker_paper_label">%1$s (gesimuleerd)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Selecteer wallet</string>
     <string name="wallet_error_load_failed" formatted="false">Kan wallets niet laden</string>
     <string name="nav_more">Meer</string>
@@ -598,4 +598,5 @@
     <string name="alerts_detail_thread">Discussie</string>
     <string name="alerts_detail_sourcetopic">Brononderwerp</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Prioriteit: %3$s.</string>
+    <string name="login_advanced">Geavanceerd (eigen backend)</string>
 </resources>

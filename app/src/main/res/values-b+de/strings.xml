@@ -551,7 +551,7 @@
     <string name="alert_title_order_unknown" formatted="false">Orderstatus unbekannt</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-Loss ausgelöst</string>
     <string name="wallet_picker_loading" formatted="false">Wallets werden geladen…</string>
-    <string name="wallet_picker_paper_label">%1$s (simuliert)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Wallet auswählen</string>
     <string name="wallet_error_load_failed" formatted="false">Wallets konnten nicht geladen werden</string>
     <string name="nav_more">Mehr</string>
@@ -598,4 +598,5 @@
     <string name="alerts_detail_thread">Thread</string>
     <string name="alerts_detail_sourcetopic">Quellthema</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Priorität: %3$s.</string>
+    <string name="login_advanced">Erweitert (eigenes Backend)</string>
 </resources>

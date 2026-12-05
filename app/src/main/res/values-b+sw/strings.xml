@@ -551,7 +551,7 @@
     <string name="alert_title_order_unknown" formatted="false">Hali ya oda haijulikani</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Kusitisha hasara kumetekelezwa</string>
     <string name="wallet_picker_loading" formatted="false">Pochi zinapakiwa…</string>
-    <string name="wallet_picker_paper_label">%1$s (majaribio)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Chagua pochi</string>
     <string name="wallet_error_load_failed" formatted="false">Haikuweza kupakia pochi</string>
     <string name="nav_more">Zaidi</string>
@@ -598,4 +598,5 @@
     <string name="alerts_detail_thread">Mfululizo</string>
     <string name="alerts_detail_sourcetopic">Mada ya chanzo</string>
     <string name="alerts_accessibility_label_row">%1$s. %2$s. Kipaumbele: %3$s.</string>
+    <string name="login_advanced">Ya kina (seva maalum)</string>
 </resources>
