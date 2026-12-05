@@ -168,10 +168,6 @@
     <string name="records_open" formatted="false">ओपन</string>
     <string name="records_recent" formatted="false">हालिया</string>
     <string name="records_fills" formatted="false">निष्पादन</string>
-    <string name="records_details" formatted="false">विवरण</string>
-    <string name="records_hide_details" formatted="false">बंद करें</string>
-    <string name="records_thread" formatted="false">थ्रेड</string>
-    <string name="records_source_topic" formatted="false">सोर्स टॉपिक</string>
     <string name="notification_defaults_title" formatted="false">यूज़र डिफॉल्ट्स</string>
     <string name="notification_preferences_nav_title" formatted="false">नोटिफिकेशन प्रेफरेंस</string>
     <string name="notification_defaults_footer" formatted="false">जब कोई प्रति-डिवाइस ओवरराइड आने वाले अलर्ट से मेल नहीं खाता, तो डिफॉल्ट लागू होते हैं।</string>
@@ -592,5 +588,17 @@
     <string name="orders_execution_filledatprice">%1$s @ %2$s पर निष्पादित</string>
     <string name="orders_execution_feewithasset">शुल्क: %1$s %2$s</string>
     <string name="orders_row_swipecancel">रद्द करें</string>
+    <string name="alerts_loading">अलर्ट लोड हो रहे हैं…</string>
+    <string name="alerts_error_loadfailed">अलर्ट लोड नहीं हो सके</string>
+    <string name="alerts_empty_title">कोई अलर्ट नहीं</string>
+    <string name="alerts_empty_message">नए अलर्ट ट्रिगर होने पर यहां दिखाई देंगे।</string>
+    <string name="alerts_detail_navtitle">अलर्ट विवरण</string>
+    <string name="alerts_detail_type">टाइप</string>
+    <string name="alerts_detail_priority">प्राथमिकता</string>
+    <string name="alerts_detail_safetycritical">सुरक्षा के लिए महत्वपूर्ण</string>
+    <string name="alerts_detail_timestamp">टाइमस्टैम्प</string>
+    <string name="alerts_detail_thread">थ्रेड</string>
+    <string name="alerts_detail_sourcetopic">सोर्स टॉपिक</string>
+    <string name="alerts_accessibility_label_row">%1$s। %2$s। प्राथमिकता: %3$s।</string>
     <string name="login_advanced">उन्नत (कस्टम बैकएंड)</string>
 </resources>

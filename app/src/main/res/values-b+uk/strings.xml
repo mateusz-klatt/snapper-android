@@ -168,10 +168,6 @@
     <string name="records_open" formatted="false">Відкриті</string>
     <string name="records_recent" formatted="false">Останні</string>
     <string name="records_fills" formatted="false">Виконання</string>
-    <string name="records_details" formatted="false">Подробиці</string>
-    <string name="records_hide_details" formatted="false">Закрити</string>
-    <string name="records_thread" formatted="false">Потік</string>
-    <string name="records_source_topic" formatted="false">Тема джерела</string>
     <string name="notification_defaults_title" formatted="false">Стандартні для користувача</string>
     <string name="notification_preferences_nav_title" formatted="false">Налаштування сповіщень</string>
     <string name="notification_defaults_footer" formatted="false">Стандартні налаштування застосовуються, коли жодне перевизначення пристрою не відповідає вхідному сповіщенню.</string>
@@ -594,5 +590,17 @@
     <string name="orders_execution_filledatprice">Виконано %1$s @ %2$s</string>
     <string name="orders_execution_feewithasset">Комісія: %1$s %2$s</string>
     <string name="orders_row_swipecancel">Скасувати</string>
+    <string name="alerts_loading">Завантаження сповіщень…</string>
+    <string name="alerts_error_loadfailed">Не вдалося завантажити сповіщення</string>
+    <string name="alerts_empty_title">Немає сповіщень</string>
+    <string name="alerts_empty_message">Нові сповіщення з\'являться тут, коли вони спрацюють.</string>
+    <string name="alerts_detail_navtitle">Деталі сповіщення</string>
+    <string name="alerts_detail_type">Тип</string>
+    <string name="alerts_detail_priority">Пріоритет</string>
+    <string name="alerts_detail_safetycritical">Критично для безпеки</string>
+    <string name="alerts_detail_timestamp">Час</string>
+    <string name="alerts_detail_thread">Потік</string>
+    <string name="alerts_detail_sourcetopic">Тема джерела</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Пріоритет: %3$s.</string>
     <string name="login_advanced">Розширені налаштування (власний бекенд)</string>
 </resources>

@@ -168,10 +168,6 @@
     <string name="records_open" formatted="false">Aperti</string>
     <string name="records_recent" formatted="false">Recenti</string>
     <string name="records_fills" formatted="false">Esecuzioni</string>
-    <string name="records_details" formatted="false">Dettagli</string>
-    <string name="records_hide_details" formatted="false">Chiudi</string>
-    <string name="records_thread" formatted="false">Thread</string>
-    <string name="records_source_topic" formatted="false">Argomento di origine</string>
     <string name="notification_defaults_title" formatted="false">Impostazioni predefinite utente</string>
     <string name="notification_preferences_nav_title" formatted="false">Preferenze di notifica</string>
     <string name="notification_defaults_footer" formatted="false">I valori predefiniti si applicano quando nessun override del dispositivo corrisponde a un\'allerta in arrivo.</string>
@@ -593,5 +589,17 @@
     <string name="orders_execution_filledatprice">Eseguito %1$s @ %2$s</string>
     <string name="orders_execution_feewithasset">Commissione: %1$s %2$s</string>
     <string name="orders_row_swipecancel">Annulla</string>
+    <string name="alerts_loading">Caricamento avvisi…</string>
+    <string name="alerts_error_loadfailed">Impossibile caricare gli avvisi</string>
+    <string name="alerts_empty_title">Nessuna allerta</string>
+    <string name="alerts_empty_message">I nuovi avvisi appariranno qui quando verranno attivati.</string>
+    <string name="alerts_detail_navtitle">Dettagli avviso</string>
+    <string name="alerts_detail_type">Tipo</string>
+    <string name="alerts_detail_priority">Priorità</string>
+    <string name="alerts_detail_safetycritical">Critico per la sicurezza</string>
+    <string name="alerts_detail_timestamp">Data e ora</string>
+    <string name="alerts_detail_thread">Thread</string>
+    <string name="alerts_detail_sourcetopic">Argomento di origine</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Priorità: %3$s.</string>
     <string name="login_advanced">Avanzate (backend personalizzato)</string>
 </resources>

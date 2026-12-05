@@ -168,10 +168,6 @@
     <string name="records_open" formatted="false">Otevřené</string>
     <string name="records_recent" formatted="false">Nedávné</string>
     <string name="records_fills" formatted="false">Provedení</string>
-    <string name="records_details" formatted="false">Podrobnosti</string>
-    <string name="records_hide_details" formatted="false">Zavřít</string>
-    <string name="records_thread" formatted="false">Vlákno</string>
-    <string name="records_source_topic" formatted="false">Zdrojové téma</string>
     <string name="notification_defaults_title" formatted="false">Výchozí pro uživatele</string>
     <string name="notification_preferences_nav_title" formatted="false">Předvolby oznámení</string>
     <string name="notification_defaults_footer" formatted="false">Výchozí hodnoty se použijí, když příchozímu upozornění neodpovídá žádná výjimka pro zařízení.</string>
@@ -594,5 +590,17 @@
     <string name="orders_execution_filledatprice">Provedeno %1$s @ %2$s</string>
     <string name="orders_execution_feewithasset">Poplatek: %1$s %2$s</string>
     <string name="orders_row_swipecancel">Zrušit</string>
+    <string name="alerts_loading">Načítání upozornění…</string>
+    <string name="alerts_error_loadfailed">Upozornění se nepodařilo načíst</string>
+    <string name="alerts_empty_title">Žádná upozornění</string>
+    <string name="alerts_empty_message">Nová upozornění se objeví zde, jakmile budou spuštěna.</string>
+    <string name="alerts_detail_navtitle">Detail upozornění</string>
+    <string name="alerts_detail_type">Typ</string>
+    <string name="alerts_detail_priority">Priorita</string>
+    <string name="alerts_detail_safetycritical">Kritické pro bezpečnost</string>
+    <string name="alerts_detail_timestamp">Čas</string>
+    <string name="alerts_detail_thread">Vlákno</string>
+    <string name="alerts_detail_sourcetopic">Zdrojové téma</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Priorita: %3$s.</string>
     <string name="login_advanced">Pokročilé (vlastní backend)</string>
 </resources>

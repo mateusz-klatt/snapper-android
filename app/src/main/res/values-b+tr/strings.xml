@@ -168,10 +168,6 @@
     <string name="records_open" formatted="false">Açık</string>
     <string name="records_recent" formatted="false">Son</string>
     <string name="records_fills" formatted="false">Gerçekleşmeler</string>
-    <string name="records_details" formatted="false">Ayrıntılar</string>
-    <string name="records_hide_details" formatted="false">Kapat</string>
-    <string name="records_thread" formatted="false">Konu dizisi</string>
-    <string name="records_source_topic" formatted="false">Kaynak konu</string>
     <string name="notification_defaults_title" formatted="false">Kullanıcı varsayılanları</string>
     <string name="notification_preferences_nav_title" formatted="false">Bildirim tercihleri</string>
     <string name="notification_defaults_footer" formatted="false">Varsayılanlar, gelen bir uyarıyla eşleşen cihaza özel ayar olmadığında uygulanır.</string>
@@ -592,5 +588,17 @@
     <string name="orders_execution_filledatprice">%1$s, %2$s fiyatından gerçekleşti</string>
     <string name="orders_execution_feewithasset">Ücret: %1$s %2$s</string>
     <string name="orders_row_swipecancel">İptal</string>
+    <string name="alerts_loading">Uyarılar yükleniyor…</string>
+    <string name="alerts_error_loadfailed">Uyarılar yüklenemedi</string>
+    <string name="alerts_empty_title">Uyarı yok</string>
+    <string name="alerts_empty_message">Yeni uyarılar tetiklendiğinde burada görünecek.</string>
+    <string name="alerts_detail_navtitle">Uyarı ayrıntısı</string>
+    <string name="alerts_detail_type">Tür</string>
+    <string name="alerts_detail_priority">Öncelik</string>
+    <string name="alerts_detail_safetycritical">Güvenlik açısından kritik</string>
+    <string name="alerts_detail_timestamp">Zaman damgası</string>
+    <string name="alerts_detail_thread">Konu dizisi</string>
+    <string name="alerts_detail_sourcetopic">Kaynak konu</string>
+    <string name="alerts_accessibility_label_row">%1$s. %2$s. Öncelik: %3$s.</string>
     <string name="login_advanced">Gelişmiş (özel sunucu)</string>
 </resources>

@@ -168,10 +168,6 @@
     <string name="records_open" formatted="false">未約定</string>
     <string name="records_recent" formatted="false">最近</string>
     <string name="records_fills" formatted="false">約定</string>
-    <string name="records_details" formatted="false">詳細</string>
-    <string name="records_hide_details" formatted="false">閉じる</string>
-    <string name="records_thread" formatted="false">スレッド</string>
-    <string name="records_source_topic" formatted="false">送信元トピック</string>
     <string name="notification_defaults_title" formatted="false">ユーザー既定設定</string>
     <string name="notification_preferences_nav_title" formatted="false">通知設定</string>
     <string name="notification_defaults_footer" formatted="false">受信アラートに一致するデバイス別上書きがない場合、既定値が適用されます。</string>
@@ -591,5 +587,17 @@
     <string name="orders_execution_filledatprice">約定 %1$s @ %2$s</string>
     <string name="orders_execution_feewithasset">手数料：%1$s %2$s</string>
     <string name="orders_row_swipecancel">キャンセル</string>
+    <string name="alerts_loading">アラートを読み込み中…</string>
+    <string name="alerts_error_loadfailed">アラートを読み込めませんでした</string>
+    <string name="alerts_empty_title">アラートなし</string>
+    <string name="alerts_empty_message">新しいアラートが発動するとここに表示されます。</string>
+    <string name="alerts_detail_navtitle">アラート詳細</string>
+    <string name="alerts_detail_type">タイプ</string>
+    <string name="alerts_detail_priority">優先度</string>
+    <string name="alerts_detail_safetycritical">安全上重要</string>
+    <string name="alerts_detail_timestamp">日時</string>
+    <string name="alerts_detail_thread">スレッド</string>
+    <string name="alerts_detail_sourcetopic">送信元トピック</string>
+    <string name="alerts_accessibility_label_row">%1$s。%2$s。優先度：%3$s。</string>
     <string name="login_advanced">詳細設定（カスタムバックエンド）</string>
 </resources>
