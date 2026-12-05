@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.Saver
+import androidx.compose.runtime.saveable.SaveableStateHolder
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
@@ -26,7 +27,7 @@ import ch.snapper.android.data.AlertDto
 import ch.snapper.android.data.OrderScope
 import ch.snapper.android.features.records.OrderSegment
 
-private val NavStacksSaver = Saver<NavStacks, String>(save = { it.encode() }, restore = NavStacks::decode)
+private val NavSessionSaver = Saver<NavSession, List<String>>(save = { ArrayList(it.encode()) }, restore = NavSession::decode)
 
 @Composable
 fun SnapperApp(state: AppUiState, actions: AppActions) {
@@ -41,20 +42,29 @@ fun SnapperApp(state: AppUiState, actions: AppActions) {
 
 /**
  * Owns navigation for one signed-in session. The language gate swaps [AuthenticatedApp] out while a wallet switch
- * re-syncs the account language, so the per-tab stacks and the Positions segment live here to survive that. They are
- * keyed on the signed-in identity and backend, so another identity starts from a fresh root, and they are normalized
- * against the current permissions and written back, so revoked screens are pruned for good.
+ * re-syncs the account language, so the per-tab stacks, the Positions segment and the per-entry scroll states live here
+ * to survive that. The saved [NavSession] carries the identity it belongs to and is discarded under any other identity,
+ * also after a restore. It is normalized against the current permissions and written back, so revoked screens are
+ * pruned for good, and every scroll state whose entry left the stacks is removed after each change.
  */
 @Composable
 private fun AuthenticatedSession(state: AppUiState, actions: AppActions) {
-    val identity = state.user?.publicId to state.backendUrl
-    var nav by rememberSaveable(identity, stateSaver = NavStacksSaver) { mutableStateOf(NavStacks()) }
-    var timeline by rememberSaveable(identity) { mutableStateOf(false) }
+    val identity = "${state.user?.publicId}|${state.backendUrl}"
+    var saved by rememberSaveable(stateSaver = NavSessionSaver) { mutableStateOf(NavSession(identity)) }
     val visible = Route.TABS.filter { it.isAllowed(state.user) }
-    val normalized = nav.normalized(Route.bar(visible), Route.overflow(visible), Route.entries.filter { it.isAllowed(state.user) }.toSet())
-    if (normalized != nav) SideEffect { nav = normalized }
+    val owned = saved.forIdentity(identity)
+    val allowed = Route.entries.filter { it.isAllowed(state.user) }.toSet()
+    val session = owned.copy(nav = owned.nav.normalized(Route.bar(visible), Route.overflow(visible), allowed))
+    if (session != saved) SideEffect { saved = session }
+    val lists = rememberSaveableStateHolder()
+    var listKeys by rememberSaveable { mutableStateOf("") }
+    LaunchedEffect(session) {
+        val keys = listKeys.split("\n").filter { it.isNotEmpty() }
+        keys.filterNot(session::isLive).forEach(lists::removeState)
+        listKeys = (keys.filter(session::isLive) + session.listKey).distinct().joinToString("\n")
+    }
     if (state.accountLanguageReady) {
-        AuthenticatedApp(state, actions, normalized, { nav = it }, timeline) { timeline = it }
+        AuthenticatedApp(state, actions, session, { saved = it }, lists)
     } else {
         Column(Modifier.padding(32.dp).testTag("accountLanguage.preparing")) {
             CircularProgressIndicator()
@@ -68,11 +78,14 @@ private fun AuthenticatedSession(state: AppUiState, actions: AppActions) {
 private fun AuthenticatedApp(
     state: AppUiState,
     actions: AppActions,
-    nav: NavStacks,
-    onNav: (NavStacks) -> Unit,
-    timeline: Boolean,
-    onTimeline: (Boolean) -> Unit,
+    session: NavSession,
+    onSession: (NavSession) -> Unit,
+    lists: SaveableStateHolder,
 ) {
+    val nav = session.nav
+    val timeline = session.timeline
+    val onNav: (NavStacks) -> Unit = { onSession(session.copy(nav = it)) }
+    val onTimeline: (Boolean) -> Unit = { onSession(session.copy(timeline = it)) }
     val user = state.user
     val permissions = user?.effectivePermissions.orEmpty().toSet()
     val visible = Route.TABS.filter { it.isAllowed(user) }
@@ -81,9 +94,7 @@ private fun AuthenticatedApp(
     val showPnl = current == Route.POSITIONS && timeline
     val sessionScope = user?.let { Triple(OrderScope.from(it), it.primaryOperatorPublicId, it.delegatePublicId) }
     val focusedAlert = state.push.alert?.takeIf { Route.ALERTS in bar }
-    val lists = rememberSaveableStateHolder()
-    val listKey = "${nav.selected}:${nav.stack().size}:$current:$showPnl"
-    val pop = { lists.removeState(listKey); onNav(nav.pop()) }
+    val pop = { onNav(nav.pop()) }
     LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) {
         if (focusedAlert != null) onNav(nav.copy(selected = Route.ALERTS, stacks = nav.stacks - Route.ALERTS))
     }
@@ -128,10 +139,10 @@ private fun AuthenticatedApp(
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
         )
         if (current == Route.POSITIONS) PositionsSegments(timeline, onTimeline)
-        Box(Modifier.weight(1f)) { lists.SaveableStateProvider(listKey) {
+        Box(Modifier.weight(1f)) { lists.SaveableStateProvider(session.listKey) {
             val listState = rememberLazyListState()
             LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) { if (focusedAlert != null) listState.scrollToItem(0) }
-            LazyColumn(Modifier.fillMaxSize().padding(16.dp), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            LazyColumn(Modifier.fillMaxSize().padding(16.dp).testTag("nav.list"), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 if (state.isLoading || state.error != null) {
                     item {
                         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {

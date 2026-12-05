@@ -26,8 +26,8 @@ class NavStacksTest {
     fun encodedStacksRestoreAndIgnoreUnknownRoutes() {
         val nav = NavStacks().push(Route.HEALTH).select(Route.MORE).push(Route.SETTINGS).push(Route.NOTIFICATIONS)
         assertEquals(nav, NavStacks.decode(nav.encode()))
-        assertEquals(NavStacks(Route.HOME), NavStacks.decode("GONE;GONE,MARKET"))
-        assertEquals(Route.ALERTS, NavStacks(Route.ALERTS, mapOf(Route.ALERTS to listOf(Route.HOME))).current)
+        assertEquals(NavStacks(Route.HOME), NavStacks.decode("GONE;x;GONE:3,MARKET:4"))
+        assertEquals(Route.ALERTS, NavStacks(Route.ALERTS, mapOf(Route.ALERTS to listOf(NavStacks.root(Route.HOME)))).current)
     }
 
     @Test
@@ -43,7 +43,9 @@ class NavStacksTest {
     fun normalizationDropsHiddenTabsAndRevokedScreens() {
         val nav = NavStacks().push(Route.MARKET).select(Route.MORE).push(Route.SIGNALS)
         val narrowed = nav.normalized(listOf(Route.HOME, Route.SETTINGS), emptyList(), setOf(Route.HOME, Route.SETTINGS))
-        assertEquals(NavStacks(Route.HOME, mapOf(Route.HOME to listOf(Route.HOME))), narrowed)
+        assertEquals(Route.HOME, narrowed.selected)
+        assertEquals(listOf(Route.HOME), narrowed.stack())
+        assertEquals(setOf(Route.HOME), narrowed.stacks.keys)
         assertEquals(Route.HOME, narrowed.current)
         assertEquals(Route.SETTINGS, NavStacks(Route.MORE).normalized(listOf(Route.SETTINGS), emptyList(), emptySet()).selected)
     }
@@ -70,6 +72,35 @@ class NavStacksTest {
         assertEquals(Route.HOME, background.selected)
         assertEquals(listOf(Route.MORE), background.stack(Route.MORE))
         assertEquals(nav, nav.normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all))
+    }
+
+    @Test
+    fun everyPushGetsAFreshIdAndDroppedEntriesLeaveTheLiveSet() {
+        val first = NavStacks().push(Route.MARKET)
+        val firstId = first.currentEntry.id
+        assertTrue(firstId in first.liveIds)
+        val again = first.select(Route.HOME).push(Route.MARKET)
+        assertTrue(again.currentEntry.id > firstId)
+        assertFalse(firstId in again.liveIds)
+        assertFalse(firstId in first.pop().liveIds)
+        val pruned = first.normalized(listOf(Route.HOME), emptyList(), setOf(Route.HOME))
+        assertFalse(firstId in pruned.liveIds)
+        assertEquals(again.nextId, NavStacks.decode(again.encode()).nextId)
+        assertEquals(NavStacks.root(Route.HOME).id, NavStacks().currentEntry.id)
+    }
+
+    @Test
+    fun sessionBelongsToOneIdentityAndOwnsOnlyLiveScrollKeys() {
+        val session = NavSession("alice|https://a", NavStacks().push(Route.MARKET), timeline = true)
+        assertEquals(session, NavSession.decode(session.encode()))
+        assertEquals(session, session.forIdentity("alice|https://a"))
+        assertEquals(NavSession("bob|https://a"), session.forIdentity("bob|https://a"))
+        assertTrue(session.isLive(session.listKey))
+        val popped = session.copy(nav = session.nav.pop())
+        assertFalse(popped.isLive(session.listKey))
+        assertTrue(popped.isLive(popped.listKey))
+        assertFalse(session.forIdentity("bob|https://a").isLive(popped.listKey))
+        assertFalse(session.isLive("garbage"))
     }
 
     @Test

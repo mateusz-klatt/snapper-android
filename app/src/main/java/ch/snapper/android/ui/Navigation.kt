@@ -65,23 +65,40 @@ internal fun Route.isAllowed(user: UserDto?): Boolean {
     }
 }
 
+/** One screen on a stack. [id] is unique per pushed entry, so its saved scroll state never leaks to a later push. */
+internal data class NavEntry(val route: Route, val id: Long)
+
 /**
  * Per-tab back stacks, kept free of Compose so it can be unit tested and saved as a string. Each stack starts with its
- * tab; a missing stack means the tab shows its root.
+ * tab's root entry; a missing stack means the tab shows its root. Pushed entries take ids from [nextId], which only grows.
  */
-internal data class NavStacks(val selected: Route = Route.HOME, val stacks: Map<Route, List<Route>> = emptyMap()) {
-    fun stack(tab: Route = selected): List<Route> = stacks[tab]?.takeIf { it.firstOrNull() == tab } ?: listOf(tab)
+internal data class NavStacks(
+    val selected: Route = Route.HOME,
+    val stacks: Map<Route, List<NavEntry>> = emptyMap(),
+    val nextId: Long = 1,
+) {
+    fun entries(tab: Route = selected): List<NavEntry> = stacks[tab]?.takeIf { it.firstOrNull() == root(tab) } ?: listOf(root(tab))
 
-    val current: Route get() = stack().last()
+    fun stack(tab: Route = selected): List<Route> = entries(tab).map { it.route }
 
-    val canPop: Boolean get() = stack().size > 1
+    val currentEntry: NavEntry get() = entries().last()
+
+    val current: Route get() = currentEntry.route
+
+    val canPop: Boolean get() = entries().size > 1
+
+    /** Ids still reachable from any stack, including every tab root. */
+    val liveIds: Set<Long> get() = Route.entries.map { root(it).id }.toSet() + stacks.values.flatten().map { it.id }
 
     /** Selecting the current tab again pops it to its root, like iOS. */
     fun select(tab: Route): NavStacks = if (tab == selected) copy(stacks = stacks - tab) else copy(selected = tab)
 
-    fun push(route: Route): NavStacks = if (route == current) this else copy(stacks = stacks + (selected to stack() + route))
+    fun push(route: Route): NavStacks = if (route == current) this else copy(
+        stacks = stacks + (selected to entries() + NavEntry(route, nextId)),
+        nextId = nextId + 1,
+    )
 
-    fun pop(): NavStacks = if (canPop) copy(stacks = stacks + (selected to stack().dropLast(1))) else this
+    fun pop(): NavStacks = if (canPop) copy(stacks = stacks + (selected to entries().dropLast(1))) else this
 
     /**
      * Drops tabs that left the bar and cuts each stack at its first screen the session may no longer open. A tab opened
@@ -93,21 +110,57 @@ internal data class NavStacks(val selected: Route = Route.HOME, val stacks: Map<
         val rehome = moreTab != null && moreTab !in overflow
         val wanted = if (rehome && selected == Route.MORE && moreTab in bar) moreTab else selected
         val kept = if (rehome) stacks - Route.MORE else stacks
-        return NavStacks(
+        return copy(
             selected = if (wanted in bar) wanted else bar.firstOrNull() ?: Route.HOME,
-            stacks = kept.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it in allowed } },
+            stacks = kept.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it.route in allowed } },
         )
     }
 
-    fun encode(): String = (listOf(selected.name) + stacks.values.map { stack -> stack.joinToString(",") { it.name } }).joinToString(";")
+    fun encode(): String = (listOf(selected.name, nextId.toString()) +
+        stacks.values.map { stack -> stack.joinToString(",") { "${it.route.name}:${it.id}" } }).joinToString(";")
 
     companion object {
+        /** Tab roots use fixed negative ids, so pushed ids never collide with them. */
+        fun root(tab: Route): NavEntry = NavEntry(tab, -(tab.ordinal + 1L))
+
         fun decode(raw: String): NavStacks {
             val parts = raw.split(";")
-            val stacks = parts.drop(1).map { part -> part.split(",").map(::routeOf).takeWhile { it != null }.filterNotNull() }.filter { it.isNotEmpty() }
-            return NavStacks(routeOf(parts.first()) ?: Route.HOME, stacks.associateBy { it.first() })
+            val stacks = parts.drop(2).map { part -> part.split(",").map(::entryOf).takeWhile { it != null }.filterNotNull() }
+                .filter { it.isNotEmpty() }
+            val nextId = maxOf(parts.getOrNull(1)?.toLongOrNull() ?: 1, (stacks.flatten().maxOfOrNull { it.id } ?: 0) + 1)
+            return NavStacks(routeOf(parts.first()) ?: Route.HOME, stacks.associateBy { it.first().route }, nextId)
+        }
+
+        private fun entryOf(raw: String): NavEntry? {
+            val route = routeOf(raw.substringBefore(":")) ?: return null
+            return raw.substringAfter(":", "").toLongOrNull()?.let { NavEntry(route, it) }
         }
 
         private fun routeOf(name: String): Route? = Route.entries.firstOrNull { it.name == name }
+    }
+}
+
+/**
+ * Everything the shell saves for one signed-in [identity]. Restoring or composing under another identity discards it, so
+ * a different user or backend always starts from fresh roots.
+ */
+internal data class NavSession(val identity: String, val nav: NavStacks = NavStacks(), val timeline: Boolean = false) {
+    fun forIdentity(current: String): NavSession = if (identity == current) this else NavSession(current)
+
+    /** Scroll-state key of the screen on top of the selected stack. */
+    val listKey: String get() = listKey(nav.currentEntry.id, nav.current == Route.POSITIONS && timeline)
+
+    fun listKey(id: Long, timeline: Boolean): String = "$identity|$id|$timeline"
+
+    /** Whether a saved scroll-state [key] still belongs to an entry of this session. */
+    fun isLive(key: String): Boolean {
+        val id = key.substringBeforeLast("|").substringAfterLast("|").toLongOrNull()
+        return key.startsWith("$identity|") && id != null && id in nav.liveIds
+    }
+
+    fun encode(): List<String> = listOf(identity, nav.encode(), timeline.toString())
+
+    companion object {
+        fun decode(saved: List<String>): NavSession = NavSession(saved[0], NavStacks.decode(saved[1]), saved[2].toBoolean())
     }
 }

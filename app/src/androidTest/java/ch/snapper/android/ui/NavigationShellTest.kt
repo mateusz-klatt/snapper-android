@@ -2,6 +2,7 @@ package ch.snapper.android.ui
 
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
@@ -20,6 +21,7 @@ import ch.snapper.android.data.UserDto
 import ch.snapper.android.features.desks.DeskActions
 import ch.snapper.android.features.notifications.NotificationDefaultsActions
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -188,5 +190,48 @@ class NavigationShellTest {
         compose.onNodeWithTag("positions.segments").assertIsDisplayed()
         compose.tapNav("nav.settings")
         compose.onNodeWithTag("settings.logout").assertIsDisplayed()
+    }
+
+    private fun scrollOffset(): Float =
+        compose.onNodeWithTag("nav.list").fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+
+    @Test fun savedNavigationIsDiscardedWhenRestoredUnderAnotherIdentity() {
+        val restoration = StateRestorationTester(compose)
+        var signedIn = user(allTabs)
+        restoration.setContent { SnapperTheme { SnapperApp(AppUiState(user = signedIn, isRestoring = false), actions()) } }
+        compose.openTab("positions")
+        compose.tapNav("positions.segment.timeline")
+        compose.openTab("settings")
+        compose.onNodeWithTag("settings.desks").performScrollTo().performClick()
+        signedIn = signedIn.copy(publicId = "someone-else")
+        restoration.emulateSavedInstanceStateRestore()
+        compose.onNodeWithTag("nav.home").assertIsSelected()
+        compose.onNodeWithTag("nav.back").assertDoesNotExist()
+        compose.tapNav("nav.more")
+        title(R.string.nav_more)
+        compose.openTab("positions")
+        compose.onNodeWithTag("positions.segment.current").assertIsSelected()
+    }
+
+    @Test fun pushingARouteAgainAfterPopToRootStartsAtTheTop() {
+        show(allTabs)
+        compose.openTab("settings")
+        compose.onNodeWithTag("settings.logout").performScrollTo()
+        compose.runOnIdle { assertTrue(scrollOffset() > 0f) }
+        compose.tapNav("nav.more")
+        compose.onNodeWithTag("more.settings").performClick()
+        compose.runOnIdle { assertEquals(0f, scrollOffset()) }
+    }
+
+    @Test fun pushingARouteAgainAfterItWasPrunedStartsAtTheTop() {
+        val state = showMutable(allTabs)
+        compose.openTab("settings")
+        compose.onNodeWithTag("settings.logout").performScrollTo()
+        compose.runOnIdle { assertTrue(scrollOffset() > 0f) }
+        compose.runOnIdle { state.value = state.value.copy(user = user(allTabs - "read:signals" - "read:account_state")) }
+        compose.onNodeWithTag("nav.more").assertDoesNotExist()
+        compose.runOnIdle { state.value = state.value.copy(user = user(allTabs)) }
+        compose.openTab("settings")
+        compose.runOnIdle { assertEquals(0f, scrollOffset()) }
     }
 }
