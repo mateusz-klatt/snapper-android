@@ -3,6 +3,8 @@ package ch.snapper.android.data
 import java.io.File
 import java.math.BigDecimal
 import javax.crypto.KeyGenerator
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -15,55 +17,71 @@ class PendingOrderStoreTest {
     @get:Rule val folder = TemporaryFolder()
     private val key = KeyGenerator.getInstance("AES").apply { init(256) }.generateKey()
     private val scope = OrderScope("person-a", "alice", "wallet-a", setOf("create:orders", "read:market_data"), "desk", "delegate")
-    private val body = CreateOrderPayload("BTC/USD", "i1", "kraken", "paper", "buy", "limit", BigDecimal("0.1"), BigDecimal("100"),
-        walletPublicId = "wallet-a", idempotencyKey = "secret-key")
-    private val record = PendingOrderRecord.create("https://a.example", scope, "Practice", body, 42L)
-    private fun store(directory: File = folder.root) = FilePendingOrderStore(directory, AesGcmPendingCipher { key })
+    private fun body(key: String = "secret-key") = CreateOrderPayload("BTC/USD", "i1", "kraken", "paper", "buy", "limit",
+        BigDecimal("0.1"), BigDecimal("100"), walletPublicId = "wallet-a", idempotencyKey = key)
+    private fun record(key: String = "secret-key") = body(key).let {
+        PendingOrderRecord.create("https://a.example", scope, "Practice", it, encodeOrderWire(Envelope(it, type = "create_order_command")), 42L)
+    }
+    private val record = record()
+    private val synced = mutableListOf<Boolean>()
+    private fun slots(directory: File = folder.root) = FilePendingSlots(directory, AesGcmPendingCipher { key }) { dir ->
+        synced.add(dir.listFiles().orEmpty().none { it.name.endsWith(".tmp") })
+    }
     private fun files() = folder.root.listFiles().orEmpty().filter { it.name.endsWith(".bin") }
 
-    @Test fun roundTripIsEncryptedAndVerifiesThePayload() {
-        store().save(record)
+    @Test fun roundTripIsEncryptedVerifiesTheWireBytesAndSyncsTheDirectoryAfterTheRename() {
+        slots().write(record)
+        assertEquals(listOf(true), synced)
         val bytes = files().single().readBytes().decodeToString(throwOnInvalidSequence = false)
         assertFalse(bytes.contains("secret-key") || bytes.contains("BTC/USD") || bytes.contains("person-a"))
-        val loaded = requireNotNull(store().load(record.namespace).record)
+        val loaded = requireNotNull(slots().read(record.namespace).record)
         assertEquals(record, loaded)
-        assertEquals(body, loaded.verifiedBody())
+        assertEquals(body(), loaded.verifiedBody())
         assertEquals(scope, loaded.scope)
-        store().save(loaded.copy(phase = PendingPhase.UNKNOWN, attempts = 1))
-        assertEquals(1, files().size)
-        assertEquals(PendingPhase.UNKNOWN, store().load(record.namespace).record?.phase)
-        store().delete(record.namespace)
+        slots().remove(record.namespace)
         assertTrue(files().isEmpty())
-        assertEquals(PendingLoad(null), store().load(record.namespace))
+        assertEquals(PendingLoad(null), slots().read(record.namespace))
+    }
+
+    @Test fun reserveIsAtomicAndAStaleKeyNeverSettlesAnotherRecord() = runBlocking {
+        val store = PendingOrderStore(slots(), Dispatchers.IO)
+        val other = record("other-key")
+        assertNull(store.reserveIfEmpty(record))
+        assertEquals(PendingLoad(record), store.reserveIfEmpty(other))
+        assertFalse(store.replace(other.copy(phase = PendingPhase.UNKNOWN)))
+        assertFalse(store.delete(record.namespace, other.idempotencyKey))
+        assertFalse(store.delete(record.namespace, null))
+        assertEquals(record, store.load(record.namespace).record)
+        assertTrue(store.replace(record.copy(phase = PendingPhase.UNKNOWN, attempts = 1)))
+        assertEquals(1, store.load(record.namespace).record?.attempts)
+        assertTrue(store.delete(record.namespace, record.idempotencyKey))
+        assertNull(store.reserveIfEmpty(other))
     }
 
     @Test fun otherIdentitiesAndBackendsSeeNothingAndACopiedFileFailsItsBinding() {
-        store().save(record)
+        slots().write(record)
         val otherIdentity = PendingOrderRecord.namespace("https://a.example", "person-b")
         val otherBackend = PendingOrderRecord.namespace("https://b.example", "person-a")
-        assertEquals(PendingLoad(null), store().load(otherIdentity))
-        assertEquals(PendingLoad(null), store().load(otherBackend))
-        val source = files().single()
-        val target = File(folder.root, "pending-create-v1-${PendingOrderRecord.sha256(otherIdentity)}.bin")
-        source.copyTo(target)
-        assertTrue(store().load(otherIdentity).unreadable)
-        assertTrue(store().load(record.namespace).record != null)
+        assertEquals(PendingLoad(null), slots().read(otherIdentity))
+        assertEquals(PendingLoad(null), slots().read(otherBackend))
+        files().single().copyTo(File(folder.root, "pending-create-v1-${PendingOrderRecord.sha256(otherIdentity)}.bin"))
+        assertTrue(slots().read(otherIdentity).unreadable)
+        assertTrue(slots().read(record.namespace).record != null)
     }
 
-    @Test fun tamperedCiphertextOrPayloadHashIsUnreadable() {
-        store().save(record.copy(payloadSha256 = "0".repeat(64)))
-        assertTrue(store().load(record.namespace).unreadable)
-        store().save(record)
+    @Test fun tamperedCiphertextOrWireHashIsUnreadable() {
+        slots().write(record.copy(wireSha256 = "0".repeat(64)))
+        assertTrue(slots().read(record.namespace).unreadable)
+        slots().write(record)
         val file = files().single()
         file.writeBytes(file.readBytes().also { it[it.size - 1] = (it[it.size - 1].toInt() xor 1).toByte() })
-        assertTrue(store().load(record.namespace).unreadable)
-        assertNull(store().load(record.namespace).record)
+        assertTrue(slots().read(record.namespace).unreadable)
+        assertNull(slots().read(record.namespace).record)
     }
 
-    @Test fun anEditedPayloadOrForeignKeyFailsVerification() {
-        val edited = record.copy(payload = record.payload.replace("0.1", "0.2"))
-        assertNull(edited.verifiedBody())
+    @Test fun editedWireBytesOrAForeignKeyFailVerification() {
+        assertNull(record.copy(wire = record.wire.replace("0.1", "0.2")).verifiedBody())
         assertNull(record.copy(idempotencyKey = "other").verifiedBody())
-        assertEquals(body, record.verifiedBody())
+        assertEquals(body(), record.verifiedBody())
     }
 }

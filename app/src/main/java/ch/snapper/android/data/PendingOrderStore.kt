@@ -4,23 +4,41 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import java.io.File
 import java.io.FileOutputStream
+import java.nio.channels.FileChannel
 import java.nio.file.Files
 import java.nio.file.StandardCopyOption
+import java.nio.file.StandardOpenOption
 import java.security.KeyStore
 import java.security.MessageDigest
 import javax.crypto.Cipher
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
 enum class PendingPhase { SENDING, UNKNOWN }
 
+/** The JSON configuration of the order request converter, so encoded request bodies match what Retrofit would send. */
+internal val orderWireJson = Json { ignoreUnknownKeys = true; explicitNulls = false }
+
+/** Encodes a create command envelope into the exact request body bytes that are persisted and replayed. */
+fun encodeOrderWire(envelope: Envelope<CreateOrderPayload>): String =
+    orderWireJson.encodeToString(Envelope.serializer(CreateOrderPayload.serializer()), envelope)
+
+/** The payload inside a persisted request body. */
+fun decodeOrderWire(wire: String): CreateOrderPayload =
+    orderWireJson.decodeFromString(Envelope.serializer(CreateOrderPayload.serializer()), wire).payload
+
 /**
- * The write-ahead record of one create intent, one per backend and identity. It holds the exact payload that was sent,
- * so a retry replays it byte for byte under the same idempotency key, and the scope it was reviewed in, so a retry is
- * only offered in that scope.
+ * The write-ahead record of one create intent, one per backend and identity. It holds the exact request body bytes
+ * that were sent ([wire]), so a retry replays them byte for byte under the same idempotency key, and the scope it was
+ * reviewed in, so a retry is only offered in that scope.
  */
 @Serializable
 data class PendingOrderRecord(
@@ -34,8 +52,8 @@ data class PendingOrderRecord(
     val walletLabel: String,
     val permissions: List<String>,
     val idempotencyKey: String,
-    val payload: String,
-    val payloadSha256: String,
+    val wire: String,
+    val wireSha256: String,
     val phase: PendingPhase,
     val createdAtMillis: Long,
     val attempts: Int = 0,
@@ -44,25 +62,22 @@ data class PendingOrderRecord(
     val namespace: String get() = namespace(backend, identity)
     val scope: OrderScope get() = OrderScope(identity, username, wallet, permissions.toSet(), desk, delegate)
 
-    /** The persisted payload, only when it still matches its hash, key and wallet and re-encodes to the same bytes. */
+    /** The payload inside the persisted request body, only when the bytes still match their hash, key and wallet. */
     fun verifiedBody(): CreateOrderPayload? = runCatching {
-        if (sha256(payload) != payloadSha256) return null
-        val body = json.decodeFromString<CreateOrderPayload>(payload)
-        body.takeIf { it.idempotencyKey == idempotencyKey && it.walletPublicId == wallet && json.encodeToString(it) == payload }
+        if (sha256(wire) != wireSha256) return null
+        decodeOrderWire(wire).takeIf { it.idempotencyKey == idempotencyKey && it.walletPublicId == wallet }
     }.getOrNull()
 
     companion object {
-        private val json = Json { encodeDefaults = true }
-
         fun namespace(backend: String, identity: String): String = "$backend|$identity"
 
-        fun create(backend: String, scope: OrderScope, walletLabel: String, body: CreateOrderPayload, now: Long): PendingOrderRecord {
-            val payload = json.encodeToString(body)
+        fun create(backend: String, scope: OrderScope, walletLabel: String, body: CreateOrderPayload, wire: String, now: Long): PendingOrderRecord {
+            require(decodeOrderWire(wire) == body)
             return PendingOrderRecord(
                 backend = backend, identity = scope.publicId, username = scope.username, delegate = scope.delegatePublicId,
                 desk = scope.primaryOperatorPublicId, wallet = body.walletPublicId, walletLabel = walletLabel,
-                permissions = scope.effectivePermissions.sorted(), idempotencyKey = body.idempotencyKey, payload = payload,
-                payloadSha256 = sha256(payload), phase = PendingPhase.SENDING, createdAtMillis = now,
+                permissions = scope.effectivePermissions.sorted(), idempotencyKey = body.idempotencyKey, wire = wire,
+                wireSha256 = sha256(wire), phase = PendingPhase.SENDING, createdAtMillis = now,
             )
         }
 
@@ -74,18 +89,49 @@ data class PendingOrderRecord(
 /** A loaded slot: the record, or [unreadable] when a file exists but fails decryption, binding or parsing. */
 data class PendingLoad(val record: PendingOrderRecord?, val unreadable: Boolean = false)
 
-/** Durable create intents. [save] must not return before the record is durable; it throws when it cannot be. */
-interface PendingOrderStore {
-    fun load(namespace: String): PendingLoad
-    fun save(record: PendingOrderRecord)
-    fun delete(namespace: String)
+/** Raw, unsynchronized slot storage; only [PendingOrderStore] calls it, under its lock. */
+interface PendingSlots {
+    fun read(namespace: String): PendingLoad
+    fun write(record: PendingOrderRecord)
+    fun remove(namespace: String)
 }
 
-class MemoryPendingOrderStore : PendingOrderStore {
+class MemoryPendingSlots : PendingSlots {
     private val records = mutableMapOf<String, PendingOrderRecord>()
-    override fun load(namespace: String): PendingLoad = synchronized(records) { PendingLoad(records[namespace]) }
-    override fun save(record: PendingOrderRecord) { synchronized(records) { records[record.namespace] = record } }
-    override fun delete(namespace: String) { synchronized(records) { records.remove(namespace) } }
+    override fun read(namespace: String): PendingLoad = PendingLoad(records[namespace])
+    override fun write(record: PendingOrderRecord) { records[record.namespace] = record }
+    override fun remove(namespace: String) { records.remove(namespace) }
+}
+
+/**
+ * The process-wide create intents (one instance per process, held by the application), so every activity and view
+ * model sees and races on the same slots. All I/O runs off the UI thread under one lock; [reserveIfEmpty] and the
+ * key-checked [replace] and [delete] are atomic, so a second instance cannot overwrite an intent and a stale result
+ * cannot settle a different one.
+ */
+class PendingOrderStore(private val slots: PendingSlots, private val io: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1)) {
+    private val lock = Mutex()
+
+    private suspend fun <T> locked(block: () -> T): T = withContext(io) { lock.withLock { block() } }
+
+    suspend fun load(namespace: String): PendingLoad = locked { slots.read(namespace) }
+
+    /** Writes [record] only into an empty slot. Returns null when it was reserved, otherwise what occupies the slot. */
+    suspend fun reserveIfEmpty(record: PendingOrderRecord): PendingLoad? = locked {
+        val current = slots.read(record.namespace)
+        if (current.record != null || current.unreadable) current else { slots.write(record); null }
+    }
+
+    /** Replaces the slot's record only while it still holds [record]'s idempotency key. */
+    suspend fun replace(record: PendingOrderRecord): Boolean = locked {
+        (slots.read(record.namespace).record?.idempotencyKey == record.idempotencyKey).also { if (it) slots.write(record) }
+    }
+
+    /** Clears the slot only while it holds [key], or, with a null [key], only while it is unreadable. */
+    suspend fun delete(namespace: String, key: String?): Boolean = locked {
+        val current = slots.read(namespace)
+        (if (key == null) current.unreadable else current.record?.idempotencyKey == key).also { if (it) slots.remove(namespace) }
+    }
 }
 
 /** Authenticated encryption bound to [aad]. Implementations never log plaintext or key material. */
@@ -126,12 +172,16 @@ class AndroidKeystorePendingCipher(alias: String = "snapper.orders.pending.v1") 
  * One encrypted file per namespace in [directory] (no-backup storage in production), named by the namespace's SHA-256,
  * with the namespace as AAD so a file copied to another identity or backend fails to decrypt.
  */
-class FilePendingOrderStore(private val directory: File, private val cipher: PendingCipher) : PendingOrderStore {
+class FilePendingSlots(
+    private val directory: File,
+    private val cipher: PendingCipher,
+    private val syncDirectory: (File) -> Unit = { dir -> FileChannel.open(dir.toPath(), StandardOpenOption.READ).use { it.force(true) } },
+) : PendingSlots {
     private val json = Json { ignoreUnknownKeys = false }
 
     private fun file(namespace: String) = File(directory, "pending-create-v1-${PendingOrderRecord.sha256(namespace)}.bin")
 
-    override fun load(namespace: String): PendingLoad {
+    override fun read(namespace: String): PendingLoad {
         val file = file(namespace)
         if (!file.exists()) return PendingLoad(null)
         val record = runCatching {
@@ -140,7 +190,8 @@ class FilePendingOrderStore(private val directory: File, private val cipher: Pen
         return if (record == null) PendingLoad(null, unreadable = true) else PendingLoad(record)
     }
 
-    override fun save(record: PendingOrderRecord) {
+    /** Write, fsync, atomic rename, then fsync the directory so the rename itself is durable. */
+    override fun write(record: PendingOrderRecord) {
         directory.mkdirs()
         val target = file(record.namespace)
         val temporary = File(directory, "${target.name}.tmp")
@@ -150,10 +201,12 @@ class FilePendingOrderStore(private val directory: File, private val cipher: Pen
             stream.fd.sync()
         }
         Files.move(temporary.toPath(), target.toPath(), StandardCopyOption.REPLACE_EXISTING, StandardCopyOption.ATOMIC_MOVE)
+        syncDirectory(directory)
     }
 
-    override fun delete(namespace: String) {
+    override fun remove(namespace: String) {
         val file = file(namespace)
         if (file.exists() && !file.delete()) file.writeBytes(byteArrayOf())
+        syncDirectory(directory)
     }
 }

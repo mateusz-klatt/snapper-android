@@ -4,6 +4,7 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
@@ -22,7 +23,10 @@ import ch.snapper.android.data.DashboardSnapshot
 import ch.snapper.android.data.DisplayPreferences
 import ch.snapper.android.data.ExecutionPlanDto
 import ch.snapper.android.data.InstrumentDto
-import ch.snapper.android.data.MemoryPendingOrderStore
+import ch.snapper.android.data.MemoryPendingSlots
+import ch.snapper.android.data.PendingOrderStore
+import ch.snapper.android.data.Envelope
+import ch.snapper.android.data.encodeOrderWire
 import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.OrderRejectedException
 import ch.snapper.android.data.OrderScope
@@ -34,17 +38,21 @@ import ch.snapper.android.data.WalletDto
 import java.time.Instant
 import java.util.concurrent.CopyOnWriteArrayList
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.runBlocking
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Rule
 import org.junit.Test
 
-/** Drives the real view model: retry refusals, 409, restore after recreation and logout with an unresolved create. */
+/**
+ * Drives the real view model: retry refusals, 409, restore after recreation and logout with an unresolved create. The
+ * notice is in the authenticated shell, so every case acts on it from Home or Settings, not from Orders.
+ */
 class OrderIntentUiTest {
     @get:Rule val compose = createComposeRule()
     private val models = ViewModelStore()
-    private val store = MemoryPendingOrderStore()
+    private val store = PendingOrderStore(MemoryPendingSlots())
     private val wallet = WalletDto("wallet-one", "Practice", isPaper = true)
     private val user = UserDto("trader", "operator", publicId = "person-one", activeWalletPublicId = wallet.publicId,
         effectivePermissions = listOf("read:orders", "read:market_data", "create:orders"))
@@ -57,8 +65,9 @@ class OrderIntentUiTest {
     private fun seed(phase: PendingPhase, age: Long = 0) {
         val body = requireNotNull(OrderForm.build(OrderDraft("kraken", instrument.instrumentPublicId, quantity = "0.25", price = "50000"),
             instrument, wallet, "intent-one"))
-        store.save(PendingOrderRecord.create(origin, OrderScope.from(user), wallet.label, body, Instant.now().minusSeconds(age).toEpochMilli())
-            .copy(phase = phase))
+        val wire = encodeOrderWire(Envelope(body, type = "create_order_command"))
+        val record = PendingOrderRecord.create(origin, OrderScope.from(user), wallet.label, body, wire, Instant.now().minusSeconds(age).toEpochMilli())
+        runBlocking { assertEquals(null, store.reserveIfEmpty(record.copy(phase = phase))) }
     }
 
     private fun show(client: IntentFakeClient): SnapperViewModel {
@@ -69,7 +78,8 @@ class OrderIntentUiTest {
             SnapperTheme { SnapperApp(state, model.actions) }
         }
         compose.waitUntil(5_000) { model.state.value.snapshot != null && model.state.value.orders.unresolved != null }
-        compose.openTab("orders")
+        compose.onNodeWithTag("nav.home").assertIsSelected()
+        compose.onNodeWithTag("order.unresolved").assertExists()
         return model
     }
 
@@ -85,9 +95,10 @@ class OrderIntentUiTest {
         compose.waitUntil(5_000) { client.created.size == 1 && visible("order.issue") }
         compose.onNodeWithTag("order.unresolved.unknown").performScrollTo().assertExists()
         compose.onNodeWithTag("order.retry").performScrollTo().assertExists()
+        compose.openTab("orders")
         compose.onNodeWithTag("order.new").performScrollTo().assertIsNotEnabled()
         assertEquals("intent-one", client.created.single().idempotencyKey)
-        assertNotNull(store.load(namespace).record)
+        assertNotNull(runBlocking { store.load(namespace) }.record)
     }
 
     @Test fun conflictOnRetryShowsAlreadySubmittedAndOnlyAcknowledge() {
@@ -98,10 +109,9 @@ class OrderIntentUiTest {
         compose.waitUntil(5_000) { visible("order.unresolved.alreadySubmitted") }
         compose.onNodeWithText("This order was already submitted. Check Orders.").performScrollTo().assertExists()
         compose.onNodeWithTag("order.retry").assertDoesNotExist()
-        compose.onNodeWithTag("order.new").performScrollTo().assertIsNotEnabled()
         tap("order.unknown.acknowledge")
         compose.waitUntil(5_000) { !visible("order.unresolved") }
-        assertEquals(null, store.load(namespace).record)
+        assertEquals(null, runBlocking { store.load(namespace) }.record)
     }
 
     @Test fun recreationRestoresASendingIntentAsUnknownWithItsAge() {
@@ -118,11 +128,12 @@ class OrderIntentUiTest {
         seed(PendingPhase.UNKNOWN)
         val model = show(IntentFakeClient(user, wallet))
         compose.openTab("settings")
+        compose.onNodeWithTag("order.unresolved").assertExists()
         tap("settings.logout")
         compose.onNodeWithTag("settings.orderWarning").assertExists()
         compose.onNodeWithTag("settings.confirm").performSemanticsAction(SemanticsActions.OnClick)
         compose.waitUntil(5_000) { model.state.value.user == null }
-        assertNotNull(store.load(namespace).record)
+        assertNotNull(runBlocking { store.load(namespace) }.record)
     }
 }
 

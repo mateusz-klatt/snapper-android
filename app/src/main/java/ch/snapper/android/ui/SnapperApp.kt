@@ -136,6 +136,9 @@ private fun AuthenticatedApp(
             colors = TopAppBarDefaults.topAppBarColors(containerColor = MaterialTheme.colorScheme.background),
         )
         if (current == Route.POSITIONS) PositionsSegments(timeline, onTimeline)
+        state.orders.unresolved?.takeIf { user != null }?.let {
+            Surface(tonalElevation = 2.dp) { UnresolvedCreateNotice(it, state.orders, actions.orders, state.isLoading) }
+        }
         Box(Modifier.weight(1f)) { lists.SaveableStateProvider(session.listKey) {
             val listState = rememberLazyListState()
             LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) { if (focusedAlert != null) listState.scrollToItem(0) }
@@ -162,6 +165,7 @@ private fun AuthenticatedApp(
             bar.forEach { tab ->
                 NavigationBarItem(
                     selected = tab == nav.selected,
+                    enabled = !state.orders.isSubmitting,
                     onClick = {
                         if (focusedAlert != null && tab != Route.ALERTS) actions.push.dismissAlert()
                         onNav(nav.select(tab))

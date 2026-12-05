@@ -75,6 +75,7 @@ internal interface SnapperApi {
     @GET("api/exchanges") suspend fun exchanges(): Envelope<List<String>>
     @GET("api/exchanges/{exchange}/instruments/detail") suspend fun instruments(@Path("exchange") exchange: String): Envelope<List<InstrumentDto>>
     @POST("api/orders") suspend fun createOrder(@Body request: Envelope<CreateOrderPayload>): Envelope<ExecutionPlanDto>
+    @POST("api/orders") suspend fun createOrderRaw(@Body request: okhttp3.RequestBody): Envelope<ExecutionPlanDto>
     @POST("api/orders/{plan}/cancel") suspend fun cancelOrder(@Path("plan") plan: String, @Body request: Envelope<CancelOrderPayload>): Envelope<ExecutionPlanDto>
     @POST("api/auth/login") suspend fun login(@Body request: Envelope<LoginPayload>): Envelope<AuthPayload>
     @POST("api/auth/refresh") suspend fun refresh(@Body request: Envelope<RefreshPayload>): Envelope<AuthPayload>

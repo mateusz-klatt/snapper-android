@@ -192,9 +192,10 @@ class OrderFlowUiTest {
         val current = mutableStateOf(state(OrderFlowState(unresolved = unknown)))
         compose.setContent { SnapperTheme { SnapperApp(current.value, actions(OrderActions(checkStatus = { checks++ }, retry = { retries++ },
             acknowledgeUnknown = { acknowledged++ }))) } }
+        compose.onNodeWithText("Submitted 3 hours ago").performScrollTo().assertExists()
         compose.onNodeWithTag("nav.orders").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("order.new").performScrollTo().assertIsNotEnabled()
-        compose.onNodeWithText("Submitted 3 hours ago").performScrollTo().assertExists()
+        compose.onNodeWithTag("nav.home").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("order.checkStatus").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("order.retry").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("order.unknown.warning").performScrollTo().assertExists()
@@ -204,6 +205,9 @@ class OrderFlowUiTest {
         compose.onNodeWithTag("order.retry").assertDoesNotExist()
         compose.onNodeWithTag("order.unresolved.parked").performScrollTo().assertExists()
         compose.onNodeWithTag("order.unknown.acknowledge").performScrollTo().assertIsEnabled()
+        compose.runOnIdle { current.value = state(OrderFlowState(unresolved = unknown, isSubmitting = true)) }
+        compose.onNodeWithTag("nav.orders").assertIsNotEnabled()
+        compose.onNodeWithTag("order.retry").performScrollTo().assertIsNotEnabled()
     }
 
     @Test

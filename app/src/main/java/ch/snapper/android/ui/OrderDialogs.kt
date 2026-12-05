@@ -45,7 +45,6 @@ internal fun OrderControls(state: AppUiState, actions: OrderActions) {
             }
             if (!canReadCatalogue) Text(stringResource(R.string.order_forbidden))
         }
-        state.orders.unresolved?.let { UnresolvedCreateNotice(it, state.orders, actions, state.isLoading) }
         if (state.orders.isDismissed || (state.orders.draft == null && state.orders.pendingCancel == null)) {
             OrderFeedback(state.orders, actions, state.isLoading)
         }
@@ -122,13 +121,14 @@ private fun NewOrderButtons(flow: OrderFlowState, actions: OrderActions) {
  */
 @Composable
 private fun ConfirmButton(flow: OrderFlowState, actions: OrderActions) {
-    var armed by remember(flow.review) { mutableStateOf(false) }
+    val review = flow.review ?: return
+    var armed by remember(review) { mutableStateOf(false) }
     LaunchedEffect(flow.review) {
         val first = withFrameMillis { it }
         while (withFrameMillis { it } - first < CONFIRM_ARM_MILLIS) Unit
         armed = true
     }
-    Button(onClick = actions.confirm, enabled = armed && !flow.isSubmitting, modifier = Modifier.fillMaxWidth().testTag("order.confirm")) {
+    Button(onClick = { actions.confirm(review.token) }, enabled = armed && !flow.isSubmitting, modifier = Modifier.fillMaxWidth().testTag("order.confirm")) {
         Text(stringResource(if (flow.isSubmitting) R.string.order_submitting else R.string.order_submit))
     }
 }
@@ -137,8 +137,9 @@ internal const val CONFIRM_ARM_MILLIS = 600L
 
 /** A create whose outcome is unknown (or already submitted): its age, Retry only in its own scope, and Acknowledge. */
 @Composable
-private fun UnresolvedCreateNotice(unresolved: UnresolvedCreate, flow: OrderFlowState, actions: OrderActions, checking: Boolean) {
-    Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.testTag("order.unresolved")) {
+internal fun UnresolvedCreateNotice(unresolved: UnresolvedCreate, flow: OrderFlowState, actions: OrderActions, checking: Boolean) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.heightIn(max = 280.dp).verticalScroll(rememberScrollState()).padding(16.dp).testTag("order.unresolved")) {
         Text(stringResource(if (unresolved.alreadySubmitted) R.string.order_already_submitted else R.string.order_unknown_outcome),
             modifier = Modifier.testTag(if (unresolved.alreadySubmitted) "order.unresolved.alreadySubmitted" else "order.unresolved.unknown"))
         unresolved.submittedAt?.let {

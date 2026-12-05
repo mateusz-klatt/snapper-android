@@ -37,13 +37,13 @@ enum class CreateResult { CREATED, ALREADY_SUBMITTED, REJECTED, UNKNOWN }
  * Maps a create attempt to its result. Only a 2xx creates; a 409 (bare, or `idempotency_key_reused`) means the key was
  * already used. On a [retry] any other failure stays unknown, because an earlier attempt may have been accepted (the
  * backend checks caps before the insert). On a first attempt only a definite refusal is a rejection; anything that may
- * follow the send (timeouts, 5xx, I/O, parsing, session loss) is unknown.
+ * follow the send (timeouts, 5xx, I/O, parsing, session loss including a 401 on the POST) is unknown.
  */
 internal fun classifyCreate(error: Exception?, retry: Boolean): CreateResult = when {
     error == null -> CreateResult.CREATED
     error is OrderRejectedException && error.statusCode == 409 &&
         (error.errorCode == null || error.errorCode == "idempotency_key_reused") -> CreateResult.ALREADY_SUBMITTED
-    retry -> CreateResult.UNKNOWN
+    retry || (error is OrderRejectedException && error.statusCode == 401) -> CreateResult.UNKNOWN
     error is OrderRejectedException || error is IllegalArgumentException || error is OrderScopeChangedException -> CreateResult.REJECTED
     else -> CreateResult.UNKNOWN
 }
@@ -60,7 +60,8 @@ data class OrderDraft(
     val reduceOnly: Boolean = false,
 )
 
-data class OrderReview(val body: CreateOrderPayload, val walletLabel: String, val scope: OrderScope)
+/** A reviewed intent. [token] identifies this review; Confirm dispatches only with the token of the review it shows. */
+data class OrderReview(val body: CreateOrderPayload, val walletLabel: String, val scope: OrderScope, val token: Long = 0)
 
 data class OrderFlowState(
     val draft: OrderDraft? = null,
@@ -90,7 +91,7 @@ data class OrderActions(
     val selectExchange: (String) -> Unit = {},
     val review: () -> Unit = {},
     val back: () -> Unit = {},
-    val confirm: () -> Unit = {},
+    val confirm: (Long) -> Unit = {},
     val retry: () -> Unit = {},
     val requestCancel: (OrderDto) -> Unit = {},
     val dismissCancel: () -> Unit = {},

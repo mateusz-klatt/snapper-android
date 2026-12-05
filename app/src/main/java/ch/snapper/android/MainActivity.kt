@@ -44,9 +44,7 @@ class MainActivity : ComponentActivity() {
                     allowLocalHttp = BuildConfig.DEBUG,
                     deviceLanguages = { applicationLanguages(appContext) },
                     pushPlatform = (application as SnapperApplication).push,
-                    pendingOrders = ch.snapper.android.data.FilePendingOrderStore(
-                        java.io.File(appContext.noBackupFilesDir, "orders"), ch.snapper.android.data.AndroidKeystorePendingCipher(),
-                    ),
+                    pendingOrders = (application as SnapperApplication).pendingOrders,
                 )
             }
         }
