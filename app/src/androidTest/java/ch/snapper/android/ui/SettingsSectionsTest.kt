@@ -1,6 +1,7 @@
 package ch.snapper.android.ui
 
 import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -24,7 +25,11 @@ class SettingsSectionsTest {
     private val user = UserDto("u", "viewer", "u", email = "u@example.com", effectivePermissions = emptyList())
     private fun actions() = AppActions({ _, _ -> }, {}, {}, {}, {}, {}, {}, { _, _, _ -> })
 
-    private fun bounds(tag: String): Rect = compose.onNodeWithTag(tag).fetchSemanticsNode().boundsInRoot
+    /** Unclipped layout bounds: positionInRoot plus size, so rows partly outside the viewport still compare correctly. */
+    private fun bounds(tag: String): Rect {
+        val node = compose.onNodeWithTag(tag).fetchSemanticsNode()
+        return Rect(node.positionInRoot, Size(node.size.width.toFloat(), node.size.height.toFloat()))
+    }
 
     private fun show() {
         compose.setContent { SnapperTheme { SnapperApp(AppUiState(user = user, isRestoring = false), actions()) } }
