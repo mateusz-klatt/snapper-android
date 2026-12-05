@@ -27,8 +27,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ch.snapper.android.AppActions
@@ -43,11 +47,14 @@ internal fun WalletSelector(state: AppUiState, actions: AppActions) {
     var expanded by remember { mutableStateOf(false) }
     val ui = WalletSelectorState.derive(state)
     val labelText = when (val label = ui.label) {
-        is WalletSelectorLabel.Selected -> walletDisplayName(label.wallet)
+        is WalletSelectorLabel.Selected -> label.wallet.label
         WalletSelectorLabel.Loading -> stringResource(R.string.wallet_picker_loading)
         WalletSelectorLabel.Unavailable -> stringResource(R.string.device_rules_no_wallets)
         WalletSelectorLabel.SelectWallet -> stringResource(R.string.wallet_picker_select_wallet)
     }
+    val paperSelected = (ui.label as? WalletSelectorLabel.Selected)?.wallet?.isPaper == true
+    val spokenLabel = (ui.label as? WalletSelectorLabel.Selected)?.wallet?.let { walletDisplayName(it) } ?: labelText
+    val changeWalletLabel = stringResource(R.string.wallet_picker_select_wallet)
     Box(Modifier.padding(end = 8.dp)) {
         FilledTonalButton(
             onClick = { expanded = true },
@@ -59,9 +66,13 @@ internal fun WalletSelector(state: AppUiState, actions: AppActions) {
             ),
             modifier = Modifier
                 .defaultMinSize(minWidth = 1.dp, minHeight = 36.dp)
+                // Keep the click action and add a spoken label so assistive tech announces the purpose.
+                .semantics { onClick(label = changeWalletLabel, action = null) }
                 .testTag("wallet.picker"),
         ) {
             Row(
+                // Announce the full localized name, including the paper marker rendered separately below.
+                modifier = Modifier.clearAndSetSemantics { text = AnnotatedString(spokenLabel) },
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
@@ -77,6 +88,14 @@ internal fun WalletSelector(state: AppUiState, actions: AppActions) {
                     style = MaterialTheme.typography.labelLarge,
                     modifier = Modifier.widthIn(max = 180.dp),
                 )
+                if (paperSelected) {
+                    // Outside the ellipsized name so a long label never hides the paper/live distinction.
+                    Text(
+                        text = stringResource(R.string.paper),
+                        maxLines = 1,
+                        style = MaterialTheme.typography.labelSmall,
+                    )
+                }
                 Icon(
                     painter = painterResource(R.drawable.ic_chevron_down),
                     contentDescription = null,

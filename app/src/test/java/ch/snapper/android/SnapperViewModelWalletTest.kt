@@ -25,6 +25,8 @@ import ch.snapper.android.data.UserDto
 import ch.snapper.android.data.VenueAccountDto
 import ch.snapper.android.data.VenueAccountsClient
 import ch.snapper.android.data.WalletDto
+import ch.snapper.android.data.canAutoSelectWallet
+import ch.snapper.android.features.wallet.WalletSelectorState
 import ch.snapper.android.features.positionactions.PositionActionKind
 import ch.snapper.android.features.records.OrderSegment
 import java.io.IOException
@@ -203,6 +205,70 @@ class SnapperViewModelWalletTest {
     }
 
     @Test
+    fun postSelectionSnapshotFailureSurfacesRetryableErrorInsteadOfStaleFallback() = runTest(dispatcher) {
+        client.snapshotAction = { call -> if (call == 2) throw IOException("scoped snapshot unavailable") }
+        val model = model()
+        advanceUntilIdle()
+
+        model.login("alice", "pw")
+        advanceUntilIdle()
+
+        // The wallet change itself succeeded, so the pre-selection snapshot must not be kept.
+        assertEquals(listOf("wallet-one"), client.selectWalletCalls)
+        assertEquals("wallet-one", model.state.value.user?.activeWalletPublicId)
+        assertNull(model.state.value.snapshot)
+        assertEquals(UiError.NETWORK, model.state.value.error)
+        val picker = WalletSelectorState.derive(model.state.value)
+        assertTrue(picker.shouldShowLoadError)
+
+        client.snapshotAction = {}
+        model.refresh()
+        advanceUntilIdle()
+
+        assertEquals(listOf("wallet-one"), client.selectWalletCalls)
+        assertNull(model.state.value.error)
+        assertEquals("wallet-one", model.state.value.user?.activeWalletPublicId)
+        assertEquals(listOf("wallet-one", "wallet-two"), model.state.value.snapshot?.wallets?.map { it.publicId })
+        assertEquals("Practice", WalletSelectorState.derive(model.state.value).selectedWallet?.label)
+    }
+
+    @Test
+    fun autoSelectIsDroppedWhenQueuedReadActivatedAWalletBeforeTheLockWasTaken() = runTest(dispatcher) {
+        client.beforeConditionalSelect = {
+            // A queued feature read publishes /me with a wallet activated elsewhere while the selection waits.
+            client.beforeConditionalSelect = {}
+            client.user.value = baseUser(activeWalletPublicId = "wallet-two")
+        }
+        val model = model()
+        advanceUntilIdle()
+
+        model.login("alice", "pw")
+        advanceUntilIdle()
+
+        assertTrue(client.selectWalletCalls.isEmpty())
+        assertEquals("wallet-two", model.state.value.user?.activeWalletPublicId)
+        assertEquals("wallet-two", model.state.value.snapshot?.user?.activeWalletPublicId)
+        assertNull(model.state.value.error)
+    }
+
+    @Test
+    fun autoSelectIsDroppedWhenQueuedReadSwitchedAccountBeforeTheLockWasTaken() = runTest(dispatcher) {
+        client.beforeConditionalSelect = {
+            client.beforeConditionalSelect = {}
+            client.user.value = baseUser(activeWalletPublicId = null).copy(username = "bob", publicId = "user-bob")
+        }
+        val model = model()
+        advanceUntilIdle()
+
+        model.login("alice", "pw")
+        advanceUntilIdle()
+
+        assertTrue(client.selectWalletCalls.isEmpty())
+        assertEquals("bob", model.state.value.user?.username)
+        assertEquals("bob", model.state.value.snapshot?.user?.username)
+    }
+
+    @Test
     fun logoutResetsAutoSelectEligibilityForNextLogin() = runTest(dispatcher) {
         val model = model()
         advanceUntilIdle()
@@ -257,6 +323,8 @@ private class WalletFakeSessionClient :
     val executionWalletRequests = mutableListOf<String?>()
     val submittedPositionActionWallets = mutableListOf<String>()
     var snapshotCalls = 0
+    var snapshotAction: suspend (Int) -> Unit = {}
+    var beforeConditionalSelect: suspend () -> Unit = {}
 
     private val wallets = listOf(
         WalletDto("wallet-one", "Practice", isPaper = true),
@@ -273,12 +341,19 @@ private class WalletFakeSessionClient :
         return selectWalletAction(publicId).also { user.value = it }
     }
 
+    override suspend fun selectWalletIfUnselected(expected: UserDto, publicId: String): UserDto? {
+        // Stands in for waiting on the repository lock; the check runs after the wait, like the real client.
+        beforeConditionalSelect()
+        return if (canAutoSelectWallet(expected, user.value)) selectWallet(publicId) else null
+    }
+
     override suspend fun logout() {
         user.value = null
     }
 
     override suspend fun snapshot(): DashboardSnapshot {
         snapshotCalls++
+        snapshotAction(snapshotCalls)
         val current = requireNotNull(user.value)
         return DashboardSnapshot(current, wallets, emptyList(), emptyList(), emptyList())
     }

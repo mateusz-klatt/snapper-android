@@ -2,11 +2,16 @@ package ch.snapper.android.ui
 
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
+import androidx.compose.ui.test.assertIsNotSelected
+import androidx.compose.ui.test.assertIsSelected
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
@@ -47,6 +52,8 @@ import ch.snapper.android.data.VenueAccountsClient
 import ch.snapper.android.data.VenueReconciliationDto
 import ch.snapper.android.data.WalletDto
 import java.math.BigDecimal
+import java.util.concurrent.CopyOnWriteArrayList
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.After
 import org.junit.Assert.assertEquals
@@ -240,6 +247,95 @@ class WalletSelectorNavigationTest {
     }
 
     @Test
+    fun selectedTabSurvivesLanguageGateTearDown() {
+        val user = fullPermissionUser(activeWalletPublicId = "wallet-one")
+        val snapshot = DashboardSnapshot(
+            user,
+            listOf(WalletDto("wallet-one", "Practice", isPaper = true)),
+            emptyList(),
+            emptyList(),
+            emptyList(),
+        )
+        var languageReady by mutableStateOf(true)
+        compose.setContent {
+            SnapperTheme {
+                SnapperApp(
+                    state = AppUiState(user = user, snapshot = snapshot, isRestoring = false, accountLanguageReady = languageReady),
+                    actions = noopActions(),
+                )
+            }
+        }
+
+        compose.onNodeWithTag("nav.signals").performScrollTo().performClick()
+        compose.onNodeWithTag("nav.signals").assertIsSelected()
+
+        compose.runOnIdle { languageReady = false }
+        compose.onNodeWithTag("accountLanguage.preparing").assertExists()
+        compose.onNodeWithTag("nav.signals").assertDoesNotExist()
+
+        compose.runOnIdle { languageReady = true }
+        compose.onNodeWithTag("nav.signals").assertIsSelected()
+        compose.onNodeWithTag("nav.home").assertIsNotSelected()
+    }
+
+    @Test
+    fun suspendedWalletSwitchKeepsSelectedTabAndRefreshesItsDataAfterRelease() {
+        val client = UiFakeSessionClient().apply {
+            restoredUser = fullPermissionUser(activeWalletPublicId = null)
+        }
+        val model = createViewModel(client)
+        compose.runOnIdle { model.onForeground() }
+
+        compose.setContent {
+            val state by model.state.collectAsState()
+            SnapperTheme {
+                SnapperApp(state, model.actions)
+            }
+        }
+
+        compose.waitUntil(timeoutMillis = 5_000) {
+            model.state.value.user?.activeWalletPublicId == "wallet-one" &&
+                model.state.value.snapshot != null &&
+                !model.state.value.isLoading
+        }
+        compose.onNodeWithTag("nav.signals").performScrollTo().performClick()
+        compose.waitUntil(timeoutMillis = 5_000) {
+            compose.onAllNodesWithText("SIG-W1").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        // Hold the wallet-change request: the app drops to the language-sync screen while it is pending.
+        val release = CompletableDeferred<Unit>()
+        client.walletSwitchGate = release
+        compose.onNodeWithTag("wallet.picker").performClick()
+        compose.onNodeWithTag("wallet.wallet-two").performClick()
+        compose.waitUntil(timeoutMillis = 5_000) { client.selectWalletRequests.toList() == listOf("wallet-one", "wallet-two") }
+        compose.waitUntil(timeoutMillis = 5_000) {
+            compose.onAllNodesWithTag("accountLanguage.preparing").fetchSemanticsNodes().isNotEmpty()
+        }
+
+        release.complete(Unit)
+        compose.waitUntil(timeoutMillis = 5_000) {
+            compose.onAllNodesWithText("SIG-W2").fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag("nav.signals").assertIsSelected()
+        compose.onNodeWithTag("nav.home").assertIsNotSelected()
+        compose.onNodeWithText("SIG-W1").assertDoesNotExist()
+        compose.onNodeWithTag("wallet.picker").assert(hasText("Live"))
+
+        // Order entry after the switch must target the newly selected wallet.
+        compose.onNodeWithTag("nav.orders").performScrollTo().performClick()
+        compose.onNodeWithTag("order.new").assertIsEnabled().performClick()
+        compose.waitUntil(timeoutMillis = 5_000) { model.state.value.orders.instruments.isNotEmpty() }
+        compose.runOnIdle {
+            val draft = checkNotNull(model.state.value.orders.draft)
+            model.actions.orders.updateDraft(draft.copy(instrumentPublicId = "inst-btc", quantity = "1", price = "100"))
+            model.actions.orders.review()
+        }
+        compose.onNodeWithTag("order.confirm").performClick()
+        compose.waitUntil(timeoutMillis = 5_000) { client.createdOrderWallets.toList() == listOf("wallet-two") }
+    }
+
+    @Test
     fun loadErrorDisplaysRetryActionInWalletPickerMenu() {
         val user = fullPermissionUser(activeWalletPublicId = null)
         var refreshes = 0
@@ -312,9 +408,15 @@ private class UiFakeSessionClient :
     SignalsClient,
     VenueAccountsClient {
     override val user = MutableStateFlow<UserDto?>(null)
-    var restoredUser: UserDto? = null
-    val pnlWalletRequests = mutableListOf<String>()
-    val submittedPositionActionWallets = mutableListOf<String>()
+    @Volatile var restoredUser: UserDto? = null
+    // Logs are appended from ViewModel coroutines and read from the test thread, so they must be thread-safe.
+    val pnlWalletRequests: MutableList<String> = CopyOnWriteArrayList()
+    val submittedPositionActionWallets: MutableList<String> = CopyOnWriteArrayList()
+    val selectWalletRequests: MutableList<String?> = CopyOnWriteArrayList()
+    val createdOrderWallets: MutableList<String> = CopyOnWriteArrayList()
+
+    /** When set, wallet-change requests suspend until it completes. */
+    @Volatile var walletSwitchGate: CompletableDeferred<Unit>? = null
 
     private val wallets = listOf(
         WalletDto("wallet-one", "Practice", isPaper = true),
@@ -326,8 +428,11 @@ private class UiFakeSessionClient :
     override suspend fun login(username: String, password: String, rememberMe: Boolean): UserDto =
         fullPermissionUser(activeWalletPublicId = null).also { user.value = it }
 
-    override suspend fun selectWallet(publicId: String?): UserDto =
-        fullPermissionUser(activeWalletPublicId = publicId).also { user.value = it }
+    override suspend fun selectWallet(publicId: String?): UserDto {
+        selectWalletRequests.add(publicId)
+        walletSwitchGate?.await()
+        return fullPermissionUser(activeWalletPublicId = publicId).also { user.value = it }
+    }
 
     override suspend fun logout() {
         user.value = null
@@ -401,8 +506,10 @@ private class UiFakeSessionClient :
         InstrumentDto("inst-btc", "sym-btc", "BTC-USD", exchange, canTrade = true, instrumentResolved = true),
     )
 
-    override suspend fun createOrder(scope: OrderScope, payload: CreateOrderPayload): ExecutionPlanDto =
-        ExecutionPlanDto("plan-order", "pending", payload.walletPublicId)
+    override suspend fun createOrder(scope: OrderScope, payload: CreateOrderPayload): ExecutionPlanDto {
+        createdOrderWallets.add(payload.walletPublicId)
+        return ExecutionPlanDto("plan-order", "pending", payload.walletPublicId)
+    }
 
     override suspend fun cancelOrder(scope: OrderScope, order: OrderDto): ExecutionPlanDto =
         ExecutionPlanDto("plan-cancel", "pending", order.walletPublicId ?: "")

@@ -43,19 +43,31 @@ fun SnapperApp(state: AppUiState, actions: AppActions) {
         when {
             state.isRestoring -> Column(Modifier.padding(32.dp)) { CircularProgressIndicator(); Text(stringResource(R.string.loading)) }
             state.user == null -> LoginScreen(state, actions)
-            !state.accountLanguageReady -> Column(Modifier.padding(32.dp).testTag("accountLanguage.preparing")) {
-                CircularProgressIndicator()
-                Text(stringResource(R.string.account_language_syncing))
-            }
-            else -> AuthenticatedApp(state, actions)
+            else -> AuthenticatedSession(state, actions)
+        }
+    }
+}
+
+/**
+ * Owns navigation for one signed-in session. The language gate swaps [AuthenticatedApp] out while a wallet switch
+ * re-syncs the account language, so the selected tab lives here to survive that. It is dropped on logout.
+ */
+@Composable
+private fun AuthenticatedSession(state: AppUiState, actions: AppActions) {
+    var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
+    if (state.accountLanguageReady) {
+        AuthenticatedApp(state, actions, selected) { selected = it }
+    } else {
+        Column(Modifier.padding(32.dp).testTag("accountLanguage.preparing")) {
+            CircularProgressIndicator()
+            Text(stringResource(R.string.account_language_syncing))
         }
     }
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
-    var selected by rememberSaveable { mutableStateOf(Destination.HOME.name) }
+private fun AuthenticatedApp(state: AppUiState, actions: AppActions, selected: String, onSelect: (String) -> Unit) {
     val permissions = state.user?.effectivePermissions.orEmpty().toSet()
     val destinations = Destination.entries.filter {
         when (it) {
@@ -72,7 +84,7 @@ private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
     val listState = rememberLazyListState()
     LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) {
         if (focusedAlert != null) {
-            selected = Destination.ALERTS.name
+            onSelect(Destination.ALERTS.name)
             listState.scrollToItem(0)
         }
     }
@@ -115,7 +127,7 @@ private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
             destinations.forEach { destination ->
                 Tab(selected = destination == current, onClick = {
                     if (focusedAlert != null && destination != Destination.ALERTS) actions.push.dismissAlert()
-                    selected = destination.name
+                    onSelect(destination.name)
                 },
                     modifier = Modifier.testTag("nav.${destination.name.lowercase()}"),
                     text = { Text(stringResource(destination.label)) })
@@ -133,7 +145,7 @@ private fun AuthenticatedApp(state: AppUiState, actions: AppActions) {
             when (current) {
                 Destination.HOME -> item {
                     Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                        HomeScreen(state, actions) { selected = Destination.AI_REVIEWS.name }
+                        HomeScreen(state, actions) { onSelect(Destination.AI_REVIEWS.name) }
                     }
                 }
                 Destination.POSITIONS -> positionsScreen(state, actions)

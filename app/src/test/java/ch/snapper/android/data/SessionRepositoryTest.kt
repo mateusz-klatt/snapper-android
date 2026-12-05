@@ -238,6 +238,39 @@ class SessionRepositoryTest {
         assertTrue(storage.read().isEmpty())
         assertNull(repository.user.value)
     }
+    @Test fun conditionalWalletSelectionSendsWhenAccountAndEmptyWalletStillMatch() = runBlocking {
+        server.enqueue(response(profile))
+        val expected = repository.restore()!!
+        server.takeRequest()
+        server.enqueue(auth())
+        val selected = repository.selectWalletIfUnselected(expected, "wallet-1")
+        assertEquals("user-1", selected?.publicId)
+        val select = server.takeRequest()
+        assertEquals("/api/auth/refresh", select.path)
+        assertTrue(select.body.readUtf8().contains("\"active_wallet_public_id\":\"wallet-1\""))
+    }
+    @Test fun conditionalWalletSelectionIsRejectedUnderTheLockWhenQueuedReadActivatedAWallet() = runBlocking {
+        val activated = profile.replace("\"effective_permissions\"", "\"active_wallet_public_id\":\"wallet-9\",\"effective_permissions\"")
+        assertQueuedReadBlocksStaleSelection(activated) { assertEquals("wallet-9", it.activeWalletPublicId) }
+    }
+    @Test fun conditionalWalletSelectionIsRejectedUnderTheLockWhenQueuedReadSwitchedAccount() = runBlocking {
+        val other = profile.replace("\"reader\"", "\"other\"").replace("user-1", "user-2")
+        assertQueuedReadBlocksStaleSelection(other) { assertEquals("user-2", it.publicId) }
+    }
+    private suspend fun assertQueuedReadBlocksStaleSelection(queuedProfile: String, check: (UserDto) -> Unit) = coroutineScope {
+        server.enqueue(response(profile))
+        val expected = repository.restore()!!
+        server.takeRequest()
+        // A queued feature read publishes /me for another scope while it holds the repository lock.
+        server.enqueue(response(queuedProfile).setBodyDelay(500, TimeUnit.MILLISECONDS))
+        val queuedRead = async { repository.restore() }
+        withContext(Dispatchers.IO) { server.takeRequest(5, TimeUnit.SECONDS) }
+        val selection = async { repository.selectWalletIfUnselected(expected, "wallet-1") }
+        check(queuedRead.await()!!)
+        assertNull(selection.await())
+        check(repository.user.value!!)
+        assertEquals(2, server.requestCount)
+    }
     @Test fun closePreventsLateLoginFromRestoringSession() = runBlocking {
         server.enqueue(auth().setBodyDelay(1, TimeUnit.SECONDS).addHeader("Set-Cookie", "session=secret; Path=/"))
         val pending = async {
