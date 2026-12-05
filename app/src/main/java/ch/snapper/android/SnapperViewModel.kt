@@ -495,8 +495,6 @@ class SnapperViewModel(
         val autoWalletId = WalletSelection.autoSelectTarget(allowWalletAutoSelect, snapshot.user.activeWalletPublicId, snapshot.wallets)
         if (autoWalletId != null) {
             allowWalletAutoSelect = false
-            // Only the selection itself may fall back to the unscoped snapshot. A failure after the wallet
-            // changed must surface as a normal retryable error because that snapshot no longer matches.
             val profile = try {
                 // The account and "no active wallet" preconditions are re-checked under the repository lock.
                 client.selectWalletIfUnselected(snapshot.user, autoWalletId)
@@ -504,15 +502,23 @@ class SnapperViewModel(
                 throw error
             } catch (error: Exception) {
                 if (error is SessionExpiredException || (error is HttpException && error.code() == 401)) throw error
-                if (request != revision || session !== client || !sameScope(snapshot.user, client.user.value)) return
-                publishSnapshot(client, request, snapshot)
+                if (request != revision || session !== client) return
+                // Only a definite server rejection proves the wallet did not change, so only then is the
+                // unscoped snapshot still current. Any other failure (I/O or decoding after the request was
+                // sent, cookie persistence) may follow a rotation the server already applied: reload the
+                // canonical scope instead of trusting the old one.
+                if (error is HttpException && sameScope(snapshot.user, client.user.value)) {
+                    publishSnapshot(client, request, snapshot)
+                } else {
+                    reloadCanonicalScope(client, request)
+                }
                 return
             }
             if (request != revision || session !== client) return
             if (profile == null) {
-                // The account or active wallet changed while the selection waited: nothing was sent and the
-                // snapshot is stale, so load the current scope instead.
-                refreshSnapshot(client, request)
+                // The account or active wallet changed while the selection waited and nothing was sent, so the
+                // snapshot is stale. One bounded reload, independent of the auto-select flag: it never selects.
+                reloadCanonicalScope(client, request)
                 return
             }
             if (!sameScope(profile, client.user.value)) return
@@ -520,6 +526,25 @@ class SnapperViewModel(
             return
         }
         publishSnapshot(client, request, snapshot)
+    }
+
+    /**
+     * Reads /me plus the snapshot once and publishes whatever scope the server reports now, resetting
+     * wallet-scoped state first when it differs from what is displayed. Never recurses and never auto-selects.
+     */
+    private suspend fun reloadCanonicalScope(client: SessionClient, request: Long) {
+        val canonical = client.snapshot()
+        if (session !== client || request != revision || !sameScope(canonical.user, client.user.value)) return
+        if (!sameScope(canonical.user, state.value.user)) {
+            clearWalletScope(
+                profile = canonical.user,
+                preserveOrderSegment = true,
+                retirePushRegistration = !samePushAuthority(state.value.user, canonical.user),
+            )
+            live.synchronizeBinding()
+            if (!synchronizeLanguage() || request != revision || session !== client) return
+        }
+        publishSnapshot(client, request, canonical)
     }
 
     private suspend fun applyAutoSelectedWallet(client: SessionClient, request: Long, profile: UserDto) {

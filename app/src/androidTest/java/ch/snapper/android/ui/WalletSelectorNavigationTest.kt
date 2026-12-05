@@ -9,6 +9,7 @@ import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotSelected
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasTestTag
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -357,7 +358,8 @@ class WalletSelectorNavigationTest {
         compose.onNodeWithTag("wallet.picker").performClick()
         compose.onNodeWithTag("wallet.$publicId").performClick()
         compose.waitUntil(timeoutMillis = 5_000) {
-            compose.onAllNodesWithText(expectedLabel).fetchSemanticsNodes().isNotEmpty()
+            // Scoped to the picker so a dropdown item still animating out cannot satisfy the wait.
+            compose.onAllNodes(hasTestTag("wallet.picker") and hasText(expectedLabel)).fetchSemanticsNodes().isNotEmpty()
         }
     }
 

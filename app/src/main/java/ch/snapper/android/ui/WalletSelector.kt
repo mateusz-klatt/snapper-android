@@ -66,6 +66,8 @@ internal fun WalletSelector(state: AppUiState, actions: AppActions) {
             ),
             modifier = Modifier
                 .defaultMinSize(minWidth = 1.dp, minHeight = 36.dp)
+                // Bounds the whole control so the name's flexible weight below has a finite width to share.
+                .widthIn(max = 240.dp)
                 // Keep the click action and add a spoken label so assistive tech announces the purpose.
                 .semantics { onClick(label = changeWalletLabel, action = null) }
                 .testTag("wallet.picker"),
@@ -86,13 +88,14 @@ internal fun WalletSelector(state: AppUiState, actions: AppActions) {
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                     style = MaterialTheme.typography.labelLarge,
-                    modifier = Modifier.widthIn(max = 180.dp),
+                    modifier = Modifier.weight(1f, fill = false),
                 )
                 if (paperSelected) {
-                    // Outside the ellipsized name so a long label never hides the paper/live distinction.
+                    // Laid out at intrinsic width before the flexible name, so only the name ever shrinks.
                     Text(
                         text = stringResource(R.string.paper),
                         maxLines = 1,
+                        softWrap = false,
                         style = MaterialTheme.typography.labelSmall,
                     )
                 }

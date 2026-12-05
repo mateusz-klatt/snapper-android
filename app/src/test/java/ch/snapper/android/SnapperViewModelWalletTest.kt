@@ -40,6 +40,10 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.ResponseBody.Companion.toResponseBody
+import retrofit2.HttpException
+import retrofit2.Response
 import org.junit.After
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -182,7 +186,8 @@ class SnapperViewModelWalletTest {
 
     @Test
     fun autoSelectFailureFallsBackGracefullyWithoutRetryLoop() = runTest(dispatcher) {
-        client.selectWalletAction = { throw IOException("temporary wallet service error") }
+        // A definite server rejection proves the wallet did not change, so the unscoped snapshot stays current.
+        client.selectWalletAction = { throw httpFailure(503) }
         val model = model()
         advanceUntilIdle()
 
@@ -190,6 +195,7 @@ class SnapperViewModelWalletTest {
         advanceUntilIdle()
 
         assertEquals(listOf("wallet-one"), client.selectWalletCalls)
+        assertEquals(1, client.snapshotCalls)
         assertNull(model.state.value.user?.activeWalletPublicId)
         assertEquals(listOf("wallet-one", "wallet-two"), model.state.value.snapshot?.wallets?.map { it.publicId })
         assertNull(model.state.value.error)
@@ -269,6 +275,73 @@ class SnapperViewModelWalletTest {
     }
 
     @Test
+    fun ambiguousAutoSelectFailureReloadsCanonicalScopeInsteadOfPublishingStaleSnapshot() = runTest(dispatcher) {
+        // The server applied the rotation but the response body could not be read.
+        client.selectWalletAction = { requested ->
+            client.user.value = baseUser(activeWalletPublicId = requested)
+            throw IOException("connection reset while reading the response")
+        }
+        val model = model()
+        advanceUntilIdle()
+
+        model.login("alice", "pw")
+        advanceUntilIdle()
+
+        assertEquals(listOf("wallet-one"), client.selectWalletCalls)
+        assertEquals(2, client.snapshotCalls)
+        assertEquals("wallet-one", model.state.value.user?.activeWalletPublicId)
+        assertEquals("wallet-one", model.state.value.snapshot?.user?.activeWalletPublicId)
+        assertNull(model.state.value.error)
+    }
+
+    @Test
+    fun ambiguousAutoSelectFailureSurfacesRetryableErrorWhenReloadFails() = runTest(dispatcher) {
+        client.selectWalletAction = { requested ->
+            client.user.value = baseUser(activeWalletPublicId = requested)
+            throw IOException("cookie persistence failed")
+        }
+        client.snapshotAction = { call -> if (call == 2) throw IOException("canonical reload unavailable") }
+        val model = model()
+        advanceUntilIdle()
+
+        model.login("alice", "pw")
+        advanceUntilIdle()
+
+        // The old unscoped snapshot is never published as current.
+        assertNull(model.state.value.snapshot)
+        assertEquals(UiError.NETWORK, model.state.value.error)
+        assertTrue(WalletSelectorState.derive(model.state.value).shouldShowLoadError)
+
+        client.snapshotAction = {}
+        model.refresh()
+        advanceUntilIdle()
+
+        assertEquals(listOf("wallet-one"), client.selectWalletCalls)
+        assertNull(model.state.value.error)
+        assertEquals("wallet-one", model.state.value.snapshot?.user?.activeWalletPublicId)
+    }
+
+    @Test
+    fun conditionalMissReloadIsBoundedEvenWhenAuthorityChangeRearmsAutoSelect() = runTest(dispatcher) {
+        var switches = 0
+        client.beforeConditionalSelect = {
+            // Every attempt loses the race to a different account, which re-arms auto-select in the observer.
+            switches++
+            client.user.value = baseUser(activeWalletPublicId = null).copy(username = "user-$switches", publicId = "id-$switches")
+        }
+        val model = model()
+        advanceUntilIdle()
+
+        model.login("alice", "pw")
+        advanceUntilIdle()
+
+        assertEquals(1, client.conditionalSelectCalls)
+        assertEquals(2, client.snapshotCalls)
+        assertTrue(client.selectWalletCalls.isEmpty())
+        assertEquals("user-1", model.state.value.snapshot?.user?.username)
+    }
+
+    @Test
     fun logoutResetsAutoSelectEligibilityForNextLogin() = runTest(dispatcher) {
         val model = model()
         advanceUntilIdle()
@@ -323,6 +396,7 @@ private class WalletFakeSessionClient :
     val executionWalletRequests = mutableListOf<String?>()
     val submittedPositionActionWallets = mutableListOf<String>()
     var snapshotCalls = 0
+    var conditionalSelectCalls = 0
     var snapshotAction: suspend (Int) -> Unit = {}
     var beforeConditionalSelect: suspend () -> Unit = {}
 
@@ -342,6 +416,7 @@ private class WalletFakeSessionClient :
     }
 
     override suspend fun selectWalletIfUnselected(expected: UserDto, publicId: String): UserDto? {
+        conditionalSelectCalls++
         // Stands in for waiting on the repository lock; the check runs after the wait, like the real client.
         beforeConditionalSelect()
         return if (canAutoSelectWallet(expected, user.value)) selectWallet(publicId) else null
@@ -422,6 +497,9 @@ private class WalletFakeSessionClient :
 
     override fun close() = Unit
 }
+
+private fun httpFailure(code: Int): HttpException =
+    HttpException(Response.error<Any>(code, "".toResponseBody("application/json".toMediaType())))
 
 private fun baseUser(activeWalletPublicId: String?): UserDto = UserDto(
     username = "alice",
