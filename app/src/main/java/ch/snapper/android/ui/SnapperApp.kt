@@ -52,9 +52,7 @@ private fun AuthenticatedSession(state: AppUiState, actions: AppActions) {
     val identity = "${state.user?.publicId}|${state.backendUrl}"
     var saved by rememberSaveable(stateSaver = NavSessionSaver) { mutableStateOf(NavSession(identity)) }
     val visible = Route.TABS.filter { it.isAllowed(state.user) }
-    val owned = saved.forIdentity(identity)
-    val allowed = Route.entries.filter { it.isAllowed(state.user) }.toSet()
-    val session = owned.copy(nav = owned.nav.normalized(Route.bar(visible), Route.overflow(visible), allowed))
+    val session = saved.forIdentity(identity).normalized(visible, Route.entries.filter { it.isAllowed(state.user) }.toSet())
     if (session != saved) SideEffect { saved = session }
     val lists = rememberSaveableStateHolder()
     var listKeys by rememberSaveable { mutableStateOf("") }

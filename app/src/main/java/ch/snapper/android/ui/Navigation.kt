@@ -76,6 +76,7 @@ internal data class NavStacks(
     val selected: Route = Route.HOME,
     val stacks: Map<Route, List<NavEntry>> = emptyMap(),
     val nextId: Long = 1,
+    val tabs: Set<Route> = Route.TABS.toSet() + Route.MORE,
 ) {
     fun entries(tab: Route = selected): List<NavEntry> = stacks[tab]?.takeIf { it.firstOrNull() == root(tab) } ?: listOf(root(tab))
 
@@ -87,8 +88,11 @@ internal data class NavStacks(
 
     val canPop: Boolean get() = entries().size > 1
 
-    /** Ids still reachable from any stack, including every tab root. */
-    val liveIds: Set<Long> get() = Route.entries.map { root(it).id }.toSet() + stacks.values.flatten().map { it.id }
+    /**
+     * Ids still reachable: the roots of the tabs on the bar ([tabs], set by [normalized]) and the entries on their stacks.
+     * A tab that leaves the bar loses its root's id, so its scroll state is dropped and it reopens at the top.
+     */
+    val liveIds: Set<Long> get() = tabs.map { root(it).id }.toSet() + stacks.filterKeys { it in tabs }.values.flatten().map { it.id }
 
     /** Selecting the current tab again pops it to its root, like iOS. */
     fun select(tab: Route): NavStacks = if (tab == selected) copy(stacks = stacks - tab) else copy(selected = tab)
@@ -113,6 +117,7 @@ internal data class NavStacks(
         return copy(
             selected = if (wanted in bar) wanted else bar.firstOrNull() ?: Route.HOME,
             stacks = kept.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it.route in allowed } },
+            tabs = bar.toSet(),
         )
     }
 
@@ -146,6 +151,12 @@ internal data class NavStacks(
  */
 internal data class NavSession(val identity: String, val nav: NavStacks = NavStacks(), val timeline: Boolean = false) {
     fun forIdentity(current: String): NavSession = if (identity == current) this else NavSession(current)
+
+    /** Prunes the stacks against the [visible] tabs and [allowed] screens; the Timeline segment resets with Positions. */
+    fun normalized(visible: List<Route>, allowed: Set<Route>): NavSession {
+        val bar = Route.bar(visible)
+        return copy(nav = nav.normalized(bar, Route.overflow(visible), allowed), timeline = timeline && Route.POSITIONS in bar)
+    }
 
     /** Scroll-state key of the screen on top of the selected stack. */
     val listKey: String get() = listKey(nav.currentEntry.id, nav.current == Route.POSITIONS && timeline)

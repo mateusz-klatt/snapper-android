@@ -234,4 +234,17 @@ class NavigationShellTest {
         compose.openTab("settings")
         compose.runOnIdle { assertEquals(0f, scrollOffset()) }
     }
+
+    @Test fun aTabThatLeavesTheBarReopensAtTheTop() {
+        val direct = listOf("read:positions", "read:orders", "read:notifications")
+        val state = showMutable(direct)
+        compose.tapNav("nav.settings")
+        compose.onNodeWithTag("settings.logout").performScrollTo()
+        compose.runOnIdle { assertTrue(scrollOffset() > 0f) }
+        compose.runOnIdle { state.value = state.value.copy(user = user(direct + "read:account_state" + "read:signals")) }
+        compose.onNodeWithTag("nav.settings").assertDoesNotExist()
+        compose.runOnIdle { state.value = state.value.copy(user = user(direct)) }
+        compose.tapNav("nav.settings")
+        compose.runOnIdle { assertEquals(0f, scrollOffset()) }
+    }
 }

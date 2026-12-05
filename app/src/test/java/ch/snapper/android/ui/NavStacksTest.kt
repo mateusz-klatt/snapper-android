@@ -71,7 +71,7 @@ class NavStacksTest {
         val background = nav.select(Route.HOME).normalized(Route.bar(visible), Route.overflow(visible), all)
         assertEquals(Route.HOME, background.selected)
         assertEquals(listOf(Route.MORE), background.stack(Route.MORE))
-        assertEquals(nav, nav.normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all))
+        assertEquals(nav.stacks, nav.normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all).stacks)
     }
 
     @Test
@@ -101,6 +101,29 @@ class NavStacksTest {
         assertTrue(popped.isLive(popped.listKey))
         assertFalse(session.forIdentity("bob|https://a").isLive(popped.listKey))
         assertFalse(session.isLive("garbage"))
+    }
+
+    @Test
+    fun aTabLeavingTheBarLosesItsRootAndTheTimelineSegmentResetsWithPositions() {
+        val all = Route.entries.toSet()
+        val withSignals = listOf(Route.HOME, Route.POSITIONS, Route.SIGNALS, Route.SETTINGS)
+        val session = NavSession("a", NavStacks(Route.SIGNALS), timeline = true).normalized(withSignals, all)
+        val signalsKey = session.listKey
+        assertTrue(session.isLive(signalsKey))
+        val revoked = session.normalized(withSignals - Route.SIGNALS - Route.POSITIONS, all)
+        assertFalse(revoked.isLive(signalsKey))
+        assertFalse(revoked.nav.liveIds.contains(NavStacks.root(Route.POSITIONS).id))
+        assertFalse(revoked.timeline)
+        assertEquals(Route.HOME, revoked.nav.selected)
+        val regranted = revoked.normalized(withSignals, all)
+        assertFalse(regranted.timeline)
+        assertTrue(regranted.isLive(signalsKey))
+        val overflowed = NavStacks(Route.MORE).push(Route.SETTINGS).normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all)
+        assertFalse(NavStacks.root(Route.SETTINGS).id in overflowed.liveIds)
+        assertTrue(overflowed.currentEntry.id in overflowed.liveIds)
+        val noMore = overflowed.normalized(listOf(Route.HOME, Route.SETTINGS), emptyList(), all)
+        assertFalse(overflowed.currentEntry.id in noMore.liveIds)
+        assertFalse(NavStacks.root(Route.MORE).id in noMore.liveIds)
     }
 
     @Test
