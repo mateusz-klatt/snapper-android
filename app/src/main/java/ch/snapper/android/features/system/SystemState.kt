@@ -2,6 +2,8 @@ package ch.snapper.android.features.system
 
 import ch.snapper.android.UiError
 import ch.snapper.android.data.*
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Surface
 
 /** Payloads only: the shared session transport unwraps envelopes and owns authentication. */
 interface SystemClient {
@@ -13,12 +15,13 @@ interface SystemClient {
     suspend fun systemDelegates(): List<SystemDelegateReadDto>
 }
 
-enum class SystemFeed(val permission: String, val legacyPermission: String? = null) {
-    HEALTH("read:system_status"), STATUS("read:system_status"),
-    STRATEGIES("read:strategies"), BACKTESTS("read:backtests"),
-    USERS("read:users", "manage:users"), DELEGATES("read:ai_integration");
+/** Each feed loads under the read gate of its [surface] in the [Capabilities] table, so a feed never outlives its screen. */
+enum class SystemFeed(val surface: Surface) {
+    HEALTH(Surface.HEALTH), STATUS(Surface.HEALTH),
+    STRATEGIES(Surface.STRATEGIES), BACKTESTS(Surface.BACKTESTS),
+    USERS(Surface.USERS), DELEGATES(Surface.DELEGATES);
 
-    fun isAllowed(permissions: Set<String>): Boolean = permission in permissions || (legacyPermission != null && legacyPermission in permissions)
+    fun isAllowed(permissions: Set<String>): Boolean = Capabilities(permissions).grants(surface)
 }
 
 data class SystemFeedState<T>(val value: T? = null, val isLoading: Boolean = false, val error: UiError? = null)

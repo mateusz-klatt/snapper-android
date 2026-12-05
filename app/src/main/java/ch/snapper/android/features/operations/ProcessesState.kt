@@ -2,6 +2,8 @@ package ch.snapper.android.features.operations
 
 import ch.snapper.android.data.ConfiguredProcessDto
 import ch.snapper.android.data.ProcessSummaryDto
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Capability
 
 enum class ProcessControlMode { NONE, LOCAL, REMOTE }
 enum class ProcessAction { START, STOP, RESTART }
@@ -29,7 +31,7 @@ data class ProcessesState(
     }
 }
 fun processControlMode(target: ConfiguredProcessDto?, permissions: Set<String>): ProcessControlMode = when {
-    "manage:processes" !in permissions || target == null -> ProcessControlMode.NONE
+    !Capabilities(permissions).allows(Capability.PROCESS_CONTROL) || target == null -> ProcessControlMode.NONE
     target.role in setOf("strategy", "backtest") || target.kind != "instance" -> ProcessControlMode.NONE
     target.managedRemotely -> ProcessControlMode.REMOTE
     else -> ProcessControlMode.LOCAL

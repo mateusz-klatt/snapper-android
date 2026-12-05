@@ -137,8 +137,10 @@ class NavStacksTest {
         assertTrue(Route.BACKTESTS.isAllowed(user("read:backtests", wallet = "w")))
         assertTrue(Route.USERS.isAllowed(user("manage:users")))
         assertTrue(Route.PROCESSES.isAllowed(user("read:processes")))
-        assertTrue(Route.AI_REVIEWS.isAllowed(user("read:signals", delegate = "d")))
-        assertFalse(Route.AI_REVIEWS.isAllowed(user("read:signals")))
+        assertFalse(Route.PROCESSES.isAllowed(user("read:system_status")))
+        assertTrue(Route.AI_REVIEWS.isAllowed(user("read:signals", "submit:ai_review_decision", delegate = "d")))
+        assertFalse(Route.AI_REVIEWS.isAllowed(user("read:signals", delegate = "d")))
+        assertFalse(Route.AI_REVIEWS.isAllowed(user("read:signals", "submit:ai_review_decision")))
     }
 
     @Test

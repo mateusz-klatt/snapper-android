@@ -1,5 +1,7 @@
 package ch.snapper.android.features.notifications
 
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Capability
 import ch.snapper.android.data.NotificationDefaultDto
 import ch.snapper.android.data.NotificationDefaultsClient
 import ch.snapper.android.data.NotificationDefaultRejectedException
@@ -21,14 +23,14 @@ class NotificationDefaultsController(
 ) {
     private var userScope = OrderScope.from(initialUser)
     private var epoch = 0L
-    private val mutableState = MutableStateFlow(NotificationDefaultsState(active = true, canManage = initialUser.hasPermission("manage:self_account")))
+    private val mutableState = MutableStateFlow(NotificationDefaultsState(active = true, canManage = Capabilities.of(initialUser).allows(Capability.NOTIFICATION_DEFAULTS_EDIT)))
     val state = mutableState.asStateFlow()
     val actions = NotificationDefaultsActions(::load, ::setEnabled, ::setPriority, ::save)
 
     fun reset(user: UserDto) {
         epoch++
         userScope = OrderScope.from(user)
-        mutableState.value = NotificationDefaultsState(active = true, canManage = user.hasPermission("manage:self_account"))
+        mutableState.value = NotificationDefaultsState(active = true, canManage = Capabilities.of(user).allows(Capability.NOTIFICATION_DEFAULTS_EDIT))
     }
 
     fun invalidate() {

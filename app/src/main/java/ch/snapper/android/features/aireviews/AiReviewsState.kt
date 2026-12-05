@@ -1,14 +1,16 @@
 package ch.snapper.android.features.aireviews
 
 import ch.snapper.android.data.*
+import ch.snapper.android.features.access.Capabilities
 import java.time.Instant
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 
 data class AiReviewIdentity(val scope: OrderScope, val delegatePublicId: String?) {
-    val canAudit: Boolean get() = "read:ai_reviews" in scope.effectivePermissions
-    val canPending: Boolean get() = !delegatePublicId.isNullOrBlank() && "read:signals" in scope.effectivePermissions
-    val canDecide: Boolean get() = canPending && "submit:ai_review_decision" in scope.effectivePermissions
+    private val capabilities: Capabilities get() = Capabilities.of(scope, delegatePublicId)
+    val canAudit: Boolean get() = capabilities.canReadAiReviewAudit
+    val canPending: Boolean get() = capabilities.canReadAiReviewInbox
+    val canDecide: Boolean get() = capabilities.canDecideAiReview
 }
 
 enum class AiDecisionOutcome { ACCEPTED, PEER_RESOLVED, EXPIRED, MISSING, DENIED, REJECTED, PREPARATION, UNKNOWN }

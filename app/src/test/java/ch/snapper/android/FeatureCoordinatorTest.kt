@@ -170,7 +170,7 @@ class FeatureCoordinatorTest {
     }
 
     @Test fun allSystemFeedsCommitTheirOwnTypedResults() = runTest {
-        val client = FeatureClient(viewer(SystemFeed.entries.map { it.permission }.distinct()))
+        val client = FeatureClient(viewer(SystemFeed.entries.flatMap { it.surface.anyOf }.distinct()))
         var state = AppUiState(user = client.user.value)
         val coordinator = FeatureCoordinator(this, { client }, { state }, { state = it(state) })
         SystemFeed.entries.forEach(coordinator.systemActions::refresh)

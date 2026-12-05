@@ -1,5 +1,7 @@
 package ch.snapper.android.features.positionactions
 
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Capability
 import ch.snapper.android.data.*
 import java.math.BigDecimal
 
@@ -13,7 +15,7 @@ object PositionActionForm {
     private val positionZeroThreshold = BigDecimal("0.000000000001")
 
     fun eligible(scope: OrderScope, wallet: WalletDto, target: PositionActionTarget, kind: PositionActionKind): Boolean {
-        val identified = "create:orders" in scope.effectivePermissions && scope.activeWalletPublicId == wallet.publicId &&
+        val identified = Capabilities.of(scope).allows(Capability.POSITION_PROTECT) && scope.activeWalletPublicId == wallet.publicId &&
             target.walletPublicId == wallet.publicId && target.positionPublicId.isNotBlank() &&
             target.instrumentPublicId.isNotBlank() && target.instrument.isNotBlank() && target.exchange.isNotBlank()
         if (!identified || !OrderNumbers.isSupported(target.quantity.abs()) || target.quantity.abs() <= positionZeroThreshold) return false

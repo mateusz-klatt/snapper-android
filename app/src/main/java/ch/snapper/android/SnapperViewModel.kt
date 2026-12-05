@@ -1,5 +1,8 @@
 package ch.snapper.android
 
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Capability
+import ch.snapper.android.features.access.Surface
 import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -359,7 +362,7 @@ class SnapperViewModel(
         val user = state.value.user
         val current = client?.user?.value
         val canPending = user != null && current != null && sameScope(user, current) &&
-            !user.delegatePublicId.isNullOrBlank() && user.hasPermission("read:signals")
+            Capabilities.of(user).let { it.allows(Surface.AI_REVIEWS) && it.canReadAiReviewInbox }
         if (!canPending || reviewClient == null) {
             invalidateHomePending()
             mutableState.update { it.copy(home = it.home.copy(pendingAiReviewCount = 0)) }
@@ -809,7 +812,7 @@ class SnapperViewModel(
         val client = session ?: return
         val scope = orderScope() ?: return
         if (orderWallet() == null || state.value.isLoading || orderBusy() || !intentReady() || intent != null || intentUnreadable ||
-            !scope.effectivePermissions.containsAll(listOf("create:orders", "read:market_data"))) return
+            !Capabilities.of(scope).let { it.allows(Capability.ORDER_CREATE) && it.allows(Surface.MARKET) }) return
         if (state.value.orders.outcome == OrderOutcome.UNKNOWN) {
             updateOrders { it.copy(isDismissed = false) }
             return
@@ -877,7 +880,7 @@ class SnapperViewModel(
         val wallet = orderWallet() ?: return
         val scope = orderScope() ?: return
         val draft = flow.draft ?: return
-        if (!flow.canReview || "create:orders" !in scope.effectivePermissions || !intentReady() || intent != null || intentUnreadable) return
+        if (!flow.canReview || !Capabilities.of(scope).allows(Capability.ORDER_CREATE) || !intentReady() || intent != null || intentUnreadable) return
         val instrument = flow.instruments.firstOrNull { it.instrumentPublicId == draft.instrumentPublicId }
         val candidate = OrderForm.build(draft, instrument, wallet, "") ?: return
         val key = reviewedKey?.takeIf { it.first == candidate }?.second ?: UUID.randomUUID().toString()

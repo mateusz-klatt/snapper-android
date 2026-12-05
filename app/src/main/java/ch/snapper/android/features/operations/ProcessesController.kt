@@ -1,6 +1,9 @@
 package ch.snapper.android.features.operations
 
 import ch.snapper.android.data.*
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Permission
+import ch.snapper.android.features.access.Surface
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
@@ -55,14 +58,14 @@ class ProcessesController(private val scope: CoroutineScope, private val client:
     }
 
     private suspend fun readSummary(): Pair<ProcessSummaryDto?, Boolean> {
-        if ("read:system_status" !in state.value.permissions) return null to false
+        if (Permission.READ_SYSTEM_STATUS !in state.value.permissions) return null to false
         return try { client.processSummary() to false }
         catch (error: CancellationException) { throw error }
         catch (_: Exception) { state.value.summary to true }
     }
 
     private suspend fun readConfigured(): Pair<Map<String, ConfiguredProcessDto>, Boolean> {
-        if ("read:processes" !in state.value.permissions) return emptyMap<String, ConfiguredProcessDto>() to false
+        if (!Capabilities(state.value.permissions).grants(Surface.PROCESSES)) return emptyMap<String, ConfiguredProcessDto>() to false
         return try {
             val rows = client.configuredProcesses()
             check(rows.map { it.name }.distinct().size == rows.size)
