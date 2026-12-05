@@ -4,6 +4,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
@@ -19,9 +20,13 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
+import androidx.test.platform.app.InstrumentationRegistry
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
+import ch.snapper.android.R
 import ch.snapper.android.UiError
 import ch.snapper.android.data.DashboardSnapshot
 import ch.snapper.android.data.SupportedLanguages
@@ -35,13 +40,35 @@ class SnapperAppTest {
     @get:Rule
     val compose = createComposeRule()
 
+    private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
+
     private fun actions(
         login: (String, String) -> Unit = { _, _ -> },
         refresh: () -> Unit = {},
         selectWallet: (String?) -> Unit = {},
         selectLanguage: (String) -> Unit = {},
         clearError: () -> Unit = {},
-    ) = AppActions(login, refresh, selectWallet, {}, {}, selectLanguage, clearError, { _, _, _ -> })
+        saveBackend: (String) -> Unit = {},
+    ) = AppActions(login, refresh, selectWallet, {}, saveBackend, selectLanguage, clearError, { _, _, _ -> })
+
+    @Test
+    fun loginBackendUrlStaysCollapsedUnderAdvancedUntilExpanded() {
+        var saved: String? = null
+        compose.setContent {
+            SnapperTheme {
+                SnapperApp(AppUiState(backendUrl = "https://snapper.example", isRestoring = false),
+                    actions(saveBackend = { saved = it }))
+            }
+        }
+        compose.onNodeWithTag("settings.backend").assertDoesNotExist()
+        compose.onNodeWithTag("login.advanced").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("settings.backend").performScrollTo().assertTextContains("https://snapper.example")
+        compose.onNodeWithTag("settings.backend").performTextReplacement(" https://other.example ")
+        compose.onNodeWithText(context.getString(R.string.save)).performScrollTo().performClick()
+        compose.runOnIdle { assertEquals("https://other.example", saved) }
+        compose.onNodeWithTag("login.advanced").performSemanticsAction(SemanticsActions.OnClick)
+        compose.onNodeWithTag("settings.backend").assertDoesNotExist()
+    }
 
     @Test
     fun loginMasksPasswordAndSubmitsOnlyAfterBothFieldsAreEntered() {

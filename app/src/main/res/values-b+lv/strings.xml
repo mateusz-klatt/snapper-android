@@ -556,7 +556,7 @@
     <string name="alert_title_order_unknown" formatted="false">Rīkojuma statuss nezināms</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss aktivizēts</string>
     <string name="wallet_picker_loading" formatted="false">Ielādē makus…</string>
-    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Izvēlieties maku</string>
     <string name="wallet_error_load_failed" formatted="false">Neizdevās ielādēt makus</string>
     <string name="nav_more">Vairāk</string>
@@ -580,4 +580,5 @@
     <string name="delegates_empty_title">Nav AI delegātu</string>
     <string name="delegates_empty_message">AI delegāti tiks parādīti šeit.</string>
     <string name="strategies_status_stopped">Apturēts</string>
+    <string name="login_advanced">Papildu (pielāgots serveris)</string>
 </resources>

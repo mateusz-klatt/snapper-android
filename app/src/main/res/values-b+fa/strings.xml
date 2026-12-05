@@ -555,7 +555,7 @@
     <string name="alert_title_order_unknown" formatted="false">وضعیت سفارش نامشخص</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">حد ضرر فعال شد</string>
     <string name="wallet_picker_loading" formatted="false">در حال بارگیری کیف پول‌ها…</string>
-    <string name="wallet_picker_paper_label">%1$s (آزمایشی)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">انتخاب کیف پول</string>
     <string name="wallet_error_load_failed" formatted="false">کیف پول‌ها بارگذاری نشدند</string>
     <string name="nav_more">بیشتر</string>
@@ -579,4 +579,5 @@
     <string name="delegates_empty_title">هیچ نماینده AI وجود ندارد</string>
     <string name="delegates_empty_message">نمایندگان AI اینجا نشان داده خواهند شد.</string>
     <string name="strategies_status_stopped">متوقف</string>
+    <string name="login_advanced">پیشرفته (بک‌اند سفارشی)</string>
 </resources>

@@ -6,11 +6,13 @@ import android.os.Build
 import android.accessibilityservice.AccessibilityServiceInfo
 import android.content.Context
 import android.view.accessibility.AccessibilityNodeInfo
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.test.platform.app.InstrumentationRegistry
 import ch.snapper.android.MainActivity
@@ -56,10 +58,12 @@ class LocalNetworkAccessTest {
         }
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         assertEquals(PackageManager.PERMISSION_DENIED, context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK))
+        expandAdvanced()
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("settings.localNetwork").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("language.menu").performScrollTo().performClick()
         compose.onNodeWithTag("language.search").performTextInput("pl")
         compose.onNodeWithTag("language.option.pl").performScrollTo().performClick()
+        expandAdvanced()
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("settings.localNetwork").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("settings.localNetwork").performScrollTo().performClick()
         clickSystemPermissionButton("permission_deny_button")
@@ -73,8 +77,19 @@ class LocalNetworkAccessTest {
         compose.onNodeWithTag("settings.localNetwork").assertDoesNotExist()
         compose.activityRule.scenario.recreate()
         compose.onNodeWithTag("login.username").assertExists()
+        expandAdvanced()
+        compose.onNodeWithTag("settings.backend").assertExists()
         compose.onNodeWithTag("settings.localNetwork").assertDoesNotExist()
         assertEquals(PackageManager.PERMISSION_GRANTED, context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK))
+    }
+
+    /** The local-network action lives in the login "Advanced" disclosure; open it unless it is already open. */
+    private fun expandAdvanced() {
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("login.advanced").fetchSemanticsNodes().isNotEmpty() }
+        if (compose.onAllNodesWithTag("settings.backend").fetchSemanticsNodes().isEmpty()) {
+            compose.onNodeWithTag("login.advanced").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
+        }
+        compose.waitUntil(10_000) { compose.onAllNodesWithTag("settings.backend").fetchSemanticsNodes().isNotEmpty() }
     }
 
     private fun clickSystemPermissionButton(resourceName: String) {

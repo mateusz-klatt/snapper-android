@@ -554,7 +554,7 @@
     <string name="alert_title_order_unknown" formatted="false">ไม่ทราบสถานะคำสั่ง</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">คำสั่งตัดขาดทุนถูกเรียกใช้</string>
     <string name="wallet_picker_loading" formatted="false">กำลังโหลดกระเป๋าเงิน…</string>
-    <string name="wallet_picker_paper_label">%1$s (จำลอง)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">เลือกกระเป๋าเงิน</string>
     <string name="wallet_error_load_failed" formatted="false">โหลดกระเป๋าเงินไม่ได้</string>
     <string name="nav_more">เพิ่มเติม</string>
@@ -578,4 +578,5 @@
     <string name="delegates_empty_title">ไม่มีตัวแทน AI</string>
     <string name="delegates_empty_message">ตัวแทน AI จะแสดงที่นี่</string>
     <string name="strategies_status_stopped">หยุดทำงาน</string>
+    <string name="login_advanced">ขั้นสูง (แบ็กเอนด์กำหนดเอง)</string>
 </resources>

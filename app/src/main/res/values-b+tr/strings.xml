@@ -555,7 +555,7 @@
     <string name="alert_title_order_unknown" formatted="false">Emir durumu bilinmiyor</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Zarar durdur tetiklendi</string>
     <string name="wallet_picker_loading" formatted="false">Cüzdanlar yükleniyor…</string>
-    <string name="wallet_picker_paper_label">%1$s (demo)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Cüzdan seç</string>
     <string name="wallet_error_load_failed" formatted="false">Cüzdanlar yüklenemedi</string>
     <string name="nav_more">Diğer</string>
@@ -579,4 +579,5 @@
     <string name="delegates_empty_title">AI vekili yok</string>
     <string name="delegates_empty_message">AI vekilleri burada görünecek.</string>
     <string name="strategies_status_stopped">Durduruldu</string>
+    <string name="login_advanced">Gelişmiş (özel sunucu)</string>
 </resources>

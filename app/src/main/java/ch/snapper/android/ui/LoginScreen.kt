@@ -51,8 +51,30 @@ internal fun LoginScreen(state: AppUiState, actions: AppActions) {
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.fillMaxWidth(),
         )
-        BackendEditor(state.backendUrl, actions.saveBackend)
+        AdvancedBackendSection(state.backendUrl, actions.saveBackend)
         PrivacyPolicyLink()
+    }
+}
+
+/** iOS parity: the backend URL editor sits in a disclosure that always starts collapsed. */
+@Composable
+private fun AdvancedBackendSection(backend: String, save: (String) -> Unit) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
+    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        TextButton(onClick = { expanded = !expanded }, modifier = Modifier.fillMaxWidth().testTag("login.advanced")) {
+            Text(
+                stringResource(R.string.login_advanced),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.weight(1f),
+            )
+            Icon(
+                painterResource(if (expanded) R.drawable.ic_chevron_down else R.drawable.ic_chevron_right),
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+            )
+        }
+        if (expanded) BackendEditor(backend, save)
     }
 }
 

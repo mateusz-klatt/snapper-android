@@ -558,7 +558,7 @@
     <string name="alert_title_order_unknown" formatted="false">Order state unknown</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss fired</string>
     <string name="wallet_picker_loading" formatted="false">Loading wallets…</string>
-    <string name="wallet_picker_paper_label">%1$s (paper)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Select wallet</string>
     <string name="wallet_error_load_failed" formatted="false">Couldn\'t load wallets</string>
     <string name="nav_more">More</string>
@@ -582,4 +582,5 @@
     <string name="delegates_empty_title">No AI delegates</string>
     <string name="delegates_empty_message">AI delegates will appear here.</string>
     <string name="strategies_status_stopped">Stopped</string>
+    <string name="login_advanced">Advanced (custom backend)</string>
 </resources>

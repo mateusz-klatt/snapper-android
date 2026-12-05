@@ -100,7 +100,7 @@ class WalletSelectorNavigationTest {
             open()
             compose.onNodeWithTag("wallet.picker")
                 .assertIsDisplayed()
-                .assert(hasText("Practice (paper)"))
+                .assert(hasText("Practice · Paper"))
         }
 
         val homeEntries = listOf("market", "health", "processes", "ai_reviews").map { entry -> { compose.openHomeEntry(entry) } }
@@ -138,7 +138,7 @@ class WalletSelectorNavigationTest {
         // Open P&L directly without touching the Home wallet selector
         compose.openTab("positions")
         compose.tapNav("positions.segment.timeline")
-        compose.onNodeWithTag("wallet.picker").assert(hasText("Practice (paper)"))
+        compose.onNodeWithTag("wallet.picker").assert(hasText("Practice · Paper"))
         compose.onNodeWithTag("pnl.noWallet").assertDoesNotExist()
         compose.waitUntil(timeoutMillis = 5_000) {
             client.pnlWalletRequests.contains("wallet-one")
@@ -188,7 +188,7 @@ class WalletSelectorNavigationTest {
         compose.openTab("positions")
         compose.onNodeWithText("BTC-USD").assertExists()
         compose.onNodeWithText("ETH-USD").assertDoesNotExist()
-        selectWalletFromBar("wallet-two", "Live")
+        selectWalletFromBar("wallet-two", "Live · Live")
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("ETH-USD").fetchSemanticsNodes().isNotEmpty()
         }
@@ -198,7 +198,7 @@ class WalletSelectorNavigationTest {
         // and Fills keeps its segment and reloads executions on wallet switch
         compose.openTab("orders")
         compose.onNodeWithText("SOL-USD").assertExists()
-        selectWalletFromBar("wallet-one", "Practice (paper)")
+        selectWalletFromBar("wallet-one", "Practice · Paper")
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("ADA-USD").fetchSemanticsNodes().isNotEmpty()
         }
@@ -206,21 +206,22 @@ class WalletSelectorNavigationTest {
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("FILL-W1").fetchSemanticsNodes().isNotEmpty()
         }
-        selectWalletFromBar("wallet-two", "Live")
+        selectWalletFromBar("wallet-two", "Live · Live")
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("FILL-W2").fetchSemanticsNodes().isNotEmpty()
         }
         compose.onNodeWithText("FILL-W1").assertDoesNotExist()
 
-        // P&L tab: currently wallet-two ("Live · Live"); switching back to wallet-one updates to "Practice · Paper"
+        // P&L tab: currently wallet-two ("Live · Live"); switching back to wallet-one updates to "Practice · Paper".
+        // The wallet chip shows the same label, so these waits exclude it to keep checking the P&L header.
         compose.openTab("positions")
         compose.tapNav("positions.segment.timeline")
         compose.waitUntil(timeoutMillis = 5_000) {
-            compose.onAllNodesWithText("Live · Live").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes(hasText("Live · Live") and !hasTestTag("wallet.picker")).fetchSemanticsNodes().isNotEmpty()
         }
-        selectWalletFromBar("wallet-one", "Practice (paper)")
+        selectWalletFromBar("wallet-one", "Practice · Paper")
         compose.waitUntil(timeoutMillis = 5_000) {
-            compose.onAllNodesWithText("Practice · Paper").fetchSemanticsNodes().isNotEmpty()
+            compose.onAllNodes(hasText("Practice · Paper") and !hasTestTag("wallet.picker")).fetchSemanticsNodes().isNotEmpty()
         }
 
         // Signals tab: wallet-one shows SIG-W1; switching to wallet-two shows SIG-W2
@@ -228,7 +229,7 @@ class WalletSelectorNavigationTest {
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("SIG-W1").fetchSemanticsNodes().isNotEmpty()
         }
-        selectWalletFromBar("wallet-two", "Live")
+        selectWalletFromBar("wallet-two", "Live · Live")
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("SIG-W2").fetchSemanticsNodes().isNotEmpty()
         }
@@ -239,7 +240,7 @@ class WalletSelectorNavigationTest {
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("bybit · Live").fetchSemanticsNodes().isNotEmpty()
         }
-        selectWalletFromBar("wallet-one", "Practice (paper)")
+        selectWalletFromBar("wallet-one", "Practice · Paper")
         compose.waitUntil(timeoutMillis = 5_000) {
             compose.onAllNodesWithText("kraken · Paper").fetchSemanticsNodes().isNotEmpty()
         }
@@ -321,7 +322,7 @@ class WalletSelectorNavigationTest {
         compose.onNodeWithTag("nav.more").assertIsSelected()
         compose.onNodeWithTag("nav.home").assertIsNotSelected()
         compose.onNodeWithText("SIG-W1").assertDoesNotExist()
-        compose.onNodeWithTag("wallet.picker").assert(hasText("Live"))
+        compose.onNodeWithTag("wallet.picker").assert(hasText("Live · Live"))
 
         // Order entry after the switch must target the newly selected wallet.
         compose.openTab("orders")

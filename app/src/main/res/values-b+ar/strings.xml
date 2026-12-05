@@ -559,7 +559,7 @@
     <string name="alert_title_order_unknown" formatted="false">حالة الأمر غير معروفة</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">تم تفعيل وقف الخسارة</string>
     <string name="wallet_picker_loading" formatted="false">جارٍ تحميل المحافظ…</string>
-    <string name="wallet_picker_paper_label">%1$s (تجريبية)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">اختر محفظة</string>
     <string name="wallet_error_load_failed" formatted="false">تعذر تحميل المحافظ</string>
     <string name="nav_more">المزيد</string>
@@ -583,4 +583,5 @@
     <string name="delegates_empty_title">لا يوجد وكلاء AI</string>
     <string name="delegates_empty_message">ستظهر وكلاء AI هنا.</string>
     <string name="strategies_status_stopped">متوقف</string>
+    <string name="login_advanced">متقدم (خادم خلفي مخصص)</string>
 </resources>

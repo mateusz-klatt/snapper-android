@@ -10,7 +10,7 @@ data class MarketCatalogState(
     val instruments: List<InstrumentDto> = emptyList(),
     val exchange: String = "",
     val instrument: String = "",
-    val timeframe: String = "1h",
+    val timeframe: String = "1m",
     val query: String = "",
     val isLoading: Boolean = false,
     val error: UiError? = null,

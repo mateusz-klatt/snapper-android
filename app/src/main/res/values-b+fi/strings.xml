@@ -555,7 +555,7 @@
     <string name="alert_title_order_unknown" formatted="false">Toimeksiannon tila tuntematon</string>
     <string name="alert_title_position_stop_loss_fired" formatted="false">Stop-loss aktivoitui</string>
     <string name="wallet_picker_loading" formatted="false">Ladataan lompakoita…</string>
-    <string name="wallet_picker_paper_label">%1$s (simuloitu)</string>
+    <string name="wallet_chip_label">%1$s · %2$s</string>
     <string name="wallet_picker_select_wallet" formatted="false">Valitse lompakko</string>
     <string name="wallet_error_load_failed" formatted="false">Lompakoiden lataaminen epäonnistui</string>
     <string name="nav_more">Lisää</string>
@@ -579,4 +579,5 @@
     <string name="delegates_empty_title">Ei AI-valtuutettuja</string>
     <string name="delegates_empty_message">AI-valtuutetut näkyvät tässä.</string>
     <string name="strategies_status_stopped">Pysäytetty</string>
+    <string name="login_advanced">Lisäasetukset (mukautettu taustapalvelu)</string>
 </resources>
