@@ -108,8 +108,8 @@ class MemoryPendingSlots : PendingSlots {
 }
 
 /**
- * What every view model sees of the store: the slots read so far, the keys that are [inFlight] (being sent, or claimed
- * by a Retry or Acknowledge in some activity), and the server outcome of an attempt whose local record could not be
+ * What every view model sees of the store: the slots read so far, the namespaces that are [inFlight] (a Send, Retry,
+ * Acknowledge or Clear is running for that backend and identity in some activity), and the server outcome of an attempt whose local record could not be
  * settled ([knownOutcomes], e.g. created but not deleted).
  */
 data class PendingSnapshot(
@@ -125,8 +125,9 @@ enum class PendingOutcome { CREATED, REJECTED, ALREADY_SUBMITTED }
  * The process-wide create intents (one instance per process, held by the application), so every activity and view
  * model sees and races on the same slots, live through [state]. All I/O runs off the UI thread under one lock;
  * [reserveIfEmpty] and the key-checked [replace] and [delete] are atomic, so a second instance cannot overwrite an
- * intent and a stale result cannot settle a different one. A key in flight cannot be [claim]ed, so no activity can
- * Retry or Acknowledge an attempt another one is still sending; after process death nothing is in flight.
+ * intent and a stale result cannot settle a different one. Every Send, Retry, Acknowledge and Clear first [claim]s its
+ * namespace (backend and identity), whatever the record's readability, so within a namespace they exclude each other
+ * across activities; after process death nothing is in flight.
  */
 class PendingOrderStore(private val slots: PendingSlots, private val io: CoroutineDispatcher = Dispatchers.IO.limitedParallelism(1)) {
     private val lock = Mutex()
@@ -143,33 +144,30 @@ class PendingOrderStore(private val slots: PendingSlots, private val io: Corouti
     }
 
     /**
-     * Writes [record] only into an empty slot and marks its key in flight. Returns null when it was reserved,
-     * otherwise what occupies the slot.
+     * Writes [record] only into an empty slot; the caller holds the namespace's [claim]. Returns null when it was
+     * reserved, otherwise what occupies the slot.
      */
     suspend fun reserveIfEmpty(record: PendingOrderRecord): PendingLoad? = locked {
         val current = slots.read(record.namespace)
         if (current.record != null || current.unreadable) current.also { publish(record.namespace, it) } else {
-            check(claim(record.idempotencyKey))
-            try {
-                slots.write(record)
-            } catch (error: Exception) {
-                release(record.idempotencyKey)
-                throw error
-            }
+            slots.write(record)
             publish(record.namespace, PendingLoad(record))
             null
         }
     }
 
-    /** Marks [key] in flight. False while it is already in flight or claimed, in this or any other activity. */
-    fun claim(key: String): Boolean {
+    /** Marks [namespace] in flight. False while any Send, Retry, Acknowledge or Clear holds it, in any activity. */
+    fun claim(namespace: String): Boolean {
         var claimed = false
-        mutableState.update { state -> claimed = key !in state.inFlight; if (claimed) state.copy(inFlight = state.inFlight + key) else state }
+        mutableState.update { state ->
+            claimed = namespace !in state.inFlight
+            if (claimed) state.copy(inFlight = state.inFlight + namespace) else state
+        }
         return claimed
     }
 
-    /** Ends a send or a claim; called from `finally`. */
-    fun release(key: String) = mutableState.update { it.copy(inFlight = it.inFlight - key) }
+    /** Ends a claim; called from the `finally` of the coroutine that took it. */
+    fun release(namespace: String) = mutableState.update { it.copy(inFlight = it.inFlight - namespace) }
 
     /** Records the server outcome of [key] whose local record could not be settled, so every instance shows it. */
     fun remember(key: String, outcome: PendingOutcome) = mutableState.update { it.copy(knownOutcomes = it.knownOutcomes + (key to outcome)) }
@@ -258,14 +256,12 @@ class FilePendingSlots(
     }
 
     /**
-     * Write, fsync, atomic rename, then fsync the directory so the rename itself is durable. A newly created directory
-     * also has its parent fsynced, so the directory entry survives a crash.
+     * Write, fsync, atomic rename, then fsync the directory so the rename itself is durable. The parent is fsynced on
+     * every write, so the directory's own entry is durable even when an earlier sync after creating it failed.
      */
     override fun write(record: PendingOrderRecord) {
-        if (!directory.isDirectory) {
-            check(directory.mkdirs() || directory.isDirectory) { "Could not create the pending order directory" }
-            directory.parentFile?.let(syncDirectory)
-        }
+        check(directory.isDirectory || directory.mkdirs() || directory.isDirectory) { "Could not create the pending order directory" }
+        directory.parentFile?.let(syncDirectory)
         val target = file(record.namespace)
         val temporary = File(directory, "${target.name}.tmp")
         val bytes = cipher.encrypt(json.encodeToString(record).encodeToByteArray(), record.namespace.encodeToByteArray())

@@ -744,10 +744,10 @@ class SnapperViewModel(
         val shared = pendingOrders.state.value
         val unresolved = when {
             !intentReady() -> null
-            intentUnreadable -> UnresolvedCreate(null, "", null, canRetry = false)
+            intentUnreadable -> UnresolvedCreate(null, "", null, canRetry = false, busy = currentNamespace() in shared.inFlight)
             record == null || record.idempotencyKey == inFlightKey -> null
             else -> record.verifiedBody().let { body ->
-                val busy = record.idempotencyKey in shared.inFlight
+                val busy = record.namespace in shared.inFlight
                 val known = shared.knownOutcomes[record.idempotencyKey]
                 UnresolvedCreate(body, record.walletLabel, Instant.ofEpochMilli(record.createdAtMillis),
                     canRetry = body != null && !record.alreadySubmitted && known == null && !busy && createJob?.isActive != true &&
@@ -761,17 +761,19 @@ class SnapperViewModel(
 
     /**
      * Deletes the unresolved intent (only while the slot still holds it) after the warning that it may have been placed;
-     * also "Clear local record" after a settled outcome could not be stored. It claims the key first, so it is refused
-     * while any activity is sending or claiming it.
+     * also "Clear local record" after a settled outcome could not be stored. It claims the namespace inside its
+     * coroutine, so it is refused while any activity sends, retries or clears in that namespace, and a coroutine
+     * cancelled before it starts never holds a claim.
      */
     fun acknowledgeUnknownOrder() {
         val namespace = currentNamespace() ?: return
         if (orderBusy() || !intentReady() || (intent == null && !intentUnreadable)) return
         val key = if (intentUnreadable) null else intent?.idempotencyKey
-        val claim = key ?: "unreadable|$namespace"
-        if (!pendingOrders.claim(claim)) return
         viewModelScope.launch {
+            var claimed = false
             try {
+                claimed = pendingOrders.claim(namespace)
+                if (!claimed) return@launch
                 pendingOrders.delete(namespace, key)
                 updateOrders { it.copy(issue = null) }
             } catch (error: CancellationException) {
@@ -779,7 +781,7 @@ class SnapperViewModel(
             } catch (_: Exception) {
                 updateOrders { it.copy(issue = OrderIssue.SAVE_FAILED) }
             } finally {
-                pendingOrders.release(claim)
+                if (claimed) pendingOrders.release(namespace)
             }
         }
     }
@@ -900,7 +902,7 @@ class SnapperViewModel(
         val record = if (retry) {
             val current = intent ?: return
             if (state.value.orders.unresolved?.canRetry != true || !orderCurrent(client, current.scope, request) ||
-                current.verifiedBody() == null || !pendingOrders.claim(current.idempotencyKey)) return
+                current.verifiedBody() == null) return
             current.copy(phase = PendingPhase.SENDING, attempts = current.attempts + 1)
         } else {
             val review = state.value.orders.review ?: return
@@ -915,7 +917,10 @@ class SnapperViewModel(
         updateOrders { it.copy(isSubmitting = true, issue = null) }
         publishIntent()
         createJob = viewModelScope.launch {
+            var claimed = false
             try {
+                claimed = pendingOrders.claim(record.namespace)
+                if (!claimed) { abortSend(record, null); return@launch }
                 if (!persistBeforeSend(client, record, request, retry)) return@launch
                 val error = try {
                     client.createOrderWire(record.scope, record.wire)
@@ -927,7 +932,7 @@ class SnapperViewModel(
                 }
                 settleCreate(client, record, request, error, retry)
             } finally {
-                pendingOrders.release(record.idempotencyKey)
+                if (claimed) pendingOrders.release(record.namespace)
             }
         }
     }

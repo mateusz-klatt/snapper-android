@@ -23,16 +23,19 @@ class PendingOrderStoreTest {
         PendingOrderRecord.create("https://a.example", scope, "Practice", it, encodeOrderWire(Envelope(it, type = "create_order_command")), 42L)
     }
     private val record = record()
+    private val orders get() = File(folder.root, "orders")
     private val synced = mutableListOf<File>()
-    private fun slots(directory: File = folder.root) = FilePendingSlots({ directory }, AesGcmPendingCipher { key }) { dir ->
-        assertTrue(dir.listFiles().orEmpty().none { it.name.endsWith(".tmp") })
+    private var failSync: File? = null
+    private fun slots(directory: File = orders) = FilePendingSlots({ directory }, AesGcmPendingCipher { key }) { dir ->
+        if (dir == failSync) { failSync = null; throw java.io.IOException("fsync failed") }
+        if (dir == orders) assertTrue(dir.listFiles().orEmpty().none { it.name.endsWith(".tmp") })
         synced.add(dir)
     }
-    private fun files() = folder.root.listFiles().orEmpty().filter { it.name.endsWith(".bin") }
+    private fun files() = orders.listFiles().orEmpty().filter { it.name.endsWith(".bin") }
 
     @Test fun roundTripIsEncryptedVerifiesTheWireBytesAndSyncsTheDirectoryAfterTheRename() {
         slots().write(record)
-        assertEquals(listOf(folder.root), synced)
+        assertEquals(listOf(folder.root, orders), synced)
         val bytes = files().single().readBytes().decodeToString(throwOnInvalidSequence = false)
         assertFalse(bytes.contains("secret-key") || bytes.contains("BTC/USD") || bytes.contains("person-a"))
         val loaded = requireNotNull(slots().read(record.namespace).record)
@@ -44,24 +47,28 @@ class PendingOrderStoreTest {
         assertEquals(PendingLoad(null), slots().read(record.namespace))
     }
 
-    @Test fun aNewOrdersDirectoryHasItsParentEntrySynced() {
-        val orders = File(folder.root, "orders")
-        slots(orders).write(record)
+    @Test fun theParentIsSyncedOnEveryReservationEvenAfterAFirstFailure() {
+        failSync = folder.root
+        assertTrue(runCatching { slots().write(record) }.isFailure)
+        assertTrue(orders.isDirectory)
+        slots().write(record)
         assertEquals(listOf(folder.root, orders), synced)
-        slots(orders).write(record)
-        assertEquals(listOf(folder.root, orders, orders), synced)
+        slots().write(record)
+        assertEquals(listOf(folder.root, orders, folder.root, orders), synced)
     }
 
-    @Test fun aReservedKeyIsInFlightAndCannotBeClaimedUntilReleased() = runBlocking {
+    @Test fun claimsArePerNamespaceWhateverTheKey() = runBlocking {
         val store = PendingOrderStore(MemoryPendingSlots(), Dispatchers.IO)
+        assertTrue(store.claim(record.namespace))
         assertNull(store.reserveIfEmpty(record))
         assertEquals(PendingLoad(record), store.state.value.slots[record.namespace])
-        assertTrue(record.idempotencyKey in store.state.value.inFlight)
-        assertFalse(store.claim(record.idempotencyKey))
-        store.release(record.idempotencyKey)
-        assertTrue(store.claim(record.idempotencyKey))
-        assertFalse(store.claim(record.idempotencyKey))
-        store.release(record.idempotencyKey)
+        assertEquals(setOf(record.namespace), store.state.value.inFlight)
+        assertFalse(store.claim(record.namespace))
+        assertTrue(store.claim(PendingOrderRecord.namespace("https://a.example", "person-b")))
+        store.release(record.namespace)
+        assertTrue(store.claim(record.namespace))
+        store.release(record.namespace)
+        store.release(PendingOrderRecord.namespace("https://a.example", "person-b"))
         store.remember(record.idempotencyKey, PendingOutcome.CREATED)
         assertTrue(store.delete(record.namespace, record.idempotencyKey))
         assertEquals(PendingSnapshot(mapOf(record.namespace to PendingLoad(null))), store.state.value)
@@ -79,7 +86,6 @@ class PendingOrderStoreTest {
         assertTrue(store.replace(record.copy(phase = PendingPhase.UNKNOWN, attempts = 1)))
         assertEquals(1, store.load(record.namespace).record?.attempts)
         assertTrue(store.delete(record.namespace, record.idempotencyKey))
-        store.release(record.idempotencyKey)
         assertNull(store.reserveIfEmpty(other))
     }
 
@@ -89,7 +95,7 @@ class PendingOrderStoreTest {
         val otherBackend = PendingOrderRecord.namespace("https://b.example", "person-a")
         assertEquals(PendingLoad(null), slots().read(otherIdentity))
         assertEquals(PendingLoad(null), slots().read(otherBackend))
-        files().single().copyTo(File(folder.root, "pending-create-v1-${PendingOrderRecord.sha256(otherIdentity)}.bin"))
+        files().single().copyTo(File(orders, "pending-create-v1-${PendingOrderRecord.sha256(otherIdentity)}.bin"))
         assertTrue(slots().read(otherIdentity).unreadable)
         assertTrue(slots().read(record.namespace).record != null)
     }

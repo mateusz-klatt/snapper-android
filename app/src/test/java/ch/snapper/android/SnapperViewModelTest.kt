@@ -600,6 +600,53 @@ class SnapperViewModelTest {
     }
 
     @Test
+    fun unreadableAcknowledgeIsRefusedWhileASendIsLiveInTheSameNamespace() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val first = model()
+        val second = secondModel()
+        advanceUntilIdle()
+        readyOrder(first)
+        client.createAction = { delay(100); throw OrderOutcomeUnknownException(IOException("Lost")) }
+        first.submitOrder()
+        runCurrent()
+        assertEquals(setOf(namespace), store.state.value.inFlight)
+        slots.unreadable = true
+        second.actions.orders.checkStatus()
+        runCurrent()
+        val seen = requireNotNull(second.state.value.orders.unresolved)
+        assertNull(seen.body)
+        assertTrue(seen.busy)
+        second.actions.orders.acknowledgeUnknown()
+        first.actions.orders.acknowledgeUnknown()
+        runCurrent()
+        assertTrue(slots.deleted.isEmpty())
+        slots.unreadable = false
+        advanceUntilIdle()
+        assertTrue(slots.read(namespace).record != null)
+        assertTrue(slots.deleted.isEmpty())
+        assertTrue(store.state.value.inFlight.isEmpty())
+    }
+
+    @Test
+    fun acknowledgeOrRetryCancelledBeforeItStartsLeavesNoClaim() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val first = model()
+        advanceUntilIdle()
+        unknownOrder(first)
+        first.actions.orders.acknowledgeUnknown()
+        first.submitOrder(retry = true)
+        models.clear()
+        advanceUntilIdle()
+        assertTrue(store.state.value.inFlight.isEmpty())
+        assertEquals(1, client.created.size)
+        val second = secondModel()
+        advanceUntilIdle()
+        second.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertNull(slots.read(namespace).record)
+    }
+
+    @Test
     fun sharedSlotFlowUpdatesTheOtherInstanceLive() = runTest(dispatcher) {
         client.restoredUser = tradingProfile()
         val first = model()
