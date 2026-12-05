@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Urealisert PnL</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Pris</string>
-    <string name="filled" formatted="false">Utført</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Side</string>
     <string name="timeframe" formatted="false">Tidsramme</string>
@@ -51,9 +50,6 @@
     <string name="local_network_explanation" formatted="false">For en backend på lokalnettet ditt må du tillate tilgang til lokalnettet før du logger inn. Backender på det offentlige internettet trenger ikke denne tillatelsen.</string>
     <string name="local_network_allow" formatted="false">Tillat lokalnett</string>
     <string name="local_network_settings" formatted="false">Åpne appinnstillinger</string>
-    <string name="order_new" formatted="false">Ny ordre</string>
-    <string name="order_entry" formatted="false">Ny manuell ordre</string>
-    <string name="order_confirm" formatted="false">Bekreft ordre</string>
     <string name="order_quantity" formatted="false">Antall</string>
     <string name="order_type" formatted="false">Ordretype</string>
     <string name="order_stop_price" formatted="false">Stoppris</string>
@@ -170,8 +166,6 @@
     <string name="records_open" formatted="false">Åpne</string>
     <string name="records_recent" formatted="false">Nylige</string>
     <string name="records_fills" formatted="false">Utførelser</string>
-    <string name="records_refresh" formatted="false">Oppdater</string>
-    <string name="records_fee" formatted="false">Gebyr</string>
     <string name="records_details" formatted="false">Detaljer</string>
     <string name="records_hide_details" formatted="false">Lukk</string>
     <string name="records_thread" formatted="false">Tråd</string>
@@ -590,4 +584,16 @@
     <string name="positions_direction_flat">Ingen posisjon</string>
     <string name="positions_row_avgprice">Snitt %1$s</string>
     <string name="strategies_status_stopped">Stoppet</string>
+    <string name="trading_order_title">Ny ordre</string>
+    <string name="orders_neworder_button">Ny ordre</string>
+    <string name="trading_order_venuesection">Handelsplattform</string>
+    <string name="trading_order_ordersection">Ordre</string>
+    <string name="trading_order_risksection">Risiko</string>
+    <string name="trading_order_cancel">Avbryt</string>
+    <string name="orders_row_size">Størrelse: %1$s</string>
+    <string name="orders_row_price">Pris: %1$s</string>
+    <string name="orders_execution_filledatprice">Utført %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Gebyr: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Kanseller</string>
+    <string name="orders_error_cancelfailed">Kunne ikke kansellere ordren. Prøv igjen.</string>
 </resources>

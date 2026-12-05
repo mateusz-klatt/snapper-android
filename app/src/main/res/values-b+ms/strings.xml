@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">P&amp;L belum direalisasikan</string>
     <string name="instrument" formatted="false">Instrumen</string>
     <string name="price" formatted="false">Harga</string>
-    <string name="filled" formatted="false">Dilaksanakan sepenuhnya</string>
     <string name="status" formatted="false">Status</string>
     <string name="side" formatted="false">Sisi</string>
     <string name="timeframe" formatted="false">Jangka masa</string>
@@ -51,9 +50,6 @@
     <string name="local_network_explanation" formatted="false">Untuk backend pada rangkaian setempat, benarkan akses rangkaian setempat sebelum log masuk. Backend internet awam tidak memerlukan kebenaran ini.</string>
     <string name="local_network_allow" formatted="false">Benarkan rangkaian setempat</string>
     <string name="local_network_settings" formatted="false">Buka tetapan aplikasi</string>
-    <string name="order_new" formatted="false">Pesanan baharu</string>
-    <string name="order_entry" formatted="false">Pesanan manual baharu</string>
-    <string name="order_confirm" formatted="false">Sahkan pesanan</string>
     <string name="order_quantity" formatted="false">Kuantiti</string>
     <string name="order_type" formatted="false">Jenis pesanan</string>
     <string name="order_stop_price" formatted="false">Harga henti</string>
@@ -170,8 +166,6 @@
     <string name="records_open" formatted="false">Terbuka</string>
     <string name="records_recent" formatted="false">Terkini</string>
     <string name="records_fills" formatted="false">Pelaksanaan</string>
-    <string name="records_refresh" formatted="false">Muat semula</string>
-    <string name="records_fee" formatted="false">Fi</string>
     <string name="records_details" formatted="false">Butiran</string>
     <string name="records_hide_details" formatted="false">Tutup</string>
     <string name="records_thread" formatted="false">Bebenang</string>
@@ -589,4 +583,16 @@
     <string name="positions_direction_flat">Tiada posisi</string>
     <string name="positions_row_avgprice">Pur. %1$s</string>
     <string name="strategies_status_stopped">Dihentikan</string>
+    <string name="trading_order_title">Pesanan baharu</string>
+    <string name="orders_neworder_button">Pesanan baharu</string>
+    <string name="trading_order_venuesection">Platform</string>
+    <string name="trading_order_ordersection">Pesanan</string>
+    <string name="trading_order_risksection">Risiko</string>
+    <string name="trading_order_cancel">Batal</string>
+    <string name="orders_row_size">Saiz: %1$s</string>
+    <string name="orders_row_price">Harga: %1$s</string>
+    <string name="orders_execution_filledatprice">Dilaksanakan %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Fi: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Batal</string>
+    <string name="orders_error_cancelfailed">Tidak dapat membatalkan pesanan. Cuba lagi.</string>
 </resources>

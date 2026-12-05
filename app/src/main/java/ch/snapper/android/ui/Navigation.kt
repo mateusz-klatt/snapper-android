@@ -37,7 +37,8 @@ internal enum class Route(
     USERS(R.string.system_users, feed = SystemFeed.USERS),
     DELEGATES(R.string.system_delegates, feed = SystemFeed.DELEGATES),
     DESKS(R.string.desk_nav_title),
-    NOTIFICATIONS(R.string.notification_preferences_nav_title);
+    NOTIFICATIONS(R.string.notification_preferences_nav_title),
+    NEW_ORDER(R.string.trading_order_title, permission = "create:orders");
 
     val tag: String get() = name.lowercase()
 
@@ -105,6 +106,21 @@ internal data class NavStacks(
     )
 
     fun pop(): NavStacks = if (canPop) copy(stacks = stacks + (selected to entries().dropLast(1))) else this
+
+    /**
+     * Keeps [route] on top of [tab]'s stack while [present], whichever tab is selected: pushes it when missing and cuts the
+     * stack before it when no longer [present]. Used for screens whose lifetime follows app state, such as [Route.NEW_ORDER].
+     */
+    fun follow(tab: Route, route: Route, present: Boolean): NavStacks {
+        val stack = entries(tab)
+        val at = stack.indexOfFirst { it.route == route }
+        return when {
+            present && stack.last().route == route -> this
+            present -> copy(stacks = stacks + (tab to stack.take(if (at < 0) stack.size else at) + NavEntry(route, nextId)), nextId = nextId + 1)
+            at < 0 -> this
+            else -> copy(stacks = stacks + (tab to stack.take(at)))
+        }
+    }
 
     /**
      * Drops tabs that left the bar and cuts each stack at its first screen the session may no longer open. A tab opened

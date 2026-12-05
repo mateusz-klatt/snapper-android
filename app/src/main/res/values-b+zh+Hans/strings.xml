@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">未实现盈亏</string>
     <string name="instrument" formatted="false">品种</string>
     <string name="price" formatted="false">价格</string>
-    <string name="filled" formatted="false">已成交</string>
     <string name="status" formatted="false">状态</string>
     <string name="side" formatted="false">方向</string>
     <string name="timeframe" formatted="false">时间周期</string>
@@ -51,9 +50,6 @@
     <string name="local_network_explanation" formatted="false">使用局域网中的后端时，请在登录前允许访问本地网络。公共互联网后端不需要此权限。</string>
     <string name="local_network_allow" formatted="false">允许本地网络访问</string>
     <string name="local_network_settings" formatted="false">打开应用设置</string>
-    <string name="order_new" formatted="false">新建订单</string>
-    <string name="order_entry" formatted="false">新建手动订单</string>
-    <string name="order_confirm" formatted="false">确认订单</string>
     <string name="order_quantity" formatted="false">数量</string>
     <string name="order_type" formatted="false">订单类型</string>
     <string name="order_stop_price" formatted="false">触发价格</string>
@@ -170,8 +166,6 @@
     <string name="records_open" formatted="false">未结</string>
     <string name="records_recent" formatted="false">近期</string>
     <string name="records_fills" formatted="false">成交</string>
-    <string name="records_refresh" formatted="false">刷新</string>
-    <string name="records_fee" formatted="false">手续费</string>
     <string name="records_details" formatted="false">详情</string>
     <string name="records_hide_details" formatted="false">关闭</string>
     <string name="records_thread" formatted="false">会话</string>
@@ -589,4 +583,16 @@
     <string name="positions_direction_flat">空仓</string>
     <string name="positions_row_avgprice">均价 %1$s</string>
     <string name="strategies_status_stopped">已停止</string>
+    <string name="trading_order_title">新建订单</string>
+    <string name="orders_neworder_button">新建订单</string>
+    <string name="trading_order_venuesection">交易平台</string>
+    <string name="trading_order_ordersection">订单</string>
+    <string name="trading_order_risksection">风险</string>
+    <string name="trading_order_cancel">取消</string>
+    <string name="orders_row_size">数量: %1$s</string>
+    <string name="orders_row_price">价格: %1$s</string>
+    <string name="orders_execution_filledatprice">已成交 %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">手续费: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">取消</string>
+    <string name="orders_error_cancelfailed">无法取消订单。请重试。</string>
 </resources>

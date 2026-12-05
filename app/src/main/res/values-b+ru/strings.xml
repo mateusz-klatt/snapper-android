@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Нереализованный PnL</string>
     <string name="instrument" formatted="false">Инструмент</string>
     <string name="price" formatted="false">Цена</string>
-    <string name="filled" formatted="false">Исполнено</string>
     <string name="status" formatted="false">Статус</string>
     <string name="side" formatted="false">Сторона</string>
     <string name="timeframe" formatted="false">Интервал</string>
@@ -51,9 +50,6 @@
     <string name="local_network_explanation" formatted="false">Для бэкенда в локальной сети разрешите доступ к локальной сети перед входом. Бэкендам в общедоступном интернете это разрешение не нужно.</string>
     <string name="local_network_allow" formatted="false">Разрешить локальную сеть</string>
     <string name="local_network_settings" formatted="false">Открыть настройки приложения</string>
-    <string name="order_new" formatted="false">Новая заявка</string>
-    <string name="order_entry" formatted="false">Новая ручная заявка</string>
-    <string name="order_confirm" formatted="false">Подтвердить заявку</string>
     <string name="order_quantity" formatted="false">Количество</string>
     <string name="order_type" formatted="false">Тип заявки</string>
     <string name="order_stop_price" formatted="false">Стоп-цена</string>
@@ -170,8 +166,6 @@
     <string name="records_open" formatted="false">Открытые</string>
     <string name="records_recent" formatted="false">Недавние</string>
     <string name="records_fills" formatted="false">Исполнения</string>
-    <string name="records_refresh" formatted="false">Обновить</string>
-    <string name="records_fee" formatted="false">Комиссия</string>
     <string name="records_details" formatted="false">Подробности</string>
     <string name="records_hide_details" formatted="false">Закрыть</string>
     <string name="records_thread" formatted="false">Поток</string>
@@ -592,4 +586,16 @@
     <string name="positions_direction_flat">Без позиции</string>
     <string name="positions_row_avgprice">Ср. %1$s</string>
     <string name="strategies_status_stopped">Остановлен</string>
+    <string name="trading_order_title">Новая заявка</string>
+    <string name="orders_neworder_button">Новая заявка</string>
+    <string name="trading_order_venuesection">Платформа</string>
+    <string name="trading_order_ordersection">Заявка</string>
+    <string name="trading_order_risksection">Риск</string>
+    <string name="trading_order_cancel">Отмена</string>
+    <string name="orders_row_size">Размер: %1$s</string>
+    <string name="orders_row_price">Цена: %1$s</string>
+    <string name="orders_execution_filledatprice">Исполнено %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Комиссия: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Отменить</string>
+    <string name="orders_error_cancelfailed">Не удалось отменить заявку. Попробуйте снова.</string>
 </resources>

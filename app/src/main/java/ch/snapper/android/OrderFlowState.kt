@@ -9,7 +9,10 @@ enum class OrderOutcome { CREATED, CANCEL_REQUESTED, UNKNOWN }
 
 enum class OrderIssue {
     INVALID_FORM, CATALOG, NETWORK, REJECTED, FORBIDDEN, SESSION_CHANGED,
-    UNKNOWN_INSTRUMENT, OBSERVATION_ONLY, CAPS_VIOLATION
+    UNKNOWN_INSTRUMENT, OBSERVATION_ONLY, CAPS_VIOLATION,
+
+    /** The order offered for cancellation changed, left the wallet scope or is no longer cancellable: nothing was sent. */
+    STALE_CANCEL,
 }
 
 data class OrderDraft(

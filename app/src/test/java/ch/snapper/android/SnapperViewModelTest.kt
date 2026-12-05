@@ -538,6 +538,11 @@ class SnapperViewModelTest {
         advanceUntilIdle()
         model.confirmOrderCancel()
         assertTrue(client.cancelled.isEmpty())
+        assertNull(model.state.value.orders.pendingCancel)
+        assertEquals(OrderIssue.STALE_CANCEL, model.state.value.orders.issue)
+        model.requestOrderCancel(order)
+        assertNull(model.state.value.orders.pendingCancel)
+        assertEquals(OrderIssue.STALE_CANCEL, model.state.value.orders.issue)
         client.orderStatus = "open"
         model.refresh()
         advanceUntilIdle()

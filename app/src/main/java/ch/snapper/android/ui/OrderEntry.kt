@@ -1,9 +1,11 @@
 package ch.snapper.android.ui
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -18,31 +20,54 @@ import ch.snapper.android.OrderForm
 import ch.snapper.android.OrderIssue
 import ch.snapper.android.R
 
-@Composable
-internal fun OrderEntry(flow: OrderFlowState, actions: OrderActions) {
+/**
+ * The order fields in the iOS `NewOrderSheet` sections: Venue (exchange, instrument), Order (Buy / Sell segments, type,
+ * quantity and the prices the type needs) and Risk (leverage, reduce only). Validation and the catalogue are unchanged.
+ */
+internal fun LazyListScope.orderEntry(flow: OrderFlowState, actions: OrderActions) {
     val draft = flow.draft ?: return
     val enabled = !flow.isSubmitting && !flow.loadingCatalog
-    OrderCatalogue(flow, actions)
-    OrderPicker(R.string.side, stringResource(sideLabel(draft.side)), "order.side", enabled) { close ->
-        listOf("buy", "sell").forEach { side ->
-            DropdownMenuItem(text = { Text(stringResource(sideLabel(side))) },
-                modifier = Modifier.testTag("order.side.$side"), onClick = { actions.updateDraft(draft.copy(side = side)); close() })
+    item(key = "order.form.venue") { FormSection(R.string.trading_order_venuesection, "order.section.venue") { OrderCatalogue(flow, actions) } }
+    item(key = "order.form.order") {
+        FormSection(R.string.trading_order_ordersection, "order.section.order") {
+            OrderSide(draft, actions.updateDraft, enabled)
+            OrderPicker(R.string.order_type, stringResource(orderTypeLabel(draft.orderType)), "order.type", enabled) { close ->
+                OrderForm.orderTypes.forEach { type ->
+                    DropdownMenuItem(text = { Text(stringResource(orderTypeLabel(type))) }, modifier = Modifier.testTag("order.type.$type"),
+                        onClick = { actions.updateDraft(draft.copy(orderType = type)); close() })
+                }
+            }
+            OrderAmounts(draft, actions.updateDraft, enabled)
         }
     }
-    OrderPicker(R.string.order_type, stringResource(orderTypeLabel(draft.orderType)), "order.type", enabled) { close ->
-        OrderForm.orderTypes.forEach { type ->
-            DropdownMenuItem(text = { Text(stringResource(orderTypeLabel(type))) }, modifier = Modifier.testTag("order.type.$type"),
-                onClick = { actions.updateDraft(draft.copy(orderType = type)); close() })
+    item(key = "order.form.risk") {
+        FormSection(R.string.trading_order_risksection, "order.section.risk") {
+            OrderNumberField(R.string.order_leverage, draft.leverage, "order.leverage", enabled) { actions.updateDraft(draft.copy(leverage = it)) }
+            val reduceOnlyLabel = stringResource(R.string.order_reduce_only)
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+                Text(reduceOnlyLabel, modifier = Modifier.weight(1f))
+                Switch(checked = draft.reduceOnly, onCheckedChange = { actions.updateDraft(draft.copy(reduceOnly = it)) },
+                    enabled = enabled, modifier = Modifier.testTag("order.reduceOnly").semantics { contentDescription = reduceOnlyLabel })
+            }
         }
     }
-    OrderAmounts(draft, actions.updateDraft, enabled)
-    val reduceOnlyLabel = stringResource(R.string.order_reduce_only)
-    Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-        Text(reduceOnlyLabel, modifier = Modifier.weight(1f))
-        Switch(checked = draft.reduceOnly, onCheckedChange = { actions.updateDraft(draft.copy(reduceOnly = it)) },
-            enabled = enabled, modifier = Modifier.testTag("order.reduceOnly").semantics { contentDescription = reduceOnlyLabel })
+    item(key = "order.form.hint") { Text(stringResource(R.string.order_invalid_form), style = MaterialTheme.typography.bodySmall) }
+}
+
+/** iOS segmented side picker: Buy, then Sell. */
+@Composable
+private fun OrderSide(draft: OrderDraft, update: (OrderDraft) -> Unit, enabled: Boolean) {
+    val sides = listOf("buy", "sell")
+    Column {
+        Text(stringResource(R.string.side), style = MaterialTheme.typography.labelMedium)
+        SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth().testTag("order.side")) {
+            sides.forEachIndexed { index, side ->
+                SegmentedButton(selected = draft.side == side, onClick = { update(draft.copy(side = side)) }, enabled = enabled,
+                    shape = SegmentedButtonDefaults.itemShape(index, sides.size), icon = {},
+                    label = { Text(stringResource(sideLabel(side))) }, modifier = Modifier.testTag("order.side.$side"))
+            }
+        }
     }
-    Text(stringResource(R.string.order_invalid_form), style = MaterialTheme.typography.bodySmall)
 }
 
 @Composable
@@ -83,7 +108,6 @@ private fun OrderAmounts(draft: OrderDraft, update: (OrderDraft) -> Unit, enable
     if (OrderForm.needsStopPrice(draft.orderType)) {
         OrderNumberField(R.string.order_stop_price, draft.stopPrice, "order.stopPrice", enabled) { update(draft.copy(stopPrice = it)) }
     }
-    OrderNumberField(R.string.order_leverage, draft.leverage, "order.leverage", enabled) { update(draft.copy(leverage = it)) }
 }
 
 @Composable

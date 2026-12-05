@@ -52,6 +52,7 @@ class NavigationWordingTest {
             Route.DELEGATES to "AI Delegates", // aiIntegration.navTitle
             Route.DESKS to "My desks", // desk.navTitle
             Route.NOTIFICATIONS to "Notification preferences", // notifications.prefs.navTitle
+            Route.NEW_ORDER to "New order", // trading.order.title
         )
         assertEquals(expected, (Route.entries - Route.MORE).associateWith { text(it.title) })
     }

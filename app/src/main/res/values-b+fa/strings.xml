@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">سود و زیان تحقق‌نیافته</string>
     <string name="instrument" formatted="false">ابزار مالی</string>
     <string name="price" formatted="false">قیمت</string>
-    <string name="filled" formatted="false">مقدار اجراشده</string>
     <string name="status" formatted="false">وضعیت</string>
     <string name="side" formatted="false">جهت</string>
     <string name="timeframe" formatted="false">بازه زمانی</string>
@@ -51,9 +50,6 @@
     <string name="local_network_explanation" formatted="false">برای بک‌اندی در شبکهٔ محلی، پیش از ورود، دسترسی به شبکهٔ محلی را مجاز کنید. بک‌اندهای اینترنت عمومی به این مجوز نیاز ندارند.</string>
     <string name="local_network_allow" formatted="false">اجازهٔ دسترسی به شبکهٔ محلی</string>
     <string name="local_network_settings" formatted="false">باز کردن تنظیمات برنامه</string>
-    <string name="order_new" formatted="false">سفارش جدید</string>
-    <string name="order_entry" formatted="false">سفارش دستی جدید</string>
-    <string name="order_confirm" formatted="false">تأیید سفارش</string>
     <string name="order_quantity" formatted="false">مقدار</string>
     <string name="order_type" formatted="false">نوع سفارش</string>
     <string name="order_stop_price" formatted="false">قیمت توقف</string>
@@ -170,8 +166,6 @@
     <string name="records_open" formatted="false">باز</string>
     <string name="records_recent" formatted="false">اخیر</string>
     <string name="records_fills" formatted="false">اجراها</string>
-    <string name="records_refresh" formatted="false">تازه‌سازی</string>
-    <string name="records_fee" formatted="false">کارمزد</string>
     <string name="records_details" formatted="false">جزئیات</string>
     <string name="records_hide_details" formatted="false">بستن</string>
     <string name="records_thread" formatted="false">رشته پیام</string>
@@ -590,4 +584,16 @@
     <string name="positions_direction_flat">بدون موقعیت</string>
     <string name="positions_row_avgprice">میانگین %1$s</string>
     <string name="strategies_status_stopped">متوقف</string>
+    <string name="trading_order_title">سفارش جدید</string>
+    <string name="orders_neworder_button">سفارش جدید</string>
+    <string name="trading_order_venuesection">پلتفرم معاملاتی</string>
+    <string name="trading_order_ordersection">سفارش</string>
+    <string name="trading_order_risksection">ریسک</string>
+    <string name="trading_order_cancel">لغو</string>
+    <string name="orders_row_size">اندازه: %1$s</string>
+    <string name="orders_row_price">قیمت: %1$s</string>
+    <string name="orders_execution_filledatprice">%1$s با قیمت %2$s اجرا شد</string>
+    <string name="orders_execution_feewithasset">کارمزد: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">لغو</string>
+    <string name="orders_error_cancelfailed">سفارش لغو نشد. دوباره تلاش کنید.</string>
 </resources>

@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">अप्राप्त P&amp;L</string>
     <string name="instrument" formatted="false">इंस्ट्रूमेंट</string>
     <string name="price" formatted="false">प्राइस</string>
-    <string name="filled" formatted="false">निष्पादित</string>
     <string name="status" formatted="false">स्टेटस</string>
     <string name="side" formatted="false">साइड</string>
     <string name="timeframe" formatted="false">टाइमफ्रेम</string>
@@ -51,9 +50,6 @@
     <string name="local_network_explanation" formatted="false">स्थानीय नेटवर्क के बैकएंड के लिए साइन इन करने से पहले स्थानीय नेटवर्क की अनुमति दें। सार्वजनिक इंटरनेट के बैकएंड के लिए इस अनुमति की ज़रूरत नहीं है।</string>
     <string name="local_network_allow" formatted="false">स्थानीय नेटवर्क की अनुमति दें</string>
     <string name="local_network_settings" formatted="false">ऐप सेटिंग खोलें</string>
-    <string name="order_new" formatted="false">नया ऑर्डर</string>
-    <string name="order_entry" formatted="false">नया मैन्युअल ऑर्डर</string>
-    <string name="order_confirm" formatted="false">ऑर्डर की पुष्टि करें</string>
     <string name="order_quantity" formatted="false">क्वांटिटी</string>
     <string name="order_type" formatted="false">ऑर्डर का प्रकार</string>
     <string name="order_stop_price" formatted="false">स्टॉप कीमत</string>
@@ -170,8 +166,6 @@
     <string name="records_open" formatted="false">ओपन</string>
     <string name="records_recent" formatted="false">हालिया</string>
     <string name="records_fills" formatted="false">निष्पादन</string>
-    <string name="records_refresh" formatted="false">रीफ़्रेश करें</string>
-    <string name="records_fee" formatted="false">शुल्क</string>
     <string name="records_details" formatted="false">विवरण</string>
     <string name="records_hide_details" formatted="false">बंद करें</string>
     <string name="records_thread" formatted="false">थ्रेड</string>
@@ -590,4 +584,16 @@
     <string name="positions_direction_flat">कोई पोज़ीशन नहीं</string>
     <string name="positions_row_avgprice">औसत %1$s</string>
     <string name="strategies_status_stopped">रुका हुआ</string>
+    <string name="trading_order_title">नया ऑर्डर</string>
+    <string name="orders_neworder_button">नया ऑर्डर</string>
+    <string name="trading_order_venuesection">ट्रेडिंग प्लेटफ़ॉर्म</string>
+    <string name="trading_order_ordersection">ऑर्डर</string>
+    <string name="trading_order_risksection">रिस्क</string>
+    <string name="trading_order_cancel">रद्द करें</string>
+    <string name="orders_row_size">साइज: %1$s</string>
+    <string name="orders_row_price">प्राइस: %1$s</string>
+    <string name="orders_execution_filledatprice">%1$s @ %2$s पर निष्पादित</string>
+    <string name="orders_execution_feewithasset">शुल्क: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">रद्द करें</string>
+    <string name="orders_error_cancelfailed">ऑर्डर रद्द नहीं हो सका। फिर से कोशिश करें।</string>
 </resources>

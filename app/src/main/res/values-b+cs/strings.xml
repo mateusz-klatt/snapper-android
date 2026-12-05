@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">Nerealizovaný PnL</string>
     <string name="instrument" formatted="false">Instrument</string>
     <string name="price" formatted="false">Cena</string>
-    <string name="filled" formatted="false">Provedeno</string>
     <string name="status" formatted="false">Stav</string>
     <string name="side" formatted="false">Směr</string>
     <string name="timeframe" formatted="false">Interval</string>
@@ -51,9 +50,6 @@
     <string name="local_network_explanation" formatted="false">U backendu v místní síti povolte před přihlášením přístup k místní síti. Backendy na veřejném internetu toto oprávnění nepotřebují.</string>
     <string name="local_network_allow" formatted="false">Povolit místní síť</string>
     <string name="local_network_settings" formatted="false">Otevřít nastavení aplikace</string>
-    <string name="order_new" formatted="false">Nový pokyn</string>
-    <string name="order_entry" formatted="false">Nový ruční pokyn</string>
-    <string name="order_confirm" formatted="false">Potvrdit pokyn</string>
     <string name="order_quantity" formatted="false">Množství</string>
     <string name="order_type" formatted="false">Typ pokynu</string>
     <string name="order_stop_price" formatted="false">Stop cena</string>
@@ -170,8 +166,6 @@
     <string name="records_open" formatted="false">Otevřené</string>
     <string name="records_recent" formatted="false">Nedávné</string>
     <string name="records_fills" formatted="false">Provedení</string>
-    <string name="records_refresh" formatted="false">Obnovit</string>
-    <string name="records_fee" formatted="false">Poplatek</string>
     <string name="records_details" formatted="false">Podrobnosti</string>
     <string name="records_hide_details" formatted="false">Zavřít</string>
     <string name="records_thread" formatted="false">Vlákno</string>
@@ -592,4 +586,16 @@
     <string name="positions_direction_flat">Bez pozice</string>
     <string name="positions_row_avgprice">Pr. %1$s</string>
     <string name="strategies_status_stopped">Zastaveno</string>
+    <string name="trading_order_title">Nový pokyn</string>
+    <string name="orders_neworder_button">Nový pokyn</string>
+    <string name="trading_order_venuesection">Platforma</string>
+    <string name="trading_order_ordersection">Pokyn</string>
+    <string name="trading_order_risksection">Riziko</string>
+    <string name="trading_order_cancel">Zrušit</string>
+    <string name="orders_row_size">Velikost: %1$s</string>
+    <string name="orders_row_price">Cena: %1$s</string>
+    <string name="orders_execution_filledatprice">Provedeno %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Poplatek: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Zrušit</string>
+    <string name="orders_error_cancelfailed">Nepodařilo se zrušit pokyn. Zkuste to znovu.</string>
 </resources>

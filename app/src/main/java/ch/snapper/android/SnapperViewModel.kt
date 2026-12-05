@@ -814,21 +814,23 @@ class SnapperViewModel(
     fun requestOrderCancel(order: OrderDto) {
         val flow = state.value.orders
         val scope = orderScope() ?: return
-        if (flow.isSubmitting || flow.draft != null || flow.outcome == OrderOutcome.UNKNOWN || state.value.isLoading ||
-            !OrderForm.canCancel(order, state.value.user) || order !in state.value.snapshot?.orders.orEmpty()) return
+        if (flow.isSubmitting || flow.draft != null || flow.outcome == OrderOutcome.UNKNOWN || state.value.isLoading) return
+        val current = resolveOrderCancel(order, state.value)
         resetOrderFlow()
-        updateOrders { it.copy(pendingCancel = order, cancelScope = scope) }
+        if (current == null) { updateOrders { it.copy(issue = OrderIssue.STALE_CANCEL) }; return }
+        updateOrders { it.copy(pendingCancel = current, cancelScope = scope) }
     }
 
     fun confirmOrderCancel() {
         val client = session ?: return
         val flow = state.value.orders
-        val order = flow.pendingCancel ?: return
+        val offered = flow.pendingCancel ?: return
         val scope = flow.cancelScope ?: return
         if (flow.isSubmitting || flow.outcome == OrderOutcome.UNKNOWN) return
         val request = orderRevision
-        if (!orderCurrent(client, scope, request) || !OrderForm.canCancel(order, state.value.user) ||
-            order !in state.value.snapshot?.orders.orEmpty()) { resetOrderFlow(); return }
+        if (!orderCurrent(client, scope, request)) { resetOrderFlow(); return }
+        val order = resolveOrderCancel(offered, state.value)
+        if (order == null) { resetOrderFlow(); updateOrders { it.copy(issue = OrderIssue.STALE_CANCEL) }; return }
         updateOrders { it.copy(isSubmitting = true, outcome = null, issue = null) }
         orderMutation = viewModelScope.launch {
             try {

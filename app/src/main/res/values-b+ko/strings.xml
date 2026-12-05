@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">미실현 손익</string>
     <string name="instrument" formatted="false">종목</string>
     <string name="price" formatted="false">가격</string>
-    <string name="filled" formatted="false">체결됨</string>
     <string name="status" formatted="false">상태</string>
     <string name="side" formatted="false">방향</string>
     <string name="timeframe" formatted="false">주기</string>
@@ -51,9 +50,6 @@
     <string name="local_network_explanation" formatted="false">로컬 네트워크의 백엔드를 사용하려면 로그인 전에 로컬 네트워크 접근을 허용하세요. 공용 인터넷 백엔드에는 이 권한이 필요하지 않습니다.</string>
     <string name="local_network_allow" formatted="false">로컬 네트워크 허용</string>
     <string name="local_network_settings" formatted="false">앱 설정 열기</string>
-    <string name="order_new" formatted="false">새 주문</string>
-    <string name="order_entry" formatted="false">새 수동 주문</string>
-    <string name="order_confirm" formatted="false">주문 확정</string>
     <string name="order_quantity" formatted="false">수량</string>
     <string name="order_type" formatted="false">주문 유형</string>
     <string name="order_stop_price" formatted="false">스톱 가격</string>
@@ -170,8 +166,6 @@
     <string name="records_open" formatted="false">미체결</string>
     <string name="records_recent" formatted="false">최근</string>
     <string name="records_fills" formatted="false">체결</string>
-    <string name="records_refresh" formatted="false">새로고침</string>
-    <string name="records_fee" formatted="false">수수료</string>
     <string name="records_details" formatted="false">상세 정보</string>
     <string name="records_hide_details" formatted="false">닫기</string>
     <string name="records_thread" formatted="false">스레드</string>
@@ -589,4 +583,16 @@
     <string name="positions_direction_flat">포지션 없음</string>
     <string name="positions_row_avgprice">평단 %1$s</string>
     <string name="strategies_status_stopped">중지됨</string>
+    <string name="trading_order_title">새 주문</string>
+    <string name="orders_neworder_button">새 주문</string>
+    <string name="trading_order_venuesection">거래 플랫폼</string>
+    <string name="trading_order_ordersection">주문</string>
+    <string name="trading_order_risksection">리스크</string>
+    <string name="trading_order_cancel">취소</string>
+    <string name="orders_row_size">수량: %1$s</string>
+    <string name="orders_row_price">가격: %1$s</string>
+    <string name="orders_execution_filledatprice">체결: %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">수수료: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">취소</string>
+    <string name="orders_error_cancelfailed">주문을 취소하지 못했습니다. 다시 시도하세요.</string>
 </resources>

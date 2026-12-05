@@ -23,6 +23,22 @@ class NavStacksTest {
     }
 
     @Test
+    fun followKeepsAStateDrivenScreenOnTopOfItsTabWhateverTabIsSelected() {
+        val shown = NavStacks().follow(Route.ORDERS, Route.NEW_ORDER, true)
+        assertEquals(Route.HOME, shown.current)
+        assertEquals(listOf(Route.ORDERS, Route.NEW_ORDER), shown.stack(Route.ORDERS))
+        assertEquals(shown, shown.follow(Route.ORDERS, Route.NEW_ORDER, true))
+        assertEquals(listOf(Route.ORDERS), shown.follow(Route.ORDERS, Route.NEW_ORDER, false).stack(Route.ORDERS))
+        val nav = NavStacks()
+        assertEquals(nav, nav.follow(Route.ORDERS, Route.NEW_ORDER, false))
+        val buried = NavStacks(Route.ORDERS, mapOf(Route.ORDERS to listOf(NavStacks.root(Route.ORDERS), NavEntry(Route.NEW_ORDER, 3),
+            NavEntry(Route.MARKET, 4))), nextId = 5)
+        assertEquals(listOf(Route.ORDERS, Route.NEW_ORDER), buried.follow(Route.ORDERS, Route.NEW_ORDER, true).stack())
+        assertEquals(5, buried.follow(Route.ORDERS, Route.NEW_ORDER, true).currentEntry.id)
+        assertEquals(listOf(Route.ORDERS), buried.follow(Route.ORDERS, Route.NEW_ORDER, false).stack())
+    }
+
+    @Test
     fun encodedStacksRestoreAndIgnoreUnknownRoutes() {
         val nav = NavStacks().push(Route.HEALTH).select(Route.MORE).push(Route.SETTINGS).push(Route.NOTIFICATIONS)
         assertEquals(nav, NavStacks.decode(nav.encode()))

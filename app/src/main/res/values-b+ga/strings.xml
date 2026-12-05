@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">PnL neamhréadaithe</string>
     <string name="instrument" formatted="false">Ionstraim</string>
     <string name="price" formatted="false">Praghas</string>
-    <string name="filled" formatted="false">Forghníomhaithe</string>
     <string name="status" formatted="false">Stádas</string>
     <string name="side" formatted="false">Taobh</string>
     <string name="timeframe" formatted="false">Fráma ama</string>
@@ -51,9 +50,6 @@
     <string name="local_network_explanation" formatted="false">Má tá an backend ar do líonra áitiúil, ceadaigh rochtain ar an líonra áitiúil sula síníonn tú isteach. Ní theastaíonn an cead seo ó backends ar an idirlíon poiblí.</string>
     <string name="local_network_allow" formatted="false">Ceadaigh líonra áitiúil</string>
     <string name="local_network_settings" formatted="false">Oscail socruithe na haipe</string>
-    <string name="order_new" formatted="false">Ordú nua</string>
-    <string name="order_entry" formatted="false">Ordú láimhe nua</string>
-    <string name="order_confirm" formatted="false">Deimhnigh ordú</string>
     <string name="order_quantity" formatted="false">Cainníocht</string>
     <string name="order_type" formatted="false">Cineál ordaithe</string>
     <string name="order_stop_price" formatted="false">Praghas stoptha</string>
@@ -170,8 +166,6 @@
     <string name="records_open" formatted="false">Oscailte</string>
     <string name="records_recent" formatted="false">Le déanaí</string>
     <string name="records_fills" formatted="false">Forghníomhuithe orduithe</string>
-    <string name="records_refresh" formatted="false">Athnuaigh</string>
-    <string name="records_fee" formatted="false">Táille</string>
     <string name="records_details" formatted="false">Sonraí</string>
     <string name="records_hide_details" formatted="false">Dún</string>
     <string name="records_thread" formatted="false">Snáithe</string>
@@ -593,4 +587,16 @@
     <string name="positions_direction_flat">Gan suíomh</string>
     <string name="positions_row_avgprice">Meán %1$s</string>
     <string name="strategies_status_stopped">Stoptha</string>
+    <string name="trading_order_title">Ordú nua</string>
+    <string name="orders_neworder_button">Ordú nua</string>
+    <string name="trading_order_venuesection">Ardán</string>
+    <string name="trading_order_ordersection">Ordú</string>
+    <string name="trading_order_risksection">Riosca</string>
+    <string name="trading_order_cancel">Cealaigh</string>
+    <string name="orders_row_size">Méid: %1$s</string>
+    <string name="orders_row_price">Praghas: %1$s</string>
+    <string name="orders_execution_filledatprice">Forghníomhaithe %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Táille: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Cealaigh</string>
+    <string name="orders_error_cancelfailed">Níorbh fhéidir an t-ordú a chealú. Bain triail eile as.</string>
 </resources>

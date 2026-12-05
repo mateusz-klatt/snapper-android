@@ -24,7 +24,6 @@
     <string name="pnl" formatted="false">PnL chưa thực hiện</string>
     <string name="instrument" formatted="false">Công cụ</string>
     <string name="price" formatted="false">Giá</string>
-    <string name="filled" formatted="false">Đã khớp</string>
     <string name="status" formatted="false">Trạng thái</string>
     <string name="side" formatted="false">Chiều lệnh</string>
     <string name="timeframe" formatted="false">Khung thời gian</string>
@@ -51,9 +50,6 @@
     <string name="local_network_explanation" formatted="false">Với backend trên mạng cục bộ, hãy cho phép truy cập mạng cục bộ trước khi đăng nhập. Backend trên Internet công cộng không cần quyền này.</string>
     <string name="local_network_allow" formatted="false">Cho phép mạng cục bộ</string>
     <string name="local_network_settings" formatted="false">Mở cài đặt ứng dụng</string>
-    <string name="order_new" formatted="false">Lệnh mới</string>
-    <string name="order_entry" formatted="false">Lệnh thủ công mới</string>
-    <string name="order_confirm" formatted="false">Xác nhận lệnh</string>
     <string name="order_quantity" formatted="false">Số lượng</string>
     <string name="order_type" formatted="false">Loại lệnh</string>
     <string name="order_stop_price" formatted="false">Giá dừng</string>
@@ -170,8 +166,6 @@
     <string name="records_open" formatted="false">Đang mở</string>
     <string name="records_recent" formatted="false">Gần đây</string>
     <string name="records_fills" formatted="false">Khớp lệnh</string>
-    <string name="records_refresh" formatted="false">Làm mới</string>
-    <string name="records_fee" formatted="false">Phí</string>
     <string name="records_details" formatted="false">Chi tiết</string>
     <string name="records_hide_details" formatted="false">Đóng</string>
     <string name="records_thread" formatted="false">Luồng</string>
@@ -589,4 +583,16 @@
     <string name="positions_direction_flat">Không có vị thế</string>
     <string name="positions_row_avgprice">TB %1$s</string>
     <string name="strategies_status_stopped">Đã dừng</string>
+    <string name="trading_order_title">Lệnh mới</string>
+    <string name="orders_neworder_button">Lệnh mới</string>
+    <string name="trading_order_venuesection">Nền tảng giao dịch</string>
+    <string name="trading_order_ordersection">Lệnh</string>
+    <string name="trading_order_risksection">Rủi ro</string>
+    <string name="trading_order_cancel">Hủy</string>
+    <string name="orders_row_size">Khối lượng: %1$s</string>
+    <string name="orders_row_price">Giá: %1$s</string>
+    <string name="orders_execution_filledatprice">Đã khớp %1$s @ %2$s</string>
+    <string name="orders_execution_feewithasset">Phí: %1$s %2$s</string>
+    <string name="orders_row_swipecancel">Hủy</string>
+    <string name="orders_error_cancelfailed">Không thể hủy lệnh. Hãy thử lại.</string>
 </resources>
