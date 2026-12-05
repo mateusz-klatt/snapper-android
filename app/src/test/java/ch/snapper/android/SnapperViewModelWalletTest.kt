@@ -187,7 +187,7 @@ class SnapperViewModelWalletTest {
     @Test
     fun autoSelectFailureFallsBackGracefullyWithoutRetryLoop() = runTest(dispatcher) {
         // A definite server rejection proves the wallet did not change, so the unscoped snapshot stays current.
-        client.selectWalletAction = { throw httpFailure(503) }
+        client.selectWalletAction = { throw httpFailure(409) }
         val model = model()
         advanceUntilIdle()
 
@@ -292,6 +292,20 @@ class SnapperViewModelWalletTest {
         assertEquals("wallet-one", model.state.value.user?.activeWalletPublicId)
         assertEquals("wallet-one", model.state.value.snapshot?.user?.activeWalletPublicId)
         assertNull(model.state.value.error)
+    }
+
+    @Test
+    fun gatewayHttpFailureOnAutoSelectReloadsCanonicalScopeInsteadOfFallingBack() = runTest(dispatcher) {
+        // A 5xx from a gateway may follow a rotation the backend already applied: never trust the old scope.
+        client.selectWalletAction = { throw httpFailure(502) }
+        val model = model()
+        advanceUntilIdle()
+
+        model.login("alice", "pw")
+        advanceUntilIdle()
+
+        assertEquals(listOf("wallet-one"), client.selectWalletCalls)
+        assertEquals(2, client.snapshotCalls)
     }
 
     @Test

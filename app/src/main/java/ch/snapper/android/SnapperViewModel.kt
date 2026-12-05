@@ -503,11 +503,11 @@ class SnapperViewModel(
             } catch (error: Exception) {
                 if (error is SessionExpiredException || (error is HttpException && error.code() == 401)) throw error
                 if (request != revision || session !== client) return
-                // Only a definite server rejection proves the wallet did not change, so only then is the
-                // unscoped snapshot still current. Any other failure (I/O or decoding after the request was
-                // sent, cookie persistence) may follow a rotation the server already applied: reload the
-                // canonical scope instead of trusting the old one.
-                if (error is HttpException && sameScope(snapshot.user, client.user.value)) {
+                // Only a definite client-error rejection (4xx other than 408) proves the wallet did not change,
+                // so only then is the unscoped snapshot still current. Any other failure (5xx or 408 from a
+                // gateway, I/O or decoding after the request was sent, cookie persistence) may follow a rotation
+                // the server already applied: reload the canonical scope instead of trusting the old one.
+                if (isDefiniteRejection(error) && sameScope(snapshot.user, client.user.value)) {
                     publishSnapshot(client, request, snapshot)
                 } else {
                     reloadCanonicalScope(client, request)
@@ -527,6 +527,9 @@ class SnapperViewModel(
         }
         publishSnapshot(client, request, snapshot)
     }
+
+    private fun isDefiniteRejection(error: Exception): Boolean =
+        error is HttpException && error.code() in 400..499 && error.code() != 408
 
     /**
      * Reads /me plus the snapshot once and publishes whatever scope the server reports now, resetting
