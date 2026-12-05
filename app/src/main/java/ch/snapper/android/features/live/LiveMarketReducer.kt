@@ -14,6 +14,8 @@ data class LiveMarketState(
     val live: Map<Instant, LiveMarketFrame.Candle> = emptyMap(),
     val tick: LiveMarketFrame.Tick? = null,
     val watermarks: Map<Pair<String, String>, Long> = emptyMap(),
+    /** A same-socket refresh is in flight: the chart keeps showing its candles, and accepted socket candles, meanwhile. */
+    val refreshing: Boolean = false,
 )
 
 object LiveMarketReducer {
@@ -25,15 +27,16 @@ object LiveMarketReducer {
      * Starts a new generation for [selection]. [keepWatermarks] marks a REST-only refresh of the same selection on the same
      * subscription: it carries the replay watermarks, so a frame the socket already delivered cannot count again, and with
      * them the data those frames delivered: the last tick, and the live candles as the refresh's pending candles, which
-     * the snapshot merges like buffered frames whether it returns rows, none, or fails. A new selection or a replaced
-     * socket/subscription starts from nothing.
+     * the snapshot merges like buffered frames whether it returns rows, none, or fails. The displayed candles stay on
+     * screen while it loads, and a failed refresh keeps them. A new selection or a replaced socket/subscription starts
+     * from nothing.
      */
     fun select(state: LiveMarketState, selection: LiveSelection, keepWatermarks: Boolean = false): LiveMarketState {
         if (!LiveFrameDecoder.validSelection(selection)) return reset(state)
         val fresh = LiveMarketState(state.generation + 1, selection, loading = true)
         if (!keepWatermarks || selection != state.selection) return fresh
-        return fresh.copy(watermarks = state.watermarks, tick = state.tick,
-            pending = bounded(state.live + state.pending, MAX_PENDING))
+        return fresh.copy(watermarks = state.watermarks, tick = state.tick, candles = state.candles,
+            pending = bounded(state.live + state.pending, MAX_PENDING), refreshing = true)
     }
 
     fun reset(state: LiveMarketState): LiveMarketState = LiveMarketState(generation = state.generation + 1)
@@ -69,14 +72,15 @@ object LiveMarketReducer {
         val accepted = state.pending.filter { (time, frame) -> replacesSnapshot(frame, valid[time], now) }
         val merged = (valid + accepted.mapValues { stampedValue(it.value) }).toSortedMap().entries.toList().takeLast(MAX_CANDLES)
         val retained = merged.map { it.key }.toSet()
-        return state.copy(loading = false, snapshotFailed = false, candles = merged.map { it.value },
+        return state.copy(loading = false, snapshotFailed = false, refreshing = false, candles = merged.map { it.value },
             live = accepted.filterKeys { it in retained }, pending = emptyMap())
     }
 
     /** Streaming continues if REST fails; preserve the failure independently of usable live candles. */
     fun snapshotFailed(state: LiveMarketState, generation: Long, now: Instant): LiveMarketState {
         if (generation != state.generation || !state.loading) return state
-        return snapshot(state, generation, emptyList(), now).copy(snapshotFailed = true)
+        val kept = if (state.refreshing) state.candles else emptyList()
+        return snapshot(state, generation, kept, now).copy(snapshotFailed = true)
     }
 
     private fun snapshotRow(row: CandleDto, selection: LiveSelection, now: Instant): Pair<Instant, CandleDto>? {
@@ -90,13 +94,21 @@ object LiveMarketReducer {
         val previous = state.pending[frame.openAt] ?: state.live[frame.openAt]
         if (!newer(frame.stamp, previous?.stamp)) return state
         if (previous?.complete == true && !frame.complete) return state
-        if (state.loading) return state.copy(pending = bounded(state.pending + (frame.openAt to frame), MAX_PENDING))
-        val rows = state.candles.associateBy { Instant.parse(it.openAt) }
-        if (previous == null && !replacesSnapshot(frame, rows[frame.openAt], frame.stamp.timestamp)) return state
-        if (rows.isNotEmpty() && frame.openAt !in rows && frame.openAt < rows.keys.max()) return state
-        val merged = (rows + (frame.openAt to stampedValue(frame))).toSortedMap().entries.toList().takeLast(MAX_CANDLES)
-        val retained = merged.map { it.key }.toSet()
-        return state.copy(candles = merged.map { it.value }, live = (state.live + (frame.openAt to frame)).filterKeys { it in retained })
+        if (state.loading) {
+            val buffered = state.copy(pending = bounded(state.pending + (frame.openAt to frame), MAX_PENDING))
+            return if (state.refreshing) buffered.copy(candles = displayed(state.candles, frame, previous) ?: state.candles) else buffered
+        }
+        val merged = displayed(state.candles, frame, previous) ?: return state
+        val retained = merged.map { Instant.parse(it.openAt) }.toSet()
+        return state.copy(candles = merged, live = (state.live + (frame.openAt to frame)).filterKeys { it in retained })
+    }
+
+    /** [candles] with [frame] merged in, or null when the frame may not replace what the chart shows. */
+    private fun displayed(candles: List<CandleDto>, frame: LiveMarketFrame.Candle, previous: LiveMarketFrame.Candle?): List<CandleDto>? {
+        val rows = candles.associateBy { Instant.parse(it.openAt) }
+        if (previous == null && !replacesSnapshot(frame, rows[frame.openAt], frame.stamp.timestamp)) return null
+        if (rows.isNotEmpty() && frame.openAt !in rows && frame.openAt < rows.keys.max()) return null
+        return (rows + (frame.openAt to stampedValue(frame))).toSortedMap().entries.toList().takeLast(MAX_CANDLES).map { it.value }
     }
 
     private fun stampedValue(frame: LiveMarketFrame.Candle): CandleDto = frame.value.copy(

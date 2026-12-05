@@ -166,7 +166,11 @@ class LiveCoordinatorTest {
 
         // Retry, REST returns no matching candle: the retained live candle and last price stay on screen.
         coordinator.selectMarket(selection, forceRefresh = true); runCurrent()
+        // While the retry is in flight, before the REST callback, the chart and last price stay visible.
+        assertTrue(coordinator.state.market.loading)
+        assertEquals(listOf(candle), coordinator.state.market.candles)
         assertEquals(tick, coordinator.state.market.tick)
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
         coordinator.snapshotCompleted(snapshots.last(), emptyList())
         assertEquals(listOf(candle), coordinator.state.market.candles)
         assertEquals(tick, coordinator.state.market.tick)
@@ -175,6 +179,7 @@ class LiveCoordinatorTest {
 
         // Retry, REST fails again: the same.
         coordinator.selectMarket(selection, forceRefresh = true); runCurrent()
+        assertEquals(listOf(candle), coordinator.state.market.candles)
         coordinator.snapshotFailed(snapshots.last())
         assertEquals(3, snapshots.size)
         assertEquals(listOf(candle), coordinator.state.market.candles)
@@ -186,6 +191,15 @@ class LiveCoordinatorTest {
         assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
         socket.tick(seq = 3); runCurrent()
         assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+
+        // A candle the socket delivers while a retry is in flight is shown at once; REST still merges on completion.
+        coordinator.selectMarket(selection, forceRefresh = true); runCurrent()
+        socket.candle(seq = 11, complete = false, close = "2"); runCurrent()
+        assertTrue(coordinator.state.market.loading)
+        assertEquals(java.math.BigDecimal("2"), coordinator.state.market.candles.single().close)
+        coordinator.snapshotCompleted(snapshots.last(), emptyList())
+        assertFalse(coordinator.state.market.loading)
+        assertEquals(java.math.BigDecimal("2"), coordinator.state.market.candles.single().close)
         coordinator.invalidate()
     }
 
@@ -477,11 +491,11 @@ class LiveCoordinatorTest {
                 "public_id":"tick-$seq","timestamp":"2026-10-16T12:00:00Z","exchange":"venue","instrument":"BTC",
                 "last":"1","volume":"1"}""".toByteArray())
         }
-        fun candle(seq: Int, complete: Boolean) {
+        fun candle(seq: Int, complete: Boolean, close: String = "1") {
             observer.frame("""{"type":"candle","topic":"market.venue.BTC.candles.1m","session_id":"publisher",
                 "sequence_id":$seq,"public_id":"candle-$seq","timestamp":"2026-10-16T12:00:00Z","exchange":"venue",
                 "instrument":"BTC","timeframe":"1m","open_at":"2026-10-16T11:59:00Z","complete":$complete,
-                "open":"1","high":"1","low":"1","close":"1","volume":"1"}""".toByteArray())
+                "open":"$close","high":"$close","low":"$close","close":"$close","volume":"1"}""".toByteArray())
         }
         fun event(type: String, topic: String, seq: Int = 1, wallet: String = "w") {
             observer.frame("""{"type":"$type","topic":"$topic","session_id":"publisher","sequence_id":$seq,"public_id":"event-$seq","timestamp":"2026-10-16T12:00:00Z","wallet_public_id":"$wallet"}""".toByteArray())
