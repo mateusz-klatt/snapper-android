@@ -14,6 +14,16 @@ import ch.snapper.android.data.OrderScope
 import ch.snapper.android.data.OrderRejectedException
 import ch.snapper.android.data.OrderOutcomeUnknownException
 import ch.snapper.android.data.OrderScopeChangedException
+import ch.snapper.android.data.Envelope
+import ch.snapper.android.data.MemoryPendingSlots
+import ch.snapper.android.data.PendingLoad
+import ch.snapper.android.data.PendingOrderRecord
+import ch.snapper.android.data.PendingOrderStore
+import ch.snapper.android.data.PendingSlots
+import ch.snapper.android.data.encodeOrderWire
+import ch.snapper.android.data.PendingPhase
+import ch.snapper.android.data.PendingOutcome
+import kotlinx.serialization.SerializationException
 import java.io.IOException
 import java.math.BigDecimal
 import kotlinx.coroutines.Dispatchers
@@ -46,6 +56,9 @@ class SnapperViewModelTest {
     private val settings = FakeSettingsStore()
     private val client = FakeSessionClient()
     private val origins = mutableListOf<String>()
+    private val slots = TestSlots()
+    private val store = PendingOrderStore(slots, dispatcher)
+    private val namespace = PendingOrderRecord.namespace("https://snapper.example", "")
 
     @Before
     fun setUp() {
@@ -59,7 +72,7 @@ class SnapperViewModelTest {
     }
 
     private fun model(defaultOrigin: String = "https://snapper.example"): SnapperViewModel =
-        SnapperViewModel(settings, { origin -> origins.add(origin); client }, defaultOrigin, false)
+        SnapperViewModel(settings, { origin -> origins.add(origin); client }, defaultOrigin, false, pendingOrders = store)
             .also { models.put("snapper", it) }
 
     @Test
@@ -294,151 +307,449 @@ class SnapperViewModelTest {
         assertNull(model.state.value.error)
     }
 
-    @Test
-    fun ambiguousOutcomeFreezesIntentAndOnlyExplicitRetryReusesIt() = runTest(dispatcher) {
-        client.restoredUser = tradingProfile()
-        val model = model()
-        advanceUntilIdle()
+    private suspend fun unknownOrder(model: SnapperViewModel): CreateOrderPayload {
         readyOrder(model)
-        val review = requireNotNull(model.state.value.orders.review)
+        val body = requireNotNull(model.state.value.orders.review).body
         client.createAction = { throw OrderOutcomeUnknownException(IOException("Lost response")) }
         model.submitOrder()
-        advanceUntilIdle()
-        assertEquals(OrderOutcome.UNKNOWN, model.state.value.orders.outcome)
-        model.editOrder()
-        model.updateOrderDraft(OrderDraft(quantity = "99"))
-        model.openOrder()
-        model.submitOrder()
-        advanceUntilIdle()
-        assertEquals(review, model.state.value.orders.review)
-        assertEquals(1, client.created.size)
-        model.actions.orders.dismiss()
-        assertTrue(model.state.value.orders.isDismissed)
-        assertEquals(review, model.state.value.orders.review)
-        model.openOrder()
-        assertFalse(model.state.value.orders.isDismissed)
-        assertEquals(review, model.state.value.orders.review)
-        client.createAction = { plan() }
-        model.submitOrder(retry = true)
-        advanceUntilIdle()
-        assertEquals(listOf(review.body, review.body), client.created)
-        assertEquals(OrderOutcome.CREATED, model.state.value.orders.outcome)
+        dispatcher.scheduler.advanceUntilIdle()
+        return body
     }
 
     @Test
-    fun idempotencyConflictStaysAmbiguousAndKnownRejectionCanBeEditedWithNewKey() = runTest(dispatcher) {
+    fun writeAheadPersistsSendingBeforeTheRequestAndAFailedSaveSendsNothing() = runTest(dispatcher) {
         client.restoredUser = tradingProfile()
         val model = model()
         advanceUntilIdle()
         readyOrder(model)
-        val first = requireNotNull(model.state.value.orders.review)
+        slots.failSave = true
+        model.submitOrder()
+        advanceUntilIdle()
+        assertTrue(client.created.isEmpty())
+        assertEquals(OrderIssue.SAVE_FAILED, model.state.value.orders.issue)
+        slots.failSave = false
+        var phase: PendingPhase? = null
+        client.createAction = { phase = slots.read(namespace).record?.phase; plan() }
+        model.submitOrder()
+        advanceUntilIdle()
+        assertEquals(PendingPhase.SENDING, phase)
+        assertEquals(OrderOutcome.CREATED, model.state.value.orders.outcome)
+        assertNull(slots.read(namespace).record)
+    }
+
+    @Test
+    fun unknownCreateBlocksNewKeysAndRetryReplaysTheExactPersistedPayload() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        val body = unknownOrder(model)
+        val unresolved = requireNotNull(model.state.value.orders.unresolved)
+        assertEquals(body, unresolved.body)
+        assertTrue(unresolved.canRetry)
+        assertNull(model.state.value.orders.review)
+        assertEquals(PendingPhase.UNKNOWN, slots.read(namespace).record?.phase)
+        model.openOrder()
+        model.reviewOrder()
+        model.submitOrder()
+        advanceUntilIdle()
+        assertNull(model.state.value.orders.draft)
+        assertEquals(1, client.created.size)
+        client.createAction = { plan() }
+        model.submitOrder(retry = true)
+        advanceUntilIdle()
+        assertEquals(listOf(body, body), client.created)
+        assertEquals(OrderOutcome.CREATED, model.state.value.orders.outcome)
+        assertNull(model.state.value.orders.unresolved)
+        assertNull(slots.read(namespace).record)
+    }
+
+    @Test
+    fun reviewKeepsTheKeyForTheSamePayloadAndADefiniteFirstRejectionReleasesIt() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        val first = requireNotNull(model.state.value.orders.review).body
+        model.editOrder()
+        model.reviewOrder()
+        assertEquals(first.idempotencyKey, model.state.value.orders.review?.body?.idempotencyKey)
         client.createAction = { throw OrderRejectedException(422, "caps_violation") }
         model.submitOrder()
         advanceUntilIdle()
         assertEquals(OrderIssue.CAPS_VIOLATION, model.state.value.orders.issue)
+        assertNull(model.state.value.orders.unresolved)
+        assertNull(slots.read(namespace).record)
         model.editOrder()
         model.updateOrderDraft(requireNotNull(model.state.value.orders.draft).copy(quantity = "2"))
         model.reviewOrder()
-        assertTrue(first.body.idempotencyKey != model.state.value.orders.review?.body?.idempotencyKey)
-        client.createAction = { throw OrderRejectedException(409) }
-        model.submitOrder()
-        advanceUntilIdle()
-        assertEquals(OrderOutcome.UNKNOWN, model.state.value.orders.outcome)
-        model.editOrder()
-        assertTrue(model.state.value.orders.review != null)
+        assertTrue(first.idempotencyKey != model.state.value.orders.review?.body?.idempotencyKey)
     }
 
     @Test
-    fun rejectedRetriesCannotResolveAnEarlierUnknownSubmissionOrRemintItsKey() = runTest(dispatcher) {
-        client.restoredUser = tradingProfile()
-        val model = model()
-        advanceUntilIdle()
-        readyOrder(model)
-        val review = requireNotNull(model.state.value.orders.review)
-        client.createAction = { throw OrderOutcomeUnknownException(IOException("Lost first response")) }
-        model.submitOrder()
-        advanceUntilIdle()
-        val rejections = listOf(
-            OrderRejectedException(422, "instrument_market_data_only") to OrderIssue.OBSERVATION_ONLY,
-            OrderRejectedException(403) to OrderIssue.FORBIDDEN,
+    fun resultMatrixForFirstAttemptsAndRetries() = runTest(dispatcher) {
+        val unknown = { cause: Exception -> OrderOutcomeUnknownException(cause) }
+        val http = { code: Int -> HttpException(Response.error<Unit>(code, "x".toResponseBody())) }
+        val cases = listOf(
+            null to listOf(CreateResult.CREATED, CreateResult.CREATED),
+            OrderRejectedException(409) to listOf(CreateResult.ALREADY_SUBMITTED, CreateResult.ALREADY_SUBMITTED),
+            OrderRejectedException(409, "idempotency_key_reused") to listOf(CreateResult.ALREADY_SUBMITTED, CreateResult.ALREADY_SUBMITTED),
+            OrderRejectedException(422, "caps_violation") to listOf(CreateResult.REJECTED, CreateResult.UNKNOWN),
+            OrderRejectedException(403) to listOf(CreateResult.REJECTED, CreateResult.UNKNOWN),
+            OrderRejectedException(401) to listOf(CreateResult.UNKNOWN, CreateResult.UNKNOWN),
+            unknown(http(408)) to listOf(CreateResult.UNKNOWN, CreateResult.UNKNOWN),
+            unknown(http(503)) to listOf(CreateResult.UNKNOWN, CreateResult.UNKNOWN),
+            unknown(IOException("Reset")) to listOf(CreateResult.UNKNOWN, CreateResult.UNKNOWN),
+            unknown(SerializationException("Bad body")) to listOf(CreateResult.UNKNOWN, CreateResult.UNKNOWN),
         )
-        for ((rejection, issue) in rejections) {
-            client.createAction = { delay(100); throw rejection }
-            model.submitOrder(retry = true)
-            assertEquals(OrderOutcome.UNKNOWN, model.state.value.orders.outcome)
-            assertTrue(model.state.value.orders.isSubmitting)
-            model.submitOrder(retry = true)
+        for ((error, expected) in cases) for (retry in listOf(false, true)) {
+            slots.remove(namespace)
+            client.restoredUser = tradingProfile()
+            val model = model()
             advanceUntilIdle()
-            assertEquals(OrderOutcome.UNKNOWN, model.state.value.orders.outcome)
-            assertEquals(issue, model.state.value.orders.issue)
-            assertFalse(model.state.value.orders.isSubmitting)
-            model.editOrder()
-            model.updateOrderDraft(requireNotNull(model.state.value.orders.draft).copy(quantity = "9"))
-            model.actions.orders.dismiss()
-            assertTrue(model.state.value.orders.isDismissed)
-            model.openOrder()
-            model.reviewOrder()
-            model.submitOrder()
+            if (retry) unknownOrder(model) else readyOrder(model)
+            client.createAction = { error?.let { throw it }; plan() }
+            model.submitOrder(retry)
             advanceUntilIdle()
-            assertEquals(review, model.state.value.orders.review)
-            assertEquals(OrderOutcome.UNKNOWN, model.state.value.orders.outcome)
-            assertFalse(model.state.value.orders.isDismissed)
+            val result = expected[if (retry) 1 else 0]
+            val record = slots.read(namespace).record
+            val message = "$error retry=$retry"
+            assertEquals(message, result in setOf(CreateResult.UNKNOWN, CreateResult.ALREADY_SUBMITTED), record != null)
+            assertEquals(message, result == CreateResult.ALREADY_SUBMITTED, record?.alreadySubmitted == true)
+            assertEquals(message, record != null, model.state.value.orders.unresolved != null)
+            assertEquals(message, result == CreateResult.UNKNOWN, model.state.value.orders.unresolved?.canRetry == true)
+            assertEquals(message, if (result == CreateResult.CREATED) OrderOutcome.CREATED else null, model.state.value.orders.outcome)
+            assertEquals(message, result == CreateResult.REJECTED, model.state.value.orders.review != null)
+            if (record != null) assertEquals(message, client.created.first().idempotencyKey, record.idempotencyKey)
+            client.created.clear()
+            models.clear()
         }
-        assertEquals(List(3) { review.body }, client.created)
-        client.createAction = { plan() }
-        model.submitOrder(retry = true)
-        advanceUntilIdle()
-        assertEquals(List(4) { review.body }, client.created)
-        assertEquals(OrderOutcome.CREATED, model.state.value.orders.outcome)
-        assertNull(model.state.value.orders.review)
     }
 
     @Test
-    fun realPermissionScopeChangeStillClearsHistoricallyUnknownIntentDuringRetry() = runTest(dispatcher) {
+    fun retryCapsRejectionStaysUnknownWithTheSameKey() = runTest(dispatcher) {
         client.restoredUser = tradingProfile()
         val model = model()
         advanceUntilIdle()
-        readyOrder(model)
-        client.createAction = { throw OrderOutcomeUnknownException(IOException("Lost response")) }
-        model.submitOrder()
-        advanceUntilIdle()
-        client.createAction = {
-            withContext(NonCancellable) {
-                delay(100)
-                throw OrderRejectedException(403)
-            }
-        }
+        val body = unknownOrder(model)
+        client.createAction = { throw OrderRejectedException(422, "caps_violation") }
         model.submitOrder(retry = true)
-        runCurrent()
-        client.user.value = tradingProfile().copy(effectivePermissions = emptyList())
-        runCurrent()
-        assertEquals(OrderFlowState(), model.state.value.orders)
         advanceUntilIdle()
-        assertEquals(OrderFlowState(), model.state.value.orders)
+        assertEquals(OrderIssue.CAPS_VIOLATION, model.state.value.orders.issue)
+        assertTrue(requireNotNull(model.state.value.orders.unresolved).canRetry)
+        assertEquals(1, slots.read(namespace).record?.attempts)
+        model.openOrder()
+        assertNull(model.state.value.orders.draft)
+        assertEquals(listOf(body, body), client.created)
     }
 
     @Test
-    fun scopeChangesDropLateMutationSuccessAndFailure() = runTest(dispatcher) {
+    fun retryIsBoundToTheExactScopeAndParkedIntentsCanStillBeAcknowledged() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        unknownOrder(model)
+        for (changed in listOf(tradingProfile().copy(activeWalletPublicId = "wallet-b"), tradingProfile().copy(delegatePublicId = "delegate"),
+            tradingProfile().copy(primaryOperatorPublicId = "desk"), tradingProfile().copy(effectivePermissions = listOf("create:orders")))) {
+            client.user.value = changed
+            runCurrent()
+            assertFalse(requireNotNull(model.state.value.orders.unresolved).canRetry)
+            model.submitOrder(retry = true)
+            advanceUntilIdle()
+            assertEquals(1, client.created.size)
+        }
+        client.user.value = tradingProfile()
+        runCurrent()
+        assertTrue(requireNotNull(model.state.value.orders.unresolved).canRetry)
+        client.user.value = tradingProfile().copy(activeWalletPublicId = "gone")
+        runCurrent()
+        assertNull(model.state.value.snapshot)
+        model.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertNull(model.state.value.orders.unresolved)
+        assertNull(slots.read(namespace).record)
+    }
+
+    @Test
+    fun scopeChangeDuringSubmitParksTheIntentAndTheLateResultStillUpdatesTheStore() = runTest(dispatcher) {
         for (fail in listOf(false, true)) {
+            slots.remove(namespace)
             client.restoredUser = tradingProfile()
             val model = model()
             advanceUntilIdle()
             readyOrder(model)
-            client.createAction = {
-                withContext(NonCancellable) {
-                    delay(100)
-                    if (fail) throw IOException("Late failure")
-                    plan()
-                }
-            }
+            client.createAction = { withContext(NonCancellable) { delay(100); if (fail) throw OrderOutcomeUnknownException(IOException("Late")); plan() } }
             model.submitOrder()
             runCurrent()
             client.user.value = tradingProfile().copy(effectivePermissions = emptyList())
             runCurrent()
-            assertEquals(OrderFlowState(), model.state.value.orders)
+            assertFalse(requireNotNull(model.state.value.orders.unresolved).canRetry)
             advanceUntilIdle()
-            assertEquals(OrderFlowState(), model.state.value.orders)
+            assertEquals(fail, slots.read(namespace).record != null)
+            assertEquals(fail, model.state.value.orders.unresolved != null)
+            assertNull(model.state.value.orders.outcome)
+            models.clear()
         }
+    }
+
+    @Test
+    fun restoreShowsSendingAsUnknownOnlyForTheSameIdentityAndBackend() = runTest(dispatcher) {
+        val body = requireNotNull(OrderForm.build(OrderDraft("kraken", "instrument-a", quantity = "1", price = "2"), instrument(),
+            WalletDto("wallet-a", "Selected wallet", isPaper = true), "persisted-key"))
+        val record = PendingOrderRecord.create("https://snapper.example", OrderScope.from(tradingProfile()), "Selected wallet",
+            body, encodeOrderWire(Envelope(body, type = "create_order_command")), 0L)
+        slots.write(record)
+        client.restoredUser = tradingProfile().copy(publicId = "someone-else")
+        val stranger = model()
+        advanceUntilIdle()
+        assertNull(stranger.state.value.orders.unresolved)
+        models.clear()
+        client.restoredUser = tradingProfile()
+        val other = model("https://other.example")
+        advanceUntilIdle()
+        assertNull(other.state.value.orders.unresolved)
+        models.clear()
+        val restored = model()
+        advanceUntilIdle()
+        val unresolved = requireNotNull(restored.state.value.orders.unresolved)
+        assertTrue(unresolved.canRetry)
+        assertEquals("persisted-key", unresolved.body?.idempotencyKey)
+        restored.submitOrder(retry = true)
+        advanceUntilIdle()
+        assertEquals(listOf("persisted-key"), client.created.map { it.idempotencyKey })
+    }
+
+    @Test
+    fun unreadableRecordIsAcknowledgeOnlyThenDeleted() = runTest(dispatcher) {
+        slots.unreadable = true
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        val unresolved = requireNotNull(model.state.value.orders.unresolved)
+        assertFalse(unresolved.canRetry)
+        model.openOrder()
+        assertNull(model.state.value.orders.draft)
+        model.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertTrue(slots.deleted.contains(namespace))
+        assertNull(model.state.value.orders.unresolved)
+    }
+
+    @Test
+    fun logoutWarnsButKeepsTheRecordAndTheSameIdentityGetsItBack() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        unknownOrder(model)
+        assertTrue(model.state.value.orders.unresolved != null)
+        model.logout()
+        advanceUntilIdle()
+        assertNull(model.state.value.user)
+        assertNull(model.state.value.orders.unresolved)
+        assertTrue(slots.read(namespace).record != null)
+        client.loginAction = { tradingProfile() }
+        model.login("alice", "secret")
+        advanceUntilIdle()
+        assertTrue(requireNotNull(model.state.value.orders.unresolved).canRetry)
+    }
+
+    @Test
+    fun twoViewModelsShareTheStoreAndOnlyTheFirstReservesTheSlot() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val first = model()
+        val second = SnapperViewModel(settings, { client }, "https://snapper.example", false, pendingOrders = store)
+            .also { models.put("second", it) }
+        advanceUntilIdle()
+        readyOrder(first)
+        readyOrder(second)
+        val sent = requireNotNull(first.state.value.orders.review).body
+        client.createAction = { delay(100); throw OrderOutcomeUnknownException(IOException("Lost")) }
+        first.submitOrder()
+        second.submitOrder()
+        advanceUntilIdle()
+        assertEquals(listOf(sent), client.created)
+        assertEquals(sent.idempotencyKey, slots.read(namespace).record?.idempotencyKey)
+        assertFalse(second.state.value.orders.isSubmitting)
+        assertEquals(sent, second.state.value.orders.unresolved?.body)
+    }
+
+    private fun secondModel(): SnapperViewModel = SnapperViewModel(settings, { client }, "https://snapper.example", false, pendingOrders = store)
+        .also { models.put("second-${models.keys().size}", it) }
+
+    @Test
+    fun anotherInstanceCannotRetryOrAcknowledgeALiveSend() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val first = model()
+        val second = secondModel()
+        advanceUntilIdle()
+        val body = unknownOrder(first)
+        assertTrue(requireNotNull(second.state.value.orders.unresolved).canRetry)
+        client.createAction = { delay(100); plan() }
+        first.submitOrder(retry = true)
+        runCurrent()
+        val seen = requireNotNull(second.state.value.orders.unresolved)
+        assertTrue(seen.busy)
+        assertFalse(seen.canRetry)
+        second.submitOrder(retry = true)
+        second.actions.orders.acknowledgeUnknown()
+        runCurrent()
+        assertEquals(body.idempotencyKey, slots.read(namespace).record?.idempotencyKey)
+        advanceUntilIdle()
+        assertEquals(listOf(body, body), client.created)
+        assertNull(slots.read(namespace).record)
+        assertNull(second.state.value.orders.unresolved)
+    }
+
+    @Test
+    fun unreadableAcknowledgeIsRefusedWhileASendIsLiveInTheSameNamespace() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val first = model()
+        val second = secondModel()
+        advanceUntilIdle()
+        readyOrder(first)
+        client.createAction = { delay(100); throw OrderOutcomeUnknownException(IOException("Lost")) }
+        first.submitOrder()
+        runCurrent()
+        assertEquals(setOf(namespace), store.state.value.inFlight)
+        slots.unreadable = true
+        second.actions.orders.checkStatus()
+        runCurrent()
+        val seen = requireNotNull(second.state.value.orders.unresolved)
+        assertNull(seen.body)
+        assertTrue(seen.busy)
+        second.actions.orders.acknowledgeUnknown()
+        first.actions.orders.acknowledgeUnknown()
+        runCurrent()
+        assertTrue(slots.deleted.isEmpty())
+        slots.unreadable = false
+        advanceUntilIdle()
+        assertTrue(slots.read(namespace).record != null)
+        assertTrue(slots.deleted.isEmpty())
+        assertTrue(store.state.value.inFlight.isEmpty())
+    }
+
+    @Test
+    fun acknowledgeOrRetryCancelledBeforeItStartsLeavesNoClaim() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val first = model()
+        advanceUntilIdle()
+        unknownOrder(first)
+        first.actions.orders.acknowledgeUnknown()
+        first.submitOrder(retry = true)
+        models.clear()
+        advanceUntilIdle()
+        assertTrue(store.state.value.inFlight.isEmpty())
+        assertEquals(1, client.created.size)
+        val second = secondModel()
+        advanceUntilIdle()
+        second.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertNull(slots.read(namespace).record)
+    }
+
+    @Test
+    fun sharedSlotFlowUpdatesTheOtherInstanceLive() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val first = model()
+        val second = secondModel()
+        advanceUntilIdle()
+        assertNull(second.state.value.orders.unresolved)
+        readyOrder(first)
+        client.createAction = { delay(100); throw OrderOutcomeUnknownException(IOException("Lost")) }
+        first.submitOrder()
+        runCurrent()
+        assertTrue(requireNotNull(second.state.value.orders.unresolved).busy)
+        second.openOrder()
+        assertNull(second.state.value.orders.draft)
+        advanceUntilIdle()
+        assertTrue(requireNotNull(second.state.value.orders.unresolved).canRetry)
+        first.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertNull(second.state.value.orders.unresolved)
+    }
+
+    @Test
+    fun settleStorageFailureKeepsTheSlotGatedAndClearLocalRecordRetries() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        slots.failRemove = true
+        model.submitOrder()
+        advanceUntilIdle()
+        assertEquals(OrderOutcome.CREATED, model.state.value.orders.outcome)
+        val stuck = requireNotNull(model.state.value.orders.unresolved)
+        assertEquals(PendingOutcome.CREATED, stuck.knownOutcome)
+        assertFalse(stuck.canRetry)
+        model.openOrder()
+        assertNull(model.state.value.orders.draft)
+        model.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertEquals(OrderIssue.SAVE_FAILED, model.state.value.orders.issue)
+        assertTrue(slots.read(namespace).record != null)
+        slots.failRemove = false
+        model.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertNull(slots.read(namespace).record)
+        assertNull(model.state.value.orders.unresolved)
+        assertEquals(1, client.created.size)
+    }
+
+    @Test
+    fun retryCannotDoubleFireAndTheGateCoversCancelWalletAndLogout() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        val body = unknownOrder(model)
+        client.createAction = { delay(100); plan() }
+        model.submitOrder(retry = true)
+        model.submitOrder(retry = true)
+        assertTrue(model.state.value.orders.isSubmitting)
+        model.requestOrderCancel(OrderDto("order-a", "client-order-a", "BTC-USD", "kraken", "buy", "open", "limit",
+            BigDecimal.ONE, BigDecimal.ZERO, "2026-10-15T00:00:00Z", walletPublicId = "wallet-a", planPublicId = "plan-a"))
+        model.selectWallet("wallet-b")
+        model.logout()
+        runCurrent()
+        assertNull(model.state.value.orders.pendingCancel)
+        assertEquals("wallet-a", model.state.value.user?.activeWalletPublicId)
+        advanceUntilIdle()
+        assertEquals(listOf(body, body), client.created)
+        assertEquals(OrderOutcome.CREATED, model.state.value.orders.outcome)
+    }
+
+    @Test
+    fun confirmDispatchesOnlyWithTheTokenOfTheCurrentReview() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        val stale = requireNotNull(model.state.value.orders.review).token
+        model.editOrder()
+        model.submitOrder(token = stale)
+        model.reviewOrder()
+        val current = requireNotNull(model.state.value.orders.review)
+        model.submitOrder(token = stale)
+        advanceUntilIdle()
+        assertTrue(client.created.isEmpty())
+        model.actions.orders.confirm(current.token)
+        advanceUntilIdle()
+        assertEquals(listOf(current.body), client.created)
+    }
+
+    @Test
+    fun firstPostReturning401StaysUnknownAndTheSameIdentityGetsItBack() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        client.createAction = { client.user.value = null; throw OrderRejectedException(401) }
+        model.submitOrder()
+        advanceUntilIdle()
+        assertNull(model.state.value.user)
+        assertEquals(PendingPhase.UNKNOWN, slots.read(namespace).record?.phase)
+        client.loginAction = { tradingProfile() }
+        model.login("alice", "secret")
+        advanceUntilIdle()
+        assertTrue(requireNotNull(model.state.value.orders.unresolved).canRetry)
     }
 
     @Test
@@ -621,9 +932,12 @@ class SnapperViewModelTest {
         model.actions.orders.dismiss()
         assertTrue(model.state.value.orders.isSubmitting)
         model.logout()
-        assertEquals(OrderFlowState(), model.state.value.orders)
+        assertTrue(model.state.value.orders.isSubmitting)
         advanceUntilIdle()
-        assertEquals(OrderFlowState(), model.state.value.orders)
+        assertEquals(OrderOutcome.CREATED, model.state.value.orders.outcome)
+        assertNull(slots.read(namespace).record)
+        model.logout()
+        advanceUntilIdle()
         assertNull(model.state.value.user)
     }
 
@@ -742,3 +1056,22 @@ private fun candle(instrument: String) = CandleDto(
     instrument, "kraken", "1h", "2026-10-15T00:00:00Z",
     BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.ONE, BigDecimal.TEN,
 )
+
+private class TestSlots : PendingSlots {
+    private val inner = MemoryPendingSlots()
+    var failSave = false
+    var failRemove = false
+    var unreadable = false
+    val deleted = mutableListOf<String>()
+    override fun read(namespace: String): PendingLoad = if (unreadable) PendingLoad(null, true) else inner.read(namespace)
+    override fun write(record: PendingOrderRecord) {
+        if (failSave) throw IOException("Disk full")
+        inner.write(record)
+    }
+    override fun remove(namespace: String) {
+        if (failRemove) throw IOException("Disk full")
+        deleted.add(namespace)
+        unreadable = false
+        inner.remove(namespace)
+    }
+}

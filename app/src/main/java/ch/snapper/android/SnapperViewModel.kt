@@ -13,6 +13,16 @@ import ch.snapper.android.data.OrderScopeChangedException
 import ch.snapper.android.data.OrderRejectedException
 import ch.snapper.android.data.OrderOutcomeUnknownException
 import ch.snapper.android.data.WalletDto
+import ch.snapper.android.data.CreateOrderPayload
+import ch.snapper.android.data.MemoryPendingSlots
+import ch.snapper.android.data.PendingLoad
+import ch.snapper.android.data.PendingOrderRecord
+import ch.snapper.android.data.PendingOrderStore
+import ch.snapper.android.data.PendingPhase
+import ch.snapper.android.data.PendingOutcome
+import java.time.Instant
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
 import ch.snapper.android.data.LiveSelection
 import ch.snapper.android.data.LiveSessionClient
 import ch.snapper.android.data.LiveTransportClient
@@ -57,6 +67,7 @@ class SnapperViewModel(
     private val allowLocalHttp: Boolean,
     private val pushPlatform: PushPlatform? = null,
     private val clock: Clock = Clock.systemUTC(),
+    private val pendingOrders: PendingOrderStore = PendingOrderStore(MemoryPendingSlots(), kotlinx.coroutines.Dispatchers.Unconfined),
     private val deviceLanguages: () -> List<Locale> = { listOf(Locale.getDefault()) },
 ) : ViewModel() {
     private val languagePreferenceMutex = kotlinx.coroutines.sync.Mutex()
@@ -74,6 +85,11 @@ class SnapperViewModel(
     private var catalogRevision = 0L
     private var catalogRequest: Job? = null
     private var orderMutation: Job? = null
+    private var createJob: Job? = null
+    private var requestedNamespace: String? = null
+    private var reviewTokens = 0L
+    private var inFlightKey: String? = null
+    private var reviewedKey: Pair<CreateOrderPayload, String>? = null
     private var foreground = false
     private var homeVisible = false
     private var homeTicker: Job? = null
@@ -254,11 +270,11 @@ class SnapperViewModel(
         orders = OrderActions(
             open = ::openOrder, dismiss = ::dismissOrder, updateDraft = ::updateOrderDraft,
             selectExchange = ::selectOrderExchange, review = ::reviewOrder, back = ::editOrder,
-            confirm = { submitOrder(false) }, retry = { submitOrder(true) },
+            confirm = { token -> submitOrder(false, token) }, retry = { submitOrder(true) },
             requestCancel = ::requestOrderCancel, dismissCancel = ::dismissOrder,
             confirmCancel = ::confirmOrderCancel, clearResult = ::dismissOrder,
-            checkStatus = ::refresh,
-            retryCatalog = ::retryOrderCatalog,
+            checkStatus = { refresh(); syncIntent(force = true) },
+            retryCatalog = ::retryOrderCatalog, acknowledgeUnknown = ::acknowledgeUnknownOrder,
         ),
     )
 
@@ -266,6 +282,10 @@ class SnapperViewModel(
         push?.let { controller -> viewModelScope.launch { controller.state.collect { value -> mutableState.update { it.copy(push = value) } } } }
         viewModelScope.launch { accountLanguage.state.collect { value -> mutableState.update { it.copy(accountLanguage = value) } } }
         viewModelScope.launch { live.marketStream.collect { value -> mutableState.update { it.copy(market = it.market.copy(stream = value)) } } }
+        viewModelScope.launch {
+            state.map { it.backendUrl to it.user?.let(OrderScope::from) }.distinctUntilChanged().collect { syncIntent() }
+        }
+        viewModelScope.launch { pendingOrders.state.collect { publishIntent() } }
         runOperation { request ->
             val preferences = settings.preferences.first()
             if (request != revision) return@runOperation
@@ -442,7 +462,7 @@ class SnapperViewModel(
     }
 
     fun selectWallet(publicId: String?) {
-        if (state.value.isLoading || state.value.user == null) return
+        if (state.value.isLoading || state.value.user == null || orderBusy()) return
         if (publicId == state.value.user?.activeWalletPublicId && state.value.snapshot != null && state.value.error == null) return
         allowWalletAutoSelect = false
         clearWalletScope(
@@ -591,12 +611,13 @@ class SnapperViewModel(
         sameScope(first.copy(activeWalletPublicId = null), second.copy(activeWalletPublicId = null))
 
     fun logout() {
+        if (orderBusy()) return
         clearVisibleSession()
         runOperation { retireSession() }
     }
 
     fun saveBackend(rawOrigin: String) {
-        if (state.value.isLoading) return
+        if (state.value.isLoading || orderBusy()) return
         val canonical = try {
             OriginPolicy.normalize(rawOrigin, allowLocalHttp)
         } catch (_: IllegalArgumentException) {
@@ -692,7 +713,83 @@ class SnapperViewModel(
         catalogRevision++
         catalogRequest?.cancel()
         orderMutation?.cancel()
-        mutableState.update { it.copy(orders = OrderFlowState()) }
+        inFlightKey = null
+        reviewedKey = null
+        mutableState.update { it.copy(orders = OrderFlowState(unresolved = it.orders.unresolved, isSubmitting = createJob?.isActive == true)) }
+        publishIntent()
+    }
+
+    /** The single submitting gate: a create, a Retry or a cancel in flight. */
+    private fun orderBusy(): Boolean = state.value.orders.isSubmitting || createJob?.isActive == true
+
+    private fun currentNamespace(): String? = state.value.user?.let { PendingOrderRecord.namespace(state.value.backendUrl, it.publicId) }
+
+    /** The current backend and identity's slot as every activity sees it, or null until it has been read. */
+    private fun slot(): PendingLoad? = currentNamespace()?.let { pendingOrders.state.value.slots[it] }
+    private val intent: PendingOrderRecord? get() = slot()?.record
+    private val intentUnreadable: Boolean get() = slot()?.unreadable == true
+
+    /** Whether the persisted slot of the current backend and identity has been read; until then nothing may start. */
+    private fun intentReady(): Boolean = slot() != null
+
+    /** Reads the slot of the current backend and identity off the UI thread when either changed (or when [force]d). */
+    private fun syncIntent(force: Boolean = false) {
+        val namespace = currentNamespace()
+        if (namespace == requestedNamespace && !force) { publishIntent(); return }
+        requestedNamespace = namespace
+        publishIntent()
+        if (namespace != null) viewModelScope.launch { pendingOrders.load(namespace) }
+    }
+
+    /**
+     * Shows the intent as unknown, or as parked (no Retry) outside the exact scope it was reviewed in. A first attempt
+     * that is still in flight stays in the review dialog instead.
+     */
+    private fun publishIntent() {
+        val record = intent
+        val shared = pendingOrders.state.value
+        val unresolved = when {
+            !intentReady() -> null
+            intentUnreadable -> UnresolvedCreate(null, "", null, canRetry = false, busy = currentNamespace() in shared.inFlight)
+            record == null || record.idempotencyKey == inFlightKey -> null
+            else -> record.verifiedBody().let { body ->
+                val busy = record.namespace in shared.inFlight
+                val known = shared.knownOutcomes[record.idempotencyKey]
+                UnresolvedCreate(body, record.walletLabel, Instant.ofEpochMilli(record.createdAtMillis),
+                    canRetry = body != null && !record.alreadySubmitted && known == null && !busy && createJob?.isActive != true &&
+                        record.backend == state.value.backendUrl && record.scope == orderScope(),
+                    alreadySubmitted = record.alreadySubmitted || known == PendingOutcome.ALREADY_SUBMITTED,
+                    busy = busy, knownOutcome = known)
+            }
+        }
+        if (state.value.orders.unresolved != unresolved) updateOrders { it.copy(unresolved = unresolved) }
+    }
+
+    /**
+     * Deletes the unresolved intent (only while the slot still holds it) after the warning that it may have been placed;
+     * also "Clear local record" after a settled outcome could not be stored. It claims the namespace inside its
+     * coroutine, so it is refused while any activity sends, retries or clears in that namespace, and a coroutine
+     * cancelled before it starts never holds a claim.
+     */
+    fun acknowledgeUnknownOrder() {
+        val namespace = currentNamespace() ?: return
+        if (orderBusy() || !intentReady() || (intent == null && !intentUnreadable)) return
+        val key = if (intentUnreadable) null else intent?.idempotencyKey
+        viewModelScope.launch {
+            var claimed = false
+            try {
+                claimed = pendingOrders.claim(namespace)
+                if (!claimed) return@launch
+                pendingOrders.delete(namespace, key)
+                updateOrders { it.copy(issue = null) }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                updateOrders { it.copy(issue = OrderIssue.SAVE_FAILED) }
+            } finally {
+                if (claimed) pendingOrders.release(namespace)
+            }
+        }
     }
 
     private fun dismissOrder() {
@@ -717,7 +814,7 @@ class SnapperViewModel(
     fun openOrder() {
         val client = session ?: return
         val scope = orderScope() ?: return
-        if (orderWallet() == null || state.value.isLoading || state.value.orders.isSubmitting ||
+        if (orderWallet() == null || state.value.isLoading || orderBusy() || !intentReady() || intent != null || intentUnreadable ||
             !scope.effectivePermissions.containsAll(listOf("create:orders", "read:market_data"))) return
         if (state.value.orders.outcome == OrderOutcome.UNKNOWN) {
             updateOrders { it.copy(isDismissed = false) }
@@ -786,10 +883,13 @@ class SnapperViewModel(
         val wallet = orderWallet() ?: return
         val scope = orderScope() ?: return
         val draft = flow.draft ?: return
-        if (!flow.canReview || "create:orders" !in scope.effectivePermissions) return
+        if (!flow.canReview || "create:orders" !in scope.effectivePermissions || !intentReady() || intent != null || intentUnreadable) return
         val instrument = flow.instruments.firstOrNull { it.instrumentPublicId == draft.instrumentPublicId }
-        val body = OrderForm.build(draft, instrument, wallet, UUID.randomUUID().toString()) ?: return
-        updateOrders { it.copy(review = OrderReview(body, wallet.label, scope), issue = null) }
+        val candidate = OrderForm.build(draft, instrument, wallet, "") ?: return
+        val key = reviewedKey?.takeIf { it.first == candidate }?.second ?: UUID.randomUUID().toString()
+        reviewedKey = candidate to key
+        val body = candidate.copy(idempotencyKey = key)
+        updateOrders { it.copy(review = OrderReview(body, wallet.label, scope, ++reviewTokens), issue = null) }
     }
 
     fun editOrder() {
@@ -797,30 +897,133 @@ class SnapperViewModel(
         updateOrders { it.copy(review = null, issue = null) }
     }
 
-    fun submitOrder(retry: Boolean = false) {
+    /**
+     * Confirm (with the [token] of the review it showed) or Retry. Both go through the single submitting gate, persist
+     * before the send and re-read the slot right before dispatch; the exact persisted request bytes are what is sent.
+     */
+    fun submitOrder(retry: Boolean = false, token: Long? = state.value.orders.review?.token) {
         val client = session ?: return
-        val flow = state.value.orders
-        val review = flow.review ?: return
-        if (flow.isSubmitting || (flow.outcome == OrderOutcome.UNKNOWN) != retry) return
+        if (orderBusy() || !intentReady()) return
         val request = orderRevision
-        if (!orderCurrent(client, review.scope, request)) { resetOrderFlow(); return }
-        updateOrders { it.copy(isSubmitting = true, issue = null, isDismissed = false) }
-        orderMutation = viewModelScope.launch {
+        val record = if (retry) {
+            val current = intent ?: return
+            if (state.value.orders.unresolved?.canRetry != true || !orderCurrent(client, current.scope, request) ||
+                current.verifiedBody() == null) return
+            current.copy(phase = PendingPhase.SENDING, attempts = current.attempts + 1)
+        } else {
+            val review = state.value.orders.review ?: return
+            if (token != review.token || intent != null || intentUnreadable) return
+            if (!orderCurrent(client, review.scope, request)) { resetOrderFlow(); return }
+            runCatching {
+                PendingOrderRecord.create(state.value.backendUrl, review.scope, review.walletLabel, review.body, client.orderWire(review.body), clock.millis())
+            }.getOrNull() ?: return
+        }
+        if (record.verifiedBody() == null) return
+        if (!retry) inFlightKey = record.idempotencyKey
+        updateOrders { it.copy(isSubmitting = true, issue = null) }
+        publishIntent()
+        createJob = viewModelScope.launch {
+            var claimed = false
             try {
-                client.createOrder(review.scope, review.body)
-                orderAccepted(client, review.scope, request, OrderOutcome.CREATED)
-            } catch (error: CancellationException) {
-                throw error
-            } catch (error: Exception) {
-                orderFailed(client, review.scope, request, error)
+                claimed = pendingOrders.claim(record.namespace)
+                if (!claimed) { abortSend(record, null); return@launch }
+                if (!persistBeforeSend(client, record, request, retry)) return@launch
+                val error = try {
+                    client.createOrderWire(record.scope, record.wire)
+                    null
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    error
+                }
+                settleCreate(client, record, request, error, retry)
+            } finally {
+                if (claimed) pendingOrders.release(record.namespace)
             }
         }
+    }
+
+    /**
+     * Reserves an empty slot (a Retry re-marks its own record), then re-reads it right before dispatch. False means
+     * nothing may be sent: another instance holds the slot, the save failed, or the request is no longer current.
+     */
+    private suspend fun persistBeforeSend(client: SessionClient, record: PendingOrderRecord, request: Long, retry: Boolean): Boolean {
+        try {
+            val saved = if (retry) pendingOrders.replace(record) else pendingOrders.reserveIfEmpty(record) == null
+            val stored = if (saved) pendingOrders.load(record.namespace).record else null
+            if (stored == record && orderCurrent(client, record.scope, request)) return true
+            if (!retry && stored == record) pendingOrders.delete(record.namespace, record.idempotencyKey)
+            abortSend(record, null)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            abortSend(record, OrderIssue.SAVE_FAILED)
+        }
+        return false
+    }
+
+    private fun abortSend(record: PendingOrderRecord, issue: OrderIssue?) {
+        if (inFlightKey == record.idempotencyKey) inFlightKey = null
+        createJob = null
+        updateOrders { it.copy(isSubmitting = false, issue = issue) }
+        syncIntent(force = true)
+    }
+
+    /** The outcome to keep showing when its record could not be settled; an unknown one is already what the record says. */
+    private fun knownOutcome(result: CreateResult): PendingOutcome? = when (result) {
+        CreateResult.CREATED -> PendingOutcome.CREATED
+        CreateResult.REJECTED -> PendingOutcome.REJECTED
+        CreateResult.ALREADY_SUBMITTED -> PendingOutcome.ALREADY_SUBMITTED
+        CreateResult.UNKNOWN -> null
+    }
+
+    /**
+     * Persists the result first, even when the scope moved on, and only for the record the slot still holds; a stale
+     * result never settles another intent. The UI changes only if the request is still current.
+     */
+    private suspend fun settleCreate(client: SessionClient, record: PendingOrderRecord, request: Long, error: Exception?, retry: Boolean) {
+        val result = classifyCreate(error, retry)
+        val settled = when (result) {
+            CreateResult.CREATED, CreateResult.REJECTED -> null
+            CreateResult.ALREADY_SUBMITTED -> record.copy(phase = PendingPhase.UNKNOWN, alreadySubmitted = true)
+            CreateResult.UNKNOWN -> record.copy(phase = PendingPhase.UNKNOWN)
+        }
+        try {
+            if (settled == null) pendingOrders.delete(record.namespace, record.idempotencyKey) else pendingOrders.replace(settled)
+        } catch (error: CancellationException) {
+            throw error
+        } catch (_: Exception) {
+            knownOutcome(result)?.let { pendingOrders.remember(record.idempotencyKey, it) }
+        }
+        if (inFlightKey == record.idempotencyKey) inFlightKey = null
+        createJob = null
+        if (!orderCurrent(client, record.scope, request)) {
+            updateOrders { it.copy(isSubmitting = false) }
+            publishIntent()
+            return
+        }
+        when (result) {
+            CreateResult.CREATED -> orderAccepted(client, record.scope, request, OrderOutcome.CREATED)
+            CreateResult.REJECTED -> {
+                val issue = when (error) {
+                    is OrderRejectedException -> orderRejection(error) ?: OrderIssue.REJECTED
+                    is IllegalArgumentException -> OrderIssue.INVALID_FORM
+                    else -> OrderIssue.SESSION_CHANGED
+                }
+                if (issue == OrderIssue.SESSION_CHANGED) resetOrderFlow()
+                updateOrders { it.copy(isSubmitting = false, issue = issue) }
+            }
+            else -> updateOrders {
+                OrderFlowState(unresolved = it.unresolved, issue = (error as? OrderRejectedException)?.takeIf { retry }?.let(::orderRejection))
+            }
+        }
+        publishIntent()
     }
 
     fun requestOrderCancel(order: OrderDto) {
         val flow = state.value.orders
         val scope = orderScope() ?: return
-        if (flow.isSubmitting || flow.draft != null || flow.outcome == OrderOutcome.UNKNOWN || state.value.isLoading ||
+        if (orderBusy() || flow.draft != null || flow.outcome == OrderOutcome.UNKNOWN || state.value.isLoading ||
             !OrderForm.canCancel(order, state.value.user) || order !in state.value.snapshot?.orders.orEmpty()) return
         resetOrderFlow()
         updateOrders { it.copy(pendingCancel = order, cancelScope = scope) }
@@ -831,7 +1034,7 @@ class SnapperViewModel(
         val flow = state.value.orders
         val order = flow.pendingCancel ?: return
         val scope = flow.cancelScope ?: return
-        if (flow.isSubmitting || flow.outcome == OrderOutcome.UNKNOWN) return
+        if (orderBusy() || flow.outcome == OrderOutcome.UNKNOWN) return
         val request = orderRevision
         if (!orderCurrent(client, scope, request) || !OrderForm.canCancel(order, state.value.user) ||
             order !in state.value.snapshot?.orders.orEmpty()) { resetOrderFlow(); return }
@@ -850,7 +1053,7 @@ class SnapperViewModel(
 
     private suspend fun orderAccepted(client: SessionClient, scope: OrderScope, request: Long, outcome: OrderOutcome) {
         if (!orderCurrent(client, scope, request)) return
-        updateOrders { OrderFlowState(outcome = outcome) }
+        updateOrders { OrderFlowState(outcome = outcome, unresolved = it.unresolved) }
         try {
             val snapshot = client.snapshot()
             if (orderCurrent(client, scope, request) && OrderScope.from(snapshot.user) == scope) {

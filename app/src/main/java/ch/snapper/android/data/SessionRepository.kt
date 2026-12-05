@@ -24,6 +24,7 @@ import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody
@@ -57,6 +58,10 @@ interface SessionClient {
     suspend fun orderExchanges(scope: OrderScope): List<String>
     suspend fun orderInstruments(scope: OrderScope, exchange: String): List<InstrumentDto>
     suspend fun createOrder(scope: OrderScope, payload: CreateOrderPayload): ExecutionPlanDto
+    /** The exact request body for [payload]. It is persisted before the first send and replayed unchanged. */
+    fun orderWire(payload: CreateOrderPayload): String = encodeOrderWire(Envelope(payload, type = "create_order_command"))
+    /** Sends a persisted request body [wire] byte for byte. */
+    suspend fun createOrderWire(scope: OrderScope, wire: String): ExecutionPlanDto = createOrder(scope, decodeOrderWire(wire))
     suspend fun cancelOrder(scope: OrderScope, order: OrderDto): ExecutionPlanDto
     fun close()
 }
@@ -803,7 +808,12 @@ class SessionRepository private constructor(
         result
     }
 
-    override suspend fun createOrder(scope: OrderScope, payload: CreateOrderPayload): ExecutionPlanDto = operation.withLock {
+    override suspend fun createOrder(scope: OrderScope, payload: CreateOrderPayload): ExecutionPlanDto = createOrderWire(scope, orderWire(payload))
+
+    override fun orderWire(payload: CreateOrderPayload): String = encodeOrderWire(envelope("create_order_command", payload))
+
+    override suspend fun createOrderWire(scope: OrderScope, wire: String): ExecutionPlanDto = operation.withLock {
+        val payload = decodeOrderWire(wire)
         require(payload.walletPublicId == scope.activeWalletPublicId)
         require(payload.idempotencyKey.isNotBlank() && payload.instrumentPublicId.isNotBlank())
         require(payload.instrument.isNotBlank() && payload.exchange.isNotBlank())
@@ -821,8 +831,8 @@ class SessionRepository private constructor(
         val instrument = instruments.find { it.instrumentPublicId == payload.instrumentPublicId && it.symbol == payload.instrument && it.exchange == payload.exchange }
         if (instrument == null || !instrument.instrumentResolved) throw OrderRejectedException(422, "unknown_instrument")
         if (!instrument.canTrade) throw OrderRejectedException(422, "instrument_market_data_only")
-        val command = envelope("create_order_command", payload)
-        dispatchOrder(generation) { mutationApi.createOrder(command).payload }
+        val body = wire.toRequestBody("application/json".toMediaType())
+        dispatchOrder(generation) { mutationApi.createOrderRaw(body).payload }
     }
 
     override suspend fun cancelOrder(scope: OrderScope, order: OrderDto): ExecutionPlanDto = operation.withLock {

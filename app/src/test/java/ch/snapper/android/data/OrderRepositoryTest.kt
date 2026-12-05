@@ -1,5 +1,7 @@
 package ch.snapper.android.data
 
+import ch.snapper.android.CreateResult
+import ch.snapper.android.classifyCreate
 import java.math.BigDecimal
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.async
@@ -138,6 +140,43 @@ class OrderRepositoryTest {
         preflight()
         server.enqueue(response("{}"))
         assertTrue(runCatching { repository.createOrder(scope(), payload()) }.exceptionOrNull() is OrderOutcomeUnknownException)
+    }
+    @Test fun createResultMatrixForFirstAttemptsAndRetries() = runBlocking {
+        val conflict = MockResponse().setResponseCode(409).setBody("""{"detail":"Idempotency key already used"}""")
+        val reused = MockResponse().setResponseCode(409).setBody("""{"detail":{"error_code":"idempotency_key_reused"}}""")
+        val cases = listOf(
+            response(plan) to listOf(CreateResult.CREATED, CreateResult.CREATED),
+            conflict to listOf(CreateResult.ALREADY_SUBMITTED, CreateResult.ALREADY_SUBMITTED),
+            reused to listOf(CreateResult.ALREADY_SUBMITTED, CreateResult.ALREADY_SUBMITTED),
+            MockResponse().setResponseCode(422).setBody("""{"detail":{"error_code":"caps_violation"}}""") to listOf(CreateResult.REJECTED, CreateResult.UNKNOWN),
+            MockResponse().setResponseCode(403) to listOf(CreateResult.REJECTED, CreateResult.UNKNOWN),
+            MockResponse().setResponseCode(408) to listOf(CreateResult.UNKNOWN, CreateResult.UNKNOWN),
+            MockResponse().setResponseCode(502) to listOf(CreateResult.UNKNOWN, CreateResult.UNKNOWN),
+            MockResponse().setSocketPolicy(SocketPolicy.DISCONNECT_AFTER_REQUEST) to listOf(CreateResult.UNKNOWN, CreateResult.UNKNOWN),
+            response("{}") to listOf(CreateResult.UNKNOWN, CreateResult.UNKNOWN),
+            MockResponse().setResponseCode(401) to listOf(CreateResult.UNKNOWN, CreateResult.UNKNOWN),
+        )
+        for ((reply, expected) in cases) {
+            preflight()
+            server.enqueue(reply)
+            val error = runCatching { repository.createOrder(scope(), payload()) }.exceptionOrNull() as Exception?
+            assertEquals("$reply", expected, listOf(false, true).map { classifyCreate(error, it) })
+        }
+    }
+    @Test fun retryReplaysThePersistedRequestBytesExactly() = runBlocking {
+        val wire = repository.orderWire(payload())
+        preflight()
+        server.enqueue(MockResponse().setResponseCode(503))
+        assertTrue(runCatching { repository.createOrderWire(scope(), wire) }.exceptionOrNull() is OrderOutcomeUnknownException)
+        preflight()
+        server.enqueue(response(plan))
+        assertEquals("p1", repository.createOrderWire(scope(), wire).publicId)
+        val posts = List(server.requestCount - 1) { server.takeRequest() }.filter { it.method == "POST" }
+        assertEquals(2, posts.size)
+        posts.forEach {
+            assertEquals(wire, it.body.readUtf8())
+            assertEquals("application/json; charset=utf-8", it.getHeader("Content-Type"))
+        }
     }
     @Test fun serverRejectionPreservesStructuredCode() = runBlocking {
         preflight()

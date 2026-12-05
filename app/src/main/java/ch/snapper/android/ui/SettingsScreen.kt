@@ -76,7 +76,8 @@ internal fun SettingsScreen(state: AppUiState, actions: AppActions, open: (Route
         ) { Text(stringResource(R.string.logout), textAlign = TextAlign.Center) }
     }
     confirmation?.let { kind ->
-        AccountSettingsConfirmation(kind, state.isLoading, { confirmation = null }) {
+        AccountSettingsConfirmation(kind, state.isLoading || state.orders.isSubmitting, { confirmation = null },
+            orderUnresolved = state.orders.unresolved != null) {
             confirmation = null
             if (kind == AccountConfirmation.LOGOUT) actions.logout() else actions.saveBackend(pendingBackend)
         }

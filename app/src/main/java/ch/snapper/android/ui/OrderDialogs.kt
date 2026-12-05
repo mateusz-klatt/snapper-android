@@ -5,7 +5,10 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import android.icu.text.RelativeDateTimeFormatter
+import android.icu.util.ULocale
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -20,6 +23,11 @@ import ch.snapper.android.OrderIssue
 import ch.snapper.android.OrderOutcome
 import ch.snapper.android.OrderReview
 import ch.snapper.android.R
+import ch.snapper.android.UnresolvedCreate
+import ch.snapper.android.data.PendingOutcome
+import java.time.Duration
+import java.time.Instant
+import java.util.Locale
 import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.OrderScope
 import ch.snapper.android.data.WalletDto
@@ -33,8 +41,8 @@ internal fun NewOrderButton(state: AppUiState, actions: OrderActions) {
     if (state.user?.hasPermission("create:orders") != true) return
     val wallet = state.snapshot?.wallets?.firstOrNull { it.publicId == state.user.activeWalletPublicId }
     val canReadCatalogue = state.user.hasPermission("read:market_data")
-    IconButton(onClick = actions.open, enabled = wallet != null && canReadCatalogue && !state.orders.isSubmitting && !state.isLoading,
-        modifier = Modifier.testTag("order.new")) {
+    IconButton(onClick = actions.open, enabled = wallet != null && canReadCatalogue && !state.orders.isSubmitting && !state.isLoading &&
+        state.orders.unresolved == null, modifier = Modifier.testTag("order.new")) {
         Icon(painterResource(R.drawable.ic_add), stringResource(R.string.orders_neworder_button))
     }
 }
@@ -97,6 +105,7 @@ private fun NewOrderDialog(flow: OrderFlowState, wallet: WalletDto, actions: Ord
             WalletSummary(wallet)
             OrderEntry(flow, actions)
         } else {
+            if (flow.outcome != OrderOutcome.UNKNOWN) ConfirmButton(flow, actions)
             ReviewSummary(flow.review)
         }
         OrderFeedback(flow, actions, checking)
@@ -115,12 +124,88 @@ private fun NewOrderButtons(flow: OrderFlowState, actions: OrderActions) {
         Button(onClick = actions.review, enabled = flow.canReview && !flow.loadingCatalog && !flow.isSubmitting,
             modifier = Modifier.testTag("order.review")) { Text(stringResource(R.string.order_review)) }
     } else {
-        Button(onClick = actions.confirm, enabled = !flow.isSubmitting, modifier = Modifier.testTag("order.confirm")) {
-            Text(stringResource(if (flow.isSubmitting) R.string.order_submitting else R.string.order_submit))
-        }
         TextButton(onClick = actions.back, enabled = !flow.isSubmitting, modifier = Modifier.testTag("order.back")) {
             Text(stringResource(R.string.order_back))
         }
+    }
+}
+
+/**
+ * Confirm sits above the review summary, away from the bottom Review button whose place Back takes, and arms only
+ * [CONFIRM_ARM_MILLIS] after the review's first frame, so the gesture that pressed Review can never confirm.
+ */
+@Composable
+private fun ConfirmButton(flow: OrderFlowState, actions: OrderActions) {
+    val review = flow.review ?: return
+    var armed by remember(review) { mutableStateOf(false) }
+    LaunchedEffect(flow.review) {
+        val first = withFrameMillis { it }
+        while (withFrameMillis { it } - first < CONFIRM_ARM_MILLIS) Unit
+        armed = true
+    }
+    Button(onClick = { actions.confirm(review.token) }, enabled = armed && !flow.isSubmitting, modifier = Modifier.fillMaxWidth().testTag("order.confirm")) {
+        Text(stringResource(if (flow.isSubmitting) R.string.order_submitting else R.string.order_submit))
+    }
+}
+
+internal const val CONFIRM_ARM_MILLIS = 600L
+
+/** A create whose outcome is unknown (or already submitted): its age, Retry only in its own scope, and Acknowledge. */
+@Composable
+internal fun UnresolvedCreateNotice(unresolved: UnresolvedCreate, flow: OrderFlowState, actions: OrderActions, checking: Boolean) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.heightIn(max = 280.dp).verticalScroll(rememberScrollState()).padding(16.dp).testTag("order.unresolved")) {
+        val (title, tag) = when {
+            unresolved.knownOutcome == PendingOutcome.CREATED -> R.string.order_created to "order.unresolved.created"
+            unresolved.knownOutcome == PendingOutcome.REJECTED -> R.string.order_rejected to "order.unresolved.rejected"
+            unresolved.alreadySubmitted -> R.string.order_already_submitted to "order.unresolved.alreadySubmitted"
+            else -> R.string.order_unknown_outcome to "order.unresolved.unknown"
+        }
+        Text(stringResource(title), modifier = Modifier.testTag(tag))
+        unresolved.submittedAt?.let {
+            Text(stringResource(R.string.order_submitted_age, relativeAge(it, Instant.now(), LocalConfiguration.current.locales[0])),
+                modifier = Modifier.testTag("order.unresolved.age"))
+        }
+        unresolved.body?.let { body ->
+            Metric(R.string.wallet, unresolved.walletLabel)
+            Metric(R.string.instrument, body.instrument)
+            Metric(R.string.side, stringResource(sideLabel(body.side)))
+            Metric(R.string.order_quantity, body.quantity.display())
+        }
+        flow.issue?.let { Text(stringResource(issueLabel(it)), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("order.issue")) }
+        OutlinedButton(onClick = actions.checkStatus, enabled = !checking && !flow.isSubmitting,
+            modifier = Modifier.testTag("order.checkStatus")) { Text(stringResource(R.string.order_check_status)) }
+        if (unresolved.busy) {
+            Text(stringResource(R.string.order_submitting), modifier = Modifier.testTag("order.unresolved.busy"))
+            return@Column
+        }
+        if (unresolved.knownOutcome == PendingOutcome.CREATED || unresolved.knownOutcome == PendingOutcome.REJECTED) {
+            Text(stringResource(R.string.order_local_record_stuck), color = MaterialTheme.colorScheme.error)
+            TextButton(onClick = actions.acknowledgeUnknown, enabled = !flow.isSubmitting,
+                modifier = Modifier.testTag("order.clearLocalRecord")) { Text(stringResource(R.string.order_clear_local_record)) }
+            return@Column
+        }
+        if (unresolved.canRetry) {
+            OutlinedButton(onClick = actions.retry, enabled = !flow.isSubmitting && !checking,
+                modifier = Modifier.testTag("order.retry")) { Text(stringResource(R.string.order_retry_intent)) }
+        } else if (!unresolved.alreadySubmitted && unresolved.body != null && !flow.isSubmitting) {
+            Text(stringResource(R.string.order_unknown_other_scope), modifier = Modifier.testTag("order.unresolved.parked"))
+        }
+        Text(stringResource(R.string.order_unknown_warning), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("order.unknown.warning"))
+        TextButton(onClick = actions.acknowledgeUnknown, enabled = !flow.isSubmitting,
+            modifier = Modifier.testTag("order.unknown.acknowledge")) { Text(stringResource(R.string.order_unknown_acknowledge)) }
+    }
+}
+
+/** "3 hours ago" in the app locale, through ICU. */
+internal fun relativeAge(at: Instant, now: Instant, locale: Locale): String {
+    val formatter = RelativeDateTimeFormatter.getInstance(ULocale.forLocale(locale))
+    val minutes = Duration.between(at, now).toMinutes().coerceAtLeast(0)
+    return when {
+        minutes < 1 -> formatter.format(RelativeDateTimeFormatter.Direction.PLAIN, RelativeDateTimeFormatter.AbsoluteUnit.NOW)
+        minutes < 60 -> formatter.format(minutes.toDouble(), RelativeDateTimeFormatter.Direction.LAST, RelativeDateTimeFormatter.RelativeUnit.MINUTES)
+        minutes < 48 * 60 -> formatter.format((minutes / 60).toDouble(), RelativeDateTimeFormatter.Direction.LAST, RelativeDateTimeFormatter.RelativeUnit.HOURS)
+        else -> formatter.format((minutes / 1440).toDouble(), RelativeDateTimeFormatter.Direction.LAST, RelativeDateTimeFormatter.RelativeUnit.DAYS)
     }
 }
 
@@ -203,6 +288,7 @@ private fun issueLabel(issue: OrderIssue): Int = when (issue) {
     OrderIssue.UNKNOWN_INSTRUMENT -> R.string.order_unknown_instrument
     OrderIssue.OBSERVATION_ONLY -> R.string.order_observation_only
     OrderIssue.CAPS_VIOLATION -> R.string.order_caps_violation
+    OrderIssue.SAVE_FAILED -> R.string.order_save_failed
 }
 
 internal fun sideLabel(side: String): Int = if (side == "sell") R.string.order_sell else R.string.order_buy
