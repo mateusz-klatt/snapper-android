@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Izaberi instrument</string>
     <string name="market_status_delayed" formatted="false">Odloženo</string>
     <string name="market_status_live" formatted="false">Uživo</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Svećasti grafikon, %1$d sveća, %2$s do %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivati</string>
     <string name="market_related_type_exact" formatted="false">Ista osnovna imovina</string>

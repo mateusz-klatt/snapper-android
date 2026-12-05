@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Pumili ng instrumento</string>
     <string name="market_status_delayed" formatted="false">Naantala</string>
     <string name="market_status_live" formatted="false">Live</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Tsart ng kandila, %1$d bar, %2$s hanggang %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Mga derivative</string>
     <string name="market_related_type_exact" formatted="false">Parehong underlying</string>

@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Enstrüman seçin</string>
     <string name="market_status_delayed" formatted="false">Gecikmeli</string>
     <string name="market_status_live" formatted="false">Canlı</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Mum grafiği, %1$d mum, %2$s - %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Türevler</string>
     <string name="market_related_type_exact" formatted="false">Aynı dayanak</string>

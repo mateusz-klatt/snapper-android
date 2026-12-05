@@ -9,7 +9,6 @@ data class LiveMarketState(
     val selection: LiveSelection? = null,
     val loading: Boolean = false,
     val snapshotFailed: Boolean = false,
-    val snapshotLoaded: Boolean = false,
     val candles: List<CandleDto> = emptyList(),
     val pending: Map<Instant, LiveMarketFrame.Candle> = emptyMap(),
     val live: Map<Instant, LiveMarketFrame.Candle> = emptyMap(),
@@ -42,6 +41,10 @@ object LiveMarketReducer {
         return result.copy(watermarks = marks.entries.toList().takeLast(100).associate { it.toPair() })
     }
 
+    /**
+     * Completes the generation's REST read. A successful snapshot, including a Retry of the same selection, trusts the
+     * server's answer, even an empty one: the chart becomes those rows plus the socket candles buffered while it loaded.
+     */
     fun snapshot(state: LiveMarketState, generation: Long, rows: List<CandleDto>, now: Instant): LiveMarketState {
         if (generation != state.generation || !state.loading) return state
         val selection = state.selection ?: return state
@@ -49,14 +52,14 @@ object LiveMarketReducer {
         val accepted = state.pending.filter { (time, frame) -> replacesSnapshot(frame, valid[time], now) }
         val merged = (valid + accepted.mapValues { stampedValue(it.value) }).toSortedMap().entries.toList().takeLast(MAX_CANDLES)
         val retained = merged.map { it.key }.toSet()
-        return state.copy(loading = false, snapshotFailed = false, snapshotLoaded = true, candles = merged.map { it.value },
+        return state.copy(loading = false, snapshotFailed = false, candles = merged.map { it.value },
             live = accepted.filterKeys { it in retained }, pending = emptyMap())
     }
 
     /** Streaming continues if REST fails; preserve the failure independently of usable live candles. */
     fun snapshotFailed(state: LiveMarketState, generation: Long, now: Instant): LiveMarketState {
         if (generation != state.generation || !state.loading) return state
-        return snapshot(state, generation, emptyList(), now).copy(snapshotFailed = true, snapshotLoaded = false)
+        return snapshot(state, generation, emptyList(), now).copy(snapshotFailed = true)
     }
 
     private fun snapshotRow(row: CandleDto, selection: LiveSelection, now: Instant): Pair<Instant, CandleDto>? {

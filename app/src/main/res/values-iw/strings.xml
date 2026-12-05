@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">בחירת נכס</string>
     <string name="market_status_delayed" formatted="false">מושהה</string>
     <string name="market_status_live" formatted="false">בזמן אמת</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">גרף נרות, %1$d עמודות, %2$s עד %3$s</string>
     <string name="market_related_type_derivative" formatted="false">נגזרים</string>
     <string name="market_related_type_exact" formatted="false">אותו נכס בסיס</string>

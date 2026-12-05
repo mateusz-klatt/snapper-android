@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">選擇交易品種</string>
     <string name="market_status_delayed" formatted="false">延遲</string>
     <string name="market_status_live" formatted="false">即時</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">K線圖，%1$d 根K線，%2$s 至 %3$s</string>
     <string name="market_related_type_derivative" formatted="false">衍生品</string>
     <string name="market_related_type_exact" formatted="false">相同標的資產</string>

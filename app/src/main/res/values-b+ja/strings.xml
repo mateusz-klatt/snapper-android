@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">銘柄を選択</string>
     <string name="market_status_delayed" formatted="false">遅延</string>
     <string name="market_status_live" formatted="false">ライブ</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">ローソク足チャート、%1$d本、%2$sから%3$s</string>
     <string name="market_related_type_derivative" formatted="false">デリバティブ</string>
     <string name="market_related_type_exact" formatted="false">同一原資産</string>

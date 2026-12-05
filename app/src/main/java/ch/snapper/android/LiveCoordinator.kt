@@ -5,6 +5,7 @@ import ch.snapper.android.features.live.*
 import java.time.Clock
 import java.time.Instant
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.StateFlow
 
 /** sessionEpoch must change even when a replacement login has the same user and permissions. */
 data class LiveIdentity(
@@ -28,6 +29,7 @@ class LiveCoordinator(
     private val requestSnapshot: (MarketLoadTicket) -> Unit,
     private val refreshFeature: suspend (LiveRefreshTarget) -> Unit,
     private val publish: (LiveViewState) -> Unit,
+    elapsedMillis: () -> Long = { System.nanoTime() / 1_000_000L },
 ) {
     private var captured: LiveBinding? = null
     private var foreground = false
@@ -47,7 +49,11 @@ class LiveCoordinator(
             if (foreground && owner != null && events.permitted(target, owner.identity)) refreshFeature(target)
         }
     })
+    private val stream = MarketStreamMonitor(scope, elapsedMillis = elapsedMillis)
     val state: LiveViewState get() = view
+
+    /** The Market screen's Live dot: the selected market's WebSocket stream, independent of the REST snapshot. */
+    val marketStream: StateFlow<MarketStreamState> get() = stream.state
 
     fun synchronizeBinding() {
         val next = binding()
@@ -118,7 +124,16 @@ class LiveCoordinator(
         ticket.identity == owner.identity && ticket.selection == view.market.selection && ticket.generation == view.market.generation
 
     private fun currentBinding(): LiveBinding? = captured?.takeIf { binding()?.identity == it.identity }
-    private fun emit() { publish(view) }
+    private fun emit() {
+        stream.connection(view.status, marketVisible && marketRequested(), marketVisible && marketAccepted())
+        publish(view)
+    }
+
+    /** The current socket asks for the selected market; an event-only socket's retries are not the market's. */
+    private fun marketRequested(): Boolean {
+        val selection = view.market.selection ?: return false
+        return selection.candleTopic in requestedTopics && selection.tickTopic in requestedTopics
+    }
 
     private fun suspendMarket() {
         pendingSnapshot = null
@@ -258,6 +273,8 @@ class LiveCoordinator(
         val selection = view.market.selection
         if (marketVisible && selection != null) {
             decoder.decode(bytes, selection, instant)?.let { frame ->
+                val topic = if (frame is LiveMarketFrame.Candle) selection.candleTopic else selection.tickTopic
+                stream.message(frame.stamp.sessionId, topic, frame.stamp.sequenceId)
                 view = view.copy(market = LiveMarketReducer.receive(view.market, view.market.generation, frame))
                 emit()
                 return

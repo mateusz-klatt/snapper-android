@@ -32,6 +32,7 @@ import ch.snapper.android.data.DisplayPreferences
 import ch.snapper.android.data.FinancialColorPreference
 import ch.snapper.android.data.LiveMarketFrame
 import ch.snapper.android.features.live.LiveConnectionStatus
+import ch.snapper.android.features.live.MarketStreamState
 import ch.snapper.android.features.marketdiagnostics.MarketDiagnosticsState
 import ch.snapper.android.features.marketdiagnostics.MarketDiagnosticsActions
 import ch.snapper.android.features.marketcontext.MarketContextState
@@ -51,8 +52,8 @@ data class MarketState(
     val error: UiError? = null,
     val liveStatus: LiveConnectionStatus = LiveConnectionStatus.STOPPED,
     val tick: LiveMarketFrame.Tick? = null,
-    /** True once a snapshot for this selection completed successfully, even with zero candles (iOS `isReady`). */
-    val loaded: Boolean = false,
+    /** The market WebSocket stream behind the Live dot; independent of the REST snapshot (decision D3). */
+    val stream: MarketStreamState = MarketStreamState.DISCONNECTED,
 )
 
 data class AppUiState(

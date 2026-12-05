@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Selectează instrumentul</string>
     <string name="market_status_delayed" formatted="false">Cu întârziere</string>
     <string name="market_status_live" formatted="false">În timp real</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Grafic cu lumânări, %1$d bare, de la %2$s la %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Instrumente derivate</string>
     <string name="market_related_type_exact" formatted="false">Același activ suport</string>

@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">종목 선택</string>
     <string name="market_status_delayed" formatted="false">지연됨</string>
     <string name="market_status_live" formatted="false">실시간</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">캔들스틱 차트, %1$d개 봉, %2$s부터 %3$s까지</string>
     <string name="market_related_type_derivative" formatted="false">파생상품</string>
     <string name="market_related_type_exact" formatted="false">동일 기초자산</string>

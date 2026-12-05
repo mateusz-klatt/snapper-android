@@ -124,6 +124,9 @@
     <string name="market_picker_title" formatted="false">Zgjidh instrumentin</string>
     <string name="market_status_delayed" formatted="false">Me vonesë</string>
     <string name="market_status_live" formatted="false">Drejtpërdrejt</string>
+    <string name="market_status_stale" formatted="false">Stale</string>
+    <string name="market_status_reconnecting" formatted="false">Reconnecting</string>
+    <string name="market_status_offline" formatted="false">Offline</string>
     <string name="market_chart_description">Grafik me qirinj, %1$d qirinj, %2$s deri %3$s</string>
     <string name="market_related_type_derivative" formatted="false">Derivate</string>
     <string name="market_related_type_exact" formatted="false">I njëjti aktiv bazë</string>
