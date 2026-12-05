@@ -1,5 +1,6 @@
 package ch.snapper.android
 
+import ch.snapper.android.features.access.Capabilities
 import ch.snapper.android.data.*
 import ch.snapper.android.features.desks.*
 import ch.snapper.android.features.market.*
@@ -460,7 +461,7 @@ internal class FeatureCoordinator(
     private fun refreshSystem(feed: SystemFeed) {
         val context = context() ?: return
         val api = context.client as? SystemClient ?: return
-        if (!feed.isAllowed(context.scope.effectivePermissions) || systemJobs[feed]?.isActive == true) return
+        if (!feed.isAllowed(Capabilities.of(context.scope)) || systemJobs[feed]?.isActive == true) return
         update { it.copy(system = it.system.copy(permissions = context.scope.effectivePermissions)) }
         systemJobs[feed] = coroutineScope.launch {
             when (feed) {

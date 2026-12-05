@@ -8,6 +8,7 @@ import ch.snapper.android.features.aireviews.AiReviewIdentity
 import ch.snapper.android.features.home.HomeGlanceReducer
 import ch.snapper.android.features.operations.ProcessControlMode
 import ch.snapper.android.features.operations.processControlMode
+import ch.snapper.android.features.live.LiveRefreshTarget
 import ch.snapper.android.features.system.SystemFeed
 import ch.snapper.android.ui.NavStacks
 import ch.snapper.android.ui.Route
@@ -101,13 +102,21 @@ class CapabilitiesMatrixTest {
         }
     }
 
-    @Test fun eachSystemFeedLoadsUnderItsScreensReadGate() {
+    @Test fun eachSystemFeedAndLiveTargetLoadsUnderItsScreensFullGate() {
         rows.forEach { row ->
-            val user = row.user().copy(activeWalletPublicId = "w")
+            val user = row.user()
+            val capabilities = Capabilities.of(user)
             Route.entries.mapNotNull { route -> route.feed?.let { route to it } }.forEach { (route, feed) ->
-                assertEquals("${row.name}: ${feed.name}", route.isAllowed(user), feed.isAllowed(row.permissions))
+                assertEquals("${row.name}: ${feed.name}", route.isAllowed(user), feed.isAllowed(capabilities))
             }
-            assertEquals(row.name, SystemFeed.HEALTH.isAllowed(row.permissions), SystemFeed.STATUS.isAllowed(row.permissions))
+            assertEquals(row.name, SystemFeed.HEALTH.isAllowed(capabilities), SystemFeed.STATUS.isAllowed(capabilities))
+            val screens = mapOf(
+                LiveRefreshTarget.ORDERS to Route.ORDERS, LiveRefreshTarget.SIGNALS to Route.SIGNALS,
+                LiveRefreshTarget.AI_REVIEWS to Route.AI_REVIEWS, LiveRefreshTarget.PROCESSES to Route.PROCESSES,
+                LiveRefreshTarget.STRATEGIES to Route.STRATEGIES, LiveRefreshTarget.SYSTEM to Route.HEALTH,
+            )
+            assertEquals(LiveRefreshTarget.entries.toSet(), screens.keys)
+            screens.forEach { (target, route) -> assertEquals("${row.name}: live ${target.name}", route.isAllowed(user), capabilities.allows(target)) }
         }
     }
 
@@ -129,6 +138,26 @@ class CapabilitiesMatrixTest {
             assertEquals("${route.name} pruned from Home", Route.HOME, pruned.current)
             assertFalse(pruned.canPop)
         }
+    }
+
+    @Test fun restoredStackOnAnInactiveTabDropsARevokedRouteAndReselectingCannotReopenIt() {
+        val full = UserDto("u", "admin", "u-id", activeWalletPublicId = "w",
+            effectivePermissions = listOf("read:notifications", "read:ai_reviews", "read:processes", "read:positions"))
+        val saved = NavStacks().push(Route.AI_REVIEWS).push(Route.PROCESSES).select(Route.ALERTS).push(Route.ALERT_DETAIL, "a")
+        val restored = NavStacks.decode(saved.encode())
+        assertEquals(saved, restored)
+        val revoked = full.copy(effectivePermissions = full.effectivePermissions.orEmpty() - "read:ai_reviews")
+        val visible = Route.TABS.filter { it.isAllowed(revoked) }
+        val pruned = restored.normalized(Route.bar(visible), Route.overflow(visible), Route.allowed(revoked))
+        assertEquals(Route.ALERTS, pruned.selected)
+        assertEquals(listOf(Route.ALERTS, Route.ALERT_DETAIL), pruned.stack())
+        assertEquals(listOf(Route.HOME), pruned.stack(Route.HOME))
+        val home = pruned.select(Route.HOME)
+        assertEquals(Route.HOME, home.current)
+        assertFalse(home.canPop)
+        assertEquals(Route.HOME, home.select(Route.HOME).current)
+        val reencoded = NavStacks.decode(pruned.encode())
+        assertTrue(reencoded.stacks.values.flatten().none { it.route == Route.AI_REVIEWS || it.route == Route.PROCESSES })
     }
 
     @Test fun narrowedTokenHidesWhatTheRoleWouldAllow() {

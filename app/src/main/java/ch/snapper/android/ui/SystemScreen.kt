@@ -124,7 +124,7 @@ private fun <T> LazyListScope.systemDetail(
     empty: EmptyContent,
     content: LazyListScope.(T) -> Unit,
 ) {
-    if (!feed.isAllowed(state.permissions)) return
+    if (!feed.isGranted(state.permissions)) return
     val tag = feed.tag
     val value = feedState.value?.takeUnless { it is Collection<*> && it.isEmpty() }
     val error = feedState.error

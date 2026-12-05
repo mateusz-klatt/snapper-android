@@ -7,6 +7,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
 import androidx.test.platform.app.InstrumentationRegistry
@@ -126,6 +127,23 @@ class CapabilityGatesTest {
         compose.runOnIdle { state.value = reviews(setOf("read:ai_reviews", "read:signals", "submit:ai_review_decision")) }
         compose.onNodeWithTag("ai.approve.review").assertExists()
         compose.onNodeWithTag("ai.reject.review").assertExists()
+    }
+
+    @Test fun processesListConfiguredRowsUnderReadProcessesAndSummaryOnlyWithSystemStatus() {
+        val count = ProcessCategoryDto(1, 1)
+        val summary = ProcessSummaryDto(count, count, count, count, listOf(ProcessSummaryRowDto("ingest", true, true, "core", "long_running")))
+        val reader = ProcessesState(
+            permissions = setOf("read:processes"), summary = summary,
+            configured = mapOf("ingest" to ConfiguredProcessDto("ingest", true, true, "core", "instance", false)),
+        )
+        val state = mutableStateOf(reader)
+        compose.setContent { SnapperTheme { LazyColumn(Modifier.testTag("process-list")) { processesScreen(state.value, ProcessesActions({}, { _, _ -> }, {}, {})) } } }
+        compose.onNodeWithTag("process.summary").assertDoesNotExist()
+        compose.onNodeWithTag("process-list").performScrollToIndex(1)
+        compose.onNodeWithText("ingest").assertExists()
+        compose.runOnIdle { state.value = reader.copy(permissions = setOf("read:processes", "read:system_status")) }
+        compose.onNodeWithTag("process-list").performScrollToIndex(0)
+        compose.onNodeWithTag("process.summary").assertExists()
     }
 
     @Test fun processControlsNeedManageProcesses() {

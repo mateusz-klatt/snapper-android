@@ -1,5 +1,6 @@
 package ch.snapper.android.features.access
 
+import ch.snapper.android.features.live.LiveRefreshTarget
 import ch.snapper.android.data.OrderScope
 import ch.snapper.android.data.UserDto
 
@@ -136,7 +137,22 @@ data class Capabilities(
     /** Approve or reject on a pending review: the inbox plus `submit:ai_review_decision`. */
     val canDecideAiReview: Boolean get() = canReadAiReviewInbox && allows(Capability.AI_REVIEW_DECIDE)
 
+    /**
+     * The surface a live invalidation refreshes: a live event never triggers a fetch its screen could not make.
+     * Heartbeats ([LiveRefreshTarget.SYSTEM]) reload Health and the trader status, both under [Surface.HEALTH].
+     */
+    fun allows(target: LiveRefreshTarget): Boolean = allows(surfaceOf(target))
+
     companion object {
+        fun surfaceOf(target: LiveRefreshTarget): Surface = when (target) {
+            LiveRefreshTarget.ORDERS -> Surface.ORDERS
+            LiveRefreshTarget.SIGNALS -> Surface.SIGNALS
+            LiveRefreshTarget.AI_REVIEWS -> Surface.AI_REVIEWS
+            LiveRefreshTarget.PROCESSES -> Surface.PROCESSES
+            LiveRefreshTarget.STRATEGIES -> Surface.STRATEGIES
+            LiveRefreshTarget.SYSTEM -> Surface.HEALTH
+        }
+
         fun of(user: UserDto?): Capabilities =
             Capabilities(user?.effectivePermissions.orEmpty().toSet(), user?.activeWalletPublicId, user?.delegatePublicId)
 

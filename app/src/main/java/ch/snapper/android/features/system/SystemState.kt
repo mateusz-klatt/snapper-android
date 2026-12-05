@@ -21,7 +21,11 @@ enum class SystemFeed(val surface: Surface) {
     STRATEGIES(Surface.STRATEGIES), BACKTESTS(Surface.BACKTESTS),
     USERS(Surface.USERS), DELEGATES(Surface.DELEGATES);
 
-    fun isAllowed(permissions: Set<String>): Boolean = Capabilities(permissions).grants(surface)
+    /** The full screen gate, identity conditions included (Backtests need an active wallet). */
+    fun isAllowed(capabilities: Capabilities): Boolean = capabilities.allows(surface)
+
+    /** Permission-only check for rendering a feed's own state; the route has already applied the full gate. */
+    fun isGranted(permissions: Set<String>): Boolean = Capabilities(permissions).grants(surface)
 }
 
 data class SystemFeedState<T>(val value: T? = null, val isLoading: Boolean = false, val error: UiError? = null)

@@ -19,7 +19,7 @@ class ProcessesScreenUiTest {
     private fun fixture(): ProcessesState {
         val count = ProcessCategoryDto(1, 1)
         val target = ConfiguredProcessDto("feed", true, true, "feed", "instance", false)
-        return ProcessesState(permissions = setOf("manage:processes"),
+        return ProcessesState(permissions = setOf("read:processes", "read:system_status", "manage:processes"),
             summary = ProcessSummaryDto(count, count, count, count, listOf(ProcessSummaryRowDto("feed", true, true, "feed", "long_running"))), configured = mapOf("feed" to target))
     }
 

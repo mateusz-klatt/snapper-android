@@ -92,7 +92,7 @@ object HomeGlanceReducer {
         val canPositions = capabilities.allows(Surface.POSITIONS)
         val canOrders = capabilities.allows(Surface.ORDERS)
         val canAlerts = capabilities.allows(Surface.ALERTS)
-        val canSystem = SystemFeed.STATUS.isAllowed(capabilities.permissions)
+        val canSystem = SystemFeed.STATUS.isAllowed(capabilities)
         val canAiReviews = capabilities.allows(Surface.AI_REVIEWS)
         val canPendingAi = canAiReviews && capabilities.canReadAiReviewInbox
         val openPositions = if (canPositions && snapshot != null) {
