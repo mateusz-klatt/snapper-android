@@ -157,7 +157,9 @@ internal data class NavStacks(
         private fun entryOf(raw: String): NavEntry? {
             val route = routeOf(raw.substringBefore(":")) ?: return null
             val parts = raw.split(":", limit = 3)
-            val key = parts.getOrNull(2)?.let { URLDecoder.decode(it, Charsets.UTF_8.name()) }
+            val encodedKey = parts.getOrNull(2)
+            /* A malformed escape in a restored key drops that entry (and, via takeWhile, the rest of its stack). */
+            val key = encodedKey?.let { runCatching { URLDecoder.decode(it, Charsets.UTF_8.name()) }.getOrNull() ?: return null }
             return parts.getOrNull(1)?.toLongOrNull()?.let { NavEntry(route, it, key) }
         }
 

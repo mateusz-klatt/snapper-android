@@ -170,6 +170,14 @@ class NavStacksTest {
         assertFalse(pruned.canPop)
     }
 
+    @Test fun malformedRestoredKeyDropsOnlyThatEntryAndKeepsThePrefix() {
+        val restored = NavStacks.decode("ALERTS;9;ALERTS:-4,ALERT_DETAIL:7:%E0%A4%A,ALERT_DETAIL:8:ok;HOME:-1,MARKET:5")
+        assertEquals(Route.ALERTS, restored.current)
+        assertEquals(NavStacks.root(Route.ALERTS), restored.currentEntry)
+        assertEquals(NavEntry(Route.MARKET, 5), restored.select(Route.HOME).currentEntry)
+        assertEquals(NavEntry(Route.ALERT_DETAIL, 3, "a%b"), NavStacks.decode("ALERTS;4;ALERTS:-4,ALERT_DETAIL:3:a%25b").currentEntry)
+    }
+
     @Test fun navIdentityChangesWithUserDelegateAndBackendButNotDeskOrWallet() {
         val base = UserDto("u", "trader", "user-1", primaryOperatorPublicId = "op-1", delegatePublicId = "del-1")
         val id = navIdentity(base, "https://a")
