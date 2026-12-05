@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Keluar</string>
     <string name="positions" formatted="false">Posisi</string>
     <string name="orders" formatted="false">Pesanan</string>
+    <string name="orders_nav_title" formatted="false">Pesanan</string>
     <string name="market" formatted="false">Data pasar</string>
     <string name="wallet" formatted="false">Dompet</string>
     <string name="retry" formatted="false">Coba lagi</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Mengubah backend akan membuat Anda keluar dan menghapus status aplikasi lokal. Anda harus masuk lagi di URL baru.</string>
     <string name="home" formatted="false">Beranda</string>
     <string name="alerts" formatted="false">Peringatan</string>
+    <string name="alerts_nav_title" formatted="false">Peringatan</string>
     <string name="settings" formatted="false">Pengaturan</string>
     <string name="save" formatted="false">Simpan</string>
     <string name="refresh" formatted="false">Segarkan</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Utas</string>
     <string name="records_source_topic" formatted="false">Topik sumber</string>
     <string name="notification_defaults_title" formatted="false">Default pengguna</string>
+    <string name="notification_preferences_nav_title" formatted="false">Preferensi notifikasi</string>
     <string name="notification_defaults_footer" formatted="false">Pengaturan bawaan berlaku jika tidak ada pengaturan khusus perangkat yang cocok dengan peringatan masuk.</string>
     <string name="notification_defaults_enabled" formatted="false">Aktif</string>
     <string name="notification_defaults_priority" formatted="false">Prioritas minimum</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Nonaktifkan</string>
     <string name="ai_reviews_pending_title" formatted="false">Tinjauan tertunda</string>
     <string name="ai_reviews_decisions_title" formatted="false">Keputusan AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Tinjauan AI</string>
     <string name="ai_reviews_deadline" formatted="false">Batas waktu</string>
     <string name="ai_reviews_expired" formatted="false">Kedaluwarsa</string>
     <string name="ai_reviews_rationale" formatted="false">Alasan</string>

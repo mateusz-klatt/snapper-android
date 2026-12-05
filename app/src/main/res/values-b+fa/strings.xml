@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">خروج از حساب</string>
     <string name="positions" formatted="false">موقعیت‌ها</string>
     <string name="orders" formatted="false">سفارش‌ها</string>
+    <string name="orders_nav_title" formatted="false">سفارش‌ها</string>
     <string name="market" formatted="false">داده‌های بازار</string>
     <string name="wallet" formatted="false">کیف پول</string>
     <string name="retry" formatted="false">تلاش مجدد</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">تغییر بک‌اند شما را از حساب خارج می‌کند و وضعیت محلی برنامه را پاک می‌کند. باید دوباره با نشانی جدید وارد شوید.</string>
     <string name="home" formatted="false">خانه</string>
     <string name="alerts" formatted="false">هشدارها</string>
+    <string name="alerts_nav_title" formatted="false">هشدارها</string>
     <string name="settings" formatted="false">تنظیمات</string>
     <string name="save" formatted="false">ذخیره</string>
     <string name="refresh" formatted="false">تازه‌سازی</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">رشته پیام</string>
     <string name="records_source_topic" formatted="false">موضوع منبع</string>
     <string name="notification_defaults_title" formatted="false">پیش‌فرض‌های کاربر</string>
+    <string name="notification_preferences_nav_title" formatted="false">تنظیمات اعلان‌ها</string>
     <string name="notification_defaults_footer" formatted="false">پیش‌فرض‌ها زمانی اعمال می‌شوند که هیچ تنظیم اختصاصی دستگاه با هشدار ورودی مطابقت نداشته باشد.</string>
     <string name="notification_defaults_enabled" formatted="false">فعال</string>
     <string name="notification_defaults_priority" formatted="false">حداقل اولویت</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">غیرفعال کردن</string>
     <string name="ai_reviews_pending_title" formatted="false">بازبینی‌های در انتظار</string>
     <string name="ai_reviews_decisions_title" formatted="false">تصمیم‌های AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">بازبینی‌های هوش مصنوعی</string>
     <string name="ai_reviews_deadline" formatted="false">مهلت</string>
     <string name="ai_reviews_expired" formatted="false">منقضی‌شده</string>
     <string name="ai_reviews_rationale" formatted="false">دلیل</string>

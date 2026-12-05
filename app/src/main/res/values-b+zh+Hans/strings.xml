@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">退出登录</string>
     <string name="positions" formatted="false">持仓</string>
     <string name="orders" formatted="false">订单</string>
+    <string name="orders_nav_title" formatted="false">订单</string>
     <string name="market" formatted="false">市场数据</string>
     <string name="wallet" formatted="false">钱包</string>
     <string name="retry" formatted="false">重试</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">切换后端会使你退出登录并清除本地应用状态。你需要在新的 URL 重新登录。</string>
     <string name="home" formatted="false">首页</string>
     <string name="alerts" formatted="false">提醒</string>
+    <string name="alerts_nav_title" formatted="false">提醒</string>
     <string name="settings" formatted="false">设置</string>
     <string name="save" formatted="false">保存</string>
     <string name="refresh" formatted="false">刷新</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">会话</string>
     <string name="records_source_topic" formatted="false">来源主题</string>
     <string name="notification_defaults_title" formatted="false">用户默认设置</string>
+    <string name="notification_preferences_nav_title" formatted="false">通知偏好</string>
     <string name="notification_defaults_footer" formatted="false">当没有任何设备覆盖项匹配传入提醒时，将应用默认设置。</string>
     <string name="notification_defaults_enabled" formatted="false">已启用</string>
     <string name="notification_defaults_priority" formatted="false">最低优先级</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">禁用</string>
     <string name="ai_reviews_pending_title" formatted="false">待处理审核</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI 决策</string>
+    <string name="ai_reviews_nav_title" formatted="false">AI 审核</string>
     <string name="ai_reviews_deadline" formatted="false">截止时间</string>
     <string name="ai_reviews_expired" formatted="false">已过期</string>
     <string name="ai_reviews_rationale" formatted="false">理由</string>

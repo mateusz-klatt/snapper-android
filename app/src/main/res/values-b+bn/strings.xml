@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">লগ আউট</string>
     <string name="positions" formatted="false">পজিশন</string>
     <string name="orders" formatted="false">অর্ডার</string>
+    <string name="orders_nav_title" formatted="false">অর্ডার</string>
     <string name="market" formatted="false">বাজার ডেটা</string>
     <string name="wallet" formatted="false">ওয়ালেট</string>
     <string name="retry" formatted="false">আবার চেষ্টা করুন</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">ব্যাকএন্ড বদলালে আপনাকে সাইন আউট করা হবে এবং স্থানীয় অ্যাপ স্টেট মুছে যাবে। নতুন URL-এ আবার সাইন ইন করতে হবে।</string>
     <string name="home" formatted="false">হোম</string>
     <string name="alerts" formatted="false">অ্যালার্ট</string>
+    <string name="alerts_nav_title" formatted="false">অ্যালার্ট</string>
     <string name="settings" formatted="false">সেটিংস</string>
     <string name="save" formatted="false">সংরক্ষণ করুন</string>
     <string name="refresh" formatted="false">রিফ্রেশ</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">থ্রেড</string>
     <string name="records_source_topic" formatted="false">উৎস টপিক</string>
     <string name="notification_defaults_title" formatted="false">ব্যবহারকারীর ডিফল্ট</string>
+    <string name="notification_preferences_nav_title" formatted="false">নোটিফিকেশন পছন্দ</string>
     <string name="notification_defaults_footer" formatted="false">কোনো ডিভাইস-ভিত্তিক ওভাররাইড ইনবাউন্ড অ্যালার্টের সঙ্গে না মিললে ডিফল্ট প্রযোজ্য হয়।</string>
     <string name="notification_defaults_enabled" formatted="false">সক্রিয়</string>
     <string name="notification_defaults_priority" formatted="false">ন্যূনতম অগ্রাধিকার</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">আপনার বর্তমান ফিল্টারের সাথে কোনো ট্রেডিং সিগন্যাল মেলে না।</string>
     <string name="signals_export" formatted="false">এক্সপোর্ট</string>
     <string name="signals_export_failed" formatted="false">জমা ব্যর্থ</string>
-    <string name="venue_accounts_title" formatted="false">ভেন্যু অ্যাকাউন্ট</string>
+    <string name="venue_accounts_title" formatted="false">ভ্যানু অ্যাকাউন্ট</string>
     <string name="venue_accounts_refresh" formatted="false">রিফ্রেশ</string>
     <string name="venue_accounts_failed" formatted="false">ভেন্যু অ্যাকাউন্টের অবস্থা লোড করা যায়নি। এটি খালি অ্যাকাউন্ট নয়; ডেটা এই মুহূর্তে অনুপলব্ধ।</string>
     <string name="venue_accounts_authoritative" formatted="false">লাইভ ভেন্যু সত্য, অথরিটি উইন্ডোর মধ্যে দেখা গেছে।</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">নিষ্ক্রিয় করুন</string>
     <string name="ai_reviews_pending_title" formatted="false">অপেক্ষমাণ রিভিউ</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI সিদ্ধান্ত</string>
+    <string name="ai_reviews_nav_title" formatted="false">AI পর্যালোচনা</string>
     <string name="ai_reviews_deadline" formatted="false">ডেডলাইন</string>
     <string name="ai_reviews_expired" formatted="false">মেয়াদোত্তীর্ণ</string>
     <string name="ai_reviews_rationale" formatted="false">যুক্তি</string>

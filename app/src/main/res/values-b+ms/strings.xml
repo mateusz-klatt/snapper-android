@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Log keluar</string>
     <string name="positions" formatted="false">Posisi</string>
     <string name="orders" formatted="false">Pesanan</string>
+    <string name="orders_nav_title" formatted="false">Pesanan</string>
     <string name="market" formatted="false">Data pasaran</string>
     <string name="wallet" formatted="false">Dompet</string>
     <string name="retry" formatted="false">Cuba Lagi</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Menukar backend akan melog anda keluar dan mengosongkan keadaan aplikasi tempatan. Anda perlu log masuk semula di URL baharu.</string>
     <string name="home" formatted="false">Utama</string>
     <string name="alerts" formatted="false">Amaran</string>
+    <string name="alerts_nav_title" formatted="false">Amaran</string>
     <string name="settings" formatted="false">Tetapan</string>
     <string name="save" formatted="false">Simpan</string>
     <string name="refresh" formatted="false">Muat semula</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Bebenang</string>
     <string name="records_source_topic" formatted="false">Topik sumber</string>
     <string name="notification_defaults_title" formatted="false">Lalai pengguna</string>
+    <string name="notification_preferences_nav_title" formatted="false">Keutamaan pemberitahuan</string>
     <string name="notification_defaults_footer" formatted="false">Lalai diguna pakai apabila tiada penggantian per-peranti sepadan dengan amaran masuk.</string>
     <string name="notification_defaults_enabled" formatted="false">Didayakan</string>
     <string name="notification_defaults_priority" formatted="false">Keutamaan minimum</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Nyahdayakan</string>
     <string name="ai_reviews_pending_title" formatted="false">Semakan tertunda</string>
     <string name="ai_reviews_decisions_title" formatted="false">Keputusan AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Semakan AI</string>
     <string name="ai_reviews_deadline" formatted="false">Tarikh akhir</string>
     <string name="ai_reviews_expired" formatted="false">Tamat tempoh</string>
     <string name="ai_reviews_rationale" formatted="false">Rasional</string>

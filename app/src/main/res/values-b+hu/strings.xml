@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Kijelentkezés</string>
     <string name="positions" formatted="false">Pozíciók</string>
     <string name="orders" formatted="false">Megbízások</string>
+    <string name="orders_nav_title" formatted="false">Megbízások</string>
     <string name="market" formatted="false">Piaci adatok</string>
     <string name="wallet" formatted="false">Pénztárca</string>
     <string name="retry" formatted="false">Újra</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">A backend váltása kijelentkezteti Önt és törli a helyi alkalmazásállapotot. Az új URL-en újra be kell jelentkeznie.</string>
     <string name="home" formatted="false">Főoldal</string>
     <string name="alerts" formatted="false">Riasztások</string>
+    <string name="alerts_nav_title" formatted="false">Riasztások</string>
     <string name="settings" formatted="false">Beállítások</string>
     <string name="save" formatted="false">Mentés</string>
     <string name="refresh" formatted="false">Frissítés</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Szál</string>
     <string name="records_source_topic" formatted="false">Forrástéma</string>
     <string name="notification_defaults_title" formatted="false">Felhasználói alapértékek</string>
+    <string name="notification_preferences_nav_title" formatted="false">Értesítési beállítások</string>
     <string name="notification_defaults_footer" formatted="false">Az alapértékek akkor érvényesülnek, ha egyetlen eszközszintű felülírás sem illeszkedik egy beérkező riasztásra.</string>
     <string name="notification_defaults_enabled" formatted="false">Engedélyezve</string>
     <string name="notification_defaults_priority" formatted="false">Minimális prioritás</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">Egyetlen kereskedési jelzés sem felel meg a jelenlegi szűrőknek.</string>
     <string name="signals_export" formatted="false">Exportálás</string>
     <string name="signals_export_failed" formatted="false">A beküldés sikertelen</string>
-    <string name="venue_accounts_title" formatted="false">Platformfiókok</string>
+    <string name="venue_accounts_title" formatted="false">Kereskedési platformon lévő fiókok</string>
     <string name="venue_accounts_refresh" formatted="false">Frissítés</string>
     <string name="venue_accounts_failed" formatted="false">A kereskedési platformon lévő számla állapota nem tölthető be. A számla nem üres; az adatok jelenleg egyszerűen nem érhetők el.</string>
     <string name="venue_accounts_authoritative" formatted="false">Valós idejű adat a kereskedési platformtól, a hitelességi ablakon belül.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Letiltás</string>
     <string name="ai_reviews_pending_title" formatted="false">Függő felülvizsgálatok</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI-döntések</string>
+    <string name="ai_reviews_nav_title" formatted="false">MI-értékelések</string>
     <string name="ai_reviews_deadline" formatted="false">Határidő</string>
     <string name="ai_reviews_expired" formatted="false">Lejárt</string>
     <string name="ai_reviews_rationale" formatted="false">Indoklás</string>

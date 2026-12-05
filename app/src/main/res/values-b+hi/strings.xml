@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">लॉग आउट करें</string>
     <string name="positions" formatted="false">पोज़ीशन</string>
     <string name="orders" formatted="false">ऑर्डर</string>
+    <string name="orders_nav_title" formatted="false">ऑर्डर</string>
     <string name="market" formatted="false">मार्केट डेटा</string>
     <string name="wallet" formatted="false">वॉलेट</string>
     <string name="retry" formatted="false">पुनः प्रयास करें</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">बैकएंड स्विच करने पर आप साइन आउट हो जाएंगे और स्थानीय ऐप स्टेट साफ हो जाएगा। आपको नए यूआरएल पर फिर से साइन इन करना होगा।</string>
     <string name="home" formatted="false">होम</string>
     <string name="alerts" formatted="false">अलर्ट</string>
+    <string name="alerts_nav_title" formatted="false">अलर्ट</string>
     <string name="settings" formatted="false">सेटिंग्स</string>
     <string name="save" formatted="false">सेव करें</string>
     <string name="refresh" formatted="false">रीफ़्रेश करें</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">थ्रेड</string>
     <string name="records_source_topic" formatted="false">सोर्स टॉपिक</string>
     <string name="notification_defaults_title" formatted="false">यूज़र डिफॉल्ट्स</string>
+    <string name="notification_preferences_nav_title" formatted="false">नोटिफिकेशन प्रेफरेंस</string>
     <string name="notification_defaults_footer" formatted="false">जब कोई प्रति-डिवाइस ओवरराइड आने वाले अलर्ट से मेल नहीं खाता, तो डिफॉल्ट लागू होते हैं।</string>
     <string name="notification_defaults_enabled" formatted="false">सक्षम</string>
     <string name="notification_defaults_priority" formatted="false">न्यूनतम प्राथमिकता</string>
@@ -181,7 +184,7 @@
     <string name="notification_defaults_margin" formatted="false">मार्जिन चेतावनी</string>
     <string name="notification_defaults_system" formatted="false">सिस्टम त्रुटि</string>
     <string name="notification_defaults_saved" formatted="false">ठीक है</string>
-    <string name="signals_title" formatted="false">सिग्नल</string>
+    <string name="signals_title" formatted="false">संकेत</string>
     <string name="signals_strength" formatted="false">शक्ति</string>
     <string name="signals_price" formatted="false">प्राइस</string>
     <string name="signals_reason" formatted="false">कारण:</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">आपके वर्तमान फ़िल्टर से कोई ट्रेडिंग सिग्नल मेल नहीं खाता।</string>
     <string name="signals_export" formatted="false">निर्यात</string>
     <string name="signals_export_failed" formatted="false">सबमिशन विफल</string>
-    <string name="venue_accounts_title" formatted="false">प्लेटफ़ॉर्म के खाते</string>
+    <string name="venue_accounts_title" formatted="false">ट्रेडिंग प्लेटफ़ॉर्म खाते</string>
     <string name="venue_accounts_refresh" formatted="false">रीफ़्रेश करें</string>
     <string name="venue_accounts_failed" formatted="false">ट्रेडिंग प्लेटफ़ॉर्म के खाते की स्थिति लोड नहीं की जा सकी। खाता खाली नहीं है; डेटा अभी उपलब्ध नहीं है।</string>
     <string name="venue_accounts_authoritative" formatted="false">लाइव ट्रेडिंग प्लेटफ़ॉर्म सच्चाई, प्राधिकरण विंडो के भीतर देखी गई।</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">अक्षम करें</string>
     <string name="ai_reviews_pending_title" formatted="false">लंबित समीक्षाएँ</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI निर्णय</string>
+    <string name="ai_reviews_nav_title" formatted="false">AI समीक्षाएँ</string>
     <string name="ai_reviews_deadline" formatted="false">डेडलाइन</string>
     <string name="ai_reviews_expired" formatted="false">समाप्त</string>
     <string name="ai_reviews_rationale" formatted="false">तर्क</string>

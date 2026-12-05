@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Вийти</string>
     <string name="positions" formatted="false">Позиції</string>
     <string name="orders" formatted="false">Ордери</string>
+    <string name="orders_nav_title" formatted="false">Ордери</string>
     <string name="market" formatted="false">Ринкові дані</string>
     <string name="wallet" formatted="false">Гаманець</string>
     <string name="retry" formatted="false">Повторити</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Зміна бекенду призведе до виходу з облікового запису й очистить локальний стан застосунку. Потрібно буде знову увійти за новим URL.</string>
     <string name="home" formatted="false">Головна</string>
     <string name="alerts" formatted="false">Сповіщення</string>
+    <string name="alerts_nav_title" formatted="false">Сповіщення</string>
     <string name="settings" formatted="false">Налаштування</string>
     <string name="save" formatted="false">Зберегти</string>
     <string name="refresh" formatted="false">Оновити</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Потік</string>
     <string name="records_source_topic" formatted="false">Тема джерела</string>
     <string name="notification_defaults_title" formatted="false">Стандартні для користувача</string>
+    <string name="notification_preferences_nav_title" formatted="false">Налаштування сповіщень</string>
     <string name="notification_defaults_footer" formatted="false">Стандартні налаштування застосовуються, коли жодне перевизначення пристрою не відповідає вхідному сповіщенню.</string>
     <string name="notification_defaults_enabled" formatted="false">Увімкнено</string>
     <string name="notification_defaults_priority" formatted="false">Мінімальний пріоритет</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">Жоден торговий сигнал не відповідає поточним фільтрам.</string>
     <string name="signals_export" formatted="false">Експортувати</string>
     <string name="signals_export_failed" formatted="false">Не вдалося надіслати</string>
-    <string name="venue_accounts_title" formatted="false">Рахунки на платформі</string>
+    <string name="venue_accounts_title" formatted="false">Рахунки платформи</string>
     <string name="venue_accounts_refresh" formatted="false">Оновити</string>
     <string name="venue_accounts_failed" formatted="false">Не вдалося завантажити стан рахунку на платформі. Рахунок не порожній; дані просто тимчасово недоступні.</string>
     <string name="venue_accounts_authoritative" formatted="false">Фактичні дані платформи, отримані в межах вікна достовірності.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Вимкнути</string>
     <string name="ai_reviews_pending_title" formatted="false">Очікувані перевірки</string>
     <string name="ai_reviews_decisions_title" formatted="false">Рішення AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Оцінки AI</string>
     <string name="ai_reviews_deadline" formatted="false">Дедлайн</string>
     <string name="ai_reviews_expired" formatted="false">Прострочена</string>
     <string name="ai_reviews_rationale" formatted="false">Обґрунтування</string>

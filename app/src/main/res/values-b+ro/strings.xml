@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Deconectare</string>
     <string name="positions" formatted="false">Poziții</string>
     <string name="orders" formatted="false">Ordine</string>
+    <string name="orders_nav_title" formatted="false">Ordine</string>
     <string name="market" formatted="false">Date de piață</string>
     <string name="wallet" formatted="false">Portofel</string>
     <string name="retry" formatted="false">Reîncearcă</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Schimbarea backendului te deconectează și șterge starea locală a aplicației. Va trebui să te autentifici din nou la noul URL.</string>
     <string name="home" formatted="false">Acasă</string>
     <string name="alerts" formatted="false">Alerte</string>
+    <string name="alerts_nav_title" formatted="false">Alerte</string>
     <string name="settings" formatted="false">Setări</string>
     <string name="save" formatted="false">Salvare</string>
     <string name="refresh" formatted="false">Reîmprospătează</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Fir</string>
     <string name="records_source_topic" formatted="false">Topic sursă</string>
     <string name="notification_defaults_title" formatted="false">Setări implicite ale utilizatorului</string>
+    <string name="notification_preferences_nav_title" formatted="false">Preferințe notificări</string>
     <string name="notification_defaults_footer" formatted="false">Setările implicite se aplică atunci când nicio excepție pentru dispozitiv nu se potrivește cu o alertă primită.</string>
     <string name="notification_defaults_enabled" formatted="false">Activat</string>
     <string name="notification_defaults_priority" formatted="false">Prioritate minimă</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">Niciun semnal de tranzacționare nu corespunde filtrelor curente.</string>
     <string name="signals_export" formatted="false">Exportați</string>
     <string name="signals_export_failed" formatted="false">Trimitere eșuată</string>
-    <string name="venue_accounts_title" formatted="false">Conturi pe platformă</string>
+    <string name="venue_accounts_title" formatted="false">Conturi pe Platformă</string>
     <string name="venue_accounts_refresh" formatted="false">Reîmprospătează</string>
     <string name="venue_accounts_failed" formatted="false">Starea contului pe platformă nu a putut fi încărcată. Contul nu este gol; datele sunt pur și simplu indisponibile momentan.</string>
     <string name="venue_accounts_authoritative" formatted="false">Date de încredere ale platformei în timp real, observate în intervalul de autoritate.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Dezactivează</string>
     <string name="ai_reviews_pending_title" formatted="false">Revizuiri în așteptare</string>
     <string name="ai_reviews_decisions_title" formatted="false">Decizii AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Evaluări AI</string>
     <string name="ai_reviews_deadline" formatted="false">Termen</string>
     <string name="ai_reviews_expired" formatted="false">Expirată</string>
     <string name="ai_reviews_rationale" formatted="false">Justificare</string>

@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Uitloggen</string>
     <string name="positions" formatted="false">Posities</string>
     <string name="orders" formatted="false">Orders</string>
+    <string name="orders_nav_title" formatted="false">Orders</string>
     <string name="market" formatted="false">Marktdata</string>
     <string name="wallet" formatted="false">Wallet</string>
     <string name="retry" formatted="false">Opnieuw proberen</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Als je van backend wisselt, word je uitgelogd en wordt de lokale appstatus gewist. Je moet opnieuw inloggen op de nieuwe URL.</string>
     <string name="home" formatted="false">Start</string>
     <string name="alerts" formatted="false">Alerts</string>
+    <string name="alerts_nav_title" formatted="false">Alerts</string>
     <string name="settings" formatted="false">Instellingen</string>
     <string name="save" formatted="false">Opslaan</string>
     <string name="refresh" formatted="false">Vernieuwen</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Discussie</string>
     <string name="records_source_topic" formatted="false">Brononderwerp</string>
     <string name="notification_defaults_title" formatted="false">Standaardinstellingen gebruiker</string>
+    <string name="notification_preferences_nav_title" formatted="false">Meldingsvoorkeuren</string>
     <string name="notification_defaults_footer" formatted="false">Standaardwaarden gelden wanneer geen apparaatspecifieke uitzondering overeenkomt met een binnenkomende alert.</string>
     <string name="notification_defaults_enabled" formatted="false">Ingeschakeld</string>
     <string name="notification_defaults_priority" formatted="false">Minimale prioriteit</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">Geen handelssignalen komen overeen met je huidige filters.</string>
     <string name="signals_export" formatted="false">Exporteren</string>
     <string name="signals_export_failed" formatted="false">Indienen mislukt</string>
-    <string name="venue_accounts_title" formatted="false">Platformaccounts</string>
+    <string name="venue_accounts_title" formatted="false">Accounts op het handelsplatform</string>
     <string name="venue_accounts_refresh" formatted="false">Vernieuwen</string>
     <string name="venue_accounts_failed" formatted="false">De status van het platformaccount kon niet worden geladen. Het account is niet leeg; de gegevens zijn momenteel gewoon niet beschikbaar.</string>
     <string name="venue_accounts_authoritative" formatted="false">Bindende realtime gegevens van het handelsplatform, waargenomen binnen de geldigheidsperiode.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Uitschakelen</string>
     <string name="ai_reviews_pending_title" formatted="false">Openstaande beoordelingen</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI-beslissingen</string>
+    <string name="ai_reviews_nav_title" formatted="false">AI-beoordelingen</string>
     <string name="ai_reviews_deadline" formatted="false">Deadline</string>
     <string name="ai_reviews_expired" formatted="false">Verlopen</string>
     <string name="ai_reviews_rationale" formatted="false">Motivering</string>

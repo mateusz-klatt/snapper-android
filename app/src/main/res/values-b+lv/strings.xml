@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Izrakstīties</string>
     <string name="positions" formatted="false">Pozīcijas</string>
     <string name="orders" formatted="false">Rīkojumi</string>
+    <string name="orders_nav_title" formatted="false">Rīkojumi</string>
     <string name="market" formatted="false">Tirgus dati</string>
     <string name="wallet" formatted="false">Maks</string>
     <string name="retry" formatted="false">Mēģināt vēlreiz</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Servera maiņa jūs izrakstīs un notīrīs lietotnes lokālos datus. Jaunajā URL būs jāpiesakās vēlreiz.</string>
     <string name="home" formatted="false">Sākums</string>
     <string name="alerts" formatted="false">Brīdinājumi</string>
+    <string name="alerts_nav_title" formatted="false">Brīdinājumi</string>
     <string name="settings" formatted="false">Iestatījumi</string>
     <string name="save" formatted="false">Saglabāt</string>
     <string name="refresh" formatted="false">Atsvaidzināt</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Pavediens</string>
     <string name="records_source_topic" formatted="false">Avota temats</string>
     <string name="notification_defaults_title" formatted="false">Lietotāja noklusējumi</string>
+    <string name="notification_preferences_nav_title" formatted="false">Paziņojumu preferences</string>
     <string name="notification_defaults_footer" formatted="false">Noklusējumi tiek piemēroti, kad ienākošajam brīdinājumam neatbilst neviens ierīces izņēmums.</string>
     <string name="notification_defaults_enabled" formatted="false">Iespējots</string>
     <string name="notification_defaults_priority" formatted="false">Minimālā prioritāte</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Atspējot</string>
     <string name="ai_reviews_pending_title" formatted="false">Gaidāmie pārskati</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI lēmumi</string>
+    <string name="ai_reviews_nav_title" formatted="false">MI vērtējumi</string>
     <string name="ai_reviews_deadline" formatted="false">Termiņš</string>
     <string name="ai_reviews_expired" formatted="false">Beidzies</string>
     <string name="ai_reviews_rationale" formatted="false">Pamatojums</string>

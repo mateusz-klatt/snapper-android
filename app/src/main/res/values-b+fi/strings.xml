@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Kirjaudu ulos</string>
     <string name="positions" formatted="false">Positiot</string>
     <string name="orders" formatted="false">Toimeksiannot</string>
+    <string name="orders_nav_title" formatted="false">Toimeksiannot</string>
     <string name="market" formatted="false">Markkinatiedot</string>
     <string name="wallet" formatted="false">Lompakko</string>
     <string name="retry" formatted="false">Yritä uudelleen</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Taustapalvelun vaihtaminen kirjaa sinut ulos ja tyhjentää sovelluksen paikallisen tilan. Sinun on kirjauduttava sisään uudelleen uudessa URL-osoitteessa.</string>
     <string name="home" formatted="false">Etusivu</string>
     <string name="alerts" formatted="false">Hälytykset</string>
+    <string name="alerts_nav_title" formatted="false">Hälytykset</string>
     <string name="settings" formatted="false">Asetukset</string>
     <string name="save" formatted="false">Tallenna</string>
     <string name="refresh" formatted="false">Päivitä</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Säie</string>
     <string name="records_source_topic" formatted="false">Lähdeaihe</string>
     <string name="notification_defaults_title" formatted="false">Käyttäjän oletukset</string>
+    <string name="notification_preferences_nav_title" formatted="false">Ilmoitusasetukset</string>
     <string name="notification_defaults_footer" formatted="false">Oletuksia käytetään, kun mikään laitekohtainen poikkeus ei vastaa saapuvaa hälytystä.</string>
     <string name="notification_defaults_enabled" formatted="false">Käytössä</string>
     <string name="notification_defaults_priority" formatted="false">Vähimmäisprioriteetti</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">Mikään kaupankäyntisignaali ei vastaa nykyisiä suodattimiasi.</string>
     <string name="signals_export" formatted="false">Vie</string>
     <string name="signals_export_failed" formatted="false">Lähettäminen epäonnistui</string>
-    <string name="venue_accounts_title" formatted="false">Alustan tilit</string>
+    <string name="venue_accounts_title" formatted="false">Kaupankäyntialustan tilit</string>
     <string name="venue_accounts_refresh" formatted="false">Päivitä</string>
     <string name="venue_accounts_failed" formatted="false">Alustan tilin tilaa ei voitu ladata. Tili ei ole tyhjä, vaan tiedot eivät juuri nyt ole saatavilla.</string>
     <string name="venue_accounts_authoritative" formatted="false">Reaaliaikainen kaupankäyntialustan tila, havaittu vahvistusikkunan sisällä.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Poista käytöstä</string>
     <string name="ai_reviews_pending_title" formatted="false">Odottavat tarkistukset</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI-päätökset</string>
+    <string name="ai_reviews_nav_title" formatted="false">Tekoälyarviot</string>
     <string name="ai_reviews_deadline" formatted="false">Määräaika</string>
     <string name="ai_reviews_expired" formatted="false">Vanhentunut</string>
     <string name="ai_reviews_rationale" formatted="false">Perustelu</string>

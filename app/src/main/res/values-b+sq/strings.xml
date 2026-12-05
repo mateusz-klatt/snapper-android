@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Dil</string>
     <string name="positions" formatted="false">Pozicionet</string>
     <string name="orders" formatted="false">Urdhrat</string>
+    <string name="orders_nav_title" formatted="false">Urdhrat</string>
     <string name="market" formatted="false">Të dhëna tregu</string>
     <string name="wallet" formatted="false">Portofol</string>
     <string name="retry" formatted="false">Provo përsëri</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Ndërrimi i backend-it të nxjerr nga llogaria dhe pastron gjendjen lokale të aplikacionit. Do të duhet të hysh përsëri në URL-në e re.</string>
     <string name="home" formatted="false">Kreu</string>
     <string name="alerts" formatted="false">Sinjalizime</string>
+    <string name="alerts_nav_title" formatted="false">Sinjalizime</string>
     <string name="settings" formatted="false">Cilësime</string>
     <string name="save" formatted="false">Ruaj</string>
     <string name="refresh" formatted="false">Rifresko</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Fill</string>
     <string name="records_source_topic" formatted="false">Tema burimore</string>
     <string name="notification_defaults_title" formatted="false">Parazgjedhjet e përdoruesit</string>
+    <string name="notification_preferences_nav_title" formatted="false">Preferencat e njoftimeve</string>
     <string name="notification_defaults_footer" formatted="false">Parazgjedhjet zbatohen kur asnjë mbivendosje për pajisje nuk përputhet me një sinjalizim hyrës.</string>
     <string name="notification_defaults_enabled" formatted="false">Aktivizuar</string>
     <string name="notification_defaults_priority" formatted="false">Prioritet minimal</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Çaktivizo</string>
     <string name="ai_reviews_pending_title" formatted="false">Rishikime në pritje</string>
     <string name="ai_reviews_decisions_title" formatted="false">Vendimet e AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Vlerësimet e IA-së</string>
     <string name="ai_reviews_deadline" formatted="false">Afat</string>
     <string name="ai_reviews_expired" formatted="false">Skaduar</string>
     <string name="ai_reviews_rationale" formatted="false">Arsyetimi</string>

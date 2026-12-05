@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Sair</string>
     <string name="positions" formatted="false">Posições</string>
     <string name="orders" formatted="false">Ordens</string>
+    <string name="orders_nav_title" formatted="false">Ordens</string>
     <string name="market" formatted="false">Dados de mercado</string>
     <string name="wallet" formatted="false">Carteira</string>
     <string name="retry" formatted="false">Tentar novamente</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Trocar o backend irá desconectá-lo e limpar o estado local do app. Será necessário entrar novamente na nova URL.</string>
     <string name="home" formatted="false">Início</string>
     <string name="alerts" formatted="false">Alertas</string>
+    <string name="alerts_nav_title" formatted="false">Alertas</string>
     <string name="settings" formatted="false">Ajustes</string>
     <string name="save" formatted="false">Salvar</string>
     <string name="refresh" formatted="false">Atualizar</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Encadeamento</string>
     <string name="records_source_topic" formatted="false">Tópico de origem</string>
     <string name="notification_defaults_title" formatted="false">Padrões do usuário</string>
+    <string name="notification_preferences_nav_title" formatted="false">Preferências de notificação</string>
     <string name="notification_defaults_footer" formatted="false">Os padrões se aplicam quando nenhuma exceção do dispositivo corresponde a um alerta recebido.</string>
     <string name="notification_defaults_enabled" formatted="false">Ativado</string>
     <string name="notification_defaults_priority" formatted="false">Prioridade mínima</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Desativar</string>
     <string name="ai_reviews_pending_title" formatted="false">Revisões pendentes</string>
     <string name="ai_reviews_decisions_title" formatted="false">Decisões da AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Análises de IA</string>
     <string name="ai_reviews_deadline" formatted="false">Prazo</string>
     <string name="ai_reviews_expired" formatted="false">Expirada</string>
     <string name="ai_reviews_rationale" formatted="false">Justificativa</string>

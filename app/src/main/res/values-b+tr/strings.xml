@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Çıkış yap</string>
     <string name="positions" formatted="false">Pozisyonlar</string>
     <string name="orders" formatted="false">Emirler</string>
+    <string name="orders_nav_title" formatted="false">Emirler</string>
     <string name="market" formatted="false">Piyasa verileri</string>
     <string name="wallet" formatted="false">Cüzdan</string>
     <string name="retry" formatted="false">Yeniden dene</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Sunucu değiştirildiğinde oturumunuz kapatılır ve yerel uygulama durumu temizlenir. Yeni URL\'de tekrar giriş yapmanız gerekir.</string>
     <string name="home" formatted="false">Ana sayfa</string>
     <string name="alerts" formatted="false">Uyarılar</string>
+    <string name="alerts_nav_title" formatted="false">Uyarılar</string>
     <string name="settings" formatted="false">Ayarlar</string>
     <string name="save" formatted="false">Kaydet</string>
     <string name="refresh" formatted="false">Yenile</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Konu dizisi</string>
     <string name="records_source_topic" formatted="false">Kaynak konu</string>
     <string name="notification_defaults_title" formatted="false">Kullanıcı varsayılanları</string>
+    <string name="notification_preferences_nav_title" formatted="false">Bildirim tercihleri</string>
     <string name="notification_defaults_footer" formatted="false">Varsayılanlar, gelen bir uyarıyla eşleşen cihaza özel ayar olmadığında uygulanır.</string>
     <string name="notification_defaults_enabled" formatted="false">Etkin</string>
     <string name="notification_defaults_priority" formatted="false">Minimum öncelik</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Devre dışı bırak</string>
     <string name="ai_reviews_pending_title" formatted="false">Bekleyen incelemeler</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI kararları</string>
+    <string name="ai_reviews_nav_title" formatted="false">Yapay Zekâ İncelemeleri</string>
     <string name="ai_reviews_deadline" formatted="false">Son tarih</string>
     <string name="ai_reviews_expired" formatted="false">Süresi doldu</string>
     <string name="ai_reviews_rationale" formatted="false">Gerekçe</string>

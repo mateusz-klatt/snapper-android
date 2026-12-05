@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">ထွက်ပါ</string>
     <string name="positions" formatted="false">ပိုဇစ်ရှင်များ</string>
     <string name="orders" formatted="false">အော်ဒါများ</string>
+    <string name="orders_nav_title" formatted="false">အော်ဒါများ</string>
     <string name="market" formatted="false">စျေးကွက်ဒေတာ</string>
     <string name="wallet" formatted="false">ဝေါလက်</string>
     <string name="retry" formatted="false">ပြန်လည်ကြိုးစားပါ</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">ဆာဗာ ပြောင်းပါက သင့်ကို ထွက်စေပြီး စက်တွင်း အက်ပ်အခြေအနေကို ရှင်းလင်းပါမည်။ URL အသစ်တွင် ပြန်လည် ဝင်ရောက်ရန် လိုအပ်ပါမည်။</string>
     <string name="home" formatted="false">ပင်မ</string>
     <string name="alerts" formatted="false">အချက်ပေးချက်များ</string>
+    <string name="alerts_nav_title" formatted="false">အချက်ပေးချက်များ</string>
     <string name="settings" formatted="false">ဆက်တင်များ</string>
     <string name="save" formatted="false">သိမ်းဆည်းပါ</string>
     <string name="refresh" formatted="false">ပြန်လည်မွမ်းမံပါ</string>
@@ -127,8 +129,8 @@
     <string name="market_no_matches" formatted="false">\@string/empty</string>
     <string name="market_catalog_error" formatted="false">\@string/error_unknown</string>
     <string name="system_health" formatted="false">စနစ်အခြေအနေ</string>
-    <string name="system_strategies" formatted="false">ဗျူဟာများ</string>
-    <string name="system_backtests" formatted="false">နောက်ပြန်စမ်းသပ်မှုများ</string>
+    <string name="system_strategies" formatted="false">မဟာဗျူဟာများ</string>
+    <string name="system_backtests" formatted="false">နောက်ကြောင်းပြန် စမ်းသပ်မှုများ</string>
     <string name="system_users" formatted="false">အသုံးပြုသူများ</string>
     <string name="system_delegates" formatted="false">AI ကိုယ်စားလှယ်များ</string>
     <string name="system_version" formatted="false">ဗားရှင်း</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">ဆွေးနွေးကြောင်း</string>
     <string name="records_source_topic" formatted="false">မူလအကြောင်းအရာ</string>
     <string name="notification_defaults_title" formatted="false">အသုံးပြုသူ မူရင်းသတ်မှတ်ချက်များ</string>
+    <string name="notification_preferences_nav_title" formatted="false">အသိပေးချက် ဆက်တင်များ</string>
     <string name="notification_defaults_footer" formatted="false">ဝင်လာသော အချက်ပေးချက်နှင့် ကိုက်ညီသော စက်အလိုက် ခြွင်းချက်သတ်မှတ်ချက် မရှိပါက မူရင်းသတ်မှတ်ချက်များကို အသုံးပြုပါသည်။</string>
     <string name="notification_defaults_enabled" formatted="false">ဖွင့်ထားသည်</string>
     <string name="notification_defaults_priority" formatted="false">အနည်းဆုံး ဦးစားပေးအဆင့်</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">ပိတ်ပါ</string>
     <string name="ai_reviews_pending_title" formatted="false">စောင့်ဆိုင်းနေသည့် ပြန်လည်သုံးသပ်မှုများ</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI ဆုံးဖြတ်ချက်များ</string>
+    <string name="ai_reviews_nav_title" formatted="false">AI သုံးသပ်ချက်များ</string>
     <string name="ai_reviews_deadline" formatted="false">နောက်ဆုံးအချိန်</string>
     <string name="ai_reviews_expired" formatted="false">သက်တမ်းကုန်</string>
     <string name="ai_reviews_rationale" formatted="false">အကြောင်းပြချက်</string>

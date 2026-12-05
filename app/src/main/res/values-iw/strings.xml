@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">התנתקות</string>
     <string name="positions" formatted="false">פוזיציות</string>
     <string name="orders" formatted="false">פקודות</string>
+    <string name="orders_nav_title" formatted="false">פקודות</string>
     <string name="market" formatted="false">נתוני שוק</string>
     <string name="wallet" formatted="false">ארנק</string>
     <string name="retry" formatted="false">נסה שוב</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">החלפת בקאנד תנתק אותך ותנקה את מצב האפליקציה המקומי. תצטרך להיכנס שוב ב-URL החדש.</string>
     <string name="home" formatted="false">בית</string>
     <string name="alerts" formatted="false">התראות</string>
+    <string name="alerts_nav_title" formatted="false">התראות</string>
     <string name="settings" formatted="false">הגדרות</string>
     <string name="save" formatted="false">שמור</string>
     <string name="refresh" formatted="false">רענון</string>
@@ -128,7 +130,7 @@
     <string name="market_catalog_error" formatted="false">\@string/error_unknown</string>
     <string name="system_health" formatted="false">תקינות המערכת</string>
     <string name="system_strategies" formatted="false">אסטרטגיות</string>
-    <string name="system_backtests" formatted="false">בקטסטים</string>
+    <string name="system_backtests" formatted="false">בדיקות לאחור</string>
     <string name="system_users" formatted="false">משתמשים</string>
     <string name="system_delegates" formatted="false">נציגי AI</string>
     <string name="system_version" formatted="false">גרסה</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">שרשור</string>
     <string name="records_source_topic" formatted="false">נושא מקור</string>
     <string name="notification_defaults_title" formatted="false">ברירות מחדל למשתמש</string>
+    <string name="notification_preferences_nav_title" formatted="false">העדפות התראות</string>
     <string name="notification_defaults_footer" formatted="false">ברירות המחדל חלות כשאין עקיפה לפי מכשיר שמתאימה להתראה נכנסת.</string>
     <string name="notification_defaults_enabled" formatted="false">פעיל</string>
     <string name="notification_defaults_priority" formatted="false">עדיפות מינימלית</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">אין איתותי מסחר שתואמים את הסינונים הנוכחיים שלך.</string>
     <string name="signals_export" formatted="false">ייצא</string>
     <string name="signals_export_failed" formatted="false">השליחה נכשלה</string>
-    <string name="venue_accounts_title" formatted="false">חשבונות פלטפורמה</string>
+    <string name="venue_accounts_title" formatted="false">חשבונות פלטפורמת מסחר</string>
     <string name="venue_accounts_refresh" formatted="false">רענון</string>
     <string name="venue_accounts_failed" formatted="false">לא ניתן לטעון את מצב החשבון בפלטפורמה. החשבון אינו ריק; הנתונים פשוט אינם זמינים כרגע.</string>
     <string name="venue_accounts_authoritative" formatted="false">נתוני פלטפורמה מהימנים בזמן אמת, שנצפו בתוך חלון הסמכות.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">השבתה</string>
     <string name="ai_reviews_pending_title" formatted="false">סקירות ממתינות</string>
     <string name="ai_reviews_decisions_title" formatted="false">החלטות AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">בדיקות AI</string>
     <string name="ai_reviews_deadline" formatted="false">תאריך יעד</string>
     <string name="ai_reviews_expired" formatted="false">פג תוקף</string>
     <string name="ai_reviews_rationale" formatted="false">נימוק</string>

@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Atsijungti</string>
     <string name="positions" formatted="false">Pozicijos</string>
     <string name="orders" formatted="false">Pavedimai</string>
+    <string name="orders_nav_title" formatted="false">Pavedimai</string>
     <string name="market" formatted="false">Rinkos duomenys</string>
     <string name="wallet" formatted="false">Piniginė</string>
     <string name="retry" formatted="false">Bandyti dar kartą</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Pakeitus serverį būsite atjungti, o vietinė programos būsena bus išvalyta. Nauju URL reikės prisijungti iš naujo.</string>
     <string name="home" formatted="false">Pradžia</string>
     <string name="alerts" formatted="false">Įspėjimai</string>
+    <string name="alerts_nav_title" formatted="false">Įspėjimai</string>
     <string name="settings" formatted="false">Nustatymai</string>
     <string name="save" formatted="false">Išsaugoti</string>
     <string name="refresh" formatted="false">Atnaujinti</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Gija</string>
     <string name="records_source_topic" formatted="false">Šaltinio tema</string>
     <string name="notification_defaults_title" formatted="false">Naudotojo numatytosios nuostatos</string>
+    <string name="notification_preferences_nav_title" formatted="false">Pranešimų nuostatos</string>
     <string name="notification_defaults_footer" formatted="false">Numatytosios reikšmės taikomos, kai gaunamam įspėjimui netinka nė viena įrenginio išimtis.</string>
     <string name="notification_defaults_enabled" formatted="false">Įjungta</string>
     <string name="notification_defaults_priority" formatted="false">Mažiausias prioritetas</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Išjungti</string>
     <string name="ai_reviews_pending_title" formatted="false">Laukiančios peržiūros</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI sprendimai</string>
+    <string name="ai_reviews_nav_title" formatted="false">DI vertinimai</string>
     <string name="ai_reviews_deadline" formatted="false">Terminas</string>
     <string name="ai_reviews_expired" formatted="false">Pasibaigė</string>
     <string name="ai_reviews_rationale" formatted="false">Pagrindimas</string>

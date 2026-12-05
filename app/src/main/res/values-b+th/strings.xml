@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">ออกจากระบบ</string>
     <string name="positions" formatted="false">สถานะ</string>
     <string name="orders" formatted="false">คำสั่ง</string>
+    <string name="orders_nav_title" formatted="false">คำสั่งซื้อขาย</string>
     <string name="market" formatted="false">ข้อมูลตลาด</string>
     <string name="wallet" formatted="false">กระเป๋าเงิน</string>
     <string name="retry" formatted="false">ลองอีกครั้ง</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">การเปลี่ยนแบ็กเอนด์จะทำให้คุณออกจากระบบและล้างสถานะในเครื่องของแอป คุณต้องเข้าสู่ระบบอีกครั้งที่ URL ใหม่</string>
     <string name="home" formatted="false">หน้าหลัก</string>
     <string name="alerts" formatted="false">การแจ้งเตือน</string>
+    <string name="alerts_nav_title" formatted="false">การแจ้งเตือน</string>
     <string name="settings" formatted="false">การตั้งค่า</string>
     <string name="save" formatted="false">บันทึก</string>
     <string name="refresh" formatted="false">รีเฟรช</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">เธรด</string>
     <string name="records_source_topic" formatted="false">หัวข้อต้นทาง</string>
     <string name="notification_defaults_title" formatted="false">ค่าเริ่มต้นผู้ใช้</string>
+    <string name="notification_preferences_nav_title" formatted="false">การตั้งค่าการแจ้งเตือน</string>
     <string name="notification_defaults_footer" formatted="false">ค่าเริ่มต้นจะใช้เมื่อไม่มีการตั้งค่าแทนที่เฉพาะอุปกรณ์ที่ตรงกับการแจ้งเตือนขาเข้า</string>
     <string name="notification_defaults_enabled" formatted="false">เปิดใช้งาน</string>
     <string name="notification_defaults_priority" formatted="false">ลำดับความสำคัญขั้นต่ำ</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">ปิดใช้งาน</string>
     <string name="ai_reviews_pending_title" formatted="false">การตรวจทานที่รอดำเนินการ</string>
     <string name="ai_reviews_decisions_title" formatted="false">การตัดสินใจ AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">การตรวจสอบโดย AI</string>
     <string name="ai_reviews_deadline" formatted="false">กำหนดเวลา</string>
     <string name="ai_reviews_expired" formatted="false">หมดเวลา</string>
     <string name="ai_reviews_rationale" formatted="false">เหตุผล</string>

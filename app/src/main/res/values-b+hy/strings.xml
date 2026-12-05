@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Դուրս գալ</string>
     <string name="positions" formatted="false">Դիրքեր</string>
     <string name="orders" formatted="false">Հանձնարարականներ</string>
+    <string name="orders_nav_title" formatted="false">Հանձնարարականներ</string>
     <string name="market" formatted="false">Շուկայի տվյալներ</string>
     <string name="wallet" formatted="false">Դրամապանակ</string>
     <string name="retry" formatted="false">Կրկին փորձել</string>
@@ -30,7 +31,8 @@
     <string name="no_candles" formatted="false">Դեռ մոմեր չկան</string>
     <string name="backend_warning" formatted="false">Սերվերային մասի փոփոխությունը ձեզ դուրս կբերի և կջնջի հավելվածի տեղային վիճակը։ Նոր URL-ով պետք է կրկին մուտք գործեք։</string>
     <string name="home" formatted="false">Գլխավոր</string>
-    <string name="alerts" formatted="false">Ծանուցումներ</string>
+    <string name="alerts" formatted="false">Ահազանգ</string>
+    <string name="alerts_nav_title" formatted="false">Ազդանշաններ</string>
     <string name="settings" formatted="false">Կարգավոր.</string>
     <string name="save" formatted="false">Պահպանել</string>
     <string name="refresh" formatted="false">Թարմացնել</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Շղթա</string>
     <string name="records_source_topic" formatted="false">Աղբյուրի թեմա</string>
     <string name="notification_defaults_title" formatted="false">Օգտատիրոջ լռելյայն կարգավորումներ</string>
+    <string name="notification_preferences_nav_title" formatted="false">Ծանուցումների նախապատվություններ</string>
     <string name="notification_defaults_footer" formatted="false">Լռելյայնները կիրառվում են, երբ սարքի որևէ վերագրում չի համապատասխանում մուտքային ազդանշանին։</string>
     <string name="notification_defaults_enabled" formatted="false">Միացված</string>
     <string name="notification_defaults_priority" formatted="false">Նվազագույն առաջնահերթություն</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">Ոչ մի առևտրային ազդանշան չի համապատասխանում ձեր ընթացիկ զտիչներին։</string>
     <string name="signals_export" formatted="false">Արտահանել</string>
     <string name="signals_export_failed" formatted="false">Ներկայացումը չհաջողվեց</string>
-    <string name="venue_accounts_title" formatted="false">Հարթակի հաշիվներ</string>
+    <string name="venue_accounts_title" formatted="false">Առևտրային հարթակի հաշիվներ</string>
     <string name="venue_accounts_refresh" formatted="false">Թարմացնել</string>
     <string name="venue_accounts_failed" formatted="false">Չհաջողվեց բեռնել հարթակի հաշվի վիճակը։ Հաշիվը դատարկ չէ։ Տվյալներն այս պահին պարզապես անհասանելի են։</string>
     <string name="venue_accounts_authoritative" formatted="false">Հարթակի հավաստի իրական ժամանակի տվյալներ՝ դիտարկված վստահելիության պատուհանի ընթացքում։</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Անջատել</string>
     <string name="ai_reviews_pending_title" formatted="false">Սպասող վերանայումներ</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI որոշումներ</string>
+    <string name="ai_reviews_nav_title" formatted="false">AI գնահատումներ</string>
     <string name="ai_reviews_deadline" formatted="false">Վերջնաժամկետ</string>
     <string name="ai_reviews_expired" formatted="false">Ժամկետանց</string>
     <string name="ai_reviews_rationale" formatted="false">Հիմնավորում</string>

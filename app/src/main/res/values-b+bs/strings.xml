@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Odjavi se</string>
     <string name="positions" formatted="false">Pozicije</string>
     <string name="orders" formatted="false">Nalozi</string>
+    <string name="orders_nav_title" formatted="false">Nalozi</string>
     <string name="market" formatted="false">Tržišni podaci</string>
     <string name="wallet" formatted="false">Novčanik</string>
     <string name="retry" formatted="false">Pokušaj ponovo</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Promjena backenda će vas odjaviti i očistiti lokalno stanje aplikacije. Morate se ponovo prijaviti na novom URL-u.</string>
     <string name="home" formatted="false">Početna</string>
     <string name="alerts" formatted="false">Upozorenja</string>
+    <string name="alerts_nav_title" formatted="false">Upozorenja</string>
     <string name="settings" formatted="false">Postavke</string>
     <string name="save" formatted="false">Sačuvaj</string>
     <string name="refresh" formatted="false">Osvježi</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Nit</string>
     <string name="records_source_topic" formatted="false">Izvorna tema</string>
     <string name="notification_defaults_title" formatted="false">Korisničke zadane vrijednosti</string>
+    <string name="notification_preferences_nav_title" formatted="false">Postavke obavještenja</string>
     <string name="notification_defaults_footer" formatted="false">Zadane vrijednosti primjenjuju se kada nijedna izmjena uređaja ne odgovara dolaznom upozorenju.</string>
     <string name="notification_defaults_enabled" formatted="false">Omogućeno</string>
     <string name="notification_defaults_priority" formatted="false">Minimalni prioritet</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Onemogući</string>
     <string name="ai_reviews_pending_title" formatted="false">Provjere na čekanju</string>
     <string name="ai_reviews_decisions_title" formatted="false">AI odluke</string>
+    <string name="ai_reviews_nav_title" formatted="false">AI ocjene</string>
     <string name="ai_reviews_deadline" formatted="false">Rok</string>
     <string name="ai_reviews_expired" formatted="false">Istekla</string>
     <string name="ai_reviews_rationale" formatted="false">Obrazloženje</string>

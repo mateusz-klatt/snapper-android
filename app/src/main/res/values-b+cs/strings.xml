@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Odhlásit se</string>
     <string name="positions" formatted="false">Pozice</string>
     <string name="orders" formatted="false">Pokyny</string>
+    <string name="orders_nav_title" formatted="false">Pokyny</string>
     <string name="market" formatted="false">Tržní data</string>
     <string name="wallet" formatted="false">Peněženka</string>
     <string name="retry" formatted="false">Zkusit znovu</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">Změna backendu vás odhlásí a vymaže lokální stav aplikace. Budete se muset znovu přihlásit na nové URL.</string>
     <string name="home" formatted="false">Domů</string>
     <string name="alerts" formatted="false">Upozornění</string>
+    <string name="alerts_nav_title" formatted="false">Upozornění</string>
     <string name="settings" formatted="false">Nastavení</string>
     <string name="save" formatted="false">Uložit</string>
     <string name="refresh" formatted="false">Obnovit</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Vlákno</string>
     <string name="records_source_topic" formatted="false">Zdrojové téma</string>
     <string name="notification_defaults_title" formatted="false">Výchozí pro uživatele</string>
+    <string name="notification_preferences_nav_title" formatted="false">Předvolby oznámení</string>
     <string name="notification_defaults_footer" formatted="false">Výchozí hodnoty se použijí, když příchozímu upozornění neodpovídá žádná výjimka pro zařízení.</string>
     <string name="notification_defaults_enabled" formatted="false">Povoleno</string>
     <string name="notification_defaults_priority" formatted="false">Minimální priorita</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Zakázat</string>
     <string name="ai_reviews_pending_title" formatted="false">Čekající kontroly</string>
     <string name="ai_reviews_decisions_title" formatted="false">Rozhodnutí AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Hodnocení AI</string>
     <string name="ai_reviews_deadline" formatted="false">Termín</string>
     <string name="ai_reviews_expired" formatted="false">Vypršela</string>
     <string name="ai_reviews_rationale" formatted="false">Odůvodnění</string>

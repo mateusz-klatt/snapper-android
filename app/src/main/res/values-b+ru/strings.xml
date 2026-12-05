@@ -11,6 +11,7 @@
     <string name="logout" formatted="false">Выйти</string>
     <string name="positions" formatted="false">Позиции</string>
     <string name="orders" formatted="false">Заявки</string>
+    <string name="orders_nav_title" formatted="false">Заявки</string>
     <string name="market" formatted="false">Рыночные данные</string>
     <string name="wallet" formatted="false">Кошелёк</string>
     <string name="retry" formatted="false">Повторить</string>
@@ -31,6 +32,7 @@
     <string name="backend_warning" formatted="false">При смене бэкенда будет выполнен выход, а локальное состояние приложения будет очищено. Нужно будет снова войти по новому URL.</string>
     <string name="home" formatted="false">Главная</string>
     <string name="alerts" formatted="false">Оповещения</string>
+    <string name="alerts_nav_title" formatted="false">Оповещения</string>
     <string name="settings" formatted="false">Настройки</string>
     <string name="save" formatted="false">Сохранить</string>
     <string name="refresh" formatted="false">Обновить</string>
@@ -167,6 +169,7 @@
     <string name="records_thread" formatted="false">Поток</string>
     <string name="records_source_topic" formatted="false">Исходный топик</string>
     <string name="notification_defaults_title" formatted="false">Настройки пользователя по умолчанию</string>
+    <string name="notification_preferences_nav_title" formatted="false">Настройки уведомлений</string>
     <string name="notification_defaults_footer" formatted="false">Настройки по умолчанию применяются, если ни одна индивидуальная настройка устройства не подходит для входящего оповещения.</string>
     <string name="notification_defaults_enabled" formatted="false">Включено</string>
     <string name="notification_defaults_priority" formatted="false">Минимальный приоритет</string>
@@ -198,7 +201,7 @@
     <string name="signals_empty" formatted="false">Ни один торговый сигнал не соответствует текущим фильтрам.</string>
     <string name="signals_export" formatted="false">Экспорт</string>
     <string name="signals_export_failed" formatted="false">Не удалось отправить</string>
-    <string name="venue_accounts_title" formatted="false">Счета на платформе</string>
+    <string name="venue_accounts_title" formatted="false">Счета платформы</string>
     <string name="venue_accounts_refresh" formatted="false">Обновить</string>
     <string name="venue_accounts_failed" formatted="false">Не удалось загрузить состояние счёта на платформе. Счёт не пуст; данные просто временно недоступны.</string>
     <string name="venue_accounts_authoritative" formatted="false">Фактические данные платформы, полученные в рамках окна достоверности.</string>
@@ -308,6 +311,7 @@
     <string name="process_disable" formatted="false">Отключить</string>
     <string name="ai_reviews_pending_title" formatted="false">Ожидающие проверки</string>
     <string name="ai_reviews_decisions_title" formatted="false">Решения AI</string>
+    <string name="ai_reviews_nav_title" formatted="false">Оценки ИИ</string>
     <string name="ai_reviews_deadline" formatted="false">Дедлайн</string>
     <string name="ai_reviews_expired" formatted="false">Просрочена</string>
     <string name="ai_reviews_rationale" formatted="false">Обоснование</string>
