@@ -83,6 +83,8 @@ data class AppUiState(
     val accountLanguageReady: Boolean = true,
     val push: ch.snapper.android.features.push.PushState = ch.snapper.android.features.push.PushState(),
     val home: HomeState = HomeState(),
+    /** The session generation; a cancel offered under another generation is refused (I8). */
+    val sessionGeneration: Long = 0,
 )
 
 data class AppActions(

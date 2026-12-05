@@ -2,14 +2,13 @@ package ch.snapper.android
 
 import ch.snapper.android.data.CreateOrderPayload
 import ch.snapper.android.data.InstrumentDto
-import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.OrderRejectedException
 import ch.snapper.android.data.OrderScope
 import ch.snapper.android.data.OrderScopeChangedException
 import ch.snapper.android.data.PendingOutcome
 import java.time.Instant
 
-enum class OrderOutcome { CREATED, CANCEL_REQUESTED, UNKNOWN }
+enum class OrderOutcome { CREATED, CANCEL_REQUESTED }
 
 enum class OrderIssue {
     INVALID_FORM, CATALOG, NETWORK, REJECTED, FORBIDDEN, SESSION_CHANGED,
@@ -17,6 +16,15 @@ enum class OrderIssue {
 
     /** The intent could not be persisted, so nothing was sent. */
     SAVE_FAILED,
+
+    /** The offered order changed or is no longer cancellable, so nothing was sent. */
+    STALE_CANCEL,
+
+    /** The backend refused the cancel (not found, already terminal, changed concurrently). */
+    CANCEL_FAILED,
+
+    /** A scope change, logout or expiry cleared a cancel whose outcome was unknown. */
+    UNKNOWN_CLEARED,
 }
 
 /**
@@ -74,8 +82,8 @@ data class OrderFlowState(
     val instruments: List<InstrumentDto> = emptyList(),
     val loadingCatalog: Boolean = false,
     val review: OrderReview? = null,
-    val pendingCancel: OrderDto? = null,
-    val cancelScope: OrderScope? = null,
+    val cancel: PendingCancel? = null,
+    val unknownCancels: List<UnknownCancel> = emptyList(),
     val isSubmitting: Boolean = false,
     val outcome: OrderOutcome? = null,
     val issue: OrderIssue? = null,
@@ -84,7 +92,7 @@ data class OrderFlowState(
     val unresolved: UnresolvedCreate? = null,
 ) {
     val canReview: Boolean get() = !loadingCatalog && !isSubmitting && review == null && unresolved == null &&
-        outcome != OrderOutcome.UNKNOWN && draft?.let { form ->
+        draft?.let { form ->
             OrderForm.isValid(form, instruments.firstOrNull { it.instrumentPublicId == form.instrumentPublicId })
         } == true
 }
@@ -98,9 +106,10 @@ data class OrderActions(
     val back: () -> Unit = {},
     val confirm: (Long) -> Unit = {},
     val retry: () -> Unit = {},
-    val requestCancel: (OrderDto) -> Unit = {},
+    val requestCancel: (OrderCancelKey) -> Unit = {},
     val dismissCancel: () -> Unit = {},
-    val confirmCancel: () -> Unit = {},
+    val confirmCancel: (Long) -> Unit = {},
+    val acknowledgeCancel: (OrderCancelKey) -> Unit = {},
     val clearResult: () -> Unit = {},
     val checkStatus: () -> Unit = {},
     val retryCatalog: () -> Unit = {},

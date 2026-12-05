@@ -609,4 +609,8 @@
     <string name="settings_logout_order_warning">An order outcome is unknown. It will show again when you sign in to this account on this backend.</string>
     <string name="order_local_record_stuck">This device could not clear its record of this order, so new orders stay blocked until it is cleared.</string>
     <string name="order_clear_local_record">Clear local record</string>
+    <string name="orders_error_cancelfailed">주문을 취소하지 못했습니다. 다시 시도하세요.</string>
+    <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
+    <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
+    <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
 </resources>
