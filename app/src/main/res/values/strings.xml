@@ -120,7 +120,7 @@
     <string name="market_instrument_pick" formatted="false">Pick instrument</string>
     <string name="market_picker_title" formatted="false">Select instrument</string>
     <string name="market_status_delayed" formatted="false">Delayed</string>
-    <string name="market_chart_description">Candlestick chart, %1$d bars, %2$s to %3$s</string>
+    <string name="market_chart_description">Candlestick chart from %2$s to %3$s, bar count: %1$d</string>
     <string name="market_related_type_derivative" formatted="false">Derivatives</string>
     <string name="market_related_type_exact" formatted="false">Same underlying</string>
     <string name="market_related_type_proxy" formatted="false">Proxies</string>
