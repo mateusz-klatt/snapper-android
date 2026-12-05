@@ -8,10 +8,10 @@ import android.content.Context
 import android.view.accessibility.AccessibilityNodeInfo
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTextInput
 import androidx.test.platform.app.InstrumentationRegistry
 import ch.snapper.android.MainActivity
 import ch.snapper.android.DataStoreSettings
@@ -57,7 +57,9 @@ class LocalNetworkAccessTest {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         assertEquals(PackageManager.PERMISSION_DENIED, context.checkSelfPermission(Manifest.permission.ACCESS_LOCAL_NETWORK))
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("settings.localNetwork").fetchSemanticsNodes().isNotEmpty() }
-        compose.onNodeWithText("Polski").performScrollTo().performClick()
+        compose.onNodeWithTag("language.menu").performScrollTo().performClick()
+        compose.onNodeWithTag("language.search").performTextInput("pl")
+        compose.onNodeWithTag("language.option.pl").performScrollTo().performClick()
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("settings.localNetwork").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("settings.localNetwork").performScrollTo().performClick()
         clickSystemPermissionButton("permission_deny_button")

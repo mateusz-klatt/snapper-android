@@ -54,8 +54,6 @@
     <string name="error_unknown">Something went wrong. Please try again.</string>
     <string name="dismiss">Dismiss</string>
     <string name="paper">Paper</string>
-    <string name="english" translatable="false">English</string>
-    <string name="polish" translatable="false">Polski</string>
     <string name="safety_critical">Safety critical</string>
     <string name="snapshot_limit">This view shows current positions and up to 100 recent orders and alerts; it is not a complete history.</string>
     <string name="chart_window">The chart shows the last 100 retrieved candles.</string>
