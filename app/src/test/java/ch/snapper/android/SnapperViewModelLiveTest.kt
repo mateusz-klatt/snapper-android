@@ -63,8 +63,10 @@ class SnapperViewModelLiveTest {
         val held = CompletableDeferred<List<CandleDto>>()
         client.candleRead = { held.await() }
         val model = start(); val socket = client.sockets.last()
-        assertEquals(ch.snapper.android.features.live.MarketStreamState.DISCONNECTED, model.state.value.market.stream)
+        assertEquals(ch.snapper.android.features.live.MarketStreamState.RECONNECTING, model.state.value.market.stream)
         authenticate(socket); runCurrent(); acknowledge(socket); runCurrent()
+        assertEquals(ch.snapper.android.features.live.MarketStreamState.RECONNECTING, model.marketStream.value)
+        socket.candle(observed, price); runCurrent()
         assertEquals(stream, model.marketStream.value)
         assertEquals(stream, model.state.value.market.stream)
         assertTrue(model.state.value.market.isLoading)

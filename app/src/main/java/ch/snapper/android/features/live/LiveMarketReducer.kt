@@ -27,11 +27,21 @@ object LiveMarketReducer {
 
     fun reset(state: LiveMarketState): LiveMarketState = LiveMarketState(generation = state.generation + 1)
 
+    /**
+     * Sequence validation alone: the frame belongs to this generation and selection and is newer than its publisher's
+     * watermark. Duplicates and replays fail it; an accepted frame may still leave the chart unchanged.
+     */
+    fun accepts(state: LiveMarketState, generation: Long, frame: LiveMarketFrame): Boolean {
+        if (generation != state.generation || frame.selection != state.selection) return false
+        return frame.stamp.sequenceId > (state.watermarks[watermarkKey(frame)] ?: -1)
+    }
+
+    private fun watermarkKey(frame: LiveMarketFrame): Pair<String, String> =
+        frame.stamp.sessionId to (if (frame is LiveMarketFrame.Candle) frame.selection.candleTopic else frame.selection.tickTopic)
+
     fun receive(state: LiveMarketState, generation: Long, frame: LiveMarketFrame): LiveMarketState {
-        if (generation != state.generation || frame.selection != state.selection) return state
-        val topic = if (frame is LiveMarketFrame.Candle) frame.selection.candleTopic else frame.selection.tickTopic
-        val key = frame.stamp.sessionId to topic
-        if (frame.stamp.sequenceId <= (state.watermarks[key] ?: -1)) return state
+        if (!accepts(state, generation, frame)) return state
+        val key = watermarkKey(frame)
         val result = when (frame) {
             is LiveMarketFrame.Tick -> if (newer(frame.stamp, state.tick?.stamp)) state.copy(tick = frame) else state
             is LiveMarketFrame.Candle -> receiveCandle(state, frame)

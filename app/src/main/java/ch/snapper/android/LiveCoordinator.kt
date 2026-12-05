@@ -125,8 +125,14 @@ class LiveCoordinator(
 
     private fun currentBinding(): LiveBinding? = captured?.takeIf { binding()?.identity == it.identity }
     private fun emit() {
-        stream.connection(view.status, marketVisible && marketAccepted())
+        stream.connection(view.status, marketVisible && marketRequested(), marketVisible && marketAccepted())
         publish(view)
+    }
+
+    /** The current socket asks for the selected market; an event-only socket's retries are not the market's. */
+    private fun marketRequested(): Boolean {
+        val selection = view.market.selection ?: return false
+        return selection.candleTopic in requestedTopics && selection.tickTopic in requestedTopics
     }
 
     private fun suspendMarket() {
@@ -267,7 +273,7 @@ class LiveCoordinator(
         val selection = view.market.selection
         if (marketVisible && selection != null) {
             decoder.decode(bytes, selection, instant)?.let { frame ->
-                stream.message()
+                if (LiveMarketReducer.accepts(view.market, view.market.generation, frame)) stream.message()
                 view = view.copy(market = LiveMarketReducer.receive(view.market, view.market.generation, frame))
                 emit()
                 return

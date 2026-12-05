@@ -57,22 +57,28 @@ class LiveCoordinatorTest {
         assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
         coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
         runCurrent()
-        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
         val first = establish(transport)
-        // Live on the subscription alone: the snapshot is still outstanding, and a failed one does not change it.
+        // The acknowledgement is not data: no green dot until the first accepted market frame.
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        // Frames for other topics are not market data for the selection.
+        first.event("order_event", "orders.events.venue.BTC.accepted"); runCurrent()
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        first.tick(seq = 2); runCurrent()
         assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        // The snapshot is still outstanding, and its failure does not change the stream.
         coordinator.snapshotFailed(snapshots.single())
         assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
 
-        advanceTimeBy(20_000); first.tick(); runCurrent()
+        advanceTimeBy(20_000); first.tick(seq = 3); runCurrent()
         advanceTimeBy(29_999); runCurrent()
         assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
         advanceTimeBy(1); runCurrent()
         assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
-        // Frames for other topics are not market data for the selection.
-        first.event("order_event", "orders.events.venue.BTC.accepted"); runCurrent()
-        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        // A duplicate (same publisher and sequence) fails sequence validation and is no sign of life.
         first.tick(seq = 3); runCurrent()
+        assertEquals(MarketStreamState.STALE, coordinator.marketStream.value)
+        first.tick(seq = 4); runCurrent()
         assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
 
         first.observer.closed(); runCurrent()
@@ -80,14 +86,39 @@ class LiveCoordinatorTest {
         advanceTimeBy(500); runCurrent()
         assertEquals(2, transport.sockets.size)
         assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
-        establish(transport)
+        val second = establish(transport)
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        second.tick(seq = 5); runCurrent()
         assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
 
         coordinator.setMarketVisible(false)
         assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
-        coordinator.setMarketVisible(true); runCurrent(); establish(transport)
+        runCurrent()
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.setMarketVisible(true); runCurrent()
+        val third = establish(transport)
+        third.tick(seq = 6); runCurrent()
         assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
         coordinator.setForeground(false)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
+    @Test fun anEventOnlySocketRetryIsNotAMarketReconnect() = runTest {
+        val transport = Transport(); val bound = binding(transport)
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, {}, {}, {}) { testScheduler.currentTime }
+        coordinator.setForeground(true); runCurrent()
+        val socket = establish(transport)
+        assertTrue(socket.subscriptions().none { it.startsWith("market.") })
+        assertEquals(LiveConnectionStatus.SUBSCRIBED, coordinator.state.status)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        socket.observer.closed(); runCurrent()
+        assertEquals(LiveConnectionStatus.RECONNECTING, coordinator.state.status)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        advanceTimeBy(500); runCurrent()
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        // The market screen is open but nothing is selected yet: still not the market's reconnect.
+        coordinator.setMarketVisible(true); runCurrent()
         assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
         coordinator.invalidate()
     }

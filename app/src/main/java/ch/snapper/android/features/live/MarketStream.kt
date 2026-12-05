@@ -16,25 +16,35 @@ object MarketStream {
     const val STALE_AFTER_MILLIS = 30_000L
 
     /**
-     * Live while the selected market's candle and tick topics are subscribed (a re-authentication keeps the socket and its
-     * subscription), stale once that subscription goes quiet, reconnecting during a backoff and the attempts that follow
-     * it, and disconnected when stopped, failed, never started or subscribed without the market topics.
+     * [marketRequested]: the socket is asking for the selected market's candle and tick topics, so a socket that only carries
+     * events never moves the dot. Live once that subscription has delivered an accepted market frame (a re-authentication
+     * keeps the socket and its subscription); stale once it goes quiet. Like the iOS Home badge, which is orange while
+     * connecting or connected without a heartbeat, every attempt in progress and an acknowledged subscription still
+     * waiting for its first frame are orange RECONNECTING. Stopped, failed, not requested, or subscribed without the market
+     * topics is DISCONNECTED.
      */
-    fun derive(status: LiveConnectionStatus, marketSubscribed: Boolean, retrying: Boolean, stale: Boolean): MarketStreamState = when {
-        marketSubscribed && status in subscribedStatuses -> if (stale) MarketStreamState.STALE else MarketStreamState.LIVE
-        status == LiveConnectionStatus.RECONNECTING -> MarketStreamState.RECONNECTING
-        retrying && status in attemptStatuses -> MarketStreamState.RECONNECTING
+    fun derive(
+        status: LiveConnectionStatus, marketRequested: Boolean, marketSubscribed: Boolean, delivered: Boolean, stale: Boolean,
+    ): MarketStreamState = when {
+        !marketRequested -> MarketStreamState.DISCONNECTED
+        marketSubscribed && status in subscribedStatuses -> when {
+            stale -> MarketStreamState.STALE
+            delivered -> MarketStreamState.LIVE
+            else -> MarketStreamState.RECONNECTING
+        }
+        status in attemptStatuses -> MarketStreamState.RECONNECTING
         else -> MarketStreamState.DISCONNECTED
     }
 
     private val subscribedStatuses = setOf(LiveConnectionStatus.SUBSCRIBED, LiveConnectionStatus.AUTHENTICATING)
-    private val attemptStatuses = setOf(LiveConnectionStatus.CONNECTING, LiveConnectionStatus.AUTHENTICATING)
+    private val attemptStatuses = setOf(LiveConnectionStatus.CONNECTING, LiveConnectionStatus.AUTHENTICATING, LiveConnectionStatus.RECONNECTING)
 }
 
 /**
- * Derives [MarketStreamState] from connection status changes and market frames. Confined to the owner's dispatcher.
- * A watchdog marks the stream stale after [staleAfterMillis] without a market frame; it only re-arms when a frame
- * arrived during its wait, so a quiet stream settles on [MarketStreamState.STALE] instead of polling.
+ * Derives [MarketStreamState] from connection status changes and accepted market frames. Confined to the owner's
+ * dispatcher. The watchdog starts with the subscription acknowledgement and marks the stream stale after
+ * [staleAfterMillis] without an accepted frame; it only re-arms when a frame arrived during its wait, so a quiet stream
+ * settles on [MarketStreamState.STALE] instead of polling.
  */
 class MarketStreamMonitor(
     private val scope: CoroutineScope,
@@ -44,44 +54,42 @@ class MarketStreamMonitor(
     private val mutable = MutableStateFlow(MarketStreamState.DISCONNECTED)
     val state: StateFlow<MarketStreamState> = mutable.asStateFlow()
     private var status = LiveConnectionStatus.STOPPED
+    private var requested = false
     private var subscribed = false
-    private var retrying = false
+    private var delivered = false
     private var stale = false
     private var lastMessageAt = 0L
     private var messages = 0L
     private var watchdog: Job? = null
 
-    fun connection(status: LiveConnectionStatus, marketSubscribed: Boolean) {
-        if (status == this.status && marketSubscribed == subscribed) return
+    fun connection(status: LiveConnectionStatus, marketRequested: Boolean, marketSubscribed: Boolean) {
+        if (status == this.status && marketRequested == requested && marketSubscribed == subscribed) return
         this.status = status
-        retrying = when (status) {
-            LiveConnectionStatus.RECONNECTING -> true
-            LiveConnectionStatus.STOPPED, LiveConnectionStatus.FAILED -> false
-            else -> retrying && !marketSubscribed
-        }
+        requested = marketRequested
         if (marketSubscribed && !subscribed) {
             lastMessageAt = elapsedMillis()
+            delivered = false
             stale = false
         }
         subscribed = marketSubscribed
         publish()
     }
 
-    /** A market frame for the selected market arrived on the subscribed stream. */
+    /** A frame for the selected market passed sequence validation on the subscribed stream. */
     fun message() {
         if (!subscribed) return
         lastMessageAt = elapsedMillis()
         messages++
-        if (stale) {
+        if (stale || !delivered) {
             stale = false
+            delivered = true
             publish()
         }
     }
 
     private fun publish() {
-        val next = MarketStream.derive(status, subscribed, retrying, stale)
-        mutable.value = next
-        if (next == MarketStreamState.LIVE) watch(staleAfterMillis)
+        mutable.value = MarketStream.derive(status, requested, subscribed, delivered, stale)
+        if (requested && subscribed && !stale) watch(staleAfterMillis)
         else {
             watchdog?.cancel()
             watchdog = null

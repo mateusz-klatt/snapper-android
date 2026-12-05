@@ -147,14 +147,10 @@ private fun MarketStatusLabel(label: Int, tag: String, indicator: @Composable ()
 private val StreamOrange = Color(0xFFFF9500)
 private val StreamGrey = Color(0xFF8E8E93)
 
-private enum class StreamTone(val color: Color, val tag: String) {
-    GREEN(FinancialGreen, "green"), ORANGE(StreamOrange, "orange"), GREY(StreamGrey, "grey"),
-}
-
-private fun MarketStreamState.tone(): StreamTone = when (this) {
-    MarketStreamState.LIVE -> StreamTone.GREEN
-    MarketStreamState.STALE, MarketStreamState.RECONNECTING -> StreamTone.ORANGE
-    MarketStreamState.DISCONNECTED -> StreamTone.GREY
+private fun MarketStreamState.color(): Color = when (this) {
+    MarketStreamState.LIVE -> FinancialGreen
+    MarketStreamState.STALE, MarketStreamState.RECONNECTING -> StreamOrange
+    MarketStreamState.DISCONNECTED -> StreamGrey
 }
 
 private fun MarketStreamState.label(): Int = when (this) {
@@ -168,10 +164,9 @@ private fun MarketStreamState.label(): Int = when (this) {
 @Composable
 private fun MarketStreamIndicator(stream: MarketStreamState) {
     val label = stringResource(stream.label())
-    val tone = stream.tone()
     Row(Modifier.testTag("market.stream").semantics(mergeDescendants = true) { stateDescription = label },
         verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Box(Modifier.testTag("market.stream.dot.${tone.tag}").size(8.dp).background(tone.color, CircleShape))
+        Box(Modifier.testTag("market.stream.dot").size(8.dp).background(stream.color(), CircleShape))
         Text(label, Modifier.clearAndSetSemantics {}, style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant)
     }

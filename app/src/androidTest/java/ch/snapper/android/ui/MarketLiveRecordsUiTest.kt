@@ -5,6 +5,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.toArgb
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.SemanticsProperties
@@ -158,19 +160,51 @@ class MarketLiveRecordsUiTest {
         MarketStreamState.DISCONNECTED -> R.string.market_status_offline
     }
 
+    /** Expected sRGB values, written out here rather than read from the production palette. */
+    private fun expectedArgb(stream: MarketStreamState): Int = when (stream) {
+        MarketStreamState.LIVE -> 0xFF16A34A.toInt()
+        MarketStreamState.STALE, MarketStreamState.RECONNECTING -> 0xFFFF9500.toInt()
+        MarketStreamState.DISCONNECTED -> 0xFF8E8E93.toInt()
+    }
+
     private fun assertStream(stream: MarketStreamState, labels: Map<MarketStreamState, String>) {
-        val tone = when (stream) {
-            MarketStreamState.LIVE -> "green"
-            MarketStreamState.STALE, MarketStreamState.RECONNECTING -> "orange"
-            MarketStreamState.DISCONNECTED -> "grey"
-        }
         compose.onNodeWithTag("market.stream").performScrollTo().assertIsDisplayed()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, labels.getValue(stream)))
-        compose.onNodeWithTag("market.stream.dot.$tone", useUnmergedTree = true).assertExists()
-        listOf("green", "orange", "grey").filter { it != tone }.forEach {
-            compose.onNodeWithTag("market.stream.dot.$it", useUnmergedTree = true).assertDoesNotExist()
-        }
+        val pixels = compose.onNodeWithTag("market.stream.dot", useUnmergedTree = true).captureToImage().toPixelMap()
+        assertEquals("dot colour for $stream", Integer.toHexString(expectedArgb(stream)),
+            Integer.toHexString(pixels[pixels.width / 2, pixels.height / 2].toArgb()))
         compose.onNodeWithTag("market.live").assertDoesNotExist()
+    }
+
+    @Test fun anExchangeSwitchNeverInheritsTheOldSubscriptionsDot() {
+        // The socket still feeds ETH-USD on kraken while the coinbase catalog loads, is empty, or failed.
+        val screen = mutableStateOf(populated().copy(stream = MarketStreamState.LIVE, tick = tick("13.1")))
+        val selection = mutableStateOf(catalog)
+        val labels = mutableMapOf<MarketStreamState, String>()
+        compose.setContent {
+            MarketStreamState.entries.forEach { labels[it] = stringResource(it.labelRes()) }
+            CompositionLocalProvider(LocalNumberLocale provides Locale.ROOT) {
+                MaterialTheme { LazyColumn(Modifier.testTag("market.records")) {
+                    marketScreen(screen.value, { _, _, _ -> }, selection.value, context = context)
+                } }
+            }
+        }
+        assertStream(MarketStreamState.LIVE, labels)
+        listOf(
+            MarketCatalogState(exchanges = listOf("kraken", "coinbase"), exchange = "coinbase", instrument = "", isLoading = true),
+            MarketCatalogState(exchanges = listOf("kraken", "coinbase"), exchange = "coinbase", instrument = ""),
+            MarketCatalogState(exchanges = listOf("kraken", "coinbase"), exchange = "coinbase", instrument = "", error = UiError.NETWORK),
+            catalog.copy(instrument = "BTC-USD"),
+        ).forEach { other ->
+            compose.runOnIdle { selection.value = other }
+            assertStream(MarketStreamState.DISCONNECTED, labels)
+            compose.onNodeWithTag("market.delayed").assertDoesNotExist()
+            // A live frame for the old market keeps arriving; the dot still belongs to the screen's selection.
+            compose.runOnIdle { screen.value = screen.value.copy(tick = tick("13.2")) }
+            assertStream(MarketStreamState.DISCONNECTED, labels)
+        }
+        compose.runOnIdle { selection.value = catalog }
+        assertStream(MarketStreamState.LIVE, labels)
     }
 
     @Test fun successiveTicksConvergeOnTheLatestPriceThroughTheThrottle() {

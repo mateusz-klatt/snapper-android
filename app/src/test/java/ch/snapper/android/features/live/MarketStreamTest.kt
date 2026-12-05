@@ -20,37 +20,46 @@ import org.junit.Test
 @OptIn(ExperimentalCoroutinesApi::class)
 class MarketStreamTest {
     private val stale = MarketStream.STALE_AFTER_MILLIS
+    private val waiting = MarketStreamState.RECONNECTING
 
     private fun TestScope.monitor() = MarketStreamMonitor(backgroundScope, elapsedMillis = { testScheduler.currentTime })
 
+    private fun derive(status: LiveConnectionStatus, requested: Boolean = true, subscribed: Boolean = false,
+        delivered: Boolean = false, stale: Boolean = false) = MarketStream.derive(status, requested, subscribed, delivered, stale)
+
     @Test fun derivationCoversEveryConnectionStatus() {
-        assertEquals(LIVE, MarketStream.derive(SUBSCRIBED, marketSubscribed = true, retrying = false, stale = false))
-        assertEquals(STALE, MarketStream.derive(SUBSCRIBED, marketSubscribed = true, retrying = false, stale = true))
+        assertEquals(LIVE, derive(SUBSCRIBED, subscribed = true, delivered = true))
+        // An acknowledged subscription is not live until its first accepted frame.
+        assertEquals(waiting, derive(SUBSCRIBED, subscribed = true))
+        assertEquals(STALE, derive(SUBSCRIBED, subscribed = true, stale = true))
+        assertEquals(STALE, derive(SUBSCRIBED, subscribed = true, delivered = true, stale = true))
         // A re-authentication keeps the socket and its subscription.
-        assertEquals(LIVE, MarketStream.derive(AUTHENTICATING, marketSubscribed = true, retrying = false, stale = false))
-        assertEquals(MarketStreamState.RECONNECTING, MarketStream.derive(RECONNECTING, marketSubscribed = false, retrying = true, stale = false))
-        assertEquals(MarketStreamState.RECONNECTING, MarketStream.derive(CONNECTING, marketSubscribed = false, retrying = true, stale = false))
-        assertEquals(MarketStreamState.RECONNECTING, MarketStream.derive(AUTHENTICATING, marketSubscribed = false, retrying = true, stale = false))
-        // The first attempt of a fresh connection has not started streaming yet.
-        assertEquals(DISCONNECTED, MarketStream.derive(CONNECTING, marketSubscribed = false, retrying = false, stale = false))
-        assertEquals(DISCONNECTED, MarketStream.derive(AUTHENTICATING, marketSubscribed = false, retrying = false, stale = false))
-        // Subscribed without the market topics (denied, or the market screen is hidden).
-        assertEquals(DISCONNECTED, MarketStream.derive(SUBSCRIBED, marketSubscribed = false, retrying = false, stale = false))
-        assertEquals(DISCONNECTED, MarketStream.derive(STOPPED, marketSubscribed = false, retrying = false, stale = false))
-        assertEquals(DISCONNECTED, MarketStream.derive(FAILED, marketSubscribed = false, retrying = true, stale = false))
+        assertEquals(LIVE, derive(AUTHENTICATING, subscribed = true, delivered = true))
+        listOf(CONNECTING, AUTHENTICATING, RECONNECTING).forEach { assertEquals(waiting, derive(it)) }
+        // Subscribed without the market topics (denied).
+        assertEquals(DISCONNECTED, derive(SUBSCRIBED))
+        assertEquals(DISCONNECTED, derive(STOPPED))
+        assertEquals(DISCONNECTED, derive(FAILED))
+        // A socket that does not ask for the selected market (event topics only, or no market selected).
+        LiveConnectionStatus.entries.forEach { assertEquals(DISCONNECTED, derive(it, requested = false)) }
     }
 
-    @Test fun connectMessageSilenceCloseBackoffAndLiveAgain() = runTest {
+    @Test fun connectFirstFrameSilenceCloseBackoffAndLiveAgain() = runTest {
         val stream = monitor()
         assertEquals(DISCONNECTED, stream.state.value)
-        stream.connection(CONNECTING, false); stream.connection(AUTHENTICATING, false)
-        assertEquals(DISCONNECTED, stream.state.value)
+        stream.connection(CONNECTING, true, false)
+        assertEquals(waiting, stream.state.value)
+        stream.connection(AUTHENTICATING, true, false)
+        assertEquals(waiting, stream.state.value)
 
-        stream.connection(SUBSCRIBED, true)
+        // The acknowledgement starts the stale clock but is not data.
+        stream.connection(SUBSCRIBED, true, true)
+        assertEquals(waiting, stream.state.value)
+        advanceTimeBy(10_000); stream.message()
         assertEquals(LIVE, stream.state.value)
 
-        // Messages keep it live past the threshold measured from the subscription.
-        advanceTimeBy(stale - 5_000); stream.message()
+        // Messages keep it live past the threshold measured from the acknowledgement.
+        advanceTimeBy(20_000); stream.message()
         advanceTimeBy(10_000); runCurrent()
         assertEquals(LIVE, stream.state.value)
 
@@ -63,51 +72,58 @@ class MarketStreamTest {
         stream.message()
         assertEquals(LIVE, stream.state.value)
 
-        // Close: the connection enters its backoff, then retries.
-        stream.connection(RECONNECTING, false)
-        assertEquals(MarketStreamState.RECONNECTING, stream.state.value)
+        // Close: the connection enters its backoff, then retries the market topics.
+        stream.connection(RECONNECTING, true, false)
+        assertEquals(waiting, stream.state.value)
+        stream.message()
         advanceTimeBy(stale * 3); runCurrent()
-        assertEquals(MarketStreamState.RECONNECTING, stream.state.value)
-        stream.connection(CONNECTING, false); stream.connection(AUTHENTICATING, false)
-        assertEquals(MarketStreamState.RECONNECTING, stream.state.value)
+        assertEquals(waiting, stream.state.value)
+        stream.connection(CONNECTING, true, false); stream.connection(AUTHENTICATING, true, false)
+        assertEquals(waiting, stream.state.value)
 
-        stream.connection(SUBSCRIBED, true)
+        // A new subscription needs its own first frame.
+        stream.connection(SUBSCRIBED, true, true)
+        assertEquals(waiting, stream.state.value)
+        stream.message()
         assertEquals(LIVE, stream.state.value)
-        // The new subscription restarts the silence clock.
-        advanceTimeBy(stale - 1); runCurrent()
-        assertEquals(LIVE, stream.state.value)
-        advanceTimeBy(1); runCurrent()
-        assertEquals(STALE, stream.state.value)
 
-        stream.connection(STOPPED, false)
+        stream.connection(STOPPED, false, false)
         assertEquals(DISCONNECTED, stream.state.value)
         advanceTimeBy(stale * 2); runCurrent()
         assertEquals(DISCONNECTED, stream.state.value)
     }
 
-    @Test fun reauthenticationKeepsTheStreamLiveAndExhaustedRetriesAreDisconnected() = runTest {
+    @Test fun anAcknowledgementWithoutDataGoesStaleOnTheThreshold() = runTest {
         val stream = monitor()
-        stream.connection(SUBSCRIBED, true)
-        stream.connection(AUTHENTICATING, true)
-        assertEquals(LIVE, stream.state.value)
-        stream.connection(SUBSCRIBED, true)
-        assertEquals(LIVE, stream.state.value)
-        stream.connection(RECONNECTING, false)
-        stream.message()
-        assertEquals(MarketStreamState.RECONNECTING, stream.state.value)
-        stream.connection(FAILED, false)
-        assertEquals(DISCONNECTED, stream.state.value)
-        // A fresh connection after failure is not a reconnect.
-        stream.connection(CONNECTING, false)
-        assertEquals(DISCONNECTED, stream.state.value)
-    }
-
-    @Test fun aSubscriptionThatNeverDeliversGoesStaleAndStaysStale() = runTest {
-        val stream = monitor()
-        stream.connection(SUBSCRIBED, true)
-        advanceTimeBy(stale); runCurrent()
+        stream.connection(SUBSCRIBED, true, true)
+        advanceTimeBy(stale - 1); runCurrent()
+        assertEquals(waiting, stream.state.value)
+        advanceTimeBy(1); runCurrent()
         assertEquals(STALE, stream.state.value)
         advanceTimeBy(stale * 10); runCurrent()
         assertEquals(STALE, stream.state.value)
+        stream.message()
+        assertEquals(LIVE, stream.state.value)
+    }
+
+    @Test fun reauthenticationKeepsTheStreamLiveAndExhaustedRetriesAreDisconnected() = runTest {
+        val stream = monitor()
+        stream.connection(SUBSCRIBED, true, true); stream.message()
+        stream.connection(AUTHENTICATING, true, true)
+        assertEquals(LIVE, stream.state.value)
+        stream.connection(SUBSCRIBED, true, true)
+        assertEquals(LIVE, stream.state.value)
+        stream.connection(RECONNECTING, true, false)
+        assertEquals(waiting, stream.state.value)
+        stream.connection(FAILED, true, false)
+        assertEquals(DISCONNECTED, stream.state.value)
+    }
+
+    @Test fun eventOnlyRetriesNeverShowTheMarketReconnecting() = runTest {
+        val stream = monitor()
+        listOf(CONNECTING, AUTHENTICATING, SUBSCRIBED, RECONNECTING, CONNECTING).forEach { status ->
+            stream.connection(status, false, false)
+            assertEquals(DISCONNECTED, stream.state.value)
+        }
     }
 }
