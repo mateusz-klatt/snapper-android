@@ -25,17 +25,17 @@ class AccountLanguageStatusContentTest {
         val actions = AppActions({ _, _ -> }, {}, {}, {}, {}, {}, {}, { _, _, _ -> }, loadCatalog = { catalogReads++ })
         compose.setContent { SnapperTheme { SnapperApp(state.value, actions) } }
         compose.onNodeWithTag("accountLanguage.preparing").assertExists()
-        compose.onNodeWithTag("nav.market").assertDoesNotExist()
+        compose.onNodeWithTag("home.entry.market").assertDoesNotExist()
         compose.runOnIdle {
             assertEquals(0, catalogReads)
             state.value = state.value.copy(accountLanguageReady = true)
         }
-        compose.onNodeWithTag("nav.market").performScrollTo().performClick()
+        compose.openHomeEntry("market")
         compose.runOnIdle {
             assertEquals(1, catalogReads)
             state.value = state.value.copy(accountLanguageReady = false)
         }
-        compose.onNodeWithTag("nav.market").assertDoesNotExist()
+        compose.onNodeWithTag("nav.back").assertDoesNotExist()
         compose.runOnIdle { assertEquals(1, catalogReads) }
     }
 
@@ -49,7 +49,7 @@ class AccountLanguageStatusContentTest {
             state.value = state.value.copy(accountLanguage = language.copy(status = AccountLanguageStatus.SYNCING, failure = null))
         })
         compose.setContent { SnapperTheme { SnapperApp(state.value, actions) } }
-        compose.onNodeWithTag("nav.settings").performScrollTo().performClick()
+        compose.openTab("settings")
         compose.onNodeWithTag("accountLanguage.retry").performScrollTo()
         compose.runOnIdle { assertEquals(0, retries); assertEquals("fr", state.value.language) }
         compose.onNodeWithTag("accountLanguage.retry").performClick()

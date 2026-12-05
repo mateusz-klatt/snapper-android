@@ -1,0 +1,103 @@
+package ch.snapper.android.ui
+
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
+import ch.snapper.android.R
+import ch.snapper.android.data.UserDto
+import ch.snapper.android.features.system.SystemFeed
+
+/**
+ * Every screen the shell can show. The first seven are the iOS tab order (`MainTabView.swift`); [MORE] is the overflow
+ * list; the rest are pushed onto a tab's stack. [title] names the top bar, [navLabel] the bottom item or row.
+ */
+internal enum class Route(
+    @param:StringRes val title: Int,
+    @param:DrawableRes val icon: Int? = null,
+    val permission: String? = null,
+    val walletScoped: Boolean = false,
+    val feeds: List<SystemFeed> = emptyList(),
+    @param:StringRes val navLabel: Int = title,
+) {
+    HOME(R.string.home, R.drawable.ic_nav_home, walletScoped = true),
+    POSITIONS(R.string.positions, R.drawable.ic_nav_positions, "read:positions", walletScoped = true),
+    ORDERS(R.string.orders, R.drawable.ic_nav_orders, "read:orders", walletScoped = true),
+    ALERTS(R.string.alerts, R.drawable.ic_nav_alerts, "read:notifications"),
+    ACCOUNTS(R.string.venue_accounts_title, R.drawable.ic_nav_accounts, "read:account_state", walletScoped = true, navLabel = R.string.nav_accounts),
+    SIGNALS(R.string.signals_title, R.drawable.ic_nav_signals, "read:signals", walletScoped = true),
+    SETTINGS(R.string.settings, R.drawable.ic_nav_settings),
+    MORE(R.string.nav_more, R.drawable.ic_nav_more),
+    MARKET(R.string.market, permission = "read:market_data"),
+    HEALTH(R.string.system_health, feeds = listOf(SystemFeed.STATUS, SystemFeed.HEALTH)),
+    BACKTESTS(R.string.system_backtests, feeds = listOf(SystemFeed.BACKTESTS)),
+    PROCESSES(R.string.process_title),
+    AI_REVIEWS(R.string.ai_reviews_decisions_title),
+    STRATEGIES(R.string.system_strategies, feeds = listOf(SystemFeed.STRATEGIES)),
+    USERS(R.string.system_users, feeds = listOf(SystemFeed.USERS)),
+    DELEGATES(R.string.system_delegates, feeds = listOf(SystemFeed.DELEGATES)),
+    DESKS(R.string.desk_nav_title),
+    NOTIFICATIONS(R.string.notification_defaults_title);
+
+    val tag: String get() = name.lowercase()
+
+    companion object {
+        val TABS = listOf(HOME, POSITIONS, ORDERS, ALERTS, ACCOUNTS, SIGNALS, SETTINGS)
+        /** iOS `HomeView.swift` entry order. */
+        val HOME_ENTRIES = listOf(MARKET, HEALTH, BACKTESTS, PROCESSES, AI_REVIEWS, STRATEGIES, USERS, DELEGATES)
+        private const val MAX_BAR_ITEMS = 5
+
+        /** Bottom bar items: all visible tabs, or the first four plus [MORE] when more than five are visible, as on iPhone. */
+        fun bar(visible: List<Route>): List<Route> = if (visible.size > MAX_BAR_ITEMS) visible.take(MAX_BAR_ITEMS - 1) + MORE else visible
+
+        /** Tabs listed by the [MORE] screen. */
+        fun overflow(visible: List<Route>): List<Route> = if (visible.size > MAX_BAR_ITEMS) visible.drop(MAX_BAR_ITEMS - 1) else emptyList()
+    }
+}
+
+/** Permission gate per screen. Backtests also need an active wallet, as on iOS. */
+internal fun Route.isAllowed(user: UserDto?): Boolean {
+    val permissions = user?.effectivePermissions.orEmpty().toSet()
+    val pendingAi = !user?.delegatePublicId.isNullOrBlank() && "read:signals" in permissions
+    return when (this) {
+        Route.PROCESSES -> "read:system_status" in permissions || "read:processes" in permissions
+        Route.AI_REVIEWS -> "read:ai_reviews" in permissions || pendingAi
+        Route.BACKTESTS -> SystemFeed.BACKTESTS.isAllowed(permissions) && user?.activeWalletPublicId != null
+        else -> if (feeds.isEmpty()) permission == null || permission in permissions else feeds.any { it.isAllowed(permissions) }
+    }
+}
+
+/**
+ * Per-tab back stacks, kept free of Compose so it can be unit tested and saved as a string. Each stack starts with its
+ * tab; a missing stack means the tab shows its root.
+ */
+internal data class NavStacks(val selected: Route = Route.HOME, val stacks: Map<Route, List<Route>> = emptyMap()) {
+    fun stack(tab: Route = selected): List<Route> = stacks[tab]?.takeIf { it.firstOrNull() == tab } ?: listOf(tab)
+
+    val current: Route get() = stack().last()
+
+    val canPop: Boolean get() = stack().size > 1
+
+    /** Selecting the current tab again pops it to its root, like iOS. */
+    fun select(tab: Route): NavStacks = if (tab == selected) copy(stacks = stacks - tab) else copy(selected = tab)
+
+    fun push(route: Route): NavStacks = if (route == current) this else copy(stacks = stacks + (selected to stack() + route))
+
+    fun pop(): NavStacks = if (canPop) copy(stacks = stacks + (selected to stack().dropLast(1))) else this
+
+    /** Drops tabs that left the bar and cuts each stack at its first screen the session may no longer open. */
+    fun normalized(bar: List<Route>, allowed: Set<Route>): NavStacks = NavStacks(
+        selected = if (selected in bar) selected else bar.firstOrNull() ?: Route.HOME,
+        stacks = stacks.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it in allowed } },
+    )
+
+    fun encode(): String = (listOf(selected.name) + stacks.values.map { stack -> stack.joinToString(",") { it.name } }).joinToString(";")
+
+    companion object {
+        fun decode(raw: String): NavStacks {
+            val parts = raw.split(";")
+            val stacks = parts.drop(1).map { part -> part.split(",").map(::routeOf).takeWhile { it != null }.filterNotNull() }.filter { it.isNotEmpty() }
+            return NavStacks(routeOf(parts.first()) ?: Route.HOME, stacks.associateBy { it.first() })
+        }
+
+        private fun routeOf(name: String): Route? = Route.entries.firstOrNull { it.name == name }
+    }
+}

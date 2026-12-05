@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">Sesiunea sau portofelul s-a schimbat. Deschide un ordin nou din contul curent.</string>
     <string name="order_enabled" formatted="false">Activat</string>
     <string name="order_disabled" formatted="false">Dezactivat</string>
-    <string name="system_tools" formatted="false">Prezentare generală</string>
     <string name="desk_attach_button" formatted="false">Adaugă observator</string>
     <string name="desk_attach_desk_label" formatted="false">Birou</string>
     <string name="desk_nav_title" formatted="false">Birourile mele</string>
@@ -541,4 +540,10 @@
     <string name="wallet_picker_paper_label">%1$s (demo)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Selectați portofelul</string>
     <string name="wallet_error_load_failed" formatted="false">Nu s-au putut încărca portofelele</string>
+    <string name="nav_more">Mai multe</string>
+    <string name="nav_back">Înapoi</string>
+    <string name="nav_accounts">Conturi</string>
+    <string name="positions_view_current">Curente</string>
+    <string name="positions_view_timeline">Cronologie P&amp;L</string>
+    <string name="settings_notification_preferences">Gestionează preferințele</string>
 </resources>

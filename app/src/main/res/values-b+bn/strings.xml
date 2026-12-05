@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">সেশন বা ওয়ালেট বদলেছে। বর্তমান অ্যাকাউন্ট থেকে নতুন অর্ডার খুলুন।</string>
     <string name="order_enabled" formatted="false">সক্রিয়</string>
     <string name="order_disabled" formatted="false">নিষ্ক্রিয়</string>
-    <string name="system_tools" formatted="false">সারসংক্ষেপ</string>
     <string name="desk_attach_button" formatted="false">ভিউয়ার যোগ করুন</string>
     <string name="desk_attach_desk_label" formatted="false">ডেস্ক</string>
     <string name="desk_nav_title" formatted="false">আমার ডেস্কসমূহ</string>
@@ -540,4 +539,10 @@
     <string name="wallet_picker_paper_label">%1$s (পেপার ট্রেডিং)</string>
     <string name="wallet_picker_select_wallet" formatted="false">ওয়ালেট নির্বাচন করুন</string>
     <string name="wallet_error_load_failed" formatted="false">ওয়ালেট লোড করা যায়নি</string>
+    <string name="nav_more">আরও</string>
+    <string name="nav_back">ফিরে যান</string>
+    <string name="nav_accounts">অ্যাকাউন্ট</string>
+    <string name="positions_view_current">বর্তমান</string>
+    <string name="positions_view_timeline">P&amp;L টাইমলাইন</string>
+    <string name="settings_notification_preferences">পছন্দ পরিচালনা করুন</string>
 </resources>

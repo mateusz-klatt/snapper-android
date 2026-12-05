@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">会话或钱包已更改。请从当前账户新建订单。</string>
     <string name="order_enabled" formatted="false">已启用</string>
     <string name="order_disabled" formatted="false">已禁用</string>
-    <string name="system_tools" formatted="false">概览</string>
     <string name="desk_attach_button" formatted="false">添加查看者</string>
     <string name="desk_attach_desk_label" formatted="false">交易台</string>
     <string name="desk_nav_title" formatted="false">我的交易台</string>
@@ -539,4 +538,10 @@
     <string name="wallet_picker_paper_label">%1$s（模拟）</string>
     <string name="wallet_picker_select_wallet" formatted="false">选择钱包</string>
     <string name="wallet_error_load_failed" formatted="false">无法加载钱包</string>
+    <string name="nav_more">更多</string>
+    <string name="nav_back">返回</string>
+    <string name="nav_accounts">账户</string>
+    <string name="positions_view_current">当前</string>
+    <string name="positions_view_timeline">P&amp;L 时间线</string>
+    <string name="settings_notification_preferences">管理偏好</string>
 </resources>

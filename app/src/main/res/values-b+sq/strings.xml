@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">Sesioni ose portofoli ndryshoi. Hap një urdhër të ri nga llogaria aktuale.</string>
     <string name="order_enabled" formatted="false">Aktivizuar</string>
     <string name="order_disabled" formatted="false">Çaktivizuar</string>
-    <string name="system_tools" formatted="false">Përmbledhje</string>
     <string name="desk_attach_button" formatted="false">Shto vëzhgues</string>
     <string name="desk_attach_desk_label" formatted="false">Tryezë tregtimi</string>
     <string name="desk_nav_title" formatted="false">Tryezat e mia të tregtimit</string>
@@ -540,4 +539,10 @@
     <string name="wallet_picker_paper_label">%1$s (demo)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Zgjidh portofolin</string>
     <string name="wallet_error_load_failed" formatted="false">Portofolet nuk u ngarkuan dot</string>
+    <string name="nav_more">Më shumë</string>
+    <string name="nav_back">Prapa</string>
+    <string name="nav_accounts">Llogaritë</string>
+    <string name="positions_view_current">Aktuale</string>
+    <string name="positions_view_timeline">Kronologjia e P&amp;L</string>
+    <string name="settings_notification_preferences">Menaxho preferencat</string>
 </resources>

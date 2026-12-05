@@ -31,12 +31,18 @@ private val StatusAmber = Color(0xFFD97706)
 private val StatusRed = Color(0xFFDC2626)
 
 @Composable
-internal fun HomeScreen(state: AppUiState, actions: AppActions, onOpenAiReviews: () -> Unit = {}) {
+internal fun HomeScreen(state: AppUiState, actions: AppActions, onOpen: (Route) -> Unit = {}) {
     val glance = HomeGlanceReducer.derive(state)
+    Route.HOME_ENTRIES.filter { it.isAllowed(state.user) }.forEach { route ->
+        if (route == Route.AI_REVIEWS) {
+            AiReviewsSummaryCard(glance.showPendingAiCount, glance.pendingAiReviewCount) { onOpen(route) }
+        } else {
+            NavRow(route.title, "home.entry.${route.tag}") { onOpen(route) }
+        }
+    }
     ConnectionStatusRow(glance.badge)
     glance.latestAlert?.let { LatestAlertCard(it) }
     if (glance.showTraderStatus) TraderStatusSection(glance, actions.loadHome)
-    if (glance.showAiReviews) AiReviewsSummaryCard(glance.showPendingAiCount, glance.pendingAiReviewCount, onOpenAiReviews)
     if (glance.showPositions && glance.openPositions.isNotEmpty()) HomePositionsCard(glance.openPositions)
     if (glance.showOrders && glance.recentOrders.isNotEmpty()) HomeRecentOrdersCard(glance.recentOrders)
     Text(stringResource(R.string.snapshot_note), style = MaterialTheme.typography.bodySmall)

@@ -90,7 +90,6 @@
     <string name="order_session_changed" formatted="false">Sesi atau dompet telah berubah. Buka pesanan baharu daripada akaun semasa.</string>
     <string name="order_enabled" formatted="false">Didayakan</string>
     <string name="order_disabled" formatted="false">Dinyahdayakan</string>
-    <string name="system_tools" formatted="false">Gambaran keseluruhan</string>
     <string name="desk_attach_button" formatted="false">Tambah pemerhati</string>
     <string name="desk_attach_desk_label" formatted="false">Meja</string>
     <string name="desk_nav_title" formatted="false">Meja saya</string>
@@ -539,4 +538,10 @@
     <string name="wallet_picker_paper_label">%1$s (simulasi)</string>
     <string name="wallet_picker_select_wallet" formatted="false">Pilih dompet</string>
     <string name="wallet_error_load_failed" formatted="false">Tidak dapat memuatkan dompet</string>
+    <string name="nav_more">Lagi</string>
+    <string name="nav_back">Kembali</string>
+    <string name="nav_accounts">Akaun</string>
+    <string name="positions_view_current">Semasa</string>
+    <string name="positions_view_timeline">Garis Masa P&amp;L</string>
+    <string name="settings_notification_preferences">Urus keutamaan</string>
 </resources>
