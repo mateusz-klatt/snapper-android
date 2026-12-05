@@ -254,7 +254,7 @@ class SnapperViewModel(
             requestCancel = ::requestOrderCancel, dismissCancel = ::dismissOrder,
             confirmCancel = ::confirmOrderCancel, clearResult = ::dismissOrder,
             checkStatus = ::refresh,
-            retryCatalog = ::retryOrderCatalog,
+            retryCatalog = ::retryOrderCatalog, acknowledgeUnknown = ::acknowledgeUnknownOrder,
         ),
     )
 
@@ -462,7 +462,7 @@ class SnapperViewModel(
         retirePushRegistration: Boolean,
     ) {
         val current = state.value.user
-        resetOrderFlow(keepIntent = profile != null && current != null &&
+        resetOrderFlow(warnUnknown = true, keepIntent = profile != null && current != null &&
             OrderScope.from(profile).copy(activeWalletPublicId = null) == OrderScope.from(current).copy(activeWalletPublicId = null))
         resetPushScope(retireRegistration = retirePushRegistration)
         invalidateLanguage()
@@ -572,7 +572,9 @@ class SnapperViewModel(
 
     private fun publishSnapshot(client: SessionClient, request: Long, snapshot: DashboardSnapshot) {
         if (session === client && request == revision && sameScope(snapshot.user, client.user.value)) {
-            mutableState.update { it.copy(user = snapshot.user, snapshot = snapshot, orders = it.orders.copy(snapshotRefreshFailed = false)) }
+            mutableState.update {
+                it.copy(user = snapshot.user, snapshot = snapshot, orders = resolveUnknownCancel(it.orders.copy(snapshotRefreshFailed = false), snapshot))
+            }
             if (homeVisible) loadHome(force = true)
         }
     }
@@ -687,19 +689,27 @@ class SnapperViewModel(
     /**
      * Drops the order flow. With [keepIntent] (only the wallet changed: same user, delegate, desk and permissions), a create that is
      * in flight or whose outcome is unknown keeps its frozen review and idempotency key as an unknown outcome, so a later
-     * retry from that wallet reuses the same key and cannot place a duplicate order.
+     * retry from that wallet reuses the same key and cannot place a duplicate order. With [warnUnknown] (a scope change),
+     * an unresolved create or cancel that is cleared leaves the acknowledgeable "outcome unknown, check Orders" notice.
      */
-    private fun resetOrderFlow(keepIntent: Boolean = false) {
+    private fun resetOrderFlow(keepIntent: Boolean = false, warnUnknown: Boolean = false) {
         val flow = state.value.orders
+        val unresolved = (flow.review != null || flow.pendingCancel != null) && (flow.isSubmitting || flow.outcome == OrderOutcome.UNKNOWN)
         val retained = keepIntent && flow.review != null && (flow.isSubmitting || flow.outcome == OrderOutcome.UNKNOWN)
+        val cleared = if (warnUnknown && unresolved) OrderFlowState(issue = OrderIssue.UNKNOWN_CLEARED) else OrderFlowState()
         orderRevision++
         catalogRevision++
         catalogRequest?.cancel()
         orderMutation?.cancel()
         mutableState.update {
-            it.copy(orders = if (!retained) OrderFlowState() else flow.copy(isSubmitting = false, outcome = OrderOutcome.UNKNOWN,
+            it.copy(orders = if (!retained) cleared else flow.copy(isSubmitting = false, outcome = OrderOutcome.UNKNOWN,
                 isDismissed = true, loadingCatalog = false, pendingCancel = null, cancelScope = null, cancelToken = null, issue = null))
         }
+    }
+
+    /** Drops an unknown outcome the user acknowledged after the "check Orders" warning; see [unknownAcknowledgeable]. */
+    fun acknowledgeUnknownOrder() {
+        if (unknownAcknowledgeable(state.value.orders, state.value.snapshot)) resetOrderFlow()
     }
 
     private fun dismissOrder() {

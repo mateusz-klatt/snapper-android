@@ -28,6 +28,7 @@ import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.OrderScope
 import ch.snapper.android.data.WalletDto
 import ch.snapper.android.resolveOrderCancel
+import ch.snapper.android.unknownAcknowledgeable
 import kotlinx.coroutines.delay
 
 /** Whether the signed-in user may start an order now: the "+" enablement, unchanged from the former New order button. */
@@ -60,7 +61,8 @@ internal fun OrderNotices(state: AppUiState, actions: OrderActions) {
             if (state.user.hasPermission("read:market_data") != true) Text(stringResource(R.string.order_forbidden))
         }
         if (state.orders.isDismissed || (state.orders.draft == null && state.orders.pendingCancel == null)) {
-            OrderFeedback(state.orders, actions, state.isLoading, state.orders.review?.scope == state.user?.let(OrderScope::from), showWallet = true)
+            OrderFeedback(state.orders, actions, state.isLoading, state.orders.review?.scope == state.user?.let(OrderScope::from), showWallet = true,
+                acknowledgeable = unknownAcknowledgeable(state.orders, state.snapshot))
         }
     }
 }
@@ -232,8 +234,12 @@ private fun CancelOrderDialog(order: OrderDto, state: AppUiState, actions: Order
 }
 
 @Composable
-private fun OrderFeedback(flow: OrderFlowState, actions: OrderActions, checking: Boolean, canRetry: Boolean = true, showWallet: Boolean = false) {
+private fun OrderFeedback(flow: OrderFlowState, actions: OrderActions, checking: Boolean, canRetry: Boolean = true, showWallet: Boolean = false,
+    acknowledgeable: Boolean = false) {
     flow.issue?.let { Text(stringResource(issueLabel(it)), color = MaterialTheme.colorScheme.error, modifier = Modifier.testTag("order.issue")) }
+    if (flow.issue == OrderIssue.UNKNOWN_CLEARED) {
+        TextButton(onClick = actions.clearResult, modifier = Modifier.testTag("order.unknown.acknowledge")) { Text(stringResource(R.string.dismiss)) }
+    }
     flow.outcome?.let { outcome ->
         val label = when (outcome) {
             OrderOutcome.CREATED -> R.string.order_created
@@ -249,6 +255,12 @@ private fun OrderFeedback(flow: OrderFlowState, actions: OrderActions, checking:
             if (flow.review != null && canRetry) {
                 OutlinedButton(onClick = actions.retry, enabled = !flow.isSubmitting && !checking,
                     modifier = Modifier.testTag("order.retry")) { Text(stringResource(R.string.order_retry_intent)) }
+            }
+            if (acknowledgeable) {
+                Text(stringResource(R.string.order_unknown_check_orders), color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.testTag("order.unknown.warning"))
+                TextButton(onClick = actions.acknowledgeUnknown, enabled = !checking,
+                    modifier = Modifier.testTag("order.unknown.acknowledge")) { Text(stringResource(R.string.dismiss)) }
             }
         } else {
             TextButton(onClick = actions.clearResult, modifier = Modifier.testTag("order.result.dismiss")) { Text(stringResource(R.string.dismiss)) }
@@ -267,6 +279,7 @@ private fun issueLabel(issue: OrderIssue): Int = when (issue) {
     OrderIssue.OBSERVATION_ONLY -> R.string.order_observation_only
     OrderIssue.CAPS_VIOLATION -> R.string.order_caps_violation
     OrderIssue.STALE_CANCEL -> R.string.orders_error_cancelfailed
+    OrderIssue.UNKNOWN_CLEARED -> R.string.order_unknown_check_orders
 }
 
 internal fun sideLabel(side: String): Int = if (side == "sell") R.string.order_sell else R.string.order_buy

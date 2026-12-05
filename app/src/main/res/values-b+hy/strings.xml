@@ -596,4 +596,5 @@
     <string name="orders_execution_feewithasset">Միջնորդավճար՝ %1$s %2$s</string>
     <string name="orders_row_swipecancel">Չեղարկել</string>
     <string name="orders_error_cancelfailed">Չհաջողվեց չեղարկել հանձնարարականը։ Կրկին փորձեք։</string>
+    <string name="order_unknown_check_orders">Order outcome unknown — check Orders</string>
 </resources>

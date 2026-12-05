@@ -598,4 +598,5 @@
     <string name="orders_execution_feewithasset">Комиссия: %1$s %2$s</string>
     <string name="orders_row_swipecancel">Отменить</string>
     <string name="orders_error_cancelfailed">Не удалось отменить заявку. Попробуйте снова.</string>
+    <string name="order_unknown_check_orders">Order outcome unknown — check Orders</string>
 </resources>

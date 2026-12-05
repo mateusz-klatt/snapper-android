@@ -22,6 +22,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
@@ -412,9 +413,9 @@ class SnapperViewModelTest {
         runCurrent()
         client.user.value = tradingProfile().copy(effectivePermissions = emptyList())
         runCurrent()
-        assertEquals(OrderFlowState(), model.state.value.orders)
+        assertEquals(OrderFlowState(issue = OrderIssue.UNKNOWN_CLEARED), model.state.value.orders)
         advanceUntilIdle()
-        assertEquals(OrderFlowState(), model.state.value.orders)
+        assertEquals(OrderFlowState(issue = OrderIssue.UNKNOWN_CLEARED), model.state.value.orders)
     }
 
     @Test
@@ -435,9 +436,9 @@ class SnapperViewModelTest {
             runCurrent()
             client.user.value = tradingProfile().copy(effectivePermissions = emptyList())
             runCurrent()
-            assertEquals(OrderFlowState(), model.state.value.orders)
+            assertEquals(OrderFlowState(issue = OrderIssue.UNKNOWN_CLEARED), model.state.value.orders)
             advanceUntilIdle()
-            assertEquals(OrderFlowState(), model.state.value.orders)
+            assertEquals(OrderFlowState(issue = OrderIssue.UNKNOWN_CLEARED), model.state.value.orders)
         }
     }
 
@@ -707,6 +708,112 @@ class SnapperViewModelTest {
         assertFalse(model.state.value.orders.isSubmitting)
     }
 
+    private fun TestScope.unknownCancel(model: SnapperViewModel): OrderDto {
+        val order = requireNotNull(model.state.value.snapshot).orders.single()
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
+        client.cancelAction = { throw OrderOutcomeUnknownException(IOException("No reply")) }
+        model.confirmOrderCancel(requireNotNull(model.state.value.orders.cancelToken))
+        advanceUntilIdle()
+        assertEquals(OrderOutcome.UNKNOWN, model.state.value.orders.outcome)
+        client.cancelAction = { plan() }
+        return order
+    }
+
+    @Test
+    fun unknownCancelClearsWhenARefreshFindsTheOrderTerminal() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        unknownCancel(model)
+        model.refresh()
+        advanceUntilIdle()
+        assertEquals(OrderOutcome.UNKNOWN, model.state.value.orders.outcome)
+        client.orderStatus = "cancelled"
+        model.actions.orders.checkStatus()
+        advanceUntilIdle()
+        assertEquals(OrderFlowState(), model.state.value.orders)
+    }
+
+    @Test
+    fun unknownCancelClearsWhenARefreshFindsTheOrderAbsentAndCancelWorksAgain() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        unknownCancel(model)
+        client.orderPresent = false
+        model.refresh()
+        advanceUntilIdle()
+        assertEquals(OrderFlowState(), model.state.value.orders)
+        client.orderPresent = true
+        model.refresh()
+        advanceUntilIdle()
+        val order = requireNotNull(model.state.value.snapshot).orders.single()
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
+        model.confirmOrderCancel(requireNotNull(model.state.value.orders.cancelToken))
+        advanceUntilIdle()
+        assertEquals(2, client.cancelled.size)
+        assertEquals(OrderOutcome.CANCEL_REQUESTED, model.state.value.orders.outcome)
+    }
+
+    @Test
+    fun dismissingAnUnknownCancelWithTheWarningClearsIt() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        val order = unknownCancel(model)
+        model.actions.orders.dismissCancel()
+        assertTrue(model.state.value.orders.isDismissed)
+        assertTrue(unknownAcknowledgeable(model.state.value.orders, model.state.value.snapshot))
+        model.actions.orders.acknowledgeUnknown()
+        assertEquals(OrderFlowState(), model.state.value.orders)
+        model.requestOrderCancel(orderCancelKey(order, model.state.value))
+        assertEquals(order, model.state.value.orders.pendingCancel)
+    }
+
+    @Test
+    fun unknownCreateWhoseWalletIsGoneCanBeAcknowledgedAndUnblocksNewOrders() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        client.selectionAction = { tradingProfile().copy(activeWalletPublicId = it) }
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        val review = requireNotNull(model.state.value.orders.review)
+        client.createAction = { throw OrderOutcomeUnknownException(IOException("Lost response")) }
+        model.submitOrder()
+        advanceUntilIdle()
+        model.actions.orders.acknowledgeUnknown()
+        assertEquals("The wallet still exists, so the intent must be kept", review, model.state.value.orders.review)
+        model.selectWallet("wallet-b")
+        advanceUntilIdle()
+        assertEquals(review, model.state.value.orders.review)
+        model.openOrder()
+        assertTrue(model.state.value.orders.isDismissed)
+        assertEquals(review, model.state.value.orders.review)
+        assertTrue(unknownAcknowledgeable(model.state.value.orders, model.state.value.snapshot))
+        model.actions.orders.acknowledgeUnknown()
+        assertEquals(OrderFlowState(), model.state.value.orders)
+        model.openOrder()
+        advanceUntilIdle()
+        assertEquals(OrderDraft(exchange = "kraken"), model.state.value.orders.draft?.copy(instrumentPublicId = ""))
+        assertEquals(1, client.created.size)
+    }
+
+    @Test
+    fun scopeChangeThatClearsAnUnknownCreateLeavesAnAcknowledgeableWarning() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        client.createAction = { throw OrderOutcomeUnknownException(IOException("Lost response")) }
+        model.submitOrder()
+        advanceUntilIdle()
+        client.user.value = tradingProfile().copy(primaryOperatorPublicId = "another-desk")
+        runCurrent()
+        assertEquals(OrderFlowState(issue = OrderIssue.UNKNOWN_CLEARED), model.state.value.orders)
+        model.actions.orders.clearResult()
+        assertEquals(OrderFlowState(), model.state.value.orders)
+    }
+
     @Test
     fun knownRejectionCodesRemainVisibleWithoutAutomaticRetries() = runTest(dispatcher) {
         client.restoredUser = tradingProfile()
@@ -834,6 +941,7 @@ private class FakeSessionClient : SessionClient {
     var cancelAction: suspend () -> ExecutionPlanDto = { plan() }
     var orderStatus = "open"
     var orderFilled: BigDecimal = BigDecimal.ZERO
+    var orderPresent = true
     var orderPrice: BigDecimal? = null
     var exchangeCalls = 0
     val instrumentRequests = mutableListOf<String>()
@@ -865,7 +973,7 @@ private class FakeSessionClient : SessionClient {
             "order-a", "client-order-a", "BTC-USD", "kraken", "buy", orderStatus, "limit",
             BigDecimal.ONE, orderFilled, "2026-10-15T00:00:00Z", price = orderPrice, walletPublicId = wallet.publicId, planPublicId = "plan-a",
         )
-        return DashboardSnapshot(current, listOf(wallet), emptyList(), listOf(order), emptyList())
+        return DashboardSnapshot(current, listOf(wallet), emptyList(), listOfNotNull(order.takeIf { orderPresent }), emptyList())
     }
     override suspend fun candles(exchange: String, instrument: String, timeframe: String, limit: Int): List<CandleDto> {
         candleRequests.add(instrument)

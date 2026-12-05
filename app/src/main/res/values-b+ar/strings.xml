@@ -600,4 +600,5 @@
     <string name="orders_execution_feewithasset">الرسوم: %1$s %2$s</string>
     <string name="orders_row_swipecancel">إلغاء</string>
     <string name="orders_error_cancelfailed">تعذر إلغاء الأمر. حاول مرة أخرى.</string>
+    <string name="order_unknown_check_orders">Order outcome unknown — check Orders</string>
 </resources>

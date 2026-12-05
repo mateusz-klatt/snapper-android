@@ -598,4 +598,5 @@
     <string name="orders_execution_feewithasset">Poplatok: %1$s %2$s</string>
     <string name="orders_row_swipecancel">Zrušiť</string>
     <string name="orders_error_cancelfailed">Nepodarilo sa zrušiť pokyn. Skúste to znova.</string>
+    <string name="order_unknown_check_orders">Order outcome unknown — check Orders</string>
 </resources>

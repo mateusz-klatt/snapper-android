@@ -597,4 +597,5 @@
     <string name="orders_execution_feewithasset">Comisión: %1$s %2$s</string>
     <string name="orders_row_swipecancel">Cancelar</string>
     <string name="orders_error_cancelfailed">No se pudo cancelar la orden. Inténtalo de nuevo.</string>
+    <string name="order_unknown_check_orders">Order outcome unknown — check Orders</string>
 </resources>

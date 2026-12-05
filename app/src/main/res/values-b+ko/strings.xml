@@ -595,4 +595,5 @@
     <string name="orders_execution_feewithasset">수수료: %1$s %2$s</string>
     <string name="orders_row_swipecancel">취소</string>
     <string name="orders_error_cancelfailed">주문을 취소하지 못했습니다. 다시 시도하세요.</string>
+    <string name="order_unknown_check_orders">Order outcome unknown — check Orders</string>
 </resources>

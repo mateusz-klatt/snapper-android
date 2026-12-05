@@ -595,4 +595,5 @@
     <string name="orders_execution_feewithasset">ค่าธรรมเนียม: %1$s %2$s</string>
     <string name="orders_row_swipecancel">ยกเลิก</string>
     <string name="orders_error_cancelfailed">ยกเลิกคำสั่งไม่ได้ โปรดลองอีกครั้ง</string>
+    <string name="order_unknown_check_orders">Order outcome unknown — check Orders</string>
 </resources>

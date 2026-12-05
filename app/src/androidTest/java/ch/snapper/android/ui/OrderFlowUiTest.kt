@@ -433,6 +433,48 @@ class OrderFlowUiTest {
     }
 
     @Test
+    fun unknownCancelOffersADismissWithTheCheckOrdersWarning() {
+        var acknowledged = 0
+        val flow = OrderFlowState(pendingCancel = order, cancelScope = OrderScope.from(user), outcome = OrderOutcome.UNKNOWN, isDismissed = true)
+        compose.setContent { SnapperTheme { SnapperApp(state(flow), actions(OrderActions(acknowledgeUnknown = { acknowledged++ }))) } }
+        tap("nav.orders")
+        compose.onNodeWithTag("order.unknown.warning").assertTextEquals(text(R.string.order_unknown_check_orders))
+        tap("order.unknown.acknowledge")
+        compose.runOnIdle { assertEquals(1, acknowledged) }
+    }
+
+    @Test
+    fun unknownCreateIsAcknowledgeableOnlyOnceItsWalletIsGone() {
+        var acknowledged = 0
+        val flow = draftFlow().copy(review = review(), outcome = OrderOutcome.UNKNOWN, isDismissed = true)
+        val current = mutableStateOf(state(flow))
+        compose.setContent { SnapperTheme { SnapperApp(current.value, actions(OrderActions(acknowledgeUnknown = { acknowledged++ }))) } }
+        tap("nav.orders")
+        compose.onNodeWithTag("order.retry").assertExists()
+        compose.onNodeWithTag("order.unknown.acknowledge").assertDoesNotExist()
+        val other = WalletDto("wallet-other", "Other", isPaper = true)
+        compose.runOnIdle {
+            val moved = user.copy(activeWalletPublicId = other.publicId)
+            current.value = current.value.copy(user = moved, snapshot = DashboardSnapshot(moved, listOf(other), emptyList(), emptyList(), emptyList()))
+        }
+        compose.onNodeWithTag("order.retry").assertDoesNotExist()
+        compose.onNodeWithTag("order.unknown.warning").assertTextEquals(text(R.string.order_unknown_check_orders))
+        tap("order.unknown.acknowledge")
+        compose.runOnIdle { assertEquals(1, acknowledged) }
+    }
+
+    @Test
+    fun scopeClearedUnknownIntentShowsAnAcknowledgeableWarning() {
+        var cleared = 0
+        compose.setContent { SnapperTheme { SnapperApp(state(OrderFlowState(issue = OrderIssue.UNKNOWN_CLEARED)),
+            actions(OrderActions(clearResult = { cleared++ }))) } }
+        tap("nav.orders")
+        compose.onNodeWithTag("order.issue").assertTextEquals(text(R.string.order_unknown_check_orders))
+        tap("order.unknown.acknowledge")
+        compose.runOnIdle { assertEquals(1, cleared) }
+    }
+
+    @Test
     fun scopeRerenderHidesOldConfirmationEvenBeforeStateReset() {
         val current = mutableStateOf(state(draftFlow().copy(review = review())))
         compose.setContent { SnapperTheme { SnapperApp(current.value, actions()) } }

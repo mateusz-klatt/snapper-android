@@ -596,4 +596,5 @@
     <string name="orders_execution_feewithasset">ফি: %1$s %2$s</string>
     <string name="orders_row_swipecancel">বাতিল</string>
     <string name="orders_error_cancelfailed">অর্ডার বাতিল করা যায়নি। আবার চেষ্টা করুন।</string>
+    <string name="order_unknown_check_orders">Order outcome unknown — check Orders</string>
 </resources>
