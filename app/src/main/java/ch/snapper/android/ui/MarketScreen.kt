@@ -40,7 +40,7 @@ import kotlinx.coroutines.delay
 private val NoContextActions = MarketContextActions({}, {}, {})
 private val NoDiagnosticsActions = MarketDiagnosticsActions({}, {}, {})
 
-/** Chart-first market screen: selector, chart, KPI grid, status, related instruments, pair stats. */
+/** Market screen in the iOS MarketDataView order: selector, related instruments, pair stats, KPI grid, chart card, status. */
 internal fun LazyListScope.marketScreen(
     state: MarketState,
     load: (String, String, String) -> Unit,
@@ -58,6 +58,9 @@ internal fun LazyListScope.marketScreen(
         }
         Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             MarketSelectorBar(catalog, catalogActions)
+            RelatedInstrumentsRow(context, contextActions)
+            PairStatsRow(diagnostics, diagnosticsActions)
+            MarketMetricGrid(context, contextActions, market.tick)
             Surface(Modifier.fillMaxWidth(), shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surface,
                 tonalElevation = 1.dp) {
                 Column {
@@ -65,10 +68,7 @@ internal fun LazyListScope.marketScreen(
                     CandlestickChart(candles, market.timeframe)
                 }
             }
-            MarketMetricGrid(context, contextActions, market.tick)
             MarketStatusRow(market) { load(catalog.exchange, catalog.instrument, catalog.timeframe) }
-            RelatedInstrumentsRow(context, contextActions)
-            PairStatsRow(diagnostics, diagnosticsActions)
         }
     }
 }
