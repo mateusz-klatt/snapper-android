@@ -155,25 +155,28 @@ private fun AuthenticatedApp(
         Box(Modifier.weight(1f)) { lists.SaveableStateProvider(session.listKey) {
             val listState = rememberLazyListState()
             LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) { if (focusedAlert != null) listState.scrollToItem(0) }
-            LazyColumn(Modifier.fillMaxSize().padding(16.dp).testTag("nav.list"), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                val ownStatus = (current == Route.POSITIONS && !timeline) || current == Route.ORDERS || current in Route.ALERT_SCREENS
-                if ((state.isLoading || state.error != null) && !ownStatus) {
-                    item {
-                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
-                            state.error?.let { ErrorCard(it, actions.refresh) }
+            val list: @Composable () -> Unit = {
+                LazyColumn(Modifier.fillMaxSize().padding(16.dp).testTag("nav.list"), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    val ownStatus = (current == Route.POSITIONS && !timeline) || current == Route.ORDERS || current in Route.ALERT_SCREENS
+                    if ((state.isLoading || state.error != null) && !ownStatus) {
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
+                                state.error?.let { ErrorCard(it, actions.refresh) }
+                            }
                         }
                     }
-                }
-                routeContent(current, state, actions, RouteContext(Route.overflow(visible), timeline, focusedAlert, nav.currentEntry.key) { route, key ->
-                    onNav(nav.push(route, key))
-                })
-                if (current == Route.HOME) {
-                    item { OutlinedButton(onClick = actions.refresh, enabled = !state.isLoading, modifier = Modifier.testTag("dashboard.refresh")) {
-                        Text(stringResource(R.string.refresh))
-                    } }
+                    routeContent(current, state, actions, RouteContext(Route.overflow(visible), timeline, focusedAlert, nav.currentEntry.key) { route, key ->
+                        onNav(nav.push(route, key))
+                    })
+                    if (current == Route.HOME) {
+                        item { OutlinedButton(onClick = actions.refresh, enabled = !state.isLoading, modifier = Modifier.testTag("dashboard.refresh")) {
+                            Text(stringResource(R.string.refresh))
+                        } }
+                    }
                 }
             }
+            if (current == Route.DESKS) DeskPullToRefresh(state.desks, actions.desks, list) else list()
         } }
         NavigationBar(windowInsets = WindowInsets(0)) {
             bar.forEach { tab ->

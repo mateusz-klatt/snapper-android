@@ -8,6 +8,9 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.assertTextContains
@@ -28,6 +31,8 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
+
+private fun isHeading() = SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)
 
 class DeskScreenTest {
     @get:Rule val compose = createComposeRule()
@@ -70,16 +75,20 @@ class DeskScreenTest {
         )
         compose.setContent {
             SnapperTheme {
-                Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
-                    DeskScreen(state.value, actions)
+                DeskPullToRefresh(state.value, actions) {
+                    Column(Modifier.verticalScroll(rememberScrollState()).padding(16.dp)) {
+                        DeskScreen(state.value, actions)
+                    }
                 }
             }
         }
 
-        // No in-content title, no Refresh button, and no per-desk attach buttons.
+        // No in-content title and no per-desk attach buttons; the populated list keeps pull-to-refresh and a visible Refresh.
         compose.onNodeWithText(text(R.string.desk_nav_title)).assertDoesNotExist()
-        compose.onNodeWithTag("desk.reload").assertDoesNotExist()
-        compose.onNodeWithText(text(R.string.refresh)).assertDoesNotExist()
+        compose.onNodeWithTag("desk.pullToRefresh").assertExists()
+        compose.onNodeWithTag("desk.reload").performScrollTo().assertIsEnabled()
+            .assertTextEquals(text(R.string.refresh)).performClick()
+        compose.runOnIdle { assertEquals(1, reloads) }
         compose.onNodeWithTag("desk.select.a").assertDoesNotExist()
         compose.onNodeWithTag("desk.select.b").assertDoesNotExist()
 
@@ -90,6 +99,8 @@ class DeskScreenTest {
             .assertTextEquals(text(R.string.desk_attach_button))
         compose.onNodeWithTag("desk.section.attach.footer", useUnmergedTree = true)
             .assertTextEquals(text(R.string.desk_attach_help))
+        compose.onNodeWithTag("desk.section.accessible.header", useUnmergedTree = true).assert(isHeading())
+        compose.onNodeWithTag("desk.section.attach.header", useUnmergedTree = true).assert(isHeading())
         compose.onNodeWithTag("desk.row.a").assertExists()
         compose.onNodeWithTag("desk.row.b").assertExists()
         compose.onNodeWithText(text(R.string.desk_primary_badge)).assertExists()
@@ -118,6 +129,7 @@ class DeskScreenTest {
         compose.onNodeWithTag("desk.attach").assertIsNotEnabled()
         compose.onNodeWithTag("desk.picker").assertIsNotEnabled()
         compose.onNodeWithTag("desk.username").assertIsNotEnabled()
+        compose.onNodeWithTag("desk.reload").assertIsNotEnabled()
         compose.runOnIdle {
             assertEquals(1, submissions)
             state.value = state.value.copy(submitting = false, issue = DeskIssue.UNKNOWN)
@@ -138,10 +150,20 @@ class DeskScreenTest {
         compose.runOnIdle { state.value = DeskState(loaded = true, issue = DeskIssue.LOAD) }
         compose.onNodeWithTag("desk.error").assertExists()
         compose.onNodeWithTag("error.action").performClick()
-        compose.runOnIdle { assertEquals(1, reloads); state.value = DeskState(loaded = true) }
+        compose.runOnIdle { assertEquals(2, reloads); state.value = DeskState(loaded = true) }
         compose.onNodeWithTag("desk.empty").assertExists()
         compose.onNodeWithText(text(R.string.device_rules_no_desks)).assertExists()
         compose.onNodeWithText(text(R.string.desk_empty_message)).assertExists()
+        compose.onNodeWithTag("desk.reload").performClick()
+        compose.runOnIdle { assertEquals(3, reloads) }
+
+        // A non-load issue with a loaded empty catalogue keeps the empty state, never the load-failed page.
+        for (issue in DeskIssue.entries - DeskIssue.LOAD) {
+            compose.runOnIdle { state.value = DeskState(loaded = true, issue = issue) }
+            compose.onNodeWithTag("desk.empty").assertExists()
+            compose.onNodeWithTag("desk.error").assertDoesNotExist()
+            compose.onNodeWithTag("error.action").assertDoesNotExist()
+        }
 
         compose.runOnIdle { state.value = DeskState() }
         compose.onNodeWithTag("desk.section.accessible").assertDoesNotExist()

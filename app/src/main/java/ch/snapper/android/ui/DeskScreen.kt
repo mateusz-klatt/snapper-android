@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -23,8 +24,10 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -51,16 +54,18 @@ import ch.snapper.android.features.desks.DeskState
 /**
  * iOS `DeskView.swift`: loading, load-error with Retry, empty state, or two inset-grouped sections —
  * accessible desk memberships first, then the viewer-attachment form gated on `manage:desk_memberships`.
+ * The load-failed page is shown only for [DeskIssue.LOAD] (iOS `shouldShowLoadError`); the empty and populated
+ * states keep a visible Refresh control next to the pull-to-refresh gesture of [DeskPullToRefresh].
  */
 @Composable
 fun DeskScreen(state: DeskState, actions: DeskActions) {
     when {
         state.desks.isEmpty() && (state.loading || (!state.loaded && state.issue == null)) -> DeskLoading()
-        state.desks.isEmpty() && state.issue != null -> Unavailable(
+        state.showsLoadError -> Unavailable(
             "desk.error",
             R.drawable.ic_warning,
             R.string.system_load_failed_title,
-            stringResource(deskIssueRes(state.issue)),
+            stringResource(R.string.desk_load_error),
         ) {
             Button(onClick = actions.reload, modifier = Modifier.testTag("error.action")) {
                 Text(stringResource(R.string.retry))
@@ -71,7 +76,7 @@ fun DeskScreen(state: DeskState, actions: DeskActions) {
             R.drawable.ic_entry_users,
             R.string.device_rules_no_desks,
             stringResource(R.string.desk_empty_message),
-        )
+        ) { DeskReloadButton(state, actions) }
         else -> Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
             if (state.loading) LinearProgressIndicator(Modifier.fillMaxWidth().testTag("desk.loading"))
             AccessibleDesksSection(state)
@@ -80,7 +85,29 @@ fun DeskScreen(state: DeskState, actions: DeskActions) {
             } else {
                 state.issue?.let { DeskIssueMessage(it) }
             }
+            DeskReloadButton(state, actions)
         }
+    }
+}
+
+/**
+ * iOS `.refreshable` on the desk list: wraps the scrolling host of [DeskScreen] in a Material 3 pull-to-refresh box.
+ * It must surround the scrollable container, not a lazy item, so the pull gesture reaches it via nested scroll.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+internal fun DeskPullToRefresh(state: DeskState, actions: DeskActions, content: @Composable () -> Unit) {
+    PullToRefreshBox(
+        isRefreshing = state.loading,
+        onRefresh = { if (state.canReload) actions.reload() },
+        modifier = Modifier.fillMaxSize().testTag("desk.pullToRefresh"),
+    ) { content() }
+}
+
+@Composable
+private fun DeskReloadButton(state: DeskState, actions: DeskActions) {
+    OutlinedButton(actions.reload, enabled = state.canReload, modifier = Modifier.testTag("desk.reload")) {
+        Text(stringResource(R.string.refresh))
     }
 }
 
