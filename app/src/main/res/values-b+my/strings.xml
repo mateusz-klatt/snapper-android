@@ -407,7 +407,7 @@
     <string name="push_rejected">စာရင်းသွင်းမှု မပြီးစီးပါ။ သင်ကိုယ်တိုင် ပြန်လည်ကြိုးစားနိုင်သည်။</string>
     <string name="push_uncertain">စာရင်းသွင်းမှုကို အတည်မပြုနိုင်ပါ။ ထပ်မံစာရင်းမသွင်းမီ အခြေအနေကို စစ်ဆေးပါ။</string>
     <string name="push_restart">အခြား Firebase ဖွဲ့စည်းမှုကို မဖွင့်မီ အက်ပ်ကို ပိတ်ပြီး ပြန်ဖွင့်ပါ။</string>
-    <string name="push_close">ပိတ်ပါ</string>
+    <string name="push_open_system_settings">ဆက်တင်များ ဖွင့်ပါ</string>
     <string name="push_cleanup">စက်တွင်း အသိပေးချက်များ ပိတ်ထားသည်။ အဝေးရှိ ဒေတာရှင်းလင်းမှု စောင့်ဆိုင်းနေသည်။ ပြန်ကြိုးစားရန် ဝင်ရောက်ထားစဉ် ထပ်မံပိတ်ပါ။</string>
     <string name="home_connection_connected">ချိတ်ဆက်ပြီး</string>
     <string name="home_connection_connecting">ချိတ်ဆက်နေသည်…</string>
@@ -620,4 +620,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">ဝင်ရောက်နိုင်သော ဒက်စ်များ</string>
+    <string name="desk_attach_success_title">ကြည့်ရှုသူကို ထည့်ပြီးပါပြီ</string>
 </resources>

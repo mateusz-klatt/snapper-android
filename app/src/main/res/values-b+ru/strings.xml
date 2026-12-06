@@ -407,7 +407,7 @@
     <string name="push_rejected">Регистрация не завершена. Вы можете повторить её вручную.</string>
     <string name="push_uncertain">Не удалось подтвердить регистрацию. Проверьте статус перед следующей регистрацией.</string>
     <string name="push_restart">Закройте и снова откройте приложение перед активацией другой конфигурации Firebase.</string>
-    <string name="push_close">Закрыть</string>
+    <string name="push_open_system_settings">Открыть «Настройки»</string>
     <string name="push_cleanup">Локальные уведомления отключены. Удаление на сервере ожидает выполнения; войдите в аккаунт и отключите уведомления ещё раз, чтобы повторить попытку.</string>
     <string name="home_connection_connected">Подключено</string>
     <string name="home_connection_connecting">Подключение…</string>
@@ -623,4 +623,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Доступные торговые группы</string>
+    <string name="desk_attach_success_title">Наблюдатель добавлен</string>
 </resources>

@@ -407,7 +407,7 @@
     <string name="push_rejected">Registrácia nebola dokončená. Môžete ju ručne zopakovať.</string>
     <string name="push_uncertain">Registráciu sa nepodarilo potvrdiť. Pred ďalšou registráciou skontrolujte stav.</string>
     <string name="push_restart">Pred aktiváciou inej konfigurácie Firebase aplikáciu zatvorte a znova otvorte.</string>
-    <string name="push_close">Zavrieť</string>
+    <string name="push_open_system_settings">Otvoriť Nastavenia</string>
     <string name="push_cleanup">Miestne oznámenia sú vypnuté. Vzdialené odstránenie čaká; po prihlásení ich znova zakážte a zopakujte pokus.</string>
     <string name="home_connection_connected">Pripojené</string>
     <string name="home_connection_connecting">Pripájanie…</string>
@@ -623,4 +623,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Dostupné desky</string>
+    <string name="desk_attach_success_title">Pozorovateľ pridaný</string>
 </resources>

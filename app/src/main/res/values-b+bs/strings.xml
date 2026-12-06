@@ -407,7 +407,7 @@
     <string name="push_rejected">Registracija nije dovršena. Možete je ponoviti ručno.</string>
     <string name="push_uncertain">Registraciju nije moguće potvrditi. Provjerite status prije nove registracije.</string>
     <string name="push_restart">Zatvorite i ponovo otvorite aplikaciju prije aktiviranja druge Firebase konfiguracije.</string>
-    <string name="push_close">Zatvori</string>
+    <string name="push_open_system_settings">Otvori Postavke</string>
     <string name="push_cleanup">Lokalne obavijesti su isključene. Uklanjanje na serveru je na čekanju; ponovo onemogućite dok ste prijavljeni da pokušate ponovo.</string>
     <string name="home_connection_connected">Povezano</string>
     <string name="home_connection_connecting">Povezivanje…</string>
@@ -622,4 +622,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Dostupni deskovi</string>
+    <string name="desk_attach_success_title">Posmatrač je dodat</string>
 </resources>

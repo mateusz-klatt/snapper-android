@@ -407,7 +407,7 @@
     <string name="push_rejected">لم يكتمل التسجيل. يمكنك إعادة المحاولة يدويًا.</string>
     <string name="push_uncertain">تعذّر تأكيد التسجيل. تحقّق من الحالة قبل التسجيل مجددًا.</string>
     <string name="push_restart">أغلق التطبيق وأعد فتحه قبل تفعيل إعدادات Firebase مختلفة.</string>
-    <string name="push_close">إغلاق</string>
+    <string name="push_open_system_settings">فتح الإعدادات</string>
     <string name="push_cleanup">الإشعارات المحلية معطّلة. التنظيف عن بُعد قيد الانتظار؛ عطّلها مجددًا أثناء تسجيل الدخول لإعادة المحاولة.</string>
     <string name="home_connection_connected">متصل</string>
     <string name="home_connection_connecting">جارٍ الاتصال…</string>
@@ -625,4 +625,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">المكاتب المتاحة</string>
+    <string name="desk_attach_success_title">تمت إضافة العارض</string>
 </resources>

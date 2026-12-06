@@ -407,7 +407,7 @@
     <string name="push_rejected">Regjistrimi nuk u përfundua. Mund të riprovosh manualisht.</string>
     <string name="push_uncertain">Regjistrimi nuk u konfirmua. Kontrollo gjendjen përpara një regjistrimi tjetër.</string>
     <string name="push_restart">Mbyll dhe rihap aplikacionin përpara se të aktivizosh një konfigurim tjetër Firebase.</string>
-    <string name="push_close">Mbyll</string>
+    <string name="push_open_system_settings">Hap Cilësimet</string>
     <string name="push_cleanup">Njoftimet lokale janë çaktivizuar. Pastrimi në distancë është në pritje; çaktivizoji përsëri kur je i identifikuar për të riprovuar.</string>
     <string name="home_connection_connected">I lidhur</string>
     <string name="home_connection_connecting">Po lidhet…</string>
@@ -621,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Tryezat e aksesueshme të tregtimit</string>
+    <string name="desk_attach_success_title">Vëzhguesi u shtua</string>
 </resources>

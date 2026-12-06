@@ -407,7 +407,7 @@
     <string name="push_rejected">Pendaftaran belum selesai. Anda dapat mencoba lagi secara manual.</string>
     <string name="push_uncertain">Pendaftaran tidak dapat dikonfirmasi. Periksa status sebelum mendaftar lagi.</string>
     <string name="push_restart">Tutup dan buka kembali aplikasi sebelum mengaktifkan konfigurasi Firebase yang berbeda.</string>
-    <string name="push_close">Tutup</string>
+    <string name="push_open_system_settings">Buka Pengaturan</string>
     <string name="push_cleanup">Notifikasi lokal dinonaktifkan. Pembersihan jarak jauh tertunda; nonaktifkan lagi saat masuk untuk mencoba ulang.</string>
     <string name="home_connection_connected">Terhubung</string>
     <string name="home_connection_connecting">Menghubungkan…</string>
@@ -620,4 +620,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Desk yang dapat diakses</string>
+    <string name="desk_attach_success_title">Pengamat ditambahkan</string>
 </resources>

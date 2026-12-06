@@ -407,7 +407,7 @@
     <string name="push_rejected">El registro no se completó. Puedes solicitarlo de nuevo.</string>
     <string name="push_uncertain">No se pudo confirmar el registro. Comprueba el estado antes de registrarte de nuevo.</string>
     <string name="push_restart">Cierra y vuelve a abrir la aplicación antes de activar otra configuración de Firebase.</string>
-    <string name="push_close">Cerrar</string>
+    <string name="push_open_system_settings">Abrir Ajustes</string>
     <string name="push_cleanup">Las notificaciones locales están desactivadas. La limpieza remota está pendiente; vuelve a desactivarlas con la sesión iniciada para reintentarlo.</string>
     <string name="home_connection_connected">Conectado</string>
     <string name="home_connection_connecting">Conectando…</string>
@@ -622,4 +622,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Mesas accesibles</string>
+    <string name="desk_attach_success_title">Observador añadido</string>
 </resources>

@@ -407,7 +407,7 @@
     <string name="push_rejected">Skráningu var ekki lokið. Þú getur óskað eftir henni aftur.</string>
     <string name="push_uncertain">Ekki tókst að staðfesta skráningu. Athugaðu stöðu áður en þú skráir aftur.</string>
     <string name="push_restart">Lokaðu appinu og opnaðu það aftur áður en þú virkjar aðra Firebase-stillingu.</string>
-    <string name="push_close">Loka</string>
+    <string name="push_open_system_settings">Opna Stillingar</string>
     <string name="push_cleanup">Slökkt er á staðbundnum tilkynningum. Fjarhreinsun er í bið; óvirkjaðu aftur á meðan þú ert innskráð(ur) til að reyna aftur.</string>
     <string name="home_connection_connected">Tengt</string>
     <string name="home_connection_connecting">Tengist…</string>
@@ -621,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Aðgengileg borð</string>
+    <string name="desk_attach_success_title">Skoðanda bætt við</string>
 </resources>

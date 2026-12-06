@@ -407,7 +407,7 @@
     <string name="push_rejected">登録は完了しませんでした。手動で再試行できます。</string>
     <string name="push_uncertain">登録を確認できませんでした。再登録する前に状況を確認してください。</string>
     <string name="push_restart">別の Firebase 設定を有効にする前に、アプリを閉じて開き直してください。</string>
-    <string name="push_close">閉じる</string>
+    <string name="push_open_system_settings">設定を開く</string>
     <string name="push_cleanup">ローカル通知はオフです。リモート側の削除は保留中です。再試行するには、サインインした状態でもう一度無効にしてください。</string>
     <string name="home_connection_connected">接続済み</string>
     <string name="home_connection_connecting">接続中…</string>
@@ -620,4 +620,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">アクセス可能なデスク</string>
+    <string name="desk_attach_success_title">閲覧者を追加しました</string>
 </resources>

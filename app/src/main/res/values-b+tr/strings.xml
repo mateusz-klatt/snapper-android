@@ -407,7 +407,7 @@
     <string name="push_rejected">Kayıt tamamlanmadı. Manuel olarak tekrar deneyebilirsiniz.</string>
     <string name="push_uncertain">Kayıt doğrulanamadı. Yeniden kaydolmadan önce durumu kontrol edin.</string>
     <string name="push_restart">Farklı bir Firebase yapılandırmasını etkinleştirmeden önce uygulamayı kapatıp yeniden açın.</string>
-    <string name="push_close">Kapat</string>
+    <string name="push_open_system_settings">Ayarları aç</string>
     <string name="push_cleanup">Yerel bildirimler kapalı. Uzaktan temizleme bekliyor; yeniden denemek için oturum açıkken tekrar devre dışı bırakın.</string>
     <string name="home_connection_connected">Bağlandı</string>
     <string name="home_connection_connecting">Bağlanıyor…</string>
@@ -621,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Erişilebilir masalar</string>
+    <string name="desk_attach_success_title">İzleyici eklendi</string>
 </resources>

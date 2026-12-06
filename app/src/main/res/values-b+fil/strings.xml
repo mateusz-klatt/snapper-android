@@ -407,7 +407,7 @@
     <string name="push_rejected">Hindi nakumpleto ang pagpaparehistro. Maaari kang kusang sumubok muli.</string>
     <string name="push_uncertain">Hindi makumpirma ang pagpaparehistro. Tingnan ang katayuan bago muling magparehistro.</string>
     <string name="push_restart">Isara at buksan muli ang app bago i-activate ang ibang configuration ng Firebase.</string>
-    <string name="push_close">Isara</string>
+    <string name="push_open_system_settings">Buksan ang Mga Setting</string>
     <string name="push_cleanup">Naka-off ang mga lokal na notification. Nakabinbin ang remote na paglilinis; huwag paganahin muli habang naka-login para subukan ulit.</string>
     <string name="home_connection_connected">Nakakonekta</string>
     <string name="home_connection_connecting">Kumokonekta…</string>
@@ -621,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Mga naa-access na desk</string>
+    <string name="desk_attach_success_title">Naidagdag ang tagapanood</string>
 </resources>

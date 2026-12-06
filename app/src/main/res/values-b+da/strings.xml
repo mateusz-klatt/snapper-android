@@ -407,7 +407,7 @@
     <string name="push_rejected">Registreringen blev ikke fuldført. Du kan anmode om den igen.</string>
     <string name="push_uncertain">Registreringen kunne ikke bekræftes. Kontrollér status før en ny registrering.</string>
     <string name="push_restart">Luk og genåbn appen, før du aktiverer en anden Firebase-konfiguration.</string>
-    <string name="push_close">Luk</string>
+    <string name="push_open_system_settings">Åbn Indstillinger</string>
     <string name="push_cleanup">Lokale notifikationer er slået fra. Fjernoprydning afventer; deaktivér igen, mens du er logget ind, for at prøve igen.</string>
     <string name="home_connection_connected">Forbundet</string>
     <string name="home_connection_connecting">Forbinder…</string>
@@ -621,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Tilgængelige deske</string>
+    <string name="desk_attach_success_title">Læser tilføjet</string>
 </resources>

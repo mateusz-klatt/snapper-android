@@ -10,9 +10,13 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.autofill.ContentType
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentType
+import androidx.compose.ui.semantics.password
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
@@ -20,6 +24,11 @@ import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
 import ch.snapper.android.R
 
+/**
+ * The password field declares [password] semantics explicitly (#31) instead of relying on the field implementation
+ * inferring it from [PasswordVisualTransformation]: accessibility services and `uiautomator` then mask the node, and
+ * its `EditableText` carries only the transformed bullets, never the raw secret.
+ */
 @Composable
 internal fun LoginScreen(state: AppUiState, actions: AppActions) {
     var username by rememberSaveable { mutableStateOf("") }
@@ -31,11 +40,11 @@ internal fun LoginScreen(state: AppUiState, actions: AppActions) {
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
         Text(stringResource(R.string.subtitle))
         OutlinedTextField(username, { username = it }, label = { Text(stringResource(R.string.username)) },
-            singleLine = true, modifier = Modifier.fillMaxWidth().testTag("login.username"))
+            singleLine = true, modifier = Modifier.fillMaxWidth().testTag("login.username").semantics { contentType = ContentType.Username })
         OutlinedTextField(password, { password = it }, label = { Text(stringResource(R.string.password)) },
             singleLine = true, visualTransformation = PasswordVisualTransformation(),
             keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-            modifier = Modifier.fillMaxWidth().testTag("login.password"))
+            modifier = Modifier.fillMaxWidth().testTag("login.password").semantics { password(); contentType = ContentType.Password })
         state.error?.let { ErrorCard(it, actions.clearError, R.string.dismiss) }
         Button(onClick = { actions.login(username.trim(), password) },
             enabled = !state.isLoading && username.isNotBlank() && password.isNotEmpty(),

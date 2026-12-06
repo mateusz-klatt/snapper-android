@@ -407,7 +407,7 @@
     <string name="push_rejected">Registracija nebaigta. Galite rankiniu būdu bandyti dar kartą.</string>
     <string name="push_uncertain">Nepavyko patvirtinti registracijos. Prieš registruodami dar kartą patikrinkite būseną.</string>
     <string name="push_restart">Prieš įjungdami kitą Firebase konfigūraciją uždarykite ir vėl atidarykite programą.</string>
-    <string name="push_close">Uždaryti</string>
+    <string name="push_open_system_settings">Atverti nustatymus</string>
     <string name="push_cleanup">Vietiniai pranešimai išjungti. Laukiama nuotolinio išvalymo; norėdami kartoti, prisijungę vėl išjunkite.</string>
     <string name="home_connection_connected">Prisijungta</string>
     <string name="home_connection_connecting">Jungiamasi…</string>
@@ -623,4 +623,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Pasiekiami prekybos skyriai</string>
+    <string name="desk_attach_success_title">Stebėtojas pridėtas</string>
 </resources>

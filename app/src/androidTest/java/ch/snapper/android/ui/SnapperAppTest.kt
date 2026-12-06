@@ -6,6 +6,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
+import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.isNotSelected
@@ -34,6 +35,8 @@ import ch.snapper.android.data.LocaleSelection
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.data.WalletDto
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -107,6 +110,29 @@ class SnapperAppTest {
         compose.onNodeWithTag("login.password").assert(SemanticsMatcher.keyIsDefined(SemanticsProperties.Password))
         compose.onNodeWithTag("login.signIn").assertIsEnabled().performScrollTo().performClick()
         compose.runOnIdle { assertEquals("trader" to "test-secret", credentials) }
+    }
+
+    @Test
+    fun loginPasswordNodeIsMarkedPasswordAndNeverExposesTheRawText() {
+        val typed = "synthetic-Pw-31x"
+        compose.setContent {
+            SnapperTheme { SnapperApp(AppUiState(isRestoring = false), actions()) }
+        }
+        compose.onNodeWithTag("login.password").performTextInput(typed)
+        listOf(false, true).forEach { unmerged ->
+            val config = compose.onNodeWithTag("login.password", useUnmergedTree = unmerged).fetchSemanticsNode().config
+            assertTrue(config.contains(SemanticsProperties.Password))
+            val editable = config.getOrNull(SemanticsProperties.EditableText)?.text.orEmpty()
+            assertEquals("•".repeat(typed.length), editable)
+            assertFalse(editable.contains(typed))
+            config.getOrNull(SemanticsProperties.Text).orEmpty().forEach { assertFalse(it.text.contains(typed)) }
+            config.getOrNull(SemanticsProperties.ContentDescription).orEmpty().forEach { assertFalse(it.contains(typed)) }
+            assertEquals(androidx.compose.ui.autofill.ContentType.Password, config.getOrNull(SemanticsProperties.ContentType))
+        }
+        assertEquals(
+            androidx.compose.ui.autofill.ContentType.Username,
+            compose.onNodeWithTag("login.username").fetchSemanticsNode().config.getOrNull(SemanticsProperties.ContentType),
+        )
     }
 
     @Test

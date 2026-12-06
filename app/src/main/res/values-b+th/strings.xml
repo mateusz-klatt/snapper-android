@@ -407,7 +407,7 @@
     <string name="push_rejected">การลงทะเบียนไม่เสร็จสมบูรณ์ คุณสามารถลองใหม่ด้วยตนเองได้</string>
     <string name="push_uncertain">ยืนยันการลงทะเบียนไม่ได้ ตรวจสอบสถานะก่อนลงทะเบียนอีกครั้ง</string>
     <string name="push_restart">ปิดแล้วเปิดแอปใหม่ก่อนเปิดใช้การกำหนดค่า Firebase อื่น</string>
-    <string name="push_close">ปิด</string>
+    <string name="push_open_system_settings">เปิดการตั้งค่า</string>
     <string name="push_cleanup">ปิดการแจ้งเตือนในเครื่องแล้ว กำลังรอการล้างข้อมูลระยะไกล ปิดใช้งานอีกครั้งขณะเข้าสู่ระบบเพื่อลองใหม่</string>
     <string name="home_connection_connected">เชื่อมต่อแล้ว</string>
     <string name="home_connection_connecting">กำลังเชื่อมต่อ…</string>
@@ -620,4 +620,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">โต๊ะซื้อขายที่เข้าถึงได้</string>
+    <string name="desk_attach_success_title">เพิ่มผู้ดูแล้ว</string>
 </resources>

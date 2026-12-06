@@ -124,6 +124,12 @@ class PushDelivery(private val store: PushStore, private val notice: PushNotice,
             invalidate()
         }
     }
+    /**
+     * Posts every accepted, unseen hint, also while the app is in the foreground. iOS suppresses the banner there
+     * (`AppDelegate.userNotificationCenter(_:willPresent:)`) because its live feed renders the alert; Android has no live
+     * alerts topic, so suppressing here would drop the alert until the next refresh. Foreground suppression is deferred
+     * until such a topic exists.
+     */
     private fun receiveAccepted(data: Map<String, String>, sender: String?) {
         val accepted = mutableBinding.value ?: return
         if (sender != accepted.configuration.messagingSenderId || !notice.allowed()) return

@@ -407,7 +407,7 @@
     <string name="push_rejected">Níor críochnaíodh an clárúchán. Is féidir leat é a iarraidh arís.</string>
     <string name="push_uncertain">Níorbh fhéidir an clárúchán a dheimhniú. Seiceáil an stádas roimh chlárúchán eile.</string>
     <string name="push_restart">Dún agus athoscail an aip sula ngníomhachtaíonn tú cumraíocht eile Firebase.</string>
-    <string name="push_close">Dún</string>
+    <string name="push_open_system_settings">Oscail Socruithe</string>
     <string name="push_cleanup">Tá fógraí áitiúla múchta. Tá cianghlanadh ar feitheamh; díchumasaigh arís agus tú sínithe isteach chun triail eile a bhaint as.</string>
     <string name="home_connection_connected">Ceangailte</string>
     <string name="home_connection_connecting">Á cheangal…</string>
@@ -624,4 +624,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Deasca inrochtana</string>
+    <string name="desk_attach_success_title">Cuireadh an breathnóir leis</string>
 </resources>

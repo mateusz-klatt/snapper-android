@@ -23,7 +23,6 @@ import androidx.compose.ui.unit.dp
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
 import ch.snapper.android.R
-import ch.snapper.android.data.AlertDto
 import ch.snapper.android.data.OrderScope
 import ch.snapper.android.features.records.OrderSegment
 
@@ -99,12 +98,14 @@ private fun AuthenticatedApp(
     val current = nav.current
     val showPnl = current == Route.POSITIONS && timeline
     val sessionScope = user?.let { Triple(OrderScope.from(it), it.primaryOperatorPublicId, it.delegatePublicId) }
-    val focusedAlert = state.push.alert?.takeIf { Route.ALERTS in bar }
     val pop = { onNav(nav.pop()) }
-    LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) {
-        if (focusedAlert != null) onNav(nav.copy(selected = Route.ALERTS, stacks = nav.stacks - Route.ALERTS))
+    val pushed = state.push.opened?.takeUnless { it.routed }
+    LaunchedEffect(pushed) {
+        if (pushed != null) {
+            onNav(nav.openPushed(pushed, user, state.backendUrl))
+            actions.push.alertRouted(pushed.alert.publicId)
+        }
     }
-    BackHandler(enabled = current == Route.ALERTS && focusedAlert != null, onBack = actions.push.dismissAlert)
     BackHandler(enabled = nav.canPop, onBack = pop)
     val pnlWallet = state.snapshot?.wallets?.firstOrNull { it.publicId == user?.activeWalletPublicId }
     LaunchedEffect(current, showPnl, state.backendUrl, sessionScope, if (showPnl) pnlWallet else null) {
@@ -154,36 +155,35 @@ private fun AuthenticatedApp(
         }
         Box(Modifier.weight(1f)) { lists.SaveableStateProvider(session.listKey) {
             val listState = rememberLazyListState()
-            LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) { if (focusedAlert != null) listState.scrollToItem(0) }
-            LazyColumn(Modifier.fillMaxSize().padding(16.dp).testTag("nav.list"), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                val ownStatus = (current == Route.POSITIONS && !timeline) || current == Route.ORDERS || current in Route.ALERT_SCREENS
-                if ((state.isLoading || state.error != null) && !ownStatus) {
-                    item {
-                        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                            if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
-                            state.error?.let { ErrorCard(it, actions.refresh) }
+            val list: @Composable () -> Unit = {
+                LazyColumn(Modifier.fillMaxSize().padding(16.dp).testTag("nav.list"), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                    val ownStatus = (current == Route.POSITIONS && !timeline) || current == Route.ORDERS || current in Route.ALERT_SCREENS
+                    if ((state.isLoading || state.error != null) && !ownStatus) {
+                        item {
+                            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                                if (state.isLoading) LinearProgressIndicator(Modifier.fillMaxWidth())
+                                state.error?.let { ErrorCard(it, actions.refresh) }
+                            }
                         }
                     }
-                }
-                routeContent(current, state, actions, RouteContext(Route.overflow(visible), timeline, focusedAlert, nav.currentEntry.key) { route, key ->
-                    onNav(nav.push(route, key))
-                })
-                if (current == Route.HOME) {
-                    item { OutlinedButton(onClick = actions.refresh, enabled = !state.isLoading, modifier = Modifier.testTag("dashboard.refresh")) {
-                        Text(stringResource(R.string.refresh))
-                    } }
+                    routeContent(current, state, actions, RouteContext(Route.overflow(visible), timeline, nav.currentEntry.key) { route, key ->
+                        onNav(nav.push(route, key))
+                    })
+                    if (current == Route.HOME) {
+                        item { OutlinedButton(onClick = actions.refresh, enabled = !state.isLoading, modifier = Modifier.testTag("dashboard.refresh")) {
+                            Text(stringResource(R.string.refresh))
+                        } }
+                    }
                 }
             }
+            if (current == Route.DESKS) DeskPullToRefresh(state.desks, actions.desks, list) else list()
         } }
         NavigationBar(windowInsets = WindowInsets(0)) {
             bar.forEach { tab ->
                 NavigationBarItem(
                     selected = tab == nav.selected,
                     enabled = !state.orders.isSubmitting,
-                    onClick = {
-                        if (focusedAlert != null && tab != Route.ALERTS) actions.push.dismissAlert()
-                        onNav(nav.select(tab))
-                    },
+                    onClick = { onNav(nav.select(tab)) },
                     icon = { tab.icon?.let { Icon(painterResource(it), contentDescription = null) } },
                     label = { Text(stringResource(tab.navLabel), maxLines = 1, overflow = TextOverflow.Ellipsis) },
                     modifier = Modifier.testTag("nav.${tab.tag}"),
@@ -199,7 +199,6 @@ private fun AuthenticatedApp(
 private class RouteContext(
     val overflow: List<Route>,
     val timeline: Boolean,
-    val focusedAlert: AlertDto?,
     val key: String?,
     val push: (Route, String?) -> Unit,
 ) {
@@ -211,7 +210,7 @@ private fun LazyListScope.routeContent(current: Route, state: AppUiState, action
         Route.HOME -> item { Column(verticalArrangement = Arrangement.spacedBy(16.dp)) { HomeScreen(state, actions, context.open) } }
         Route.POSITIONS -> if (context.timeline) item { PnlTimelineScreen(state.pnl, actions.pnl) } else positionsScreen(state, actions)
         Route.ORDERS -> ordersScreen(state, actions.orders, state.records, actions.records, actions.refresh)
-        Route.ALERTS -> alertsScreen(state, { context.push(Route.ALERT_DETAIL, it.publicId) }, actions.refresh, context.focusedAlert, actions.push.dismissAlert)
+        Route.ALERTS -> alertsScreen(state, { context.push(Route.ALERT_DETAIL, it.publicId) }, actions.refresh)
         Route.ALERT_DETAIL -> alertDetailScreen(state, context.key)
         Route.ACCOUNTS -> venueAccountsScreen(state.venueAccounts, actions.refreshVenueAccounts)
         Route.SIGNALS -> signalsScreen(state.signals, actions.signals)

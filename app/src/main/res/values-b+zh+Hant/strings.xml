@@ -407,7 +407,7 @@
     <string name="push_rejected">註冊未完成。你可以手動重試。</string>
     <string name="push_uncertain">無法確認註冊。請先檢查狀態再重新註冊。</string>
     <string name="push_restart">啟用其他 Firebase 設定前，請關閉並重新開啟應用程式。</string>
-    <string name="push_close">關閉</string>
+    <string name="push_open_system_settings">開啟設定</string>
     <string name="push_cleanup">本機通知已關閉。遠端清理待完成；請在登入狀態下再次停用以重試。</string>
     <string name="home_connection_connected">已連線</string>
     <string name="home_connection_connecting">正在連線…</string>
@@ -620,4 +620,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">可取用的交易台</string>
+    <string name="desk_attach_success_title">已新增檢視者</string>
 </resources>
