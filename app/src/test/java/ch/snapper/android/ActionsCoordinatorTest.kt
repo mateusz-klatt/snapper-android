@@ -6,6 +6,8 @@ import ch.snapper.android.features.positionactions.PositionActionKind
 import ch.snapper.android.features.operations.ProcessAction
 import ch.snapper.android.features.operations.ProcessOutcome
 import ch.snapper.android.features.aireviews.AiDecisionOutcome
+import ch.snapper.android.features.aireviews.AiReviewsSegment
+import ch.snapper.android.features.aireviews.AiReviewsState
 import ch.snapper.android.features.live.LiveRefreshTarget
 import java.math.BigDecimal
 import java.time.Instant
@@ -352,6 +354,53 @@ class ActionsCoordinatorTest {
         runCurrent()
         assertEquals(AppUiState(), state)
         coordinator.invalidate()
+    }
+
+    @Test fun aiSelectAndRationaleReachTheBoundControllerOnly() = runTest {
+        val alice = user.copy(delegatePublicId = "delegate", effectivePermissions = listOf("read:signals", "read:ai_reviews", "submit:ai_review_decision"))
+        val client = ActionClient(alice).apply { pendingRows = listOf(pendingReview()) }
+        var state = initial().copy(user = alice)
+        val coordinator = ActionsCoordinator(backgroundScope, { client }, { state }, { state = it(state) })
+        coordinator.aiActions.editRationale("review", "before load"); coordinator.aiActions.select(AiReviewsSegment.DECISIONS); runCurrent()
+        assertEquals(0, client.pendingReads)
+        assertEquals(AiReviewsState(), state.aiReviews)
+        coordinator.aiActions.refresh(); runCurrent()
+        coordinator.aiActions.editRationale("review", "alice draft"); coordinator.aiActions.select(AiReviewsSegment.DECISIONS); runCurrent()
+        assertEquals("alice draft", state.aiReviews.draft("review"))
+        assertEquals(AiReviewsSegment.DECISIONS, state.aiReviews.activeSegment)
+        coordinator.invalidate()
+    }
+
+    @Test fun staleAiCallbacksAfterLogoutRevocationOrUserSwitchNeverBindAController() = runTest {
+        val alice = user.copy(delegatePublicId = "delegate", effectivePermissions = listOf("read:signals", "read:ai_reviews", "submit:ai_review_decision"))
+        val bob = alice.copy(publicId = "bob", username = "bob")
+        val revoked = alice.copy(effectivePermissions = listOf("read:signals", "read:ai_reviews"))
+        val closed = alice.copy(effectivePermissions = listOf("read:market_data"))
+        for (next in listOf(null, bob, revoked, closed)) {
+            val client = ActionClient(alice).apply { pendingRows = listOf(pendingReview()) }
+            var state = initial().copy(user = alice)
+            val coordinator = ActionsCoordinator(backgroundScope, { client }, { state }, { state = it(state) })
+            coordinator.aiActions.refresh(); runCurrent()
+            coordinator.aiActions.editRationale("review", "alice draft"); runCurrent()
+            assertEquals("alice draft", state.aiReviews.draft("review"))
+            val reads = client.pendingReads to client.auditReads
+            client.user.value = next
+            state = state.copy(user = next)
+            fun stale() {
+                coordinator.aiActions.editRationale("review", "leak"); coordinator.aiActions.select(AiReviewsSegment.DECISIONS)
+                coordinator.aiActions.prepare("review", "approve", "leak"); coordinator.aiActions.retry("review")
+                coordinator.aiActions.confirm(); coordinator.aiActions.dismiss()
+            }
+            stale(); runCurrent()
+            assertEquals("alice draft", state.aiReviews.draft("review"))
+            assertEquals(AiReviewsSegment.PENDING, state.aiReviews.segment)
+            assertNull(state.aiReviews.confirmation)
+            coordinator.invalidate()
+            stale(); runCurrent(); stale(); runCurrent()
+            assertEquals("after $next", reads, client.pendingReads to client.auditReads)
+            assertEquals(AiReviewsState(), state.aiReviews)
+            assertTrue(client.decisions.isEmpty())
+        }
     }
 
     private fun processTarget() = ConfiguredProcessDto("feed", true, true, "feed", "instance", false, "api")
