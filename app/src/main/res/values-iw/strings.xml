@@ -403,7 +403,7 @@
     <string name="push_rejected">הרישום לא הושלם. ניתן לנסות שוב באופן ידני.</string>
     <string name="push_uncertain">לא ניתן לאשר את הרישום. יש לבדוק את המצב לפני רישום נוסף.</string>
     <string name="push_restart">יש לסגור ולפתוח מחדש את האפליקציה לפני הפעלת תצורת Firebase אחרת.</string>
-    <string name="push_close">סגירה</string>
+    <string name="push_open_system_settings">פתיחת הגדרות</string>
     <string name="push_cleanup">ההתראות המקומיות כבויות. הניקוי המרוחק ממתין; לניסיון חוזר, יש להשבית שוב בזמן שהחשבון מחובר.</string>
     <string name="home_connection_connected">מחובר</string>
     <string name="home_connection_connecting">מתחבר…</string>

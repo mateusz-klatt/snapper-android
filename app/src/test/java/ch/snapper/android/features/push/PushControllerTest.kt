@@ -372,7 +372,7 @@ class PushControllerTest {
         controller.open(PushHint(CONFIG_ID, receipt.bindingId, REG_ID, ALERT_ID, 2000)); runCurrent()
         owner = PushBinding(identity.copy(actor = identity.actor.copy(effectivePermissions = emptySet())), client)
         client.detailGate!!.complete(Unit); runCurrent()
-        assertNull(controller.state.value.alert)
+        assertNull(controller.state.value.opened?.alert)
     }
 
     @Test fun permissionRevokedDuringPostRetainsReceiptForCleanupAndLeavesRegistering() = runTest {
@@ -506,14 +506,18 @@ class PushControllerTest {
         controller.refresh(); runCurrent(); controller.enable(); runCurrent()
         val receipt = platform.delivery.binding()!!.registration
         val hint = PushHint(CONFIG_ID, receipt.bindingId, REG_ID, ALERT_ID, 2000)
-        controller.open(hint); runCurrent(); assertEquals("Private detail", controller.state.value.alert!!.body)
-        controller.actions.dismissAlert(); owner = PushBinding(identity.copy(actor = identity.actor.copy(effectivePermissions = emptySet())), client)
-        controller.open(hint); runCurrent(); assertNull(controller.state.value.alert); assertEquals(1, client.details)
+        controller.open(hint); runCurrent()
+        val opened = controller.state.value.opened!!
+        assertEquals("Private detail", opened.alert.body)
+        assertEquals(PushOpened(opened.alert, identity.backend, identity.actor.publicId, identity.actor.delegatePublicId), opened)
+        controller.actions.alertRouted(ALERT_ID); assertEquals(opened.copy(routed = true), controller.state.value.opened)
+        owner = PushBinding(identity.copy(actor = identity.actor.copy(effectivePermissions = emptySet())), client)
+        controller.open(hint); runCurrent(); assertEquals(opened.copy(routed = true), controller.state.value.opened); assertEquals(1, client.details)
         controller.disable(); runCurrent(); controller.open(hint); runCurrent(); assertEquals(1, client.details)
     }
 
     @Test
-    fun lateReceiptCannotReplaceNewerTapAndDismissRetiresAnOpenRequest() = runTest {
+    fun lateReceiptCannotReplaceNewerTapAndRoutingMarksOnlyTheOpenedAlert() = runTest {
         val client = FakePushClient()
         val platform = FakePlatform()
         val controller = PushController(backgroundScope, { PushBinding(identity, client) }, platform, "test.app", "1")
@@ -531,20 +535,24 @@ class PushControllerTest {
         runCurrent()
         controller.open(second)
         runCurrent()
-        assertEquals(second.alertId, controller.state.value.alert?.publicId)
+        assertEquals(second.alertId, controller.state.value.opened?.alert?.publicId)
         delayed.complete(Unit)
         runCurrent()
-        assertEquals(second.alertId, controller.state.value.alert?.publicId)
+        assertEquals(second.alertId, controller.state.value.opened?.alert?.publicId)
         assertEquals(2, client.details)
 
-        val closed = CompletableDeferred<Unit>()
-        client.detailGatesById[first.alertId] = closed
+        controller.actions.alertRouted(first.alertId)
+        assertEquals(false, controller.state.value.opened?.routed)
+        controller.actions.alertRouted(second.alertId)
+        assertEquals(true, controller.state.value.opened?.routed)
+        assertEquals(second.alertId, controller.state.value.opened?.alert?.publicId)
+
+        client.detailGatesById[first.alertId] = CompletableDeferred(Unit)
         controller.open(first)
         runCurrent()
-        controller.actions.dismissAlert()
-        closed.complete(Unit)
-        runCurrent()
-        assertNull(controller.state.value.alert)
+        assertEquals(PushOpened(controller.state.value.opened!!.alert, identity.backend, identity.actor.publicId,
+            identity.actor.delegatePublicId), controller.state.value.opened)
+        assertEquals(first.alertId, controller.state.value.opened?.alert?.publicId)
         assertEquals(3, client.details)
     }
 }

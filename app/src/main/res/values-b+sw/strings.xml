@@ -403,7 +403,7 @@
     <string name="push_rejected">Usajili haukukamilika. Unaweza kujaribu tena mwenyewe.</string>
     <string name="push_uncertain">Usajili haukuweza kuthibitishwa. Kagua hali kabla ya kusajili tena.</string>
     <string name="push_restart">Funga na ufungue programu tena kabla ya kuwasha usanidi tofauti wa Firebase.</string>
-    <string name="push_close">Funga</string>
+    <string name="push_open_system_settings">Fungua Mipangilio</string>
     <string name="push_cleanup">Arifa za ndani zimezimwa. Usafishaji wa mbali unasubiri; zima tena ukiwa umeingia ili kujaribu tena.</string>
     <string name="home_connection_connected">Imeunganishwa</string>
     <string name="home_connection_connecting">Inaunganisha…</string>

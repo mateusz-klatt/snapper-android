@@ -28,13 +28,25 @@ data class PushState(
     val configuration: PushConfiguration? = null,
     val inventory: List<PushRegistration> = emptyList(),
     val preferences: List<PushPreference> = emptyList(),
-    val alert: AlertDto? = null,
+    val opened: PushOpened? = null,
     val preferenceDeviceId: String? = null,
     val preferenceStatus: PushPreferenceStatus = PushPreferenceStatus.LOADING,
 )
+/**
+ * The alert a notification tap opened, read with the authority of one signed-in actor ([actorPublicId] acting through
+ * [delegatePublicId]) on one [backend]. The shell routes it to the Alert Detail once and then reports [routed], so a
+ * remount never routes it again; the alert stays as that detail's fallback until the snapshot holds it.
+ */
+data class PushOpened(
+    val alert: AlertDto,
+    val backend: String,
+    val actorPublicId: String,
+    val delegatePublicId: String?,
+    val routed: Boolean = false,
+)
 data class PushActions(
     val refresh: () -> Unit = {}, val enable: () -> Unit = {}, val disable: () -> Unit = {},
-    val reconcile: () -> Unit = {}, val dismissAlert: () -> Unit = {},
+    val reconcile: () -> Unit = {}, val alertRouted: (String) -> Unit = {},
     val savePreference: (String, String?, DevicePushRule) -> Boolean = { _, _, _ -> false },
     val removePreference: (String, String) -> Boolean = { _, _ -> false },
 )
@@ -79,17 +91,17 @@ class PushController(
             platform.delivery.bindings.collect { accepted ->
                 if (accepted == null && state.value.status == PushStatus.ACCEPTED) {
                     mutable.value = state.value.copy(
-                        status = PushStatus.READY, preferences = emptyList(), preferenceDeviceId = null, alert = null,
+                        status = PushStatus.READY, preferences = emptyList(), preferenceDeviceId = null, opened = null,
                     )
-                } else if (accepted == null && state.value.alert != null) {
-                    dismissAlert()
+                } else if (accepted == null && state.value.opened != null) {
+                    clearOpened()
                 }
             }
         }
     }
     val actions = PushActions(
         ::refresh, ::enable, ::disable, ::reconcile,
-        dismissAlert = ::dismissAlert,
+        alertRouted = ::alertRouted,
         savePreference = ::savePreference,
         removePreference = ::removePreference,
     )
@@ -165,7 +177,7 @@ class PushController(
         val owner = binding() ?: return
         val request = revision
         busy = true
-        mutable.value = state.value.copy(status = PushStatus.LOADING, alert = null)
+        mutable.value = state.value.copy(status = PushStatus.LOADING)
         scope.launch {
             try {
                 refreshConfiguration(owner, request)
@@ -443,9 +455,14 @@ class PushController(
         }
     }
 
-    private fun dismissAlert() {
+    private fun clearOpened() {
         alertRequest++
-        mutable.value = state.value.copy(alert = null)
+        mutable.value = state.value.copy(opened = null)
+    }
+
+    private fun alertRouted(publicId: String) {
+        val opened = state.value.opened?.takeIf { it.alert.publicId == publicId } ?: return
+        mutable.value = state.value.copy(opened = opened.copy(routed = true))
     }
 
     fun open(hint: PushHint) {
@@ -462,7 +479,9 @@ class PushController(
                 val alert = owner.client.pushAlert(hint.alertId)
                 if (openRequest == alertRequest && currentDevice(owner, request, saved) &&
                     platform.delivery.matches(hint) && alert.publicId == hint.alertId
-                ) mutable.value = state.value.copy(alert = alert)
+                ) mutable.value = state.value.copy(opened = PushOpened(
+                    alert, owner.identity.backend, owner.identity.actor.publicId, owner.identity.actor.delegatePublicId,
+                ))
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
