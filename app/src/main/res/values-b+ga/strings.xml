@@ -360,7 +360,11 @@
     <string name="display_financial_current">Faoi láthair: %1$s</string>
     <string name="display_financial_green_short" formatted="false">glas suas / dearg síos</string>
     <string name="display_financial_red_short" formatted="false">dearg suas / glas síos</string>
+    <string name="locale_switcher_trigger">Athraigh teanga</string>
+    <string name="locale_switcher_flag">Athraigh go %1$s</string>
+    <string name="locale_switcher_current">Teanga reatha: %1$s</string>
     <string name="display_country" formatted="false">Tír / réigiún</string>
+    <string name="display_country_follows">De réir na teanga</string>
     <string name="market_context_last" formatted="false">Praghas deireanach</string>
     <string name="market_context_change" formatted="false">Athrú 24 u.</string>
     <string name="market_context_high" formatted="false">Ard</string>

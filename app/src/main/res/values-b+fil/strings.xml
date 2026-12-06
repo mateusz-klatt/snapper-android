@@ -360,7 +360,11 @@
     <string name="display_financial_current">Kasalukuyan: %1$s</string>
     <string name="display_financial_green_short" formatted="false">berde taas / pula baba</string>
     <string name="display_financial_red_short" formatted="false">pula taas / berde baba</string>
+    <string name="locale_switcher_trigger">Palitan ang wika</string>
+    <string name="locale_switcher_flag">Lumipat sa %1$s</string>
+    <string name="locale_switcher_current">Kasalukuyang wika: %1$s</string>
     <string name="display_country" formatted="false">Bansa / rehiyon</string>
+    <string name="display_country_follows">Kapareho ng wika</string>
     <string name="market_context_last" formatted="false">Huling presyo</string>
     <string name="market_context_change" formatted="false">Pagbabago sa 24 oras</string>
     <string name="market_context_high" formatted="false">Mataas</string>
