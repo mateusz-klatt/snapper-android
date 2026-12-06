@@ -20,6 +20,8 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.swipeDown
 import androidx.compose.ui.unit.dp
 import androidx.test.platform.app.InstrumentationRegistry
 import ch.snapper.android.R
@@ -156,6 +158,12 @@ class DeskScreenTest {
         compose.onNodeWithText(text(R.string.desk_empty_message)).assertExists()
         compose.onNodeWithTag("desk.reload").performClick()
         compose.runOnIdle { assertEquals(3, reloads) }
+
+        // Pulling down reloads like the Refresh button, and is a no-op while a submission blocks reloading.
+        compose.onNodeWithTag("desk.pullToRefresh").performTouchInput { swipeDown() }
+        compose.runOnIdle { assertEquals(4, reloads); state.value = DeskState(loaded = true, submitting = true) }
+        compose.onNodeWithTag("desk.pullToRefresh").performTouchInput { swipeDown() }
+        compose.runOnIdle { assertEquals(4, reloads) }
 
         // A non-load issue with a loaded empty catalogue keeps the empty state, never the load-failed page.
         for (issue in DeskIssue.entries - DeskIssue.LOAD) {

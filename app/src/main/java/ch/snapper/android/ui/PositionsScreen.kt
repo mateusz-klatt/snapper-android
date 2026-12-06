@@ -36,7 +36,7 @@ import java.util.Locale
 /**
  * iOS `PositionsView` "Current" segment: a centred spinner while the first load runs, "Couldn't load positions" with Retry
  * when a load failed with nothing to show, the empty view, or one compact row per position of the selected wallet. Rows
- * already shown stay after a failed refresh. A Refresh button stands in for the iOS pull-to-refresh.
+ * already shown stay after a failed refresh. A Refresh button stays next to the shell pull-to-refresh ([pullRefresh]).
  */
 internal fun LazyListScope.positionsScreen(state: AppUiState, actions: AppActions) {
     val selectedWallet = state.user?.activeWalletPublicId

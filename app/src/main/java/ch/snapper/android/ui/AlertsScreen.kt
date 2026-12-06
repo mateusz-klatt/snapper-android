@@ -32,7 +32,7 @@ import java.time.Instant
  * iOS `AlertsView`: a centred spinner with "Loading alerts…" while the first load runs, "Couldn't load alerts" with the
  * reason and Retry when a load failed with nothing to show, the "No alerts" view, or one [AlertRow] per alert. A tap
  * calls [open] with the alert, which pushes its Alert Detail. Rows already shown stay after a failed refresh, under the
- * error card. A Refresh button stands in for the iOS pull-to-refresh. A notification tap opens the Alert Detail instead.
+ * error card. A Refresh button stays next to the shell pull-to-refresh ([pullRefresh]). A notification tap opens the Alert Detail instead.
  */
 internal fun LazyListScope.alertsScreen(
     state: AppUiState,

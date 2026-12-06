@@ -176,7 +176,8 @@ private fun AuthenticatedApp(
                     }
                 }
             }
-            if (current == Route.DESKS) DeskPullToRefresh(state.desks, actions.desks, list) else list()
+            val refresh = current.pullRefresh(state, actions, timeline)
+            if (refresh != null) PullToRefresh(refresh, list) else list()
         } }
         NavigationBar(windowInsets = WindowInsets(0)) {
             bar.forEach { tab ->

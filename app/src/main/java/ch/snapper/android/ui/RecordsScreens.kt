@@ -44,8 +44,8 @@ import kotlinx.coroutines.launch
  * "Couldn't load" row with Retry, an empty state, or the iOS rows. Open rows the user may cancel reveal Cancel on an
  * end-to-start swipe, which hands the row's [OrderCancelKey] to [OrderActions.requestCancel], so it only opens the
  * confirmation dialog. A row whose earlier cancel is unknown, or accepted but not yet shown by a fresh snapshot, offers
- * no cancel until that settles. A Refresh button stands in for
- * the iOS pull-to-refresh; on Fills it reloads the snapshot and the fills, as iOS `OrdersViewModel.load()` reloads both.
+ * no cancel until that settles. A Refresh button, like the shell pull-to-refresh ([pullRefresh]), reloads the snapshot;
+ * on Fills it reloads the snapshot and the fills, as iOS `OrdersViewModel.load()` reloads both.
  */
 internal fun LazyListScope.ordersScreen(
     state: AppUiState,
