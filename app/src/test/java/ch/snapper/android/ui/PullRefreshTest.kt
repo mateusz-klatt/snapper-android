@@ -31,7 +31,10 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
-/** Every screen iOS makes `.refreshable` pulls to its own refresh, shows its own loading flag and honours its gate. */
+/**
+ * Every screen iOS makes `.refreshable` pulls to the refresh behind its visible Refresh control and honours its gate;
+ * its indicator shows only for the user's own pull and ends with that load, never for background loads (#39 review).
+ */
 class PullRefreshTest {
     private val calls = mutableListOf<String>()
     private val actions = AppActions(
@@ -73,7 +76,8 @@ class PullRefreshTest {
             if (route in refreshable) {
                 assertNotNull(route.name, refresh)
                 assertTrue(route.name, refresh!!.enabled)
-                assertFalse(route.name, refresh.refreshing)
+                assertFalse(route.name, refresh.loading)
+                assertFalse(route.name, refresh.refreshing(PullIndicator()))
             } else {
                 assertNull(route.name, refresh)
             }
@@ -83,9 +87,9 @@ class PullRefreshTest {
 
     @Test
     fun eachScreenPullsTheRefreshBehindItsVisibleRefreshControl() {
-        assertEquals(listOf("snapshot", "home"), pulled(Route.HOME))
+        assertEquals(listOf("snapshot"), pulled(Route.HOME))
         assertEquals(listOf("snapshot"), pulled(Route.POSITIONS))
-        assertEquals(listOf("pnl", "snapshot"), pulled(Route.POSITIONS, timeline = true))
+        assertEquals(listOf("pnl"), pulled(Route.POSITIONS, timeline = true))
         assertEquals(listOf("snapshot"), pulled(Route.ORDERS))
         assertEquals(listOf("snapshot", "executions"), pulled(Route.ORDERS, idle.copy(records = RecordsState(OrderSegment.FILLS))))
         assertEquals(listOf("snapshot"), pulled(Route.ALERTS))
@@ -104,34 +108,100 @@ class PullRefreshTest {
         assertEquals("signals.pullToRefresh", Route.SIGNALS.pullRefresh(idle, actions, false)!!.tag)
     }
 
+    /** Each screen's own loading flag, as background work (heartbeats, polls, live events) or a pull sets it. */
+    private val loading = mapOf(
+        Route.HOME to idle.copy(system = SystemState(status = SystemFeedState(isLoading = true))),
+        Route.POSITIONS to idle.copy(isLoading = true),
+        Route.ORDERS to idle.copy(isLoading = true),
+        Route.ALERTS to idle.copy(isLoading = true),
+        Route.ACCOUNTS to idle.copy(venueAccounts = VenueAccountsState(loading = true)),
+        Route.SIGNALS to idle.copy(signals = SignalsState(loading = true)),
+        Route.PROCESSES to idle.copy(processes = ProcessesState(loading = true)),
+        Route.AI_REVIEWS to idle.copy(aiReviews = AiReviewsState(pendingLoading = true)),
+        Route.DESKS to idle.copy(desks = DeskState(loading = true)),
+        Route.NOTIFICATIONS to idle.copy(notificationDefaults = NotificationDefaultsState(loading = true, active = true)),
+        Route.HEALTH to idle.copy(system = SystemState(health = SystemFeedState(isLoading = true))),
+        Route.BACKTESTS to idle.copy(system = SystemState(backtests = SystemFeedState(isLoading = true))),
+        Route.STRATEGIES to idle.copy(system = SystemState(strategies = SystemFeedState(isLoading = true))),
+        Route.USERS to idle.copy(system = SystemState(users = SystemFeedState(isLoading = true))),
+        Route.DELEGATES to idle.copy(system = SystemState(delegates = SystemFeedState(isLoading = true))),
+    )
+
     @Test
-    fun theIndicatorFollowsTheScreensOwnLoadingFlag() {
-        val loading = mapOf(
-            Route.HOME to idle.copy(system = SystemState(status = SystemFeedState(isLoading = true))),
-            Route.POSITIONS to idle.copy(isLoading = true),
-            Route.ORDERS to idle.copy(isLoading = true),
-            Route.ALERTS to idle.copy(isLoading = true),
-            Route.ACCOUNTS to idle.copy(venueAccounts = VenueAccountsState(loading = true)),
-            Route.SIGNALS to idle.copy(signals = SignalsState(loading = true)),
-            Route.PROCESSES to idle.copy(processes = ProcessesState(loading = true)),
-            Route.AI_REVIEWS to idle.copy(aiReviews = AiReviewsState(pendingLoading = true)),
-            Route.DESKS to idle.copy(desks = DeskState(loading = true)),
-            Route.NOTIFICATIONS to idle.copy(notificationDefaults = NotificationDefaultsState(loading = true, active = true)),
-            Route.HEALTH to idle.copy(system = SystemState(health = SystemFeedState(isLoading = true))),
-            Route.BACKTESTS to idle.copy(system = SystemState(backtests = SystemFeedState(isLoading = true))),
-            Route.STRATEGIES to idle.copy(system = SystemState(strategies = SystemFeedState(isLoading = true))),
-            Route.USERS to idle.copy(system = SystemState(users = SystemFeedState(isLoading = true))),
-            Route.DELEGATES to idle.copy(system = SystemState(delegates = SystemFeedState(isLoading = true))),
-        )
+    fun eachScreenWatchesItsOwnLoadingFlag() {
         loading.forEach { (route, state) ->
-            assertTrue(route.name, route.pullRefresh(state, actions, false)!!.refreshing)
-            assertFalse(route.name, route.pullRefresh(idle, actions, false)!!.refreshing)
+            assertTrue(route.name, route.pullRefresh(state, actions, false)!!.loading)
+            assertFalse(route.name, route.pullRefresh(idle, actions, false)!!.loading)
         }
-        assertTrue(Route.POSITIONS.pullRefresh(idle.copy(pnl = PnlState(loading = true)), actions, true)!!.refreshing)
-        assertFalse(Route.POSITIONS.pullRefresh(idle.copy(pnl = PnlState(loading = true)), actions, false)!!.refreshing)
+        assertTrue(Route.HOME.pullRefresh(idle.copy(isLoading = true), actions, false)!!.loading)
+        assertTrue(Route.POSITIONS.pullRefresh(idle.copy(pnl = PnlState(loading = true)), actions, true)!!.loading)
+        assertFalse(Route.POSITIONS.pullRefresh(idle.copy(isLoading = true), actions, true)!!.loading)
+        assertFalse(Route.POSITIONS.pullRefresh(idle.copy(pnl = PnlState(loading = true)), actions, false)!!.loading)
         val fills = idle.copy(records = RecordsState(OrderSegment.FILLS, isLoading = true))
-        assertTrue(Route.ORDERS.pullRefresh(fills, actions, false)!!.refreshing)
-        assertFalse(Route.ORDERS.pullRefresh(fills.copy(records = RecordsState(OrderSegment.OPEN, isLoading = true)), actions, false)!!.refreshing)
+        assertTrue(Route.ORDERS.pullRefresh(fills, actions, false)!!.loading)
+        assertFalse(Route.ORDERS.pullRefresh(fills.copy(records = RecordsState(OrderSegment.OPEN, isLoading = true)), actions, false)!!.loading)
+    }
+
+    /**
+     * Replays what the box sees: the user pulls through [gateState] (or not, when [pull] is false), then the screen's
+     * flag runs through [flags]. Returns the `isRefreshing` after the pull and after each flag value.
+     */
+    private fun indicator(route: Route, gateState: AppUiState, pull: Boolean, vararg flags: AppUiState): List<Boolean> {
+        val gate = route.pullRefresh(gateState, actions, false)!!
+        var indicator = PullIndicator()
+        if (pull && gate.enabled) indicator = indicator.start(gate.loading)
+        val shown = mutableListOf(gate.refreshing(indicator))
+        flags.forEach { state ->
+            val refresh = route.pullRefresh(state, actions, false)!!
+            indicator = indicator.observe(refresh.loading)
+            shown += refresh.refreshing(indicator)
+        }
+        return shown
+    }
+
+    @Test
+    fun aBackgroundLoadShowsNoPullIndicator() {
+        loading.forEach { (route, state) ->
+            assertEquals(route.name, listOf(false, false, false, false), indicator(route, idle, false, state, idle, state))
+        }
+    }
+
+    @Test
+    fun aPullShowsTheIndicatorUntilItsLoadEnds() {
+        loading.forEach { (route, state) ->
+            assertEquals(route.name, listOf(true, true, false, false), indicator(route, idle, true, state, idle, state))
+        }
+        val home = idle.copy(isLoading = true)
+        val status = idle.copy(system = SystemState(status = SystemFeedState(isLoading = true)))
+        assertEquals(listOf(true, true, true, false), indicator(Route.HOME, idle, true, home, status, idle))
+    }
+
+    @Test
+    fun aClosedGatePullShowsNothing() {
+        val closed = listOf(
+            Route.HOME to idle.copy(isLoading = true),
+            Route.DESKS to idle.copy(desks = DeskState(submitting = true)),
+            Route.SIGNALS to idle.copy(signals = SignalsState(loading = true)),
+            Route.HEALTH to idle.copy(user = admin.copy(effectivePermissions = emptyList())),
+        )
+        closed.forEach { (route, state) ->
+            assertEquals(route.name, listOf(false, false), indicator(route, state, true, state))
+        }
+    }
+
+    @Test
+    fun aPullWhoseLoadNeverStartsExpiresAndALoadInFlightDoesNot() {
+        val pulled = PullIndicator().start(loading = false)
+        assertTrue(pulled.pulling)
+        assertEquals(PullIndicator(), pulled.expire())
+        assertEquals(pulled, pulled.observe(loading = false))
+        val loadingPull = pulled.observe(loading = true)
+        assertEquals(PullIndicator(pulling = true, sawLoading = true), loadingPull)
+        assertEquals(loadingPull, loadingPull.expire())
+        assertEquals(PullIndicator(), loadingPull.observe(loading = false))
+        assertEquals(PullIndicator(pulling = true, sawLoading = true), PullIndicator().start(loading = true))
+        assertEquals(PullIndicator(), PullIndicator().observe(loading = true))
+        assertEquals(PullIndicator(), PullIndicator().expire())
     }
 
     @Test

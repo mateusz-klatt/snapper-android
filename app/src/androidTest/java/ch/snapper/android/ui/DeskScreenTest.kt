@@ -160,8 +160,10 @@ class DeskScreenTest {
         compose.runOnIdle { assertEquals(3, reloads) }
 
         // Pulling down reloads like the Refresh button, and is a no-op while a submission blocks reloading.
+        // The pull's load runs and ends first, so the second pull meets a settled indicator and only the gate.
         compose.onNodeWithTag("desk.pullToRefresh").performTouchInput { swipeDown() }
-        compose.runOnIdle { assertEquals(4, reloads); state.value = DeskState(loaded = true, submitting = true) }
+        compose.runOnIdle { assertEquals(4, reloads); state.value = DeskState(loaded = true, loading = true) }
+        compose.runOnIdle { state.value = DeskState(loaded = true, submitting = true) }
         compose.onNodeWithTag("desk.pullToRefresh").performTouchInput { swipeDown() }
         compose.runOnIdle { assertEquals(4, reloads) }
 
