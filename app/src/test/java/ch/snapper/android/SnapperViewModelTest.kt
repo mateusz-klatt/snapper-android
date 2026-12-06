@@ -24,6 +24,8 @@ import ch.snapper.android.data.PendingSlots
 import ch.snapper.android.data.encodeOrderWire
 import ch.snapper.android.data.PendingPhase
 import ch.snapper.android.data.PendingOutcome
+import ch.snapper.android.ui.ShellPhase
+import ch.snapper.android.ui.shellPhase
 import kotlinx.serialization.SerializationException
 import java.io.IOException
 import java.math.BigDecimal
@@ -248,6 +250,42 @@ class SnapperViewModelTest {
         assertNull(model.state.value.snapshot)
         advanceUntilIdle()
         assertTrue(model.state.value.market.candles.isEmpty())
+    }
+
+    @Test
+    fun unreachableRestoreKeepsTheShellRestoringUntilRetryOrSignIn() = runTest(dispatcher) {
+        client.restoredUser = profile()
+        client.restoreFailure = IOException("offline")
+        val model = model()
+        advanceUntilIdle()
+        assertTrue(model.state.value.restorePending)
+        assertEquals(UiError.NETWORK, model.state.value.error)
+        assertNull(model.state.value.user)
+        assertEquals(ShellPhase.RESTORING, shellPhase(model.state.value))
+        model.refresh()
+        advanceUntilIdle()
+        assertFalse(model.state.value.restorePending)
+        assertEquals(profile(), model.state.value.user)
+        assertEquals(ShellPhase.SESSION, shellPhase(model.state.value))
+
+        client.restoreFailure = HttpException(Response.error<Unit>(503, "down".toResponseBody()))
+        val second = SnapperViewModel(settings, { client }, "https://snapper.example", false, pendingOrders = store)
+            .also { models.put("second", it) }
+        advanceUntilIdle()
+        assertTrue(second.state.value.restorePending)
+        assertEquals(ShellPhase.RESTORING, shellPhase(second.state.value))
+        second.actions.clearError()
+        assertFalse(second.state.value.restorePending)
+        assertEquals(ShellPhase.LOGIN, shellPhase(second.state.value))
+    }
+
+    @Test
+    fun expiredRestoreGoesToLoginWithoutAPendingRetry() = runTest(dispatcher) {
+        client.restoredUser = null
+        val model = model()
+        advanceUntilIdle()
+        assertFalse(model.state.value.restorePending)
+        assertEquals(ShellPhase.LOGIN, shellPhase(model.state.value))
     }
 
     private fun cancelKey(model: SnapperViewModel, order: OrderDto): OrderCancelKey = requireNotNull(orderCancelKey(order, model.state.value))
@@ -1186,7 +1224,13 @@ private class FakeSessionClient : SessionClient {
     var closed = false
     val candleRequests = mutableListOf<String>()
 
-    override suspend fun restore(): UserDto? = restoredUser.also { user.value = it }
+    /** Thrown once by the next [restore], as a backend that cannot be reached would. */
+    var restoreFailure: Exception? = null
+
+    override suspend fun restore(): UserDto? {
+        restoreFailure?.let { restoreFailure = null; throw it }
+        return restoredUser.also { user.value = it }
+    }
     override suspend fun login(username: String, password: String, rememberMe: Boolean): UserDto =
         loginAction().also { user.value = it }
     override suspend fun selectWallet(publicId: String?): UserDto = selectionAction(publicId).also { user.value = it }

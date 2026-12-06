@@ -63,6 +63,12 @@ data class AppUiState(
     val snapshot: DashboardSnapshot? = null,
     val isLoading: Boolean = false,
     val isRestoring: Boolean = true,
+    /**
+     * The saved session could not be checked (network or service failure) but is not known to be gone. The shell keeps
+     * the restoring view and the restored navigation, offers a retry, and shows the login only when this is dismissed
+     * or the session turns out to be expired (#46).
+     */
+    val restorePending: Boolean = false,
     val error: UiError? = null,
     val market: MarketState = MarketState(),
     val orders: OrderFlowState = OrderFlowState(),

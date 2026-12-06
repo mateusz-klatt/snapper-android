@@ -2,11 +2,13 @@ package ch.snapper.android.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import ch.snapper.android.AppUiState
 import ch.snapper.android.R
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.features.access.Capabilities
 import ch.snapper.android.features.access.Surface
 import ch.snapper.android.features.system.SystemFeed
+import ch.snapper.android.features.system.SystemFeedState
 import java.net.URLDecoder
 import java.net.URLEncoder
 
@@ -204,3 +206,52 @@ internal data class NavSession(val identity: String, val nav: NavStacks = NavSta
  */
 internal fun navIdentity(user: UserDto?, backendUrl: String): String =
     listOf(user?.publicId, user?.delegatePublicId, backendUrl).joinToString("|") { it.orEmpty() }
+
+/** What the shell shows: the restoring view, the login, or the signed-in session. */
+internal enum class ShellPhase { RESTORING, LOGIN, SESSION }
+
+/**
+ * The login is shown only once the session is really gone: never while it restores, and never while a restore that
+ * could not reach the backend is pending a retry (#46).
+ */
+internal fun shellPhase(state: AppUiState): ShellPhase = when {
+    state.isRestoring -> ShellPhase.RESTORING
+    state.user != null -> ShellPhase.SESSION
+    state.restorePending -> ShellPhase.RESTORING
+    else -> ShellPhase.LOGIN
+}
+
+/**
+ * The saved navigation the shell keeps in [phase]: all of it while the session restores or runs (a different identity is
+ * still discarded by [NavSession.forIdentity]), none of it once the login shows, so a later sign-in starts from roots.
+ */
+internal fun NavSession.keptIn(phase: ShellPhase): NavSession = if (phase == ShellPhase.LOGIN) NavSession("") else this
+
+/** What a detail screen shows while its data is resolved; [NONE] renders nothing. */
+internal enum class DetailPhase { NONE, LOADING, FAILED, EMPTY, READY }
+
+/**
+ * Alert Detail: the alert once found; loading while the snapshot loads or has not loaded yet (a restored stack can reach
+ * the detail first); not-found ([EMPTY]) only once a loaded snapshot lacks it or the load failed.
+ */
+internal fun alertDetailPhase(state: AppUiState, publicId: String?): DetailPhase = when {
+    state.snapshot?.alerts?.any { it.publicId == publicId } == true -> DetailPhase.READY
+    state.isLoading || (state.snapshot == null && state.error == null) -> DetailPhase.LOADING
+    else -> DetailPhase.EMPTY
+}
+
+/**
+ * A System detail feed: before the first refresh of a restored screen its permissions are not known yet, which shows
+ * loading rather than nothing; once known, a feed they do not grant renders nothing. An empty list counts as no value.
+ */
+internal fun systemDetailPhase(feed: SystemFeed, permissions: Set<String>, state: SystemFeedState<*>): DetailPhase {
+    val value = state.value?.takeUnless { it is Collection<*> && it.isEmpty() }
+    return when {
+        permissions.isEmpty() -> DetailPhase.LOADING
+        !feed.isGranted(permissions) -> DetailPhase.NONE
+        value != null -> DetailPhase.READY
+        state.isLoading -> DetailPhase.LOADING
+        state.error != null -> DetailPhase.FAILED
+        else -> DetailPhase.EMPTY
+    }
+}

@@ -114,7 +114,8 @@ private class EmptyContent(@param:DrawableRes val icon: Int, @param:StringRes va
 /**
  * The iOS detail-screen states: a centred spinner while a load runs with nothing to show, "Couldn't load" with Retry when
  * a load failed with nothing to show, the empty view, or [content]. Rows already shown stay after a failed refresh, as on
- * iOS. Nothing renders without the feed's permission. A Refresh button stands in for the iOS pull-to-refresh.
+ * iOS. Nothing renders without the feed's permission; a restored screen shows the spinner until its permissions and
+ * data arrive ([systemDetailPhase]). A Refresh button stands in for the iOS pull-to-refresh.
  */
 private fun <T> LazyListScope.systemDetail(
     feed: SystemFeed,
@@ -124,17 +125,18 @@ private fun <T> LazyListScope.systemDetail(
     empty: EmptyContent,
     content: LazyListScope.(T) -> Unit,
 ) {
-    if (!feed.isGranted(state.permissions)) return
+    val phase = systemDetailPhase(feed, state.permissions, feedState)
+    if (phase == DetailPhase.NONE) return
     val tag = feed.tag
     val value = feedState.value?.takeUnless { it is Collection<*> && it.isEmpty() }
     val error = feedState.error
     when {
-        value == null && feedState.isLoading -> item(key = "$tag.loading") { LoadingState(tag) }
-        value == null && error != null -> item(key = "$tag.error") { LoadFailedState(tag, error) { actions.refresh(feed) } }
+        phase == DetailPhase.LOADING -> item(key = "$tag.loading") { LoadingState(tag) }
+        phase == DetailPhase.FAILED && error != null -> item(key = "$tag.error") { LoadFailedState(tag, error) { actions.refresh(feed) } }
         value == null -> item(key = "$tag.empty") { Unavailable("$tag.empty", empty.icon, empty.title, stringResource(empty.message)) }
         else -> content(value)
     }
-    if (value != null || (!feedState.isLoading && error == null)) item(key = "$tag.refresh") {
+    if (phase == DetailPhase.READY || phase == DetailPhase.EMPTY) item(key = "$tag.refresh") {
         OutlinedButton(onClick = { actions.refresh(feed) }, enabled = !feedState.isLoading, modifier = Modifier.testTag("$tag.refresh")) {
             Text(stringResource(R.string.refresh))
         }

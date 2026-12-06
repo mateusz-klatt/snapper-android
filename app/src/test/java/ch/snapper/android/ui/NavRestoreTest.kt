@@ -1,0 +1,94 @@
+package ch.snapper.android.ui
+
+import ch.snapper.android.AppUiState
+import ch.snapper.android.UiError
+import ch.snapper.android.data.AlertDto
+import ch.snapper.android.data.DashboardSnapshot
+import ch.snapper.android.data.UserDto
+import ch.snapper.android.features.system.SystemFeed
+import ch.snapper.android.features.system.SystemFeedState
+import ch.snapper.android.features.system.SystemState
+import org.junit.Assert.assertEquals
+import org.junit.Test
+
+/**
+ * #46: after process restore, a saved stack with a pushed detail route is kept for the same identity while the session
+ * restores, each detail shows its loading or not-found state, and only a session that is really gone reaches the login.
+ */
+class NavRestoreTest {
+    private val backend = "https://snapper.example"
+
+    private fun user(vararg permissions: String) = UserDto("alice", "viewer", "user-1", activeWalletPublicId = "wallet-a",
+        effectivePermissions = permissions.toList())
+
+    /** Saves [nav] as the process would, then walks it through the restoring phase into the session of [user]. */
+    private fun restored(nav: NavStacks, user: UserDto, restoring: AppUiState = AppUiState()): NavSession {
+        val saved = NavSession.decode(NavSession(navIdentity(user, backend), nav).encode())
+        val held = saved.keptIn(shellPhase(restoring))
+        assertEquals(ShellPhase.RESTORING, shellPhase(restoring))
+        assertEquals(saved, held)
+        val session = AppUiState(backendUrl = backend, user = user, isRestoring = false)
+        assertEquals(ShellPhase.SESSION, shellPhase(session))
+        val visible = Route.TABS.filter { it.isAllowed(user) }
+        return held.forIdentity(navIdentity(user, backend)).normalized(visible, Route.allowed(user))
+    }
+
+    @Test fun onlyASessionThatIsReallyGoneReachesTheLogin() {
+        val pending = AppUiState(isRestoring = false, restorePending = true, error = UiError.NETWORK)
+        assertEquals(ShellPhase.RESTORING, shellPhase(AppUiState()))
+        assertEquals(ShellPhase.RESTORING, shellPhase(pending))
+        assertEquals(ShellPhase.SESSION, shellPhase(pending.copy(user = user())))
+        assertEquals(ShellPhase.LOGIN, shellPhase(pending.copy(restorePending = false)))
+        val saved = NavSession("id", NavStacks().select(Route.ALERTS).push(Route.ALERT_DETAIL, "a"))
+        assertEquals(saved, saved.keptIn(ShellPhase.RESTORING))
+        assertEquals(saved, saved.keptIn(ShellPhase.SESSION))
+        assertEquals(NavSession(""), saved.keptIn(ShellPhase.LOGIN))
+        assertEquals(NavStacks(), saved.keptIn(ShellPhase.LOGIN).forIdentity("id").nav)
+    }
+
+    @Test fun restoredAlertDetailKeepsTheStackAndShowsLoadingThenNotFound() {
+        val reader = user("read:notifications")
+        val pending = AppUiState(isRestoring = false, restorePending = true, error = UiError.NETWORK)
+        val session = restored(NavStacks().select(Route.ALERTS).push(Route.ALERT_DETAIL, "alert-a"), reader, pending)
+        assertEquals(listOf(Route.ALERTS, Route.ALERT_DETAIL), session.nav.stack())
+        assertEquals("alert-a", session.nav.currentEntry.key)
+
+        val signedIn = AppUiState(backendUrl = backend, user = reader, isRestoring = false)
+        assertEquals(DetailPhase.LOADING, alertDetailPhase(signedIn, "alert-a"))
+        assertEquals(DetailPhase.LOADING, alertDetailPhase(signedIn.copy(isLoading = true), "alert-a"))
+        val alert = AlertDto("alert-a", "2026-12-06T10:00:00Z", "price", "high")
+        val loaded = signedIn.copy(snapshot = DashboardSnapshot(reader, emptyList(), emptyList(), emptyList(), listOf(alert)))
+        assertEquals(DetailPhase.READY, alertDetailPhase(loaded, "alert-a"))
+        assertEquals(DetailPhase.EMPTY, alertDetailPhase(loaded, "alert-b"))
+        assertEquals(DetailPhase.EMPTY, alertDetailPhase(signedIn.copy(error = UiError.SERVICE), "alert-a"))
+    }
+
+    @Test fun restoredSystemDetailKeepsTheStackAndShowsLoadingBeforeItsFirstLoad() {
+        val operator = user("read:system_status")
+        val session = restored(NavStacks().push(Route.HEALTH), operator)
+        assertEquals(listOf(Route.HOME, Route.HEALTH), session.nav.stack())
+
+        val feed = SystemFeed.HEALTH
+        val notYet = SystemState()
+        assertEquals(DetailPhase.LOADING, systemDetailPhase(feed, notYet.permissions, notYet.health))
+        val known = setOf("read:system_status")
+        assertEquals(DetailPhase.LOADING, systemDetailPhase(feed, known, SystemFeedState<Unit>(isLoading = true)))
+        assertEquals(DetailPhase.FAILED, systemDetailPhase(feed, known, SystemFeedState<Unit>(error = UiError.NETWORK)))
+        assertEquals(DetailPhase.EMPTY, systemDetailPhase(feed, known, SystemFeedState<Unit>()))
+        assertEquals(DetailPhase.READY, systemDetailPhase(feed, known, SystemFeedState(Unit)))
+        assertEquals(DetailPhase.EMPTY, systemDetailPhase(SystemFeed.USERS, setOf("read:users"), SystemFeedState(emptyList<String>())))
+        assertEquals(DetailPhase.NONE, systemDetailPhase(SystemFeed.USERS, known, SystemFeedState(listOf("u"))))
+    }
+
+    @Test fun restoredMarketDetailKeepsTheStackWhileTheSessionRestores() {
+        val viewer = user("read:market_data")
+        val nav = NavStacks().push(Route.MARKET)
+        val session = restored(nav, viewer)
+        assertEquals(listOf(Route.HOME, Route.MARKET), session.nav.stack())
+        assertEquals(nav.currentEntry, session.nav.currentEntry)
+        val other = viewer.copy(publicId = "user-2")
+        val visible = Route.TABS.filter { it.isAllowed(other) }
+        val foreign = session.forIdentity(navIdentity(other, backend)).normalized(visible, Route.allowed(other))
+        assertEquals(listOf(Route.HOME), foreign.nav.stack())
+    }
+}

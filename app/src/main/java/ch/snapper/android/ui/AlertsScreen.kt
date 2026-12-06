@@ -80,14 +80,16 @@ internal fun LazyListScope.alertsScreen(
 
 /**
  * The pushed iOS `AlertDetailView` for [publicId], re-resolved from the current snapshot on every change. While the
- * first load runs it shows the spinner; an alert that is not (or no longer) in the snapshot shows the empty state.
+ * snapshot loads, or has not loaded yet behind a restored stack, it shows the spinner; an alert that is not (or no
+ * longer) in a loaded snapshot shows the empty state ([alertDetailPhase]).
  */
 internal fun LazyListScope.alertDetailScreen(state: AppUiState, publicId: String?) {
     val alert = state.snapshot?.alerts?.firstOrNull { it.publicId == publicId }
+    val phase = alertDetailPhase(state, publicId)
     item(key = "alert.detail") {
         when {
             alert != null -> AlertDetail(alert)
-            state.isLoading -> AlertsLoading()
+            phase == DetailPhase.LOADING -> AlertsLoading()
             else -> Unavailable("alert.detail.missing", R.drawable.ic_bell_slash, R.string.alerts_empty_title,
                 stringResource(R.string.alerts_empty_message))
         }
