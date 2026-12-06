@@ -76,7 +76,7 @@ object LiveMarketReducer {
         val selection = state.selection ?: return state
         val validated = state.candles.mapNotNull { parsedTime(it.openAt) }.toSet() + state.pending.keys
         val valid = rows.takeLast(MAX_SNAPSHOT_ROWS).mapNotNull { row -> snapshotRow(row, selection, now, validated) }.toMap()
-        val accepted = (state.live + state.pending).filter { (time, frame) -> replacesSnapshot(frame, valid[time], now) }
+        val accepted = (state.live + state.pending).filter { (time, frame) -> replacesSnapshot(frame, valid[time]) }
         val merged = (valid + accepted.mapValues { stampedValue(it.value) }).toSortedMap().entries.toList().takeLast(MAX_CANDLES)
         val retained = merged.map { it.key }.toSet()
         return state.copy(loading = false, snapshotFailed = false, candles = merged.map { it.value },
@@ -116,7 +116,7 @@ object LiveMarketReducer {
     /** Applies a frame already checked against its bucket's newest socket frame; a REST row is protected by [replacesSnapshot]. */
     private fun display(state: LiveMarketState, frame: LiveMarketFrame.Candle): LiveMarketState {
         val rows = state.candles.associateBy { Instant.parse(it.openAt) }
-        if (frame.openAt !in state.live && !replacesSnapshot(frame, rows[frame.openAt], frame.stamp.timestamp)) return state
+        if (frame.openAt !in state.live && !replacesSnapshot(frame, rows[frame.openAt])) return state
         if (rows.isNotEmpty() && frame.openAt !in rows && frame.openAt < rows.keys.max()) return state
         val merged = (rows + (frame.openAt to stampedValue(frame))).toSortedMap().entries.toList().takeLast(MAX_CANDLES)
         val retained = merged.map { it.key }.toSet()
@@ -128,11 +128,15 @@ object LiveMarketReducer {
         sessionId = frame.stamp.sessionId, sequenceId = frame.stamp.sequenceId,
     )
 
-    /** Unknown REST finality is protected conservatively; synthetic cache provenance is domain time. */
-    private fun replacesSnapshot(frame: LiveMarketFrame.Candle, row: CandleDto?, now: Instant): Boolean {
+    /**
+     * Unknown REST finality is protected conservatively; synthetic cache provenance is domain time. The row's timestamp
+     * is bounded by the frame's own stamp, never by the device clock: a clock stepping backwards must not turn an older
+     * REST row into an unknown one that then beats the validated socket candle.
+     */
+    private fun replacesSnapshot(frame: LiveMarketFrame.Candle, row: CandleDto?): Boolean {
         if (row == null) return true
         if (row.complete != false && !frame.complete) return false
-        val timestamp = row.timestamp?.let { LiveFrameDecoder.validTime(it, now) } ?: return false
+        val timestamp = row.timestamp?.let { LiveFrameDecoder.validTime(it, frame.stamp.timestamp) } ?: return false
         val session = row.sessionId ?: return false
         val sequence = row.sequenceId ?: return false
         return newer(frame.stamp, LiveStamp(session, sequence, row.publicId, timestamp))

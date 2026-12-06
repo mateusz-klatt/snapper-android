@@ -299,4 +299,27 @@ class LiveMarketTest {
         }
         assertEquals(LiveMarketState(), LiveMarketReducer.retry(LiveMarketState()))
     }
+
+    @Test fun olderProvisionalRestRowCannotBeatAValidatedSocketCandleWhenTheClockStepsBack() {
+        val socket = candle(199, "2", complete = true)
+        val older = rest(199, "1", complete = false, sequence = 198).copy(timestamp = now.minusSeconds(30).toString())
+        val rolledBack = now.minusSeconds(120)
+        val expected = listOf(socket.value.copy(complete = true, timestamp = now.toString(), sessionId = "source", sequenceId = 199))
+        fun assertSocketKept(state: LiveMarketState) {
+            assertEquals(expected, state.candles)
+            assertEquals(socket, state.live[socket.openAt])
+        }
+        var pendingOnSelect = LiveMarketReducer.select(LiveMarketState(), selection)
+        pendingOnSelect = LiveMarketReducer.receive(pendingOnSelect, pendingOnSelect.generation, socket)
+        assertSocketKept(LiveMarketReducer.snapshot(pendingOnSelect, pendingOnSelect.generation, listOf(older), rolledBack))
+        var liveOnRetry = LiveMarketReducer.select(LiveMarketState(), selection)
+        liveOnRetry = LiveMarketReducer.receive(liveOnRetry, liveOnRetry.generation, socket)
+        liveOnRetry = LiveMarketReducer.retry(LiveMarketReducer.snapshot(liveOnRetry, liveOnRetry.generation, emptyList(), now))
+        assertSocketKept(LiveMarketReducer.snapshot(liveOnRetry, liveOnRetry.generation, listOf(older), rolledBack))
+        var pendingOnRetry = LiveMarketReducer.retry(shown(rest(198)))
+        pendingOnRetry = LiveMarketReducer.receive(pendingOnRetry, pendingOnRetry.generation, socket)
+        val merged = LiveMarketReducer.snapshot(pendingOnRetry, pendingOnRetry.generation, listOf(rest(198), older), rolledBack)
+        assertEquals(listOf(rest(198)) + expected, merged.candles)
+        assertEquals(socket, merged.live[socket.openAt])
+    }
 }
