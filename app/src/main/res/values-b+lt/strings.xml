@@ -403,7 +403,7 @@
     <string name="push_rejected">Registracija nebaigta. Galite rankiniu būdu bandyti dar kartą.</string>
     <string name="push_uncertain">Nepavyko patvirtinti registracijos. Prieš registruodami dar kartą patikrinkite būseną.</string>
     <string name="push_restart">Prieš įjungdami kitą Firebase konfigūraciją uždarykite ir vėl atidarykite programą.</string>
-    <string name="push_close">Uždaryti</string>
+    <string name="push_open_system_settings">Atverti nustatymus</string>
     <string name="push_cleanup">Vietiniai pranešimai išjungti. Laukiama nuotolinio išvalymo; norėdami kartoti, prisijungę vėl išjunkite.</string>
     <string name="home_connection_connected">Prisijungta</string>
     <string name="home_connection_connecting">Jungiamasi…</string>

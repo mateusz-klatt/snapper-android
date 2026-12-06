@@ -403,7 +403,7 @@
     <string name="push_rejected">Pendaftaran belum selesai. Anda dapat mencoba lagi secara manual.</string>
     <string name="push_uncertain">Pendaftaran tidak dapat dikonfirmasi. Periksa status sebelum mendaftar lagi.</string>
     <string name="push_restart">Tutup dan buka kembali aplikasi sebelum mengaktifkan konfigurasi Firebase yang berbeda.</string>
-    <string name="push_close">Tutup</string>
+    <string name="push_open_system_settings">Buka Pengaturan</string>
     <string name="push_cleanup">Notifikasi lokal dinonaktifkan. Pembersihan jarak jauh tertunda; nonaktifkan lagi saat masuk untuk mencoba ulang.</string>
     <string name="home_connection_connected">Terhubung</string>
     <string name="home_connection_connecting">Menghubungkan…</string>

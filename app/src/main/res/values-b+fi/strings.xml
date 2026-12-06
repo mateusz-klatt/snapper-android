@@ -403,7 +403,7 @@
     <string name="push_rejected">Rekisteröintiä ei saatu valmiiksi. Voit pyytää sitä uudelleen.</string>
     <string name="push_uncertain">Rekisteröintiä ei voitu vahvistaa. Tarkista tila ennen uutta rekisteröintiä.</string>
     <string name="push_restart">Sulje ja avaa sovellus uudelleen ennen toisen Firebase-määrityksen käyttöönottoa.</string>
-    <string name="push_close">Sulje</string>
+    <string name="push_open_system_settings">Avaa asetukset</string>
     <string name="push_cleanup">Paikalliset ilmoitukset ovat pois käytöstä. Etäsiivous odottaa; poista ilmoitukset uudelleen käytöstä kirjautuneena yrittääksesi uudelleen.</string>
     <string name="home_connection_connected">Yhdistetty</string>
     <string name="home_connection_connecting">Yhdistetään…</string>

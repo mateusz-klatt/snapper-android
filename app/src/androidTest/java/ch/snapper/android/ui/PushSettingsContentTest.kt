@@ -33,11 +33,14 @@ class PushSettingsContentTest {
         compose.onNodeWithTag("push.enable").assertIsEnabled().performClick()
         if (android.os.Build.VERSION.SDK_INT >= 33) {
             compose.runOnIdle { assertEquals(0, enables); registry.complete(false) }
-            compose.runOnIdle { assertEquals(0, enables) }
+            /* A refusal reaches enable(), which re-checks the permission and reports PERMISSION_REQUIRED. */
+            compose.runOnIdle { assertEquals(1, enables) }
             compose.onNodeWithTag("push.enable").performClick()
             compose.runOnIdle { registry.complete(true) }
+            compose.runOnIdle { assertEquals(2, enables) }
+        } else {
+            compose.runOnIdle { assertEquals(1, enables) }
         }
-        compose.runOnIdle { assertEquals(1, enables) }
     }
 
     @Test fun lifecycleStatusesExposeRecoveryWithoutImplicitRegistration() {
@@ -66,6 +69,11 @@ class PushSettingsContentTest {
             if (status in listOf(PushStatus.LOADING, PushStatus.REGISTERING)) compose.onNodeWithText(context.getString(ch.snapper.android.R.string.refresh)).assertIsNotEnabled()
             else compose.onNodeWithText(context.getString(ch.snapper.android.R.string.refresh)).assertIsEnabled()
             compose.onNodeWithTag("push.disable").assertIsEnabled()
+            if (status == PushStatus.PERMISSION_REQUIRED) {
+                compose.onNodeWithTag("push.openSystemSettings").assertTextEquals(context.getString(ch.snapper.android.R.string.push_open_system_settings))
+            } else {
+                compose.onNodeWithTag("push.openSystemSettings").assertDoesNotExist()
+            }
         }
         compose.onNodeWithTag("push.disable").performClick()
         compose.onNodeWithText(context.getString(ch.snapper.android.R.string.refresh)).performClick()
@@ -105,7 +113,7 @@ class PushSettingsContentTest {
         compose.onNodeWithTag("push.disable").performClick()
         compose.runOnIdle { assertEquals(1, checks); assertEquals(1, disables); assertEquals(0, enables) }
     }
-    @Test fun authorizedTapOpensExactOffPageAlertInAlertsAndCloseReturnsToHistory() {
+    @Test fun authorizedTapPushesOffPageAlertDetailOnTheAlertsStackOnce() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val body = "Fresh authorized alert details"
         val recent = AlertDto("recent", "2026-01-02T00:00:00Z", "drift", "low", title = "Recent alert")
@@ -115,34 +123,25 @@ class PushSettingsContentTest {
             user = user, isRestoring = false,
             snapshot = DashboardSnapshot(user, emptyList(), emptyList(), emptyList(), listOf(recent)),
         ))
-        var dismissed = 0
-        var refreshes = 0
+        val routed = mutableListOf<String>()
         val actions = AppActions(
-            { _, _ -> }, { refreshes++ }, {}, {}, {}, {}, {}, { _, _, _ -> },
-            push = PushActions(dismissAlert = {
-                dismissed++
-                state.value = state.value.copy(push = PushState())
+            { _, _ -> }, {}, {}, {}, {}, {}, {}, { _, _, _ -> },
+            push = PushActions(alertRouted = { id ->
+                routed += id
+                state.value = state.value.copy(push = state.value.push.copy(opened = state.value.push.opened?.copy(routed = true)))
             }),
         )
         compose.setContent { SnapperTheme { SnapperApp(state.value, actions) } }
         compose.onNodeWithTag("nav.home").assertIsSelected()
-        compose.onNodeWithText(body).assertDoesNotExist()
-        compose.runOnIdle { state.value = state.value.copy(push = PushState(alert = target)) }
-        compose.onNodeWithTag("nav.alerts").assertIsSelected()
-        compose.onNodeWithText("Off-page alert").assertIsDisplayed()
-        compose.onNodeWithText(body).assertIsDisplayed()
-        compose.onNodeWithText("Recent alert").assertDoesNotExist()
-        compose.onNodeWithTag("alert.focus.close").assertTextEquals(context.getString(ch.snapper.android.R.string.push_close)).performClick()
-        compose.onNodeWithTag("nav.alerts").assertIsSelected()
-        compose.onNodeWithText("Recent alert").assertIsDisplayed()
-        compose.onNodeWithText(body).assertDoesNotExist()
         compose.runOnIdle {
-            assertEquals(1, dismissed)
-            assertEquals(0, refreshes)
-            state.value = state.value.copy(user = user.copy(effectivePermissions = emptyList()), push = PushState(alert = target))
+            state.value = state.value.copy(push = PushState(opened = PushOpened(target, state.value.backendUrl, "viewer", null)))
         }
-        compose.onNodeWithTag("nav.alerts").assertDoesNotExist()
-        compose.onNodeWithText(body).assertDoesNotExist()
+        compose.onNodeWithTag("nav.alerts").assertIsSelected()
+        compose.onNodeWithTag("nav.title").assertTextEquals(context.getString(ch.snapper.android.R.string.alerts_detail_navtitle))
+        compose.onNodeWithText(body).assertIsDisplayed()
+        compose.onNodeWithTag("nav.back").performClick()
+        compose.onNodeWithText("Recent alert").assertIsDisplayed()
+        compose.runOnIdle { assertEquals(listOf("older"), routed) }
     }
 }
 

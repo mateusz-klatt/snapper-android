@@ -403,7 +403,7 @@
     <string name="push_rejected">Registreringen slutfördes inte. Du kan begära den igen.</string>
     <string name="push_uncertain">Registreringen kunde inte bekräftas. Kontrollera status före en ny registrering.</string>
     <string name="push_restart">Stäng och öppna appen igen innan du aktiverar en annan Firebase-konfiguration.</string>
-    <string name="push_close">Stäng</string>
+    <string name="push_open_system_settings">Öppna Inställningar</string>
     <string name="push_cleanup">Lokala aviseringar är avstängda. Fjärrensning väntar; inaktivera igen medan du är inloggad för att försöka på nytt.</string>
     <string name="home_connection_connected">Ansluten</string>
     <string name="home_connection_connecting">Ansluter…</string>
