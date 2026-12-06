@@ -403,7 +403,7 @@
     <string name="push_rejected">Η εγγραφή δεν ολοκληρώθηκε. Μπορείτε να δοκιμάσετε ξανά χειροκίνητα.</string>
     <string name="push_uncertain">Δεν ήταν δυνατή η επιβεβαίωση της εγγραφής. Ελέγξτε την κατάσταση πριν από νέα εγγραφή.</string>
     <string name="push_restart">Κλείστε και ανοίξτε ξανά την εφαρμογή πριν ενεργοποιήσετε διαφορετική διαμόρφωση Firebase.</string>
-    <string name="push_close">Κλείσιμο</string>
+    <string name="push_open_system_settings">Άνοιγμα Ρυθμίσεων</string>
     <string name="push_cleanup">Οι τοπικές ειδοποιήσεις είναι απενεργοποιημένες. Η απομακρυσμένη εκκαθάριση εκκρεμεί· απενεργοποιήστε ξανά ενώ είστε συνδεδεμένοι για νέα προσπάθεια.</string>
     <string name="home_connection_connected">Συνδεδεμένη</string>
     <string name="home_connection_connecting">Γίνεται σύνδεση…</string>

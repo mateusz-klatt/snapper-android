@@ -403,7 +403,7 @@
     <string name="push_rejected">Níor críochnaíodh an clárúchán. Is féidir leat é a iarraidh arís.</string>
     <string name="push_uncertain">Níorbh fhéidir an clárúchán a dheimhniú. Seiceáil an stádas roimh chlárúchán eile.</string>
     <string name="push_restart">Dún agus athoscail an aip sula ngníomhachtaíonn tú cumraíocht eile Firebase.</string>
-    <string name="push_close">Dún</string>
+    <string name="push_open_system_settings">Oscail Socruithe</string>
     <string name="push_cleanup">Tá fógraí áitiúla múchta. Tá cianghlanadh ar feitheamh; díchumasaigh arís agus tú sínithe isteach chun triail eile a bhaint as.</string>
     <string name="home_connection_connected">Ceangailte</string>
     <string name="home_connection_connecting">Á cheangal…</string>

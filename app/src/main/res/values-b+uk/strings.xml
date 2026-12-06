@@ -403,7 +403,7 @@
     <string name="push_rejected">Реєстрацію не завершено. Ви можете повторити її вручну.</string>
     <string name="push_uncertain">Не вдалося підтвердити реєстрацію. Перевірте статус перед наступною реєстрацією.</string>
     <string name="push_restart">Закрийте й знову відкрийте застосунок перед активацією іншої конфігурації Firebase.</string>
-    <string name="push_close">Закрити</string>
+    <string name="push_open_system_settings">Відкрити налаштування</string>
     <string name="push_cleanup">Локальні сповіщення вимкнено. Видалення на сервері очікує виконання; увійдіть в обліковий запис і вимкніть їх ще раз, щоб повторити спробу.</string>
     <string name="home_connection_connected">Зʼєднано</string>
     <string name="home_connection_connecting">Підключення…</string>

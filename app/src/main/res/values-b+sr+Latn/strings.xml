@@ -403,7 +403,7 @@
     <string name="push_rejected">Registracija nije dovršena. Možete je ponoviti ručno.</string>
     <string name="push_uncertain">Registraciju nije moguće potvrditi. Proverite status pre nove registracije.</string>
     <string name="push_restart">Zatvorite i ponovo otvorite aplikaciju pre aktiviranja druge Firebase konfiguracije.</string>
-    <string name="push_close">Zatvori</string>
+    <string name="push_open_system_settings">Otvori podešavanja</string>
     <string name="push_cleanup">Lokalna obaveštenja su isključena. Uklanjanje na serveru je na čekanju; ponovo onemogućite dok ste prijavljeni da pokušate ponovo.</string>
     <string name="home_connection_connected">Povezano</string>
     <string name="home_connection_connecting">Povezivanje…</string>

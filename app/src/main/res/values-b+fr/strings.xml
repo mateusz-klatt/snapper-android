@@ -403,7 +403,7 @@
     <string name="push_rejected">L’inscription n’a pas été finalisée. Vous pouvez la relancer manuellement.</string>
     <string name="push_uncertain">L’inscription n’a pas pu être confirmée. Vérifiez l’état avant une nouvelle inscription.</string>
     <string name="push_restart">Fermez puis rouvrez l’application avant d’activer une autre configuration Firebase.</string>
-    <string name="push_close">Fermer</string>
+    <string name="push_open_system_settings">Ouvrir Réglages</string>
     <string name="push_cleanup">Les notifications locales sont désactivées. Le nettoyage distant est en attente ; désactivez à nouveau les notifications en étant connecté pour réessayer.</string>
     <string name="home_connection_connected">Connecté</string>
     <string name="home_connection_connecting">Connexion…</string>

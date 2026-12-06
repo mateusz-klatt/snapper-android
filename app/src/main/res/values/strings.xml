@@ -404,7 +404,7 @@
     <string name="push_rejected">Registration was not completed. You can try again explicitly.</string>
     <string name="push_uncertain">Registration could not be confirmed. Check status before another registration.</string>
     <string name="push_restart">Close and reopen the app before activating a different Firebase configuration.</string>
-    <string name="push_close">Close</string>
+    <string name="push_open_system_settings">Open Settings</string>
     <string name="push_cleanup">Local notifications are off. Remote cleanup is pending; disable again while signed in to retry.</string>
     <string name="home_connection_connected">Connected</string>
     <string name="home_connection_connecting">Connecting…</string>
