@@ -8,6 +8,7 @@ import ch.snapper.android.features.operations.ProcessOutcome
 import ch.snapper.android.features.aireviews.AiDecisionOutcome
 import ch.snapper.android.features.live.LiveRefreshTarget
 import java.math.BigDecimal
+import java.time.Instant
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.test.runCurrent
@@ -195,6 +196,38 @@ class ActionsCoordinatorTest {
         assertTrue(routing.permitted(LiveRefreshTarget.PROCESSES, identity("read:processes")))
         assertTrue(routing.permitted(LiveRefreshTarget.SYSTEM, identity("read:system_status")))
         assertFalse(routing.permitted(LiveRefreshTarget.STRATEGIES, identity()))
+    }
+
+    @Test fun readOnlyTokensGetTheLiveTopicsOfTheScreensTheyMaySee() {
+        fun identity(vararg permissions: String, delegate: String? = null) =
+            LiveIdentity("https://b", OrderScope("u", "u", "w", permissions.toSet()), null, delegate, 1)
+        val routing = LiveEventRouting()
+        val processReader = identity("read:processes", "read:all_scopes")
+        assertEquals(setOf("processes.events.configured.", "processes.events.runs."), routing.topics(processReader))
+        assertEquals(setOf("processes.events.summary.", "processes.events.configured.", "processes.events.runs.", "system.heartbeats."),
+            routing.topics(identity("read:processes", "read:all_scopes", "read:system_status")))
+        assertEquals(setOf("ai_reviews."), routing.topics(identity("read:ai_reviews", "read:all_scopes")))
+        val now = Instant.parse("2026-10-16T12:00:00Z")
+        fun frame(type: String, topic: String) =
+            """{"type":"$type","topic":"$topic","session_id":"s","sequence_id":1,"public_id":"p","timestamp":"2026-10-16T11:59:00Z"}""".encodeToByteArray()
+        assertEquals(LiveRefreshTarget.PROCESSES, routing.route(frame("process_run_event", "processes.events.runs.feed"), processReader, now))
+        assertEquals(LiveRefreshTarget.AI_REVIEWS,
+            routing.route(frame("ai_review.request", "ai_reviews.r1"), identity("read:ai_reviews", "read:all_scopes"), now))
+        assertNull(routing.route(frame("process_run_event", "processes.events.runs.other"), identity("read:processes"), now))
+    }
+
+    @Test fun liveTopicsFollowTheServerPolicyAndNeverBroadenTheScreenGate() {
+        fun identity(vararg permissions: String, delegate: String? = null) =
+            LiveIdentity("https://b", OrderScope("u", "u", "w", permissions.toSet()), null, delegate, 1)
+        val routing = LiveEventRouting()
+        assertTrue(routing.topics(identity("read:processes")).isEmpty())
+        assertTrue(routing.topics(identity("read:ai_reviews")).isEmpty())
+        assertTrue(routing.topics(identity("manage:processes", "read:all_scopes")).isEmpty())
+        assertTrue(routing.topics(identity("read:signals", "create:orders", "read:all_scopes")).none { it == "ai_reviews." })
+        assertTrue(routing.topics(identity("read:all_scopes")).isEmpty())
+        assertEquals(setOf("processes.events.configured.", "processes.events.runs."), routing.topics(identity("read:processes", "manage:processes")))
+        assertTrue("ai_reviews." in routing.topics(identity("read:signals", "create:orders", "submit:ai_review_decision", delegate = "d")))
+        assertFalse("ai_reviews." in routing.topics(identity("read:signals", "submit:ai_review_decision", delegate = "d")))
     }
 
     @Test fun processConfirmationCanBeDismissedAndAcceptedStopRefreshesOnce() = runTest {
