@@ -63,6 +63,12 @@ data class AppUiState(
     val snapshot: DashboardSnapshot? = null,
     val isLoading: Boolean = false,
     val isRestoring: Boolean = true,
+    /**
+     * The saved session could not be checked (network or service failure) but is not known to be gone. The shell keeps
+     * the restoring view and the restored navigation, offers a retry, and shows the login only when this is dismissed
+     * or the session turns out to be expired (#46).
+     */
+    val restorePending: Boolean = false,
     val error: UiError? = null,
     val market: MarketState = MarketState(),
     val orders: OrderFlowState = OrderFlowState(),
@@ -99,7 +105,8 @@ data class AppActions(
     val selectWallet: (String?) -> Unit,
     val logout: () -> Unit,
     val saveBackend: (String) -> Unit,
-    val selectLanguage: (String) -> Unit,
+    /** The combined locale: a country code, or "" for the system default. */
+    val selectLocale: (String) -> Unit,
     val clearError: () -> Unit,
     val loadMarket: (String, String, String) -> Unit,
     val orders: OrderActions = OrderActions(),
@@ -119,7 +126,8 @@ data class AppActions(
     val loadProcesses: () -> Unit = {},
     val loadAiReviews: () -> Unit = {},
     val openPositionAction: (PositionDto, PositionActionKind) -> Unit = { _, _ -> },
-    val selectCountry: (String) -> Unit = {},
+    /** The formatting region: a country code, "" for the device's region, or null to follow the locale. */
+    val selectFormattingRegion: (String?) -> Unit = {},
     val selectFinancialColor: (FinancialColorPreference) -> Unit = {},
     val marketVisible: (Boolean) -> Unit = {},
     val selectMarket: (String, String, String) -> Unit = { _, _, _ -> },

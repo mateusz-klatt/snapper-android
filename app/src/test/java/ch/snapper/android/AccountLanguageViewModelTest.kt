@@ -26,7 +26,7 @@ class AccountLanguageViewModelTest {
             assertTrue(model.state.value.accountLanguageReady)
             assertTrue(client.languages.isEmpty())
             assertEquals(1, client.snapshots)
-            model.selectLanguage("fr"); advanceUntilIdle()
+            model.selectLocale("fr"); advanceUntilIdle()
             assertEquals("fr", model.state.value.language)
             assertTrue(client.languages.isEmpty())
             assertEquals(AccountLanguageStatus.IDLE, model.state.value.accountLanguage.status)
@@ -123,18 +123,18 @@ class AccountLanguageViewModelTest {
         } finally { store.clear(); Dispatchers.resetMain() }
     }
 
-    @Test fun localPersistencePrecedesMutationAndCountryDoesNotSynchronizeLanguage() = runTest {
+    @Test fun localPersistencePrecedesMutationAndReselectingTheLocaleDoesNotResend() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler)); val store = ViewModelStore()
         try {
             val client = LanguageSession(); val settings = LanguageSettings()
             val model = SnapperViewModel(settings, { client }, "https://example.test", false)
             store.put("vm", model); advanceUntilIdle()
             settings.gate = CompletableDeferred()
-            model.selectLanguage("fr"); runCurrent()
+            model.selectLocale("fr"); runCurrent()
             assertEquals(listOf("pl"), client.languages); assertEquals("pl", model.state.value.language)
             settings.gate!!.complete(Unit); advanceUntilIdle()
             assertEquals(listOf("pl", "fr"), client.languages); assertEquals("fr", model.state.value.language)
-            model.selectCountry("jp"); advanceUntilIdle()
+            model.selectLocale("fr"); advanceUntilIdle()
             assertEquals(listOf("pl", "fr"), client.languages); assertEquals(0, client.candleReads)
             assertEquals(2, client.snapshots)
         } finally { store.clear(); Dispatchers.resetMain() }
@@ -163,7 +163,7 @@ class AccountLanguageViewModelTest {
             store.put("vm", model); advanceUntilIdle()
             val held = CompletableDeferred<Unit>(); client.snapshotGates.addAll(listOf(null, held))
             model.refresh(); runCurrent()
-            model.selectLanguage("fr"); runCurrent()
+            model.selectLocale("fr"); runCurrent()
             assertEquals(listOf("pl", "pl"), client.snapshotLanguages)
             assertEquals(AccountLanguageStatus.ACCEPTED, model.state.value.accountLanguage.status)
             held.complete(Unit); advanceUntilIdle()
@@ -179,7 +179,7 @@ class AccountLanguageViewModelTest {
             val model = SnapperViewModel(LanguageSettings(), { client }, "https://example.test", false)
             store.put("vm", model); advanceUntilIdle()
             val held = CompletableDeferred<Unit>(); client.snapshotGates.addAll(listOf(null, held))
-            model.refresh(); runCurrent(); model.selectLanguage("fr"); runCurrent()
+            model.refresh(); runCurrent(); model.selectLocale("fr"); runCurrent()
             model.logout(); runCurrent(); held.complete(Unit); advanceUntilIdle()
             assertEquals(2, client.snapshots); assertNull(model.state.value.snapshot)
             assertNull(model.state.value.user)
@@ -245,7 +245,7 @@ class AccountLanguageViewModelTest {
 private class LanguageSettings : SettingsStore {
     override val preferences = MutableStateFlow(ClientPreferences(null, "pl"))
     var gate: CompletableDeferred<Unit>? = null
-    override suspend fun setLanguage(language: String) { gate?.await(); preferences.value = preferences.value.copy(language = language) }
+    override suspend fun setLocale(code: String) { gate?.await(); preferences.value = preferences.value.withLocale(code) }
     override suspend fun setBackendUrl(origin: String) { preferences.value = preferences.value.copy(backendUrl = origin) }
     override suspend fun updateDisplayPreferences(transform: (DisplayPreferences) -> DisplayPreferences): DisplayPreferences {
         val next = transform(preferences.value.displayPreferences)

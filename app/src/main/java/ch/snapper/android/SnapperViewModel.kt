@@ -74,8 +74,8 @@ class SnapperViewModel(
     private val pendingOrders: PendingOrderStore = PendingOrderStore(MemoryPendingSlots(), kotlinx.coroutines.Dispatchers.Unconfined),
     private val deviceLanguages: () -> List<Locale> = { listOf(Locale.getDefault()) },
 ) : ViewModel() {
-    private val languagePreferenceMutex = kotlinx.coroutines.sync.Mutex()
-    private val displayPreferenceMutex = kotlinx.coroutines.sync.Mutex()
+    /** Serializes every locale and display preference write so the combined locale is never split. */
+    private val preferenceMutex = kotlinx.coroutines.sync.Mutex()
     private val mutableState = MutableStateFlow(AppUiState(accountLanguageReady = false, home = HomeState(now = clock.instant())))
     val state = mutableState.asStateFlow()
     private var session: SessionClient? = null
@@ -244,12 +244,12 @@ class SnapperViewModel(
         selectWallet = ::selectWallet,
         logout = ::logout,
         saveBackend = ::saveBackend,
-        selectLanguage = ::selectLanguage,
+        selectLocale = ::selectLocale,
         retryAccountLanguage = accountLanguage::retry,
         push = push?.actions ?: PushActions(),
         loadHome = { loadHome(force = true) },
         homeVisible = ::setHomeVisible,
-        clearError = { mutableState.update { it.copy(error = null) } },
+        clearError = ::clearError,
         loadMarket = ::loadMarket,
         loadCatalog = features::loadCatalog,
         marketCatalog = features.catalogActions,
@@ -267,7 +267,7 @@ class SnapperViewModel(
         loadProcesses = privileged::loadProcesses,
         loadAiReviews = privileged::loadAiReviews,
         openPositionAction = privileged::openPosition,
-        selectCountry = ::selectCountry,
+        selectFormattingRegion = ::selectFormattingRegion,
         selectFinancialColor = ::selectFinancialColor,
         marketContext = features.marketContextActions,
         marketDiagnostics = features.marketDiagnosticsActions,
@@ -298,16 +298,46 @@ class SnapperViewModel(
             if (request != revision) return@runOperation
             val origin = preferences.backendUrl ?: defaultOrigin
             mutableState.update { it.copy(backendUrl = origin, language = preferences.language, displayPreferences = preferences.displayPreferences) }
-            if (origin.isNotBlank()) {
-                val client = currentSession()
-                val user = client.restore()
-                if (user != null && request == revision && session === client) {
-                    mutableState.update { it.copy(user = user) }
-                    live.synchronizeBinding()
-                    if (synchronizeLanguage() && request == revision && session === client) refreshSnapshot(client, request)
-                }
-            }
+            if (origin.isNotBlank()) restoreSession(request)
         }
+    }
+
+    /**
+     * Restores the saved session. Only an expired or missing session ends at the login; a failure that leaves the session
+     * unknown keeps [AppUiState.restorePending] set, so the shell keeps the restored stack and offers a retry (#46).
+     */
+    private suspend fun restoreSession(request: Long) {
+        val client = currentSession()
+        val user = try {
+            client.restore()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            val pending = error !is SessionExpiredException && !(error is HttpException && error.code() == 401)
+            if (request == revision && session === client) mutableState.update { it.copy(restorePending = pending) }
+            throw error
+        }
+        if (request != revision || session !== client) return
+        mutableState.update { it.copy(user = user, restorePending = false) }
+        if (user == null) return
+        live.synchronizeBinding()
+        if (synchronizeLanguage() && request == revision && session === client) refreshSnapshot(client, request)
+    }
+
+    private fun retryRestore() {
+        if (state.value.isLoading || !state.value.restorePending) return
+        runOperation { request -> restoreSession(request) }
+    }
+
+    /**
+     * Clears the visible error. Dismissing a pending restore (the restoring view's Sign in) also closes its generation,
+     * as [clearVisibleSession] does: a restore still in flight is cancelled and can no longer publish a user (#63 review).
+     */
+    private fun clearError() {
+        if (!state.value.restorePending) return mutableState.update { it.copy(error = null) }
+        revision++
+        operation?.cancel()
+        mutableState.update { it.copy(error = null, restorePending = false, isLoading = false, isRestoring = false) }
     }
 
     fun onForeground() {
@@ -318,7 +348,7 @@ class SnapperViewModel(
         features.setForeground(true)
         live.setForeground(true)
         updateHomeTicker()
-        if (state.value.user != null && !state.value.isLoading && !state.value.isRestoring) refresh()
+        if ((state.value.user != null || state.value.restorePending) && !state.value.isLoading && !state.value.isRestoring) refresh()
     }
 
     fun onBackground() {
@@ -464,6 +494,7 @@ class SnapperViewModel(
     }
 
     fun refresh() {
+        if (state.value.restorePending) return retryRestore()
         if (state.value.isLoading || state.value.user == null || !state.value.accountLanguageReady) return
         runOperation { request -> refreshSnapshot(currentSession(), request) }
     }
@@ -688,7 +719,7 @@ class SnapperViewModel(
         sessionObserver?.cancel()
         mutableState.update {
             it.copy(user = null, snapshot = null, market = MarketState(), home = HomeState(now = clock.instant()), error = null,
-                sessionGeneration = sessionEpoch)
+                restorePending = false, sessionGeneration = sessionEpoch)
         }
         updateHomeTicker()
     }
@@ -709,13 +740,15 @@ class SnapperViewModel(
         }
     }
 
-    fun selectLanguage(language: String) {
-        if (language.isNotEmpty() && ch.snapper.android.data.SupportedLanguages.find(language) == null) return
+    /** One combined locale (iOS `LocaleSwitcher`): a country code sets both the catalog language and the region. */
+    fun selectLocale(code: String) {
+        if (!ch.snapper.android.data.LocaleSelection.isValid(code)) return
         viewModelScope.launch {
-            languagePreferenceMutex.withLock {
+            preferenceMutex.withLock {
                 try {
-                    settings.setLanguage(language)
-                    mutableState.update { it.copy(language = language) }
+                    settings.setLocale(code)
+                    val language = ch.snapper.android.data.LocaleSelection.languageOf(code)
+                    mutableState.update { it.copy(language = language, displayPreferences = it.displayPreferences.copy(countryCode = code)) }
                     AccountLanguageResolver.resolve(language, deviceLanguages())?.let(::chooseAccountLanguage)
                 } catch (_: IOException) {
                     mutableState.update { it.copy(error = UiError.SERVICE) }
@@ -724,9 +757,23 @@ class SnapperViewModel(
         }
     }
 
-    fun selectCountry(country: String) {
-        if (country.isNotEmpty() && ch.snapper.android.data.DisplayCountries.find(country) == null) return
-        updateDisplayPreferences { it.copy(countryCode = country) }
+    /**
+     * The formatting region under the locale grid: a country code, "" for the device's region, or null to follow the
+     * locale again. It changes number, date and currency formats only, never the language.
+     */
+    fun selectFormattingRegion(code: String?) {
+        if (code != null && !ch.snapper.android.data.LocaleSelection.isValid(code)) return
+        viewModelScope.launch {
+            preferenceMutex.withLock {
+                try {
+                    val region = code ?: ch.snapper.android.data.LocaleSelection.localeOf(state.value.language)
+                    val committed = settings.updateDisplayPreferences { it.copy(countryCode = region) }
+                    mutableState.update { it.copy(displayPreferences = it.displayPreferences.copy(countryCode = committed.countryCode)) }
+                } catch (_: IOException) {
+                    mutableState.update { it.copy(error = UiError.SERVICE) }
+                }
+            }
+        }
     }
 
     fun selectFinancialColor(preference: ch.snapper.android.data.FinancialColorPreference) {
@@ -735,14 +782,13 @@ class SnapperViewModel(
 
     private fun updateDisplayPreferences(transform: (ch.snapper.android.data.DisplayPreferences) -> ch.snapper.android.data.DisplayPreferences) {
         viewModelScope.launch {
-            displayPreferenceMutex.lock()
-            try {
-                val committed = settings.updateDisplayPreferences(transform)
-                mutableState.update { it.copy(displayPreferences = committed) }
-            } catch (_: IOException) {
-                mutableState.update { it.copy(error = UiError.SERVICE) }
-            } finally {
-                displayPreferenceMutex.unlock()
+            preferenceMutex.withLock {
+                try {
+                    val committed = settings.updateDisplayPreferences(transform)
+                    mutableState.update { it.copy(displayPreferences = it.displayPreferences.copy(financialColor = committed.financialColor)) }
+                } catch (_: IOException) {
+                    mutableState.update { it.copy(error = UiError.SERVICE) }
+                }
             }
         }
     }

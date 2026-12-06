@@ -38,39 +38,83 @@ fun SnapperApp(state: AppUiState, actions: AppActions) {
                     tonalElevation = 2.dp) { CancelClearedNotice(actions.orders) }
             }
             Box(Modifier.weight(1f).then(if (state.cancelCleared) Modifier.consumeWindowInsets(top) else Modifier)) {
-                when {
-                    state.isRestoring -> Column(Modifier.padding(32.dp)) { CircularProgressIndicator(); Text(stringResource(R.string.loading)) }
-                    state.user == null -> LoginScreen(state, actions)
-                    else -> AuthenticatedSession(state, actions)
-                }
+                ShellContent(state, actions)
             }
         }
     }
 }
 
 /**
- * Owns navigation for one signed-in session. The language gate swaps [AuthenticatedApp] out while a wallet switch
- * re-syncs the account language, so the per-tab stacks, the Positions segment and the per-entry scroll states live here
- * to survive that. The saved [NavSession] carries the identity it belongs to and is discarded under any other identity,
- * also after a restore. It is normalized against the current permissions and written back, so revoked screens are
- * pruned for good, and every scroll state whose entry left the stacks is removed after each change.
+ * Picks the shell's view by [shellPhase] and owns the saved navigation across all of them. The stacks and their scroll
+ * states are hoisted here, above the phase switch, so a restored stack (pushed details included) is held while the
+ * session restores and handed to [AuthenticatedSession] intact; they are discarded only when the login shows (#46).
  */
 @Composable
-private fun AuthenticatedSession(state: AppUiState, actions: AppActions) {
-    val identity = navIdentity(state.user, state.backendUrl)
-    var saved by rememberSaveable(stateSaver = NavSessionSaver) { mutableStateOf(NavSession(identity)) }
-    val visible = Route.TABS.filter { it.isAllowed(state.user) }
-    val session = saved.forIdentity(identity).normalized(visible, Route.allowed(state.user))
-    if (session != saved) SideEffect { saved = session }
+private fun ShellContent(state: AppUiState, actions: AppActions) {
+    val phase = shellPhase(state)
+    var saved by rememberSaveable(stateSaver = NavSessionSaver) { mutableStateOf(NavSession("")) }
     val lists = rememberSaveableStateHolder()
     var listKeys by rememberSaveable { mutableStateOf("") }
+    val kept = saved.keptIn(phase)
+    if (kept != saved || (phase == ShellPhase.LOGIN && listKeys.isNotEmpty())) SideEffect {
+        listKeys.split("\n").filter { it.isNotEmpty() }.forEach(lists::removeState)
+        listKeys = ""
+        saved = kept
+    }
+    when (phase) {
+        ShellPhase.RESTORING -> RestoringView(state, actions)
+        ShellPhase.LOGIN -> LoginScreen(state, actions)
+        ShellPhase.SESSION -> AuthenticatedSession(state, actions, SavedNav(saved, { saved = it }, lists, { listKeys }) { listKeys = it })
+    }
+}
+
+/** The restoring spinner; a restore that could not reach the backend offers Retry and the way to the login instead. */
+@Composable
+private fun RestoringView(state: AppUiState, actions: AppActions) {
+    Column(Modifier.padding(32.dp).testTag("shell.restoring"), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        val error = state.error?.takeIf { state.restorePending && !state.isLoading }
+        if (error == null) {
+            CircularProgressIndicator()
+            Text(stringResource(R.string.loading))
+        } else {
+            ErrorCard(error, actions.refresh)
+            TextButton(onClick = actions.clearError, modifier = Modifier.testTag("shell.restoring.signIn")) {
+                Text(stringResource(R.string.sign_in))
+            }
+        }
+    }
+}
+
+/** The navigation state [ShellContent] keeps for [AuthenticatedSession]. */
+private class SavedNav(
+    val session: NavSession,
+    val onSession: (NavSession) -> Unit,
+    val lists: SaveableStateHolder,
+    val listKeys: () -> String,
+    val onListKeys: (String) -> Unit,
+)
+
+/**
+ * Owns navigation for one signed-in session. The language gate swaps [AuthenticatedApp] out while a wallet switch
+ * re-syncs the account language, so the per-tab stacks, the Positions segment and the per-entry scroll states are kept
+ * above it, in [ShellContent]. The saved [NavSession] carries the identity it belongs to and is discarded under any
+ * other identity, also after a restore. It is normalized against the current permissions and written back, so revoked
+ * screens are pruned for good, and every scroll state whose entry left the stacks is removed after each change.
+ */
+@Composable
+private fun AuthenticatedSession(state: AppUiState, actions: AppActions, nav: SavedNav) {
+    val identity = navIdentity(state.user, state.backendUrl)
+    val visible = Route.TABS.filter { it.isAllowed(state.user) }
+    val session = nav.session.forIdentity(identity).normalized(visible, Route.allowed(state.user))
+    if (session != nav.session) SideEffect { nav.onSession(session) }
+    val lists = nav.lists
     LaunchedEffect(session) {
-        val keys = listKeys.split("\n").filter { it.isNotEmpty() }
+        val keys = nav.listKeys().split("\n").filter { it.isNotEmpty() }
         keys.filterNot(session::isLive).forEach(lists::removeState)
-        listKeys = (keys.filter(session::isLive) + session.listKey).distinct().joinToString("\n")
+        nav.onListKeys((keys.filter(session::isLive) + session.listKey).distinct().joinToString("\n"))
     }
     if (state.accountLanguageReady) {
-        AuthenticatedApp(state, actions, session, { saved = it }, lists)
+        AuthenticatedApp(state, actions, session, nav.onSession, lists)
     } else {
         Column(Modifier.padding(32.dp).testTag("accountLanguage.preparing")) {
             CircularProgressIndicator()
@@ -212,7 +256,7 @@ private fun LazyListScope.routeContent(current: Route, state: AppUiState, action
         Route.POSITIONS -> if (context.timeline) item { PnlTimelineScreen(state.pnl, actions.pnl) } else positionsScreen(state, actions)
         Route.ORDERS -> ordersScreen(state, actions.orders, state.records, actions.records, actions.refresh)
         Route.ALERTS -> alertsScreen(state, { context.push(Route.ALERT_DETAIL, it.publicId) }, actions.refresh)
-        Route.ALERT_DETAIL -> alertDetailScreen(state, context.key)
+        Route.ALERT_DETAIL -> alertDetailScreen(state, context.key, actions.refresh)
         Route.ACCOUNTS -> venueAccountsScreen(state.venueAccounts, actions.refreshVenueAccounts)
         Route.SIGNALS -> signalsScreen(state.signals, actions.signals)
         Route.SETTINGS -> item { Column(verticalArrangement = Arrangement.spacedBy(16.dp)) { SettingsScreen(state, actions, context.open) } }

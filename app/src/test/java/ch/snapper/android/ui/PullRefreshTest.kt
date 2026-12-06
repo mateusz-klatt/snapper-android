@@ -36,7 +36,7 @@ class PullRefreshTest {
     private val calls = mutableListOf<String>()
     private val actions = AppActions(
         login = { _, _ -> }, refresh = { calls += "snapshot" }, selectWallet = {}, logout = {}, saveBackend = {},
-        selectLanguage = {}, clearError = {}, loadMarket = { _, _, _ -> },
+        selectLocale = {}, clearError = {}, loadMarket = { _, _, _ -> },
         desks = DeskActions({ calls += "desks" }, {}, {}, {}),
         system = SystemActions { calls += "system.${it.name}" },
         records = RecordsActions(refreshExecutions = { calls += "executions" }),

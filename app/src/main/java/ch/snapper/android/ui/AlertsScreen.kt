@@ -25,6 +25,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import ch.snapper.android.AppUiState
 import ch.snapper.android.R
+import ch.snapper.android.UiError
 import ch.snapper.android.data.AlertDto
 import java.time.Instant
 
@@ -68,16 +69,18 @@ internal fun LazyListScope.alertsScreen(
 
 /**
  * The pushed iOS `AlertDetailView` for [publicId], re-resolved from the current snapshot on every change. An alert a
- * notification tap opened for this session is the fallback while the snapshot does not hold it yet. While the first load
- * runs it shows the spinner; an alert that is not (or no longer) in either shows the empty state.
+ * notification tap opened for this session is the fallback while the snapshot does not hold it yet. Otherwise, while the
+ * session or snapshot is still settling it shows the spinner; a load that settled without a snapshot shows the failed
+ * state with Retry; an alert that is not (or no longer) in a loaded snapshot shows the empty state ([alertDetailPhase]).
  */
-internal fun LazyListScope.alertDetailScreen(state: AppUiState, publicId: String?) {
-    val alert = state.snapshot?.alerts?.firstOrNull { it.publicId == publicId }
-        ?: state.push.opened?.takeIf { it.alert.publicId == publicId && it.belongsTo(state.user, state.backendUrl) }?.alert
+internal fun LazyListScope.alertDetailScreen(state: AppUiState, publicId: String?, retry: () -> Unit) {
+    val alert = alertDetailTarget(state, publicId)
+    val phase = alertDetailPhase(state, publicId)
     item(key = "alert.detail") {
         when {
             alert != null -> AlertDetail(alert)
-            state.isLoading -> AlertsLoading()
+            phase == DetailPhase.LOADING -> AlertsLoading()
+            phase == DetailPhase.FAILED -> LoadFailedState("alert.detail", state.error ?: UiError.UNKNOWN, retry)
             else -> Unavailable("alert.detail.missing", R.drawable.ic_bell_slash, R.string.alerts_empty_title,
                 stringResource(R.string.alerts_empty_message))
         }

@@ -360,7 +360,11 @@
     <string name="display_financial_current">Trenutno: %1$s</string>
     <string name="display_financial_green_short" formatted="false">zelena rast / crvena pad</string>
     <string name="display_financial_red_short" formatted="false">crvena rast / zelena pad</string>
+    <string name="locale_switcher_trigger">Promijeni jezik</string>
+    <string name="locale_switcher_flag">Prebaci na %1$s</string>
+    <string name="locale_switcher_current">Trenutni jezik: %1$s</string>
     <string name="display_country" formatted="false">Država / regija</string>
+    <string name="display_country_follows">Isto kao jezik</string>
     <string name="market_context_last" formatted="false">Zadnja cijena</string>
     <string name="market_context_change" formatted="false">Promjena za 24 h</string>
     <string name="market_context_high" formatted="false">Najviša</string>
