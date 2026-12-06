@@ -35,6 +35,7 @@ class LiveConnection(
     private val onFrame: (ByteArray) -> Unit,
     private val onStatus: (LiveConnectionStatus) -> Unit = {},
     private val now: () -> Instant = Instant::now,
+    private val onDenied: () -> Unit = {},
 ) {
     private val generation = AtomicLong()
     private var job: Job? = null
@@ -62,6 +63,7 @@ class LiveConnection(
                     { active -> emit(epoch) { onSubscribed(active); onStatus(LiveConnectionStatus.SUBSCRIBED) } },
                     { bytes -> emit(epoch) { onFrame(bytes) } },
                     { status(epoch, it) },
+                    { emit(epoch) { onDenied() } },
                 ).run()
             } catch (_: TimeoutCancellationException) {
                 // A bounded ticket request timed out; a later attempt must mint a new ticket.
@@ -98,6 +100,7 @@ private class LiveAttempt(
     private val subscribed: (Set<String>) -> Unit,
     private val frame: (ByteArray) -> Unit,
     private val status: (LiveConnectionStatus) -> Unit,
+    private val denied: () -> Unit,
 ) {
     private val events = Channel<LiveEvent>(64)
     private lateinit var socket: LiveSocket
@@ -203,13 +206,22 @@ private class LiveAttempt(
         check(awaitingSubscription && !ready)
         require(body.getValue("action").jsonPrimitive.content == "subscribe")
         val result = body.getValue("status").jsonPrimitive.content
-        require(result in setOf("subscribed", "partial"))
         val accepted = topics(body, "topics")
-        val denied = topics(body, "denied_topics")
+        val rejected = topics(body, "denied_topics")
         val registered = topics(body, "active_subscriptions")
-        require(accepted.isNotEmpty() && accepted.intersect(denied).isEmpty())
-        require(accepted + denied == active && registered == accepted)
-        require((result == "partial") == denied.isNotEmpty())
+        require(accepted.intersect(rejected).isEmpty())
+        require(accepted + rejected == active && registered == accepted)
+        when (result) {
+            "subscribed" -> require(accepted.isNotEmpty() && rejected.isEmpty())
+            "partial" -> require(accepted.isNotEmpty() && rejected.isNotEmpty())
+            "denied" -> require(accepted.isEmpty())
+            "no_topics" -> require(active.isEmpty())
+            else -> throw IllegalArgumentException("Unexpected live subscription status")
+        }
+        if (accepted.isEmpty()) {
+            if (requested.isNotEmpty()) denied()
+            throw IOException("All live topics denied")
+        }
         active = accepted
         awaitingSubscription = false
         ready = true
