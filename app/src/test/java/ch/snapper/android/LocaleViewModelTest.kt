@@ -62,6 +62,33 @@ class LocaleViewModelTest {
         } finally { models.clear(); Dispatchers.resetMain() }
     }
 
+    @Test fun localeChosenWhileAFinancialColorWriteIsInFlightIsNeverSplit() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        val models = ViewModelStore()
+        try {
+            val settings = Settings()
+            val model = SnapperViewModel(settings, { error("No session expected") }, "", false)
+            models.put("display", model)
+            advanceUntilIdle()
+            val colorGate = CompletableDeferred<Unit>()
+            val localeGate = CompletableDeferred<Unit>()
+            settings.colorGate = colorGate
+            settings.localeGate = localeGate
+            model.selectFinancialColor(FinancialColorPreference.RISING_GREEN)
+            runCurrent()
+            assertEquals(DisplayPreferences("pl", FinancialColorPreference.RISING_GREEN), settings.preferences.value.displayPreferences)
+            model.selectLocale("jp")
+            runCurrent()
+            localeGate.complete(Unit)
+            runCurrent()
+            assertEquals("pl", settings.preferences.value.displayPreferences.countryCode)
+            colorGate.complete(Unit)
+            advanceUntilIdle()
+            assertEquals(DisplayPreferences("jp", FinancialColorPreference.RISING_GREEN), model.state.value.displayPreferences)
+            assertEquals("ja", model.state.value.language)
+        } finally { models.clear(); Dispatchers.resetMain() }
+    }
+
     @Test fun failedPersistenceDoesNotPublishAnUncommittedLocale() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val models = ViewModelStore()
@@ -86,11 +113,14 @@ class LocaleViewModelTest {
     private class Settings : SettingsStore {
         override val preferences = MutableStateFlow(ClientPreferences(null).withLocale("pl"))
         var gate: CompletableDeferred<Unit>? = null
+        var colorGate: CompletableDeferred<Unit>? = null
+        var localeGate: CompletableDeferred<Unit>? = null
         var writes = 0
         var fail = false
         override suspend fun setBackendUrl(origin: String) { error("Unexpected backend change") }
         override suspend fun setLocale(code: String) {
             gate?.await()
+            localeGate?.await()
             if (fail) throw IOException("Unavailable")
             writes++
             preferences.value = preferences.value.withLocale(code)
@@ -100,6 +130,7 @@ class LocaleViewModelTest {
             if (fail) throw IOException("Unavailable")
             val updated = transform(preferences.value.displayPreferences).copy(countryCode = preferences.value.displayPreferences.countryCode)
             preferences.value = preferences.value.copy(displayPreferences = updated)
+            colorGate?.await()
             return updated
         }
     }

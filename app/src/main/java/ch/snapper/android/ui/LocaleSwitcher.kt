@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -31,10 +32,13 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.selected
+import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import ch.snapper.android.R
 import ch.snapper.android.data.DisplayCountries
 import ch.snapper.android.data.DisplayCountry
@@ -52,13 +56,18 @@ internal fun LocaleSwitcher(code: String, onSelect: (String) -> Unit) {
     var presented by rememberSaveable { mutableStateOf(false) }
     val current = DisplayCountries.find(code)
     val trigger = stringResource(R.string.locale_switcher_trigger)
+    val name = current?.nativeName ?: stringResource(R.string.system_default)
     Surface(onClick = { presented = true }, shape = RoundedCornerShape(8.dp), color = MaterialTheme.colorScheme.surfaceVariant,
-        modifier = Modifier.testTag("locale.switcher.trigger").semantics { contentDescription = trigger }) {
+        modifier = Modifier.testTag("locale.switcher.trigger").semantics {
+            role = Role.Button
+            contentDescription = trigger
+            stateDescription = name
+        }) {
         Row(Modifier.padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             current?.let { Text(it.flagEmoji, style = MaterialTheme.typography.titleMedium) }
-            Text(current?.nativeName ?: stringResource(R.string.system_default), style = MaterialTheme.typography.bodyMedium,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(name, style = MaterialTheme.typography.bodyMedium, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f, fill = false))
             Text("▾", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
@@ -71,8 +80,9 @@ internal fun LocaleSwitcher(code: String, onSelect: (String) -> Unit) {
 private fun LocaleSwitcherDialog(current: DisplayCountry?, onDismiss: () -> Unit, onSelect: (String) -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     val display: Locale = LocalConfiguration.current.locales[0]
-    Dialog(onDismissRequest = onDismiss) {
-        Surface(shape = RoundedCornerShape(12.dp), modifier = Modifier.heightIn(max = 560.dp).testTag("locale.options")) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp)
+            .widthIn(max = 420.dp).heightIn(max = 560.dp).testTag("locale.options")) {
             Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 OutlinedTextField(value = query, onValueChange = { query = it }, singleLine = true,
                     label = { Text(stringResource(R.string.language)) }, modifier = Modifier.fillMaxWidth().testTag("locale.search"))
@@ -107,7 +117,7 @@ private fun localeCellLabel(country: DisplayCountry, current: DisplayCountry?, d
 private fun LocaleCell(country: DisplayCountry?, label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(6.dp)
     val background = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.2f) else Color.Transparent
-    Row(modifier.background(background, shape)
+    Row(modifier.heightIn(min = 48.dp).background(background, shape)
         .clickable(role = Role.Button, onClick = onClick)
         .semantics(mergeDescendants = true) { this.selected = selected; if (country != null) contentDescription = label }
         .padding(horizontal = 8.dp, vertical = 8.dp)

@@ -60,6 +60,14 @@ class LocaleSelectionTest {
         assertTrue(LocaleSelection.filter("no match at all", Locale.ENGLISH).isEmpty())
     }
 
+    @Test fun searchStillMatchesLanguageNamesNativeAndLocalized() {
+        assertEquals(listOf("us"), LocaleSelection.filter("English", Locale.ENGLISH).map { it.code })
+        assertEquals(listOf("pl"), LocaleSelection.filter("Polski", Locale.ENGLISH).map { it.code })
+        assertEquals(listOf("ae"), LocaleSelection.filter("Arabic", Locale.ENGLISH).map { it.code })
+        assertEquals(listOf("jp"), LocaleSelection.filter("日本語", Locale.ENGLISH).map { it.code })
+        assertEquals(listOf("cn", "hk"), LocaleSelection.filter("Chinese", Locale.ENGLISH).map { it.code })
+    }
+
     @Test fun flagsAreRegionalIndicatorPairs() {
         assertEquals("🇵🇱", DisplayCountries.find("pl")?.flagEmoji)
         assertEquals("🇮🇸", DisplayCountries.find("is")?.flagEmoji)

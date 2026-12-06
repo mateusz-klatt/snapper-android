@@ -2,6 +2,8 @@ package ch.snapper.android.ui
 
 import android.content.Context
 import android.content.res.Configuration
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createAndroidComposeRule
 import androidx.compose.ui.unit.LayoutDirection
@@ -43,16 +45,29 @@ class LocaleSwitcherIntegrationTest {
         val systemDefault = localizedContext("").getString(R.string.system_default)
         compose.waitUntil(10_000) { compose.onAllNodesWithTag("locale.switcher.trigger").fetchSemanticsNodes().isNotEmpty() }
         compose.onNodeWithTag("locale.switcher.trigger").assertTextContains(systemDefault, substring = true)
+        assertTriggerAnnounces(systemDefault)
 
         choose("de", "de")
-        compose.onNodeWithTag("locale.switcher.trigger").assertTextContains(requireNotNull(DisplayCountries.find("de")).nativeName, substring = true)
+        val germany = requireNotNull(DisplayCountries.find("de")).nativeName
+        compose.onNodeWithTag("locale.switcher.trigger").assertTextContains(germany, substring = true)
+        assertTriggerAnnounces(germany)
         compose.activityRule.scenario.recreate()
         assertLocalizedUsername("de")
         assertEquals("de", stored().displayPreferences.countryCode)
 
+        choose("hk", "zh-Hant")
+        compose.activityRule.scenario.recreate()
+        assertLocalizedUsername("zh-Hant")
+        assertEquals("zh-Hant", stored().language)
+
         choose("ae", "ar")
-        assertEquals(LayoutDirection.Rtl, compose.onNodeWithTag("login.username").fetchSemanticsNode().layoutInfo.layoutDirection)
-        assertEquals(LayoutDirection.Rtl, compose.onNodeWithTag("locale.switcher.trigger").fetchSemanticsNode().layoutInfo.layoutDirection)
+        assertDirection(LayoutDirection.Rtl)
+        compose.activityRule.scenario.recreate()
+        assertLocalizedUsername("ar")
+        assertDirection(LayoutDirection.Rtl)
+
+        choose("us", "en")
+        assertDirection(LayoutDirection.Ltr)
 
         compose.onNodeWithTag("locale.switcher.trigger").performScrollTo().performClick()
         compose.onNodeWithTag("locale.option.default").assertIsNotSelected().performClick()
@@ -60,6 +75,18 @@ class LocaleSwitcherIntegrationTest {
         assertLocalizedUsername("")
         compose.waitUntil(10_000) {
             compose.onAllNodes(hasTestTag("locale.switcher.trigger") and hasText(systemDefault, substring = true)).fetchSemanticsNodes().isNotEmpty()
+        }
+    }
+
+    private fun assertTriggerAnnounces(name: String) {
+        compose.onNodeWithTag("locale.switcher.trigger")
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
+            .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, name))
+    }
+
+    private fun assertDirection(direction: LayoutDirection) {
+        listOf("login.username", "locale.switcher.trigger").forEach {
+            assertEquals(direction, compose.onNodeWithTag(it).fetchSemanticsNode().layoutInfo.layoutDirection)
         }
     }
 

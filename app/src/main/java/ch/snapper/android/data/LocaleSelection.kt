@@ -40,12 +40,17 @@ object LocaleSelection {
         return explicit?.let(::countryFor)?.code.orEmpty()
     }
 
-    /** Search by code, catalog tag, native name, or the name in [displayLanguage], in grid order. */
+    /**
+     * Search, in grid order, by country code, catalog tag, the country's native and [displayLanguage] names, and the
+     * catalog language's native and [displayLanguage] names, so the former Language picker's queries still match.
+     */
     fun filter(query: String, displayLanguage: Locale): List<DisplayCountry> {
         val needle = query.trim()
         if (needle.isEmpty()) return gridOrder
         return gridOrder.filter { country ->
-            listOf(country.code, country.catalogLanguage, country.nativeName, country.localizedName(displayLanguage))
+            val language = Locale.forLanguageTag(country.catalogLanguage)
+            listOf(country.code, country.catalogLanguage, country.nativeName, country.localizedName(displayLanguage),
+                language.getDisplayName(language), language.getDisplayName(displayLanguage))
                 .any { it.contains(needle, ignoreCase = true) }
         }
     }

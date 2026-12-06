@@ -72,8 +72,8 @@ class SnapperViewModel(
     private val pendingOrders: PendingOrderStore = PendingOrderStore(MemoryPendingSlots(), kotlinx.coroutines.Dispatchers.Unconfined),
     private val deviceLanguages: () -> List<Locale> = { listOf(Locale.getDefault()) },
 ) : ViewModel() {
-    private val languagePreferenceMutex = kotlinx.coroutines.sync.Mutex()
-    private val displayPreferenceMutex = kotlinx.coroutines.sync.Mutex()
+    /** Serializes every locale and display preference write so the combined locale is never split. */
+    private val preferenceMutex = kotlinx.coroutines.sync.Mutex()
     private val mutableState = MutableStateFlow(AppUiState(accountLanguageReady = false, home = HomeState(now = clock.instant())))
     val state = mutableState.asStateFlow()
     private var session: SessionClient? = null
@@ -710,7 +710,7 @@ class SnapperViewModel(
     fun selectLocale(code: String) {
         if (!ch.snapper.android.data.LocaleSelection.isValid(code)) return
         viewModelScope.launch {
-            languagePreferenceMutex.withLock {
+            preferenceMutex.withLock {
                 try {
                     settings.setLocale(code)
                     val language = ch.snapper.android.data.LocaleSelection.languageOf(code)
@@ -729,14 +729,13 @@ class SnapperViewModel(
 
     private fun updateDisplayPreferences(transform: (ch.snapper.android.data.DisplayPreferences) -> ch.snapper.android.data.DisplayPreferences) {
         viewModelScope.launch {
-            displayPreferenceMutex.lock()
-            try {
-                val committed = settings.updateDisplayPreferences(transform)
-                mutableState.update { it.copy(displayPreferences = committed) }
-            } catch (_: IOException) {
-                mutableState.update { it.copy(error = UiError.SERVICE) }
-            } finally {
-                displayPreferenceMutex.unlock()
+            preferenceMutex.withLock {
+                try {
+                    val committed = settings.updateDisplayPreferences(transform)
+                    mutableState.update { it.copy(displayPreferences = it.displayPreferences.copy(financialColor = committed.financialColor)) }
+                } catch (_: IOException) {
+                    mutableState.update { it.copy(error = UiError.SERVICE) }
+                }
             }
         }
     }
