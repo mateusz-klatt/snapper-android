@@ -74,8 +74,7 @@ internal fun LazyListScope.alertsScreen(
  * state with Retry; an alert that is not (or no longer) in a loaded snapshot shows the empty state ([alertDetailPhase]).
  */
 internal fun LazyListScope.alertDetailScreen(state: AppUiState, publicId: String?, retry: () -> Unit) {
-    val alert = state.snapshot?.alerts?.firstOrNull { it.publicId == publicId }
-        ?: state.push.opened?.takeIf { it.alert.publicId == publicId && it.belongsTo(state.user, state.backendUrl) }?.alert
+    val alert = alertDetailTarget(state, publicId)
     val phase = alertDetailPhase(state, publicId)
     item(key = "alert.detail") {
         when {

@@ -5,6 +5,7 @@ import ch.snapper.android.UiError
 import ch.snapper.android.data.AlertDto
 import ch.snapper.android.data.DashboardSnapshot
 import ch.snapper.android.data.UserDto
+import ch.snapper.android.features.push.PushOpened
 import ch.snapper.android.features.system.SystemFeed
 import ch.snapper.android.features.system.SystemFeedState
 import ch.snapper.android.features.system.SystemState
@@ -69,6 +70,27 @@ class NavRestoreTest {
         assertEquals(DetailPhase.FAILED, alertDetailPhase(signedIn, "alert-a"))
         assertEquals(DetailPhase.FAILED, alertDetailPhase(signedIn.copy(error = UiError.SERVICE), "alert-a"))
         assertEquals(DetailPhase.FAILED, alertDetailPhase(signedIn.copy(error = UiError.NETWORK), "alert-a"))
+    }
+
+    @Test fun aTappedPushAlertShowsThroughAFailedRestoreButNeverForAnotherActor() {
+        val alice = user("read:notifications")
+        val pushed = AlertDto("alert-a", "2026-12-06T12:00:00Z", "order_filled", "high", false, "Filled", "Order filled")
+        val opened = PushOpened(pushed, backend, alice.publicId, alice.delegatePublicId)
+        val failed = AppUiState(backendUrl = backend, user = alice, isRestoring = false, error = UiError.NETWORK)
+        val tapped = failed.copy(push = failed.push.copy(opened = opened))
+        assertEquals(pushed, alertDetailTarget(tapped, "alert-a"))
+        assertEquals(DetailPhase.READY, alertDetailPhase(tapped, "alert-a"))
+        assertEquals(DetailPhase.READY, alertDetailPhase(tapped.copy(isRestoring = true, restorePending = true), "alert-a"))
+        assertEquals(null, alertDetailTarget(tapped, "alert-b"))
+        assertEquals(DetailPhase.FAILED, alertDetailPhase(tapped, "alert-b"))
+
+        val otherActor = failed.copy(push = failed.push.copy(opened = opened.copy(actorPublicId = "user-2")))
+        assertEquals(null, alertDetailTarget(otherActor, "alert-a"))
+        assertEquals(DetailPhase.FAILED, alertDetailPhase(otherActor, "alert-a"))
+        val otherBackend = failed.copy(push = failed.push.copy(opened = opened.copy(backend = "https://other.example")))
+        assertEquals(DetailPhase.FAILED, alertDetailPhase(otherBackend, "alert-a"))
+        val loadedWithout = otherActor.copy(error = null, snapshot = DashboardSnapshot(alice, emptyList(), emptyList(), emptyList(), emptyList()))
+        assertEquals(DetailPhase.EMPTY, alertDetailPhase(loadedWithout, "alert-a"))
     }
 
     @Test fun restoredSystemDetailKeepsTheStackAndShowsLoadingBeforeItsFirstLoad() {

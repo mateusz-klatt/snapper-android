@@ -4,6 +4,7 @@ import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import ch.snapper.android.AppUiState
 import ch.snapper.android.R
+import ch.snapper.android.data.AlertDto
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.features.access.Capabilities
 import ch.snapper.android.features.access.Surface
@@ -267,12 +268,20 @@ internal enum class DetailPhase { NONE, LOADING, FAILED, EMPTY, READY }
 internal fun AppUiState.settling(): Boolean = isLoading || isRestoring || restorePending
 
 /**
+ * The alert Alert Detail shows: the snapshot's, else the one a notification tap opened for this same session (#64), so a
+ * pushed alert shows at once even while a restore is still settling or has failed. Another actor's tap never shows.
+ */
+internal fun alertDetailTarget(state: AppUiState, publicId: String?): AlertDto? =
+    state.snapshot?.alerts?.firstOrNull { it.publicId == publicId }
+        ?: state.push.opened?.takeIf { it.alert.publicId == publicId && it.belongsTo(state.user, state.backendUrl) }?.alert
+
+/**
  * Alert Detail: the alert once found; loading only while the session or snapshot is still [settling]; not-found
  * ([EMPTY]) only when a loaded snapshot lacks it. A load that settled without a snapshot, failed or silently skipped,
  * is [FAILED] with Retry, never an endless spinner or a false not-found (#63 review).
  */
 internal fun alertDetailPhase(state: AppUiState, publicId: String?): DetailPhase = when {
-    state.snapshot?.alerts?.any { it.publicId == publicId } == true -> DetailPhase.READY
+    alertDetailTarget(state, publicId) != null -> DetailPhase.READY
     state.settling() -> DetailPhase.LOADING
     state.snapshot != null -> DetailPhase.EMPTY
     else -> DetailPhase.FAILED
