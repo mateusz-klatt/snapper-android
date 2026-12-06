@@ -5,6 +5,7 @@ import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import ch.snapper.android.data.*
+import java.util.Locale
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -36,7 +37,8 @@ class DisplaySettingsTest {
             stringPreferencesKey("backend_origin") to "https://snapper.example")
         val settings = DataStoreSettings(memory)
         val restored = settings.preferences.first()
-        assertEquals(DisplayPreferences("pl"), restored.displayPreferences)
+        assertEquals(DisplayPreferences(""), restored.displayPreferences)
+        assertEquals("US", restored.displayPreferences.formattingLocale(Locale.US).country)
         assertEquals("pl", restored.language)
         assertEquals("https://snapper.example", restored.backendUrl)
         settings.setLocale("hk")

@@ -6,6 +6,7 @@ import androidx.datastore.preferences.core.mutablePreferencesOf
 import androidx.datastore.preferences.core.stringPreferencesKey
 import ch.snapper.android.data.DisplayPreferences
 import ch.snapper.android.data.LocaleSelection
+import java.util.Locale
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
@@ -44,7 +45,7 @@ class LocaleSettingsTest {
         assertEquals("jp", mismatched[stringPreferencesKey("display_country")])
         val languageOnly = LegacyLocaleMigration { "en" }.migrate(mutablePreferencesOf(stringPreferencesKey("language") to "pl"))
         assertEquals("pl", languageOnly[stringPreferencesKey("locale")])
-        assertEquals("pl", languageOnly[stringPreferencesKey("display_country")])
+        assertEquals("", languageOnly[stringPreferencesKey("display_country")])
         val deviceRegion = LegacyLocaleMigration { "en" }.migrate(mutablePreferencesOf(stringPreferencesKey("language") to "pl",
             stringPreferencesKey("display_country") to ""))
         assertEquals("", DataStoreSettings(MemoryPreferences(deviceRegion)) { "en" }.preferences.first().displayPreferences.countryCode)
@@ -70,6 +71,29 @@ class LocaleSettingsTest {
         assertEquals("", fresh[stringPreferencesKey("locale")])
         assertEquals("", fresh[stringPreferencesKey("language")])
         migration.cleanUp()
+    }
+
+    @Test fun missingOrInvalidLegacyCountryKeepsDeviceFormattingThroughTheMigration() = runTest {
+        val missing = mutablePreferencesOf(stringPreferencesKey("language") to "pl")
+        val invalid = mutablePreferencesOf(stringPreferencesKey("language") to "pl", stringPreferencesKey("display_country") to "PL")
+        for (legacy in listOf(missing, invalid)) {
+            val unmigrated = DataStoreSettings(MemoryPreferences(legacy)) { "en" }.preferences.first()
+            assertEquals("pl", unmigrated.language)
+            assertEquals("", unmigrated.displayPreferences.countryCode)
+            assertEquals("US", unmigrated.displayPreferences.formattingLocale(Locale.US).country)
+            val migrated = LegacyLocaleMigration { "en" }.migrate(legacy)
+            assertEquals("pl", migrated[stringPreferencesKey("locale")])
+            assertEquals("", migrated[stringPreferencesKey("display_country")])
+            val restored = DataStoreSettings(MemoryPreferences(migrated)) { "en" }.preferences.first()
+            assertEquals("pl", restored.language)
+            assertEquals("", restored.displayPreferences.countryCode)
+            assertEquals("US", restored.displayPreferences.formattingLocale(Locale.US).country)
+        }
+        val migratedWithoutCountry = mutablePreferencesOf(stringPreferencesKey("locale") to "pl", stringPreferencesKey("language") to "pl")
+        assertEquals("", DataStoreSettings(MemoryPreferences(migratedWithoutCountry)) { "en" }.preferences.first().displayPreferences.countryCode)
+        val fresh = DataStoreSettings(MemoryPreferences()) { "en" }
+        fresh.setLocale("pl")
+        assertEquals("pl", fresh.preferences.first().displayPreferences.countryCode)
     }
 
     @Test fun formattingRegionOverrideSurvivesRestartAndLocaleChangeResetsItToFollow() = runTest {

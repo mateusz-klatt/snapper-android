@@ -54,9 +54,12 @@ internal object LocaleKeys {
         ?.takeIf(LocaleSelection::isValid)
         ?: if (values.contains(locale)) "" else LocaleSelection.migrate(values[language].orEmpty(), values[country].orEmpty(), deviceLanguage())
 
-    /** The formatting region: a valid stored [country] (also before migration, the legacy choice), else the locale. */
-    fun readCountry(values: Preferences, localeCode: String): String =
-        values[country]?.takeIf(LocaleSelection::isValid) ?: localeCode
+    /**
+     * The formatting region: a valid stored [country], before migration the legacy choice. A missing or invalid value
+     * is "" (the device's region), exactly as the separate Country setting always read it, so a migrated user's
+     * number, date and currency formats never change.
+     */
+    fun readCountry(values: Preferences): String = values[country]?.takeIf(LocaleSelection::isValid).orEmpty()
 
     /** Writes [code] and its catalog mirror; the region becomes [region], by default following [code]. */
     fun write(values: MutablePreferences, code: String, region: String = code) {
@@ -69,14 +72,14 @@ internal object LocaleKeys {
 
 /**
  * One-time fold of the separate Language and Country keys into the combined [LocaleKeys.locale] key. The legacy
- * country is kept as the formatting region (an override unless it equals the new locale), so neither the visible
- * language nor the number, date and currency formats change on upgrade.
+ * country is kept as the formatting region (an override unless it equals the new locale), and a missing or invalid one
+ * stays "" (the device's region), so neither the visible language nor the number, date and currency formats change.
  */
 internal class LegacyLocaleMigration(private val deviceLanguage: () -> String) : DataMigration<Preferences> {
     override suspend fun shouldMigrate(currentData: Preferences): Boolean = !currentData.contains(LocaleKeys.locale)
     override suspend fun migrate(currentData: Preferences): Preferences = currentData.toMutablePreferences().apply {
         val code = LocaleKeys.read(currentData, deviceLanguage)
-        LocaleKeys.write(this, code, LocaleKeys.readCountry(currentData, code))
+        LocaleKeys.write(this, code, LocaleKeys.readCountry(currentData))
     }
     override suspend fun cleanUp() = Unit
 }
@@ -103,7 +106,7 @@ class DataStoreSettings internal constructor(
     private fun locale(values: Preferences): String = LocaleKeys.read(values, deviceLanguage)
 
     private fun displayPreferences(values: Preferences): DisplayPreferences = DisplayPreferences(
-        countryCode = LocaleKeys.readCountry(values, locale(values)),
+        countryCode = LocaleKeys.readCountry(values),
         financialColor = values[financialColorKey]?.let(FinancialColorPreference::parse) ?: FinancialColorPreference.AUTO,
     )
 
