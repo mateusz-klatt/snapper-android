@@ -6,6 +6,7 @@ import ch.snapper.android.R
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.features.access.Capabilities
 import ch.snapper.android.features.access.Surface
+import ch.snapper.android.features.push.PushOpened
 import ch.snapper.android.features.system.SystemFeed
 import java.net.URLDecoder
 import java.net.URLEncoder
@@ -76,12 +77,6 @@ internal fun Route.Companion.allowed(user: UserDto?): Set<Route> = Route.entries
  * One screen on a stack. [id] is unique per pushed entry, so its saved scroll state never leaks to a later push. [key]
  * names the record a detail screen shows, such as the alert public id of [Route.ALERT_DETAIL].
  */
-/**
- * Whether a focused push alert may scroll the visible list to the top: only once Alerts is the current screen, so the
- * tab that was showing when the push arrived keeps its scroll offset (#34).
- */
-internal fun scrollsToFocusedAlert(current: Route, focusedAlert: Boolean): Boolean = focusedAlert && current == Route.ALERTS
-
 internal data class NavEntry(val route: Route, val id: Long, val key: String? = null)
 
 /**
@@ -122,6 +117,19 @@ internal data class NavStacks(
     fun showAlert(publicId: String): NavStacks = copy(selected = Route.ALERTS, stacks = stacks - Route.ALERTS).push(Route.ALERT_DETAIL, publicId)
 
     fun pop(): NavStacks = if (canPop) copy(stacks = stacks + (selected to entries().dropLast(1))) else this
+
+    /**
+     * Routes a notification tap like iOS `MainTabView.consumePendingDeepLink`: [showAlert] for the tapped alert when it
+     * is still waiting to be routed, was opened for the signed-in [user] on [backendUrl], and [user] may read alerts
+     * (`read:notifications`, the [Route.ALERTS] gate). Anything else leaves the stacks as they are, so a tap that belongs
+     * to another account, or to a screen this session may not open, never opens it.
+     */
+    fun openPushed(opened: PushOpened?, user: UserDto?, backendUrl: String): NavStacks =
+        if (opened != null && !opened.routed && opened.belongsTo(user, backendUrl) && Route.ALERT_DETAIL.isAllowed(user)) {
+            showAlert(opened.alert.publicId)
+        } else {
+            this
+        }
 
     /**
      * Drops tabs that left the bar and cuts each stack at its first screen the session may no longer open. A tab opened
@@ -216,6 +224,10 @@ internal data class NavSession(val identity: String, val nav: NavStacks = NavSta
         fun decode(saved: List<String>): NavSession = NavSession(saved[0], NavStacks.decode(saved[1]), saved[2].toBoolean())
     }
 }
+
+/** Whether this tap was opened for [user] acting through the same delegate on [backendUrl]. */
+internal fun PushOpened.belongsTo(user: UserDto?, backendUrl: String): Boolean =
+    user != null && actorPublicId == user.publicId && delegatePublicId == user.delegatePublicId && backend == backendUrl
 
 /**
  * The acting identity that saved navigation belongs to: the user and the delegate it acts as, on one backend. A change

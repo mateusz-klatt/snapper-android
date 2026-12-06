@@ -120,16 +120,6 @@ class NavStacksTest {
         assertEquals(listOf(Route.SETTINGS), revoked.stack())
     }
 
-    @Test
-    fun pushAlertScrollsOnlyOnceAlertsIsTheCurrentScreen() {
-        assertTrue(scrollsToFocusedAlert(Route.ALERTS, focusedAlert = true))
-        assertFalse(scrollsToFocusedAlert(Route.ALERTS, focusedAlert = false))
-        (Route.entries - Route.ALERTS).forEach { assertFalse(scrollsToFocusedAlert(it, focusedAlert = true)) }
-        val onSignals = NavStacks().select(Route.SIGNALS)
-        assertFalse(scrollsToFocusedAlert(onSignals.current, focusedAlert = true))
-        val opened = onSignals.copy(selected = Route.ALERTS, stacks = onSignals.stacks - Route.ALERTS)
-        assertTrue(scrollsToFocusedAlert(opened.current, focusedAlert = true))
-    }
 
     @Test
     fun everyPushGetsAFreshIdAndDroppedEntriesLeaveTheLiveSet() {

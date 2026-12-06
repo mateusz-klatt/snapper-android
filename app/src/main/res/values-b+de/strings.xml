@@ -403,7 +403,7 @@
     <string name="push_rejected">Die Registrierung wurde nicht abgeschlossen. Du kannst sie erneut anfordern.</string>
     <string name="push_uncertain">Die Registrierung konnte nicht bestätigt werden. Prüfe den Status, bevor du dich erneut registrierst.</string>
     <string name="push_restart">Schließe die App und öffne sie erneut, bevor du eine andere Firebase-Konfiguration aktivierst.</string>
-    <string name="push_close">Schließen</string>
+    <string name="push_open_system_settings">Einstellungen öffnen</string>
     <string name="push_cleanup">Lokale Benachrichtigungen sind deaktiviert. Die Bereinigung auf dem Server steht noch aus; deaktiviere sie erneut, während du angemeldet bist.</string>
     <string name="home_connection_connected">Verbunden</string>
     <string name="home_connection_connecting">Verbinden…</string>
