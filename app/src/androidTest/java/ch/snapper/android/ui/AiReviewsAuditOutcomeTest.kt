@@ -51,7 +51,9 @@ class AiReviewsAuditOutcomeTest {
     }
 
     @Test fun auditOnlyReaderSeesRationaleRespondingDelegateAndNoDecisionControlsThenRevocationHidesAudit() {
-        val state = mutableStateOf(AiReviewsState(identity = identity("read:ai_reviews"), audit = listOf(audit())))
+        val approved = audit("approved-review").copy(status = "resolved_approved", decision = "approve", rationale = "within limits", instrumentPublicId = "instrument-approved",
+            strategyPublicId = "strategy-approved", respondingDelegatePublicId = "responding-approved")
+        val state = mutableStateOf(AiReviewsState(identity = identity("read:ai_reviews"), audit = listOf(audit(), approved)))
         var prepared = 0
         compose.setContent { Content(state.value, AiReviewsActions(prepare = { _, _, _ -> prepared++ })) }
         compose.onNodeWithTag("ai.segments").assertDoesNotExist()
@@ -63,6 +65,7 @@ class AiReviewsAuditOutcomeTest {
         scrollId("audit-review")
         scrollId("responding-delegate")
         scrollId("strategy-visible")
+        scroll("ai.badge.approved-review").assertTextEquals(text(R.string.ai_reviews_status_approved))
         compose.onNodeWithTag("ai.approve.audit-review").assertDoesNotExist()
         compose.onNodeWithTag("ai.reject.audit-review").assertDoesNotExist()
         compose.runOnIdle { state.value = state.value.copy(identity = identity()) }

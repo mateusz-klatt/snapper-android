@@ -35,9 +35,14 @@ internal class ActionsCoordinator(
 
     val processActions = ProcessesActions(::loadProcesses, { name, action -> processController()?.actions?.request?.invoke(name, action) },
         { processController()?.actions?.dismiss?.invoke() }, ::confirmProcess)
-    val aiActions = AiReviewsActions(::loadAiReviews, { id, decision, reason -> aiController()?.prepare(id, decision, reason) },
-        { aiController()?.confirm() }, { aiController()?.dismissConfirmation() }, { id -> aiController()?.retry(id) },
-        { segment -> aiController()?.select(segment) }, { id, text -> aiController()?.editRationale(id, text) })
+    /**
+     * Interactive callbacks reach only the controller already bound for the current context. A callback queued before a
+     * logout, user switch or revocation is inert: it never binds a controller for the new identity, so a draft, segment or
+     * decision cannot leak across users. Only [loadAiReviews] and [refreshLive] may bind lazily, behind the D9 gate.
+     */
+    val aiActions = AiReviewsActions(::loadAiReviews, { id, decision, reason -> activeAiController()?.prepare(id, decision, reason) },
+        { activeAiController()?.confirm() }, { activeAiController()?.dismissConfirmation() }, { id -> activeAiController()?.retry(id) },
+        { segment -> activeAiController()?.select(segment) }, { id, text -> activeAiController()?.editRationale(id, text) })
     val positionActions = PositionActionActions({ draft -> positionController()?.actions?.edit?.invoke(draft) },
         { positionController()?.actions?.review?.invoke() }, { positionController()?.actions?.back?.invoke() },
         { positionController()?.actions?.confirm?.invoke() }, { positionController()?.actions?.retry?.invoke() },
@@ -108,6 +113,8 @@ internal class ActionsCoordinator(
             }
         }
     }
+
+    private fun activeAiController(): AiReviewsController? = reviews?.takeIf { aiContext != null && aiContext == context() }
 
     private fun aiController(): AiReviewsController? {
         val captured = context() ?: return null

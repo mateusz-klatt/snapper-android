@@ -3,7 +3,9 @@ package ch.snapper.android.features.aireviews
 import ch.snapper.android.features.access.Surface
 import ch.snapper.android.data.*
 import ch.snapper.android.features.access.Capabilities
+import java.math.BigDecimal
 import java.time.Instant
+import java.util.Locale
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 
@@ -69,11 +71,19 @@ fun aiReviewActiveSegment(selected: AiReviewsSegment, allowed: List<AiReviewsSeg
 /** Badge tone of an audit row. Only a recorded verdict earns a financial color; every other status stays neutral. */
 enum class AiReviewBadgeTone { APPROVED, REJECTED, NEUTRAL }
 
-fun aiReviewBadgeTone(status: String): AiReviewBadgeTone = when (status.lowercase()) {
+fun aiReviewBadgeTone(status: String): AiReviewBadgeTone = when (status.lowercase(Locale.ROOT)) {
     "resolved_approved" -> AiReviewBadgeTone.APPROVED
     "resolved_rejected" -> AiReviewBadgeTone.REJECTED
     else -> AiReviewBadgeTone.NEUTRAL
 }
+
+/** The badge's financial direction: an approval reads as rising and a rejection as falling under the user's convention. */
+fun aiReviewBadgeDirection(tone: AiReviewBadgeTone, convention: FinancialColorConvention): FinancialDirectionColor =
+    financialDirectionColor(when (tone) {
+        AiReviewBadgeTone.APPROVED -> BigDecimal.ONE
+        AiReviewBadgeTone.REJECTED -> BigDecimal.ONE.negate()
+        AiReviewBadgeTone.NEUTRAL -> null
+    }, convention)
 
 /** iOS shows public ids by their first 12 characters; the full id stays in the accessibility description. */
 const val AI_REVIEW_SHORT_ID_LENGTH = 12
@@ -83,7 +93,7 @@ fun shortAiReviewId(id: String): String = id.take(AI_REVIEW_SHORT_ID_LENGTH)
 fun aiReviewExpired(deadline: String, now: Instant): Boolean =
     runCatching { Instant.parse(deadline) <= now }.getOrDefault(true)
 
-fun aiReviewVerdict(row: AiAuditReviewDto): String = when (row.status.lowercase()) {
+fun aiReviewVerdict(row: AiAuditReviewDto): String = when (row.status.lowercase(Locale.ROOT)) {
     "resolved_approved" -> "approve"
     "resolved_rejected" -> "reject"
     "timeout" -> "expired"

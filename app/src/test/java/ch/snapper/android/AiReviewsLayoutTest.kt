@@ -1,6 +1,10 @@
 package ch.snapper.android
 
-import ch.snapper.android.data.OrderScope
+import androidx.compose.ui.graphics.Color
+import ch.snapper.android.data.*
+import ch.snapper.android.ui.FinancialGreen
+import ch.snapper.android.ui.LossRed
+import ch.snapper.android.ui.aiReviewBadgeColor
 import ch.snapper.android.features.aireviews.*
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
@@ -9,6 +13,9 @@ import org.junit.Test
 class AiReviewsLayoutTest {
     private fun identity(vararg permissions: String, delegate: String? = "delegate") =
         AiReviewIdentity(OrderScope("user", "name", null, permissions.toSet()), delegate)
+
+    private fun auditRow(status: String, decision: String?) = AiAuditReviewDto("review", "strategy", "user", "desk", "wallet",
+        "instrument", "delegate", null, status, decision, null, null, 1, "2026-10-16T11:58:00Z", null, "2026-10-16T12:05:00Z")
 
     @Test fun segmentsFollowTheD9GateInIosOrder() {
         val pending = AiReviewsSegment.PENDING
@@ -41,6 +48,27 @@ class AiReviewsLayoutTest {
         assertEquals(mapOf("a" to "edited", "b" to "second"), state.drafts)
         assertEquals("", state.draft("missing"))
         assertEquals(mapOf("b" to "second"), state.withDraft("a", "").drafts)
+    }
+
+    @Test fun badgeColorFollowsTheFinancialConventionAndNeverInfersAnApproval() {
+        val neutral = Color(0xFF777777)
+        fun color(status: String, convention: FinancialColorConvention) = aiReviewBadgeColor(aiReviewBadgeTone(status), convention, neutral)
+        assertEquals(FinancialGreen, color("resolved_approved", FinancialColorConvention.RISING_GREEN))
+        assertEquals(LossRed, color("resolved_rejected", FinancialColorConvention.RISING_GREEN))
+        assertEquals(LossRed, color("resolved_approved", FinancialColorConvention.RISING_RED))
+        assertEquals(FinancialGreen, color("resolved_rejected", FinancialColorConvention.RISING_RED))
+        assertEquals(FinancialDirectionColor.GREEN, aiReviewBadgeDirection(AiReviewBadgeTone.APPROVED, FinancialColorConvention.RISING_GREEN))
+        assertEquals(FinancialDirectionColor.RED, aiReviewBadgeDirection(AiReviewBadgeTone.REJECTED, FinancialColorConvention.RISING_GREEN))
+        for (convention in FinancialColorConvention.entries) {
+            listOf("pending", "fanout_dispatched", "timeout", "superseded", "future-state").forEach { status ->
+                assertEquals("$status under $convention", neutral, color(status, convention))
+            }
+            assertEquals(FinancialDirectionColor.NEUTRAL, aiReviewBadgeDirection(AiReviewBadgeTone.NEUTRAL, convention))
+        }
+        val unknownApproved = auditRow("future-state", decision = "approve")
+        assertEquals("approve", aiReviewVerdict(unknownApproved))
+        assertEquals(neutral, color(unknownApproved.status, FinancialColorConvention.RISING_GREEN))
+        assertEquals(neutral, color(unknownApproved.status, FinancialColorConvention.RISING_RED))
     }
 
     @Test fun badgeColorsOnlyRecordedVerdictsAndIdsUseTheIosShortForm() {

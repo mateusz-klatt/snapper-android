@@ -12,6 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -20,8 +21,9 @@ import androidx.compose.ui.unit.dp
 import ch.snapper.android.R
 import ch.snapper.android.data.AiAuditReviewDto
 import ch.snapper.android.data.AiPendingReviewDto
+import ch.snapper.android.data.FinancialColorConvention
 import ch.snapper.android.features.aireviews.*
-import java.math.BigDecimal
+import java.util.Locale
 
 /** iOS-parity layout: a `Pending | Decisions` segmented control when both feeds are allowed, else the one allowed list. */
 internal fun LazyListScope.aiReviewsScreen(state: AiReviewsState, actions: AiReviewsActions) {
@@ -49,7 +51,7 @@ private fun AiReviewsSegments(state: AiReviewsState, onSelect: (AiReviewsSegment
                 shape = SegmentedButtonDefaults.itemShape(index, state.segments.size),
                 icon = {},
                 label = { Text(stringResource(segmentLabel(segment)), maxLines = 1) },
-                modifier = Modifier.testTag("ai.segment.${segment.name.lowercase()}"),
+                modifier = Modifier.testTag("ai.segment.${segment.name.lowercase(Locale.ROOT)}"),
             )
         }
     }
@@ -143,16 +145,16 @@ private fun AuditReview(row: AiAuditReviewDto) {
 /** A localized status capsule; color marks only a recorded verdict, every other status is told apart by its label. */
 @Composable
 private fun DecisionBadge(row: AiAuditReviewDto) {
-    val color = when (aiReviewBadgeTone(row.status)) {
-        AiReviewBadgeTone.APPROVED -> financialColor(BigDecimal.ONE)
-        AiReviewBadgeTone.REJECTED -> financialColor(BigDecimal.ONE.negate())
-        AiReviewBadgeTone.NEUTRAL -> MaterialTheme.colorScheme.onSurfaceVariant
-    }
+    val color = aiReviewBadgeColor(aiReviewBadgeTone(row.status), LocalFinancialColorConvention.current, MaterialTheme.colorScheme.onSurfaceVariant)
     Surface(shape = RoundedCornerShape(50), color = color.copy(alpha = 0.15f), contentColor = color) {
         Text(pendingReviewStatusLabel(row.status), style = MaterialTheme.typography.labelSmall,
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp).testTag("ai.badge.${row.reviewPublicId}"))
     }
 }
+
+/** Pure badge color: the tone's financial direction under [convention]; a neutral tone takes [neutral]. */
+internal fun aiReviewBadgeColor(tone: AiReviewBadgeTone, convention: FinancialColorConvention, neutral: Color): Color =
+    financialDirectionPaletteColor(aiReviewBadgeDirection(tone, convention), neutral)
 
 @Composable
 private fun DecisionResult(id: String, result: AiDecisionResult, state: AiReviewsState, actions: AiReviewsActions) {
@@ -215,7 +217,7 @@ private fun outcomeLabel(outcome: AiDecisionOutcome): Int = when (outcome) {
 @Composable
 private fun pendingReviewStatusLabel(raw: String): String = pendingReviewStatusLabelRes(raw)?.let { stringResource(it) } ?: raw
 
-internal fun pendingReviewStatusLabelRes(raw: String): Int? = when (raw.lowercase()) {
+internal fun pendingReviewStatusLabelRes(raw: String): Int? = when (raw.lowercase(Locale.ROOT)) {
     "pending" -> R.string.ai_reviews_pending
     "fanout_dispatched" -> R.string.ai_reviews_status_fanout_dispatched
     "resolved_approved" -> R.string.ai_reviews_status_approved
