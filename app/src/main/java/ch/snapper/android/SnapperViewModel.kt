@@ -249,7 +249,7 @@ class SnapperViewModel(
         push = push?.actions ?: PushActions(),
         loadHome = { loadHome(force = true) },
         homeVisible = ::setHomeVisible,
-        clearError = { mutableState.update { it.copy(error = null) } },
+        clearError = ::clearError,
         loadMarket = ::loadMarket,
         loadCatalog = features::loadCatalog,
         marketCatalog = features.catalogActions,
@@ -298,16 +298,46 @@ class SnapperViewModel(
             if (request != revision) return@runOperation
             val origin = preferences.backendUrl ?: defaultOrigin
             mutableState.update { it.copy(backendUrl = origin, language = preferences.language, displayPreferences = preferences.displayPreferences) }
-            if (origin.isNotBlank()) {
-                val client = currentSession()
-                val user = client.restore()
-                if (user != null && request == revision && session === client) {
-                    mutableState.update { it.copy(user = user) }
-                    live.synchronizeBinding()
-                    if (synchronizeLanguage() && request == revision && session === client) refreshSnapshot(client, request)
-                }
-            }
+            if (origin.isNotBlank()) restoreSession(request)
         }
+    }
+
+    /**
+     * Restores the saved session. Only an expired or missing session ends at the login; a failure that leaves the session
+     * unknown keeps [AppUiState.restorePending] set, so the shell keeps the restored stack and offers a retry (#46).
+     */
+    private suspend fun restoreSession(request: Long) {
+        val client = currentSession()
+        val user = try {
+            client.restore()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            val pending = error !is SessionExpiredException && !(error is HttpException && error.code() == 401)
+            if (request == revision && session === client) mutableState.update { it.copy(restorePending = pending) }
+            throw error
+        }
+        if (request != revision || session !== client) return
+        mutableState.update { it.copy(user = user, restorePending = false) }
+        if (user == null) return
+        live.synchronizeBinding()
+        if (synchronizeLanguage() && request == revision && session === client) refreshSnapshot(client, request)
+    }
+
+    private fun retryRestore() {
+        if (state.value.isLoading || !state.value.restorePending) return
+        runOperation { request -> restoreSession(request) }
+    }
+
+    /**
+     * Clears the visible error. Dismissing a pending restore (the restoring view's Sign in) also closes its generation,
+     * as [clearVisibleSession] does: a restore still in flight is cancelled and can no longer publish a user (#63 review).
+     */
+    private fun clearError() {
+        if (!state.value.restorePending) return mutableState.update { it.copy(error = null) }
+        revision++
+        operation?.cancel()
+        mutableState.update { it.copy(error = null, restorePending = false, isLoading = false, isRestoring = false) }
     }
 
     fun onForeground() {
@@ -318,7 +348,7 @@ class SnapperViewModel(
         features.setForeground(true)
         live.setForeground(true)
         updateHomeTicker()
-        if (state.value.user != null && !state.value.isLoading && !state.value.isRestoring) refresh()
+        if ((state.value.user != null || state.value.restorePending) && !state.value.isLoading && !state.value.isRestoring) refresh()
     }
 
     fun onBackground() {
@@ -464,6 +494,7 @@ class SnapperViewModel(
     }
 
     fun refresh() {
+        if (state.value.restorePending) return retryRestore()
         if (state.value.isLoading || state.value.user == null || !state.value.accountLanguageReady) return
         runOperation { request -> refreshSnapshot(currentSession(), request) }
     }
@@ -688,7 +719,7 @@ class SnapperViewModel(
         sessionObserver?.cancel()
         mutableState.update {
             it.copy(user = null, snapshot = null, market = MarketState(), home = HomeState(now = clock.instant()), error = null,
-                sessionGeneration = sessionEpoch)
+                restorePending = false, sessionGeneration = sessionEpoch)
         }
         updateHomeTicker()
     }
