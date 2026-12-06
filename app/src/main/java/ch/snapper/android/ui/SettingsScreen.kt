@@ -90,11 +90,19 @@ internal fun SettingsScreen(state: AppUiState, actions: AppActions, open: (Route
  */
 @Composable
 internal fun SettingsSection(@StringRes title: Int?, tag: String, content: @Composable ColumnScope.() -> Unit) =
-    GroupedSection(title, "settings.section.$tag", content)
+    GroupedSection(title, "settings.section.$tag", content = content)
 
-/** An iOS inset-grouped section tagged [tag], with its optional header tagged `<tag>.header`. */
+/**
+ * An iOS inset-grouped section tagged [tag], with its optional header tagged `<tag>.header` and optional footer tagged
+ * `<tag>.footer`.
+ */
 @Composable
-internal fun GroupedSection(@StringRes title: Int?, tag: String, content: @Composable ColumnScope.() -> Unit) {
+internal fun GroupedSection(
+    @StringRes title: Int?,
+    tag: String,
+    @StringRes footer: Int? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
     Column(Modifier.fillMaxWidth().testTag(tag), verticalArrangement = Arrangement.spacedBy(6.dp)) {
         title?.let {
             Text(
@@ -106,6 +114,14 @@ internal fun GroupedSection(@StringRes title: Int?, tag: String, content: @Compo
         }
         Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.surfaceContainer, modifier = Modifier.fillMaxWidth()) {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp), content = content)
+        }
+        footer?.let {
+            Text(
+                stringResource(it),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(horizontal = 16.dp).testTag("$tag.footer"),
+            )
         }
     }
 }
