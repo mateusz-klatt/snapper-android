@@ -235,7 +235,11 @@ class NavigationShellTest {
         compose.runOnIdle { assertEquals(0f, scrollOffset()) }
     }
 
-    @Test fun aTabThatLeavesTheBarReopensAtTheTop() {
+    /**
+     * A selected tab that moves into More and back keeps its stack and scroll position (#34, #62), as iOS keeps the
+     * selection under More. Before #34 the shell fell back to Home and reopened the tab at the top.
+     */
+    @Test fun aTabThatLeavesTheBarAndReturnsKeepsItsScrollPosition() {
         val direct = listOf("read:positions", "read:orders", "read:notifications")
         val state = showMutable(direct)
         compose.tapNav("nav.settings")
@@ -245,6 +249,6 @@ class NavigationShellTest {
         compose.onNodeWithTag("nav.settings").assertDoesNotExist()
         compose.runOnIdle { state.value = state.value.copy(user = user(direct)) }
         compose.tapNav("nav.settings")
-        compose.runOnIdle { assertEquals(0f, scrollOffset()) }
+        compose.runOnIdle { assertTrue(scrollOffset() > 0f) }
     }
 }
