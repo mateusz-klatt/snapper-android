@@ -244,6 +244,33 @@ class AiReviewsControllerTest {
         controller.invalidate()
     }
 
+    @Test fun rationaleDraftsAreKeyedByReviewSurviveRefreshAndClearOnlyAfterAcceptance() = runTest {
+        val other = row().copy(reviewPublicId = "other")
+        val client = Fake(row()); client.pending = { listOf(row(), other) }
+        client.submit = { response("invalid_rationale", false) }
+        val controller = AiReviewsController(this, client, { identity() }, clock)
+        controller.activate(); runCurrent()
+        controller.editRationale("review", "kept draft"); controller.editRationale("other", "second draft")
+        controller.select(AiReviewsSegment.DECISIONS)
+        controller.refresh(); runCurrent()
+        assertEquals("kept draft", controller.state.value.draft("review"))
+        assertEquals(AiReviewsSegment.DECISIONS, controller.state.value.activeSegment)
+        controller.prepare("review", "approve", controller.state.value.draft("review")); controller.confirm(); runCurrent()
+        assertEquals(AiDecisionOutcome.REJECTED, controller.state.value.results["review"]?.outcome)
+        assertEquals("kept draft", controller.state.value.draft("review"))
+        client.submit = { response() }
+        controller.prepare("other", "reject", controller.state.value.draft("other")); controller.confirm(); runCurrent()
+        assertEquals(AiDecisionPayload("reject", "second draft"), client.posts.last())
+        assertEquals("", controller.state.value.draft("other"))
+        assertFalse("other" in controller.state.value.drafts)
+        assertEquals("kept draft", controller.state.value.draft("review"))
+        controller.editRationale("review", "")
+        assertFalse("review" in controller.state.value.drafts)
+        controller.invalidate()
+        assertEquals(AiReviewsSegment.PENDING, controller.state.value.segment)
+        assertTrue(controller.state.value.drafts.isEmpty())
+    }
+
     @Test fun typedOutcomesAndAlreadyRecordedRequireMatchingDecision() {
         val intent = AiDecisionPayload("approve")
         val same = response("decision_already_recorded", true).copy(details = buildJsonObject { put("decision", "approve") })

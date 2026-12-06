@@ -27,7 +27,21 @@ data class AiReviewsState(
     val results: Map<String, AiDecisionResult> = emptyMap(), val inFlight: Set<String> = emptySet(),
     val retryable: Set<String> = emptySet(),
     val confirmation: AiDecisionIntent? = null, val now: Instant = Instant.EPOCH,
+    val segment: AiReviewsSegment = AiReviewsSegment.PENDING,
+    val drafts: Map<String, String> = emptyMap(),
 ) {
+    /** The segments this identity may see, in the iOS `Pending | Decisions` order. */
+    val segments: List<AiReviewsSegment> get() = aiReviewSegments(identity)
+
+    /** The chosen segment, or the first allowed one when permissions no longer allow the choice. */
+    val activeSegment: AiReviewsSegment? get() = aiReviewActiveSegment(segment, segments)
+
+    fun draft(reviewId: String): String = drafts[reviewId].orEmpty()
+
+    /** Holds a rationale draft per review id, so it outlives the row's composition; an empty draft is dropped. */
+    fun withDraft(reviewId: String, text: String): AiReviewsState =
+        copy(drafts = if (text.isEmpty()) drafts - reviewId else drafts + (reviewId to text))
+
     fun canDecide(row: AiPendingReviewDto): Boolean = identity?.canDecide == true &&
         row.status in setOf("pending", "fanout_dispatched") && !aiReviewExpired(row.deadline, now) &&
         row.reviewPublicId !in inFlight && row.reviewPublicId !in results
@@ -39,6 +53,32 @@ data class AiReviewsState(
     }
 
 }
+
+/** The two AI Reviews feeds, in the iOS segment order. */
+enum class AiReviewsSegment { PENDING, DECISIONS }
+
+/** Pending needs the delegate inbox; Decisions needs the `read:ai_reviews` audit. Both run under the screen's D9 gate. */
+fun aiReviewSegments(identity: AiReviewIdentity?): List<AiReviewsSegment> = buildList {
+    if (identity?.canPending == true) add(AiReviewsSegment.PENDING)
+    if (identity?.canAudit == true) add(AiReviewsSegment.DECISIONS)
+}
+
+fun aiReviewActiveSegment(selected: AiReviewsSegment, allowed: List<AiReviewsSegment>): AiReviewsSegment? =
+    selected.takeIf { it in allowed } ?: allowed.firstOrNull()
+
+/** Badge tone of an audit row. Only a recorded verdict earns a financial color; every other status stays neutral. */
+enum class AiReviewBadgeTone { APPROVED, REJECTED, NEUTRAL }
+
+fun aiReviewBadgeTone(status: String): AiReviewBadgeTone = when (status.lowercase()) {
+    "resolved_approved" -> AiReviewBadgeTone.APPROVED
+    "resolved_rejected" -> AiReviewBadgeTone.REJECTED
+    else -> AiReviewBadgeTone.NEUTRAL
+}
+
+/** iOS shows public ids by their first 12 characters; the full id stays in the accessibility description. */
+const val AI_REVIEW_SHORT_ID_LENGTH = 12
+
+fun shortAiReviewId(id: String): String = id.take(AI_REVIEW_SHORT_ID_LENGTH)
 
 fun aiReviewExpired(deadline: String, now: Instant): Boolean =
     runCatching { Instant.parse(deadline) <= now }.getOrDefault(true)
@@ -74,4 +114,6 @@ data class AiReviewsActions(
     val confirm: () -> Unit = {},
     val dismiss: () -> Unit = {},
     val retry: (String) -> Unit = {},
+    val select: (AiReviewsSegment) -> Unit = {},
+    val editRationale: (String, String) -> Unit = { _, _ -> },
 )

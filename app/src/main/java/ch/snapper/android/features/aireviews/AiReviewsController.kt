@@ -119,6 +119,10 @@ class AiReviewsController(
         mutable.value = mutable.value.copy(confirmation = intent)
     }
 
+    fun select(segment: AiReviewsSegment) { mutable.value = mutable.value.copy(segment = segment) }
+
+    fun editRationale(reviewId: String, text: String) { mutable.value = mutable.value.withDraft(reviewId, text) }
+
     fun dismissConfirmation() { mutable.value = mutable.value.copy(confirmation = null) }
 
     fun confirm() {
@@ -178,6 +182,7 @@ class AiReviewsController(
             result.copy(outcome = AiDecisionOutcome.UNKNOWN)
         } else result
         mutable.value = mutable.value.copy(inFlight = mutable.value.inFlight - id,
+            drafts = if (result.outcome == AiDecisionOutcome.ACCEPTED) mutable.value.drafts - id else mutable.value.drafts,
             results = mutable.value.results + (id to effective),
             pending = if (result.outcome in terminalOutcomes) mutable.value.pending.filterNot { it.reviewPublicId == id } else mutable.value.pending)
         if (result.outcome in terminalOutcomes) refresh()

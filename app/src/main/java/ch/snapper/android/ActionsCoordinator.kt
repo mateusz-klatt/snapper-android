@@ -36,7 +36,8 @@ internal class ActionsCoordinator(
     val processActions = ProcessesActions(::loadProcesses, { name, action -> processController()?.actions?.request?.invoke(name, action) },
         { processController()?.actions?.dismiss?.invoke() }, ::confirmProcess)
     val aiActions = AiReviewsActions(::loadAiReviews, { id, decision, reason -> aiController()?.prepare(id, decision, reason) },
-        { aiController()?.confirm() }, { aiController()?.dismissConfirmation() }, { id -> aiController()?.retry(id) })
+        { aiController()?.confirm() }, { aiController()?.dismissConfirmation() }, { id -> aiController()?.retry(id) },
+        { segment -> aiController()?.select(segment) }, { id, text -> aiController()?.editRationale(id, text) })
     val positionActions = PositionActionActions({ draft -> positionController()?.actions?.edit?.invoke(draft) },
         { positionController()?.actions?.review?.invoke() }, { positionController()?.actions?.back?.invoke() },
         { positionController()?.actions?.confirm?.invoke() }, { positionController()?.actions?.retry?.invoke() },

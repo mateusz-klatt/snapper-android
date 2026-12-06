@@ -3,6 +3,7 @@ package ch.snapper.android.ui
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -13,6 +14,8 @@ import ch.snapper.android.R
 import ch.snapper.android.data.*
 import ch.snapper.android.features.aireviews.*
 import java.time.Instant
+import java.time.ZoneId
+import java.util.Locale
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -33,6 +36,15 @@ class AiReviewsAuditOutcomeTest {
         compose.onNodeWithTag("ai.test.list").performScrollToNode(hasTestTag(tag))
         return compose.onNodeWithTag(tag)
     }
+    /** A public id renders in its 12-character iOS form, with the full id as the accessibility description. */
+    private fun scrollId(full: String) {
+        compose.onNodeWithTag("ai.test.list").performScrollToNode(hasContentDescription(full))
+        compose.onNodeWithContentDescription(full).assertIsDisplayed().assertTextEquals(full.take(12))
+    }
+    private fun AiReviewsActions.local(state: MutableState<AiReviewsState>) = copy(
+        select = { state.value = state.value.copy(segment = it) },
+        editRationale = { id, text -> state.value = state.value.withDraft(id, text) },
+    )
     private fun scrollText(value: String) {
         compose.onNodeWithTag("ai.test.list").performScrollToNode(hasText(value))
         compose.onNodeWithText(value).assertIsDisplayed()
@@ -42,27 +54,44 @@ class AiReviewsAuditOutcomeTest {
         val state = mutableStateOf(AiReviewsState(identity = identity("read:ai_reviews"), audit = listOf(audit())))
         var prepared = 0
         compose.setContent { Content(state.value, AiReviewsActions(prepare = { _, _, _ -> prepared++ })) }
+        compose.onNodeWithTag("ai.segments").assertDoesNotExist()
+        compose.onNodeWithTag("ai.badge.audit-review").assertTextEquals(text(R.string.ai_reviews_status_rejected))
+        compose.onNodeWithTag("ai.decided.audit-review")
+            .assertTextEquals(DisplayDates.format("2026-10-16T11:59:00Z", Locale.ROOT, ZoneId.systemDefault()))
         scrollText("risk limit exceeded")
-        scrollText("responding-delegate")
-        scrollText("strategy-visible")
+        scrollId("instrument-audit")
+        scrollId("audit-review")
+        scrollId("responding-delegate")
+        scrollId("strategy-visible")
         compose.onNodeWithTag("ai.approve.audit-review").assertDoesNotExist()
         compose.onNodeWithTag("ai.reject.audit-review").assertDoesNotExist()
         compose.runOnIdle { state.value = state.value.copy(identity = identity()) }
-        compose.onNodeWithText("instrument-audit").assertDoesNotExist()
-        compose.onNodeWithText("responding-delegate").assertDoesNotExist()
+        compose.onNodeWithContentDescription("instrument-audit").assertDoesNotExist()
+        compose.onNodeWithContentDescription("responding-delegate").assertDoesNotExist()
         compose.runOnIdle { assertEquals(0, prepared) }
     }
 
     @Test fun failedPendingRefreshRetainsAuditAndReadOnlyRefreshCannotSubmit() {
         val row = audit().copy(respondingDelegatePublicId = null, rationale = null, resolvedAt = null,
             status = "timeout", decision = null)
-        val state = AiReviewsState(identity = identity("read:ai_reviews", "read:signals"), audit = listOf(row),
-            pendingFailed = true, auditFailed = true)
+        val state = mutableStateOf(AiReviewsState(identity = identity("read:ai_reviews", "read:signals"), audit = listOf(row),
+            pendingFailed = true, auditFailed = true))
         var refreshes = 0
-        compose.setContent { Content(state, AiReviewsActions(refresh = { refreshes++ })) }
+        compose.setContent { Content(state.value, AiReviewsActions(refresh = { refreshes++ }).local(state)) }
+        compose.onNodeWithTag("ai.segment.pending").assertIsSelected()
+        compose.onNodeWithText(text(R.string.ai_reviews_load_failed)).assertIsDisplayed()
+        compose.onNodeWithContentDescription("selected-delegate").assertDoesNotExist()
         compose.onNodeWithText(text(R.string.refresh)).performClick()
-        scrollText("selected-delegate")
+        compose.onNodeWithTag("ai.segment.decisions").performClick().assertIsSelected()
+        compose.onNodeWithTag("ai.segment.pending").assertIsNotSelected()
+        scrollId("selected-delegate")
         scrollText(text(R.string.ai_reviews_status_timeout))
+        compose.onNodeWithTag("ai.badge.audit-review").assertTextEquals(text(R.string.ai_reviews_status_timeout))
+        compose.onNodeWithTag("ai.decided.audit-review").assertDoesNotExist()
+        compose.runOnIdle { state.value = state.value.copy(identity = identity("read:signals", "submit:ai_review_decision")) }
+        compose.onNodeWithTag("ai.segments").assertDoesNotExist()
+        compose.onNodeWithContentDescription("selected-delegate").assertDoesNotExist()
+        compose.onNodeWithText(text(R.string.ai_reviews_load_failed)).assertIsDisplayed()
         compose.onNodeWithTag("ai.confirm").assertDoesNotExist()
         compose.runOnIdle { assertEquals(1, refreshes) }
     }
@@ -133,7 +162,7 @@ class AiReviewsAuditOutcomeTest {
         }, prepare = { id, decision, rationale ->
             prepared = AiDecisionIntent(id, AiDecisionPayload(decision, rationale))
             state.value = state.value.copy(confirmation = prepared)
-        }, confirm = { confirmed++ })
+        }, confirm = { confirmed++ }).local(state)
         compose.setContent { Content(state.value, actions) }
         outcomes.keys.forEach { id -> scroll("ai.reject.$id").assertIsNotEnabled() }
         val messages = mapOf("denied" to R.string.ai_reviews_denied, "rejected" to R.string.ai_reviews_rejected,
