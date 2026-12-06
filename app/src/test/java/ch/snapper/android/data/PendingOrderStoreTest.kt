@@ -35,6 +35,13 @@ class PendingOrderStoreTest {
         synced.add(dir)
     }
     private fun files() = orders.listFiles().orEmpty().filter { it.name.endsWith(".bin") }
+    private fun tombstone(namespace: String = record.namespace) = File(orders, "pending-recovery-v1-${PendingOrderRecord.sha256(namespace)}.bin")
+    private fun pendingFile(namespace: String = record.namespace) = File(orders, "pending-create-v1-${PendingOrderRecord.sha256(namespace)}.bin")
+    private val tombstoneJson = Json { encodeDefaults = true }
+    private fun sealTombstone(namespace: String, plaintext: String, aad: ByteArray = RecoveryTombstone.aad(namespace)) {
+        orders.mkdirs()
+        tombstone(namespace).writeBytes(AesGcmPendingCipher { key }.encrypt(plaintext.encodeToByteArray(), aad))
+    }
 
     @Test fun roundTripIsEncryptedVerifiesTheWireBytesAndSyncsTheDirectoryAfterTheRename() {
         slots().write(record)
@@ -193,5 +200,137 @@ class PendingOrderStoreTest {
         assertNull(store.reserveIfEmpty(record))
         assertTrue(store.replace(record.copy(phase = PendingPhase.UNKNOWN)))
         assertTrue(store.state.value.recoveries.isEmpty())
+    }
+
+    @Test fun aRecoveryTombstoneSurvivesARestartAndStillGates() = runBlocking {
+        val before = PendingOrderStore(slots(), Dispatchers.IO)
+        before.remember(record.namespace, record.idempotencyKey, PendingOutcome.ALREADY_SUBMITTED)
+        assertTrue(tombstone().isFile)
+        assertFalse(pendingFile().exists())
+        val bytes = tombstone().readBytes().decodeToString(throwOnInvalidSequence = false)
+        assertFalse(bytes.contains("secret-key") || bytes.contains("person-a") || bytes.contains("ALREADY_SUBMITTED"))
+        assertTrue(orders.listFiles().orEmpty().none { it.name.endsWith(".tmp") })
+        val restarted = PendingOrderStore(slots(), Dispatchers.IO)
+        assertTrue(restarted.state.value.recoveries.isEmpty())
+        assertEquals(PendingLoad(null), restarted.load(record.namespace))
+        assertEquals(PendingRecovery(record.idempotencyKey, PendingOutcome.ALREADY_SUBMITTED), restarted.state.value.recoveries[record.namespace])
+    }
+
+    @Test fun acknowledgeClearsTheTombstoneFileAndOnlyTheSameKeyClearsIt() = runBlocking {
+        PendingOrderStore(slots(), Dispatchers.IO).remember(record.namespace, record.idempotencyKey, PendingOutcome.CREATED)
+        val restarted = PendingOrderStore(slots(), Dispatchers.IO)
+        assertNull(restarted.reserveIfEmpty(record("other-key")))
+        assertTrue(restarted.delete(record.namespace, "other-key"))
+        assertFalse(restarted.forget(record.namespace, "other-key"))
+        assertTrue(tombstone().isFile)
+        assertTrue(restarted.state.value.recoveries.containsKey(record.namespace))
+        assertTrue(restarted.forget(record.namespace, record.idempotencyKey))
+        assertFalse(tombstone().exists())
+        assertTrue(restarted.state.value.recoveries.isEmpty())
+        val again = PendingOrderStore(slots(), Dispatchers.IO)
+        again.load(record.namespace)
+        assertTrue(again.state.value.recoveries.isEmpty())
+    }
+
+    @Test fun aSuccessfulReplaceOrDeleteForTheSameKeyClearsTheTombstone() = runBlocking {
+        PendingOrderStore(slots(), Dispatchers.IO).remember(record.namespace, record.idempotencyKey, PendingOutcome.UNKNOWN)
+        val replaced = PendingOrderStore(slots(), Dispatchers.IO)
+        assertNull(replaced.reserveIfEmpty(record))
+        assertTrue(replaced.replace(record.copy(phase = PendingPhase.UNKNOWN)))
+        assertFalse(tombstone().exists())
+        assertTrue(replaced.state.value.recoveries.isEmpty())
+        replaced.remember(record.namespace, record.idempotencyKey, PendingOutcome.CREATED)
+        val deleted = PendingOrderStore(slots(), Dispatchers.IO)
+        assertTrue(deleted.delete(record.namespace, record.idempotencyKey))
+        assertFalse(tombstone().exists())
+        assertTrue(deleted.state.value.recoveries.isEmpty())
+    }
+
+    @Test fun aCorruptTombstoneStaysGatedAndClearLocalRecordRemovesIt() = runBlocking {
+        PendingOrderStore(slots(), Dispatchers.IO).remember(record.namespace, record.idempotencyKey, PendingOutcome.CREATED)
+        val file = tombstone()
+        file.writeBytes(file.readBytes().also { it[it.size - 1] = (it[it.size - 1].toInt() xor 1).toByte() })
+        val restarted = PendingOrderStore(slots(), Dispatchers.IO)
+        assertEquals(PendingLoad(null), restarted.load(record.namespace))
+        assertEquals(PendingRecovery.UNREADABLE, restarted.state.value.recoveries[record.namespace])
+        assertNull(restarted.reserveIfEmpty(record))
+        assertTrue(restarted.replace(record.copy(phase = PendingPhase.UNKNOWN)))
+        assertTrue(restarted.delete(record.namespace, record.idempotencyKey))
+        assertFalse(restarted.forget(record.namespace, record.idempotencyKey))
+        assertTrue(file.isFile)
+        assertEquals(PendingRecovery.UNREADABLE, restarted.state.value.recoveries[record.namespace])
+        val again = PendingOrderStore(slots(), Dispatchers.IO)
+        again.load(record.namespace)
+        assertEquals(PendingRecovery.UNREADABLE, again.state.value.recoveries[record.namespace])
+        assertTrue(again.forget(record.namespace, PendingRecovery.UNREADABLE.key))
+        assertFalse(file.exists())
+        assertTrue(again.state.value.recoveries.isEmpty())
+    }
+
+    @Test fun aTombstoneThatCannotBeRemovedKeepsGating() = runBlocking {
+        val store = PendingOrderStore(slots(), Dispatchers.IO)
+        store.remember(record.namespace, record.idempotencyKey, PendingOutcome.CREATED)
+        tombstone().delete()
+        tombstone().mkdirs()
+        File(tombstone(), "child").writeText("x")
+        assertTrue(runCatching { store.forget(record.namespace, record.idempotencyKey) }.isFailure)
+        assertTrue(store.state.value.recoveries.containsKey(record.namespace))
+    }
+
+    @Test fun aPendingRecordAndATombstoneCannotBeConfused() = runBlocking {
+        val files = slots()
+        files.write(record)
+        files.writeRecovery(record.namespace, PendingRecovery(record.idempotencyKey, PendingOutcome.CREATED))
+        val pendingBytes = pendingFile().readBytes()
+        val tombstoneBytes = tombstone().readBytes()
+        pendingFile().writeBytes(tombstoneBytes)
+        tombstone().writeBytes(pendingBytes)
+        assertTrue(files.read(record.namespace).unreadable)
+        assertEquals(PendingRecovery.UNREADABLE, files.readRecovery(record.namespace))
+        val tombstonePlain = tombstoneJson.encodeToString(RecoveryTombstone.serializer(),
+            RecoveryTombstone(RecoveryTombstone.TYPE, namespace = record.namespace, key = record.idempotencyKey, outcome = PendingOutcome.CREATED))
+        pendingFile().writeBytes(AesGcmPendingCipher { key }.encrypt(tombstonePlain.encodeToByteArray(), record.namespace.encodeToByteArray()))
+        assertTrue(files.read(record.namespace).unreadable)
+        sealTombstone(record.namespace, tombstoneJson.encodeToString(PendingOrderRecord.serializer(), record))
+        assertEquals(PendingRecovery.UNREADABLE, files.readRecovery(record.namespace))
+        sealTombstone(record.namespace, tombstonePlain.replace(RecoveryTombstone.TYPE, "pending-create"))
+        assertEquals(PendingRecovery.UNREADABLE, files.readRecovery(record.namespace))
+        sealTombstone(record.namespace, tombstonePlain, aad = record.namespace.encodeToByteArray())
+        assertEquals(PendingRecovery.UNREADABLE, files.readRecovery(record.namespace))
+        sealTombstone(record.namespace, tombstonePlain)
+        assertEquals(PendingRecovery(record.idempotencyKey, PendingOutcome.CREATED), files.readRecovery(record.namespace))
+    }
+
+    @Test fun tombstonesAreIsolatedPerNamespace() = runBlocking {
+        val otherIdentity = PendingOrderRecord.namespace("https://a.example", "person-b")
+        val otherBackend = PendingOrderRecord.namespace("https://b.example", "person-a")
+        PendingOrderStore(slots(), Dispatchers.IO).remember(record.namespace, record.idempotencyKey, PendingOutcome.REJECTED)
+        val restarted = PendingOrderStore(slots(), Dispatchers.IO)
+        restarted.load(otherIdentity)
+        restarted.load(otherBackend)
+        assertTrue(restarted.state.value.recoveries.isEmpty())
+        assertFalse(restarted.forget(otherIdentity, record.idempotencyKey))
+        assertTrue(tombstone().isFile)
+        tombstone().copyTo(tombstone(otherIdentity))
+        assertEquals(PendingRecovery.UNREADABLE, slots().readRecovery(otherIdentity))
+        assertNull(slots().readRecovery(otherBackend))
+        sealTombstone(otherBackend, tombstoneJson.encodeToString(RecoveryTombstone.serializer(),
+            RecoveryTombstone(RecoveryTombstone.TYPE, namespace = record.namespace, key = record.idempotencyKey, outcome = PendingOutcome.REJECTED)))
+        assertEquals(PendingRecovery.UNREADABLE, slots().readRecovery(otherBackend))
+        restarted.load(record.namespace)
+        assertEquals(PendingRecovery(record.idempotencyKey, PendingOutcome.REJECTED), restarted.state.value.recoveries[record.namespace])
+        assertEquals(setOf(record.namespace), restarted.state.value.recoveries.keys)
+    }
+
+    @Test fun noTombstoneKeepsTodaysBehaviourAndAFailedTombstoneWriteStillGatesInMemory() = runBlocking {
+        slots().write(record)
+        val store = PendingOrderStore(slots(), Dispatchers.IO)
+        assertEquals(PendingLoad(record), store.load(record.namespace))
+        assertTrue(store.state.value.recoveries.isEmpty())
+        assertFalse(tombstone().exists())
+        tombstone().mkdirs()
+        File(tombstone(), "child").writeText("x")
+        store.remember(record.namespace, record.idempotencyKey, PendingOutcome.CREATED)
+        assertEquals(PendingRecovery(record.idempotencyKey, PendingOutcome.CREATED), store.state.value.recoveries[record.namespace])
     }
 }
