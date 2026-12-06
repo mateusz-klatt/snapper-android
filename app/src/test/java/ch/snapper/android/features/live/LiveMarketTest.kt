@@ -190,4 +190,113 @@ class LiveMarketTest {
         assertTrue(LiveMarketReducer.reset(state).watermarks.isEmpty())
     }
 
+    private fun rest(index: Long, price: String = "1", complete: Boolean = true, sequence: Long = index): CandleDto =
+        candle(index, price).value.copy(complete = complete, timestamp = now.toString(), sessionId = "source", sequenceId = sequence)
+
+    private fun shown(vararg rows: CandleDto): LiveMarketState {
+        val state = LiveMarketReducer.select(LiveMarketState(), selection)
+        return LiveMarketReducer.snapshot(state, state.generation, rows.toList(), now)
+    }
+
+    @Test fun retryFinalizedRestCandleWinsOverProvisionalSocketUpdate() {
+        val socket = candle(1, "2")
+        var state = LiveMarketReducer.select(LiveMarketState(), selection)
+        state = LiveMarketReducer.receive(state, state.generation, socket)
+        state = LiveMarketReducer.snapshot(state, state.generation, emptyList(), now)
+        state = LiveMarketReducer.retry(state)
+        state = LiveMarketReducer.receive(state, state.generation, socket.copy(stamp = socket.stamp.copy(sequenceId = 2)))
+        val final = rest(1, "3", complete = true, sequence = 0)
+        state = LiveMarketReducer.snapshot(state, state.generation, listOf(final), now)
+        assertEquals(listOf(final), state.candles)
+        assertTrue(state.live.isEmpty())
+        val late = socket.copy(stamp = socket.stamp.copy(sequenceId = 3))
+        assertEquals(state, LiveMarketReducer.receive(state, state.generation, late))
+        var failed = LiveMarketReducer.retry(state)
+        failed = LiveMarketReducer.receive(failed, failed.generation, socket.copy(stamp = socket.stamp.copy(sequenceId = 4)))
+        failed = LiveMarketReducer.snapshotFailed(failed, failed.generation, now)
+        assertEquals(listOf(final), failed.candles)
+        assertTrue(failed.live.isEmpty())
+    }
+
+    @Test fun failedRetryKeepsLiveProvenanceSoAnEmptyRetryCannotBlankTheChart() {
+        val socket = candle(1, "2")
+        var state = LiveMarketReducer.select(LiveMarketState(), selection)
+        state = LiveMarketReducer.receive(state, state.generation, socket)
+        state = LiveMarketReducer.snapshot(state, state.generation, emptyList(), now)
+        val displayed = state.candles
+        state = LiveMarketReducer.retry(state)
+        state = LiveMarketReducer.snapshotFailed(state, state.generation, now)
+        assertEquals(displayed, state.candles)
+        assertEquals(socket, state.live[socket.openAt])
+        state = LiveMarketReducer.retry(state)
+        state = LiveMarketReducer.snapshot(state, state.generation, emptyList(), now)
+        assertEquals(displayed, state.candles)
+        assertFalse(state.snapshotFailed)
+    }
+
+    @Test fun clockMovingBackwardsCannotDropValidatedRows() {
+        val latest = rest(199)
+        var state = shown(rest(198), latest)
+        val earlier = now.minusSeconds(120)
+        state = LiveMarketReducer.retry(state)
+        val updated = latest.copy(timestamp = earlier.toString(), sequenceId = 300)
+        val unseen = rest(199).copy(openAt = now.toString())
+        state = LiveMarketReducer.snapshot(state, state.generation, listOf(rest(198), updated, unseen), earlier)
+        assertEquals(listOf(rest(198), updated), state.candles)
+        state = LiveMarketReducer.retry(state)
+        state = LiveMarketReducer.snapshotFailed(state, state.generation, earlier)
+        assertEquals(listOf(rest(198), updated), state.candles)
+    }
+
+    @Test fun chartIsRetainedDuringPendingRetry() {
+        var state = shown(rest(1), rest(2))
+        val tick = LiveMarketFrame.Tick(selection, LiveStamp("source", 5, "tick", now), BigDecimal.ONE, null, null, BigDecimal.ZERO, false, null)
+        state = LiveMarketReducer.receive(state, state.generation, tick)
+        val before = state
+        state = LiveMarketReducer.retry(state)
+        assertTrue(state.loading)
+        assertEquals(before.generation + 1, state.generation)
+        assertEquals(before.candles, state.candles)
+        assertEquals(tick, state.tick)
+        assertEquals(before.watermarks, state.watermarks)
+        state = LiveMarketReducer.receive(state, state.generation, candle(3))
+        assertEquals(before.candles, state.candles)
+        assertEquals(setOf(candle(3).openAt), state.pending.keys)
+        assertEquals(state, LiveMarketReducer.snapshot(state, before.generation, emptyList(), now))
+    }
+
+    @Test fun chartIsRetainedAfterFailedRetryAndLaterFramesApply() {
+        var state = shown(rest(1), rest(2))
+        state = LiveMarketReducer.retry(state)
+        state = LiveMarketReducer.receive(state, state.generation, candle(3, "2"))
+        state = LiveMarketReducer.snapshotFailed(state, state.generation, now)
+        assertTrue(state.snapshotFailed); assertFalse(state.loading); assertTrue(state.pending.isEmpty())
+        assertEquals(listOf(rest(1), rest(2)), state.candles.take(2))
+        assertEquals(BigDecimal("2"), state.candles.last().close)
+        state = LiveMarketReducer.receive(state, state.generation, candle(4, "4"))
+        assertEquals(4, state.candles.size)
+        assertEquals(BigDecimal("4"), state.candles.last().close)
+    }
+
+    @Test fun successfulRetryReplacesStaleRows() {
+        var state = shown(rest(1), rest(2))
+        state = LiveMarketReducer.retry(state)
+        val fresh = rest(2, "5", sequence = 20)
+        state = LiveMarketReducer.snapshot(state, state.generation, listOf(fresh, rest(3)), now)
+        assertEquals(listOf(fresh, rest(3)), state.candles)
+        assertFalse(state.loading); assertFalse(state.snapshotFailed)
+    }
+
+    @Test fun selectionChangeStillResets() {
+        var state = LiveMarketReducer.select(LiveMarketState(), selection)
+        state = LiveMarketReducer.receive(state, state.generation, candle(1))
+        state = LiveMarketReducer.snapshot(state, state.generation, listOf(rest(2)), now)
+        assertEquals(2, state.candles.size)
+        listOf(selection.copy(timeframe = "5m"), selection.copy(instrument = "ETH-USD")).forEach { other ->
+            val changed = LiveMarketReducer.select(state, other)
+            assertTrue(changed.candles.isEmpty()); assertTrue(changed.live.isEmpty())
+            assertTrue(changed.watermarks.isEmpty()); assertEquals(other, changed.selection)
+        }
+        assertEquals(LiveMarketState(), LiveMarketReducer.retry(LiveMarketState()))
+    }
 }
