@@ -360,7 +360,11 @@
     <string name="display_financial_current">လက်ရှိ: %1$s</string>
     <string name="display_financial_green_short" formatted="false">အစိမ်း တက် / အနီ ကျ</string>
     <string name="display_financial_red_short" formatted="false">အနီ တက် / အစိမ်း ကျ</string>
+    <string name="locale_switcher_trigger">ဘာသာစကားပြောင်းပါ</string>
+    <string name="locale_switcher_flag">%1$s သို့ ပြောင်းပါ</string>
+    <string name="locale_switcher_current">လက်ရှိဘာသာစကား: %1$s</string>
     <string name="display_country" formatted="false">နိုင်ငံ / ဒေသ</string>
+    <string name="display_country_follows">ဘာသာစကားအတိုင်း</string>
     <string name="market_context_last" formatted="false">နောက်ဆုံးဈေးနှုန်း</string>
     <string name="market_context_change" formatted="false">၂၄ နာရီ ပြောင်းလဲမှု</string>
     <string name="market_context_high" formatted="false">အမြင့်ဆုံး</string>
@@ -616,4 +620,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">ဝင်ရောက်နိုင်သော ဒက်စ်များ</string>
+    <string name="desk_attach_success_title">ကြည့်ရှုသူကို ထည့်ပြီးပါပြီ</string>
 </resources>

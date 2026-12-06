@@ -360,7 +360,11 @@
     <string name="display_financial_current">目前：%1$s</string>
     <string name="display_financial_green_short" formatted="false">綠漲 / 紅跌</string>
     <string name="display_financial_red_short" formatted="false">紅漲 / 綠跌</string>
+    <string name="locale_switcher_trigger">切換語言</string>
+    <string name="locale_switcher_flag">切換至 %1$s</string>
+    <string name="locale_switcher_current">目前語言：%1$s</string>
     <string name="display_country" formatted="false">國家 / 地區</string>
+    <string name="display_country_follows">與語言相同</string>
     <string name="market_context_last" formatted="false">最新價</string>
     <string name="market_context_change" formatted="false">24小時變動</string>
     <string name="market_context_high" formatted="false">最高</string>
@@ -616,4 +620,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">可取用的交易台</string>
+    <string name="desk_attach_success_title">已新增檢視者</string>
 </resources>

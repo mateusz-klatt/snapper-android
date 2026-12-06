@@ -1230,8 +1230,8 @@ private class FakeSettingsStore : SettingsStore {
     override suspend fun setBackendUrl(origin: String) {
         preferences.value = preferences.value.copy(backendUrl = origin)
     }
-    override suspend fun setLanguage(language: String) {
-        preferences.value = preferences.value.copy(language = language)
+    override suspend fun setLocale(code: String) {
+        preferences.value = preferences.value.withLocale(code)
     }
 }
 

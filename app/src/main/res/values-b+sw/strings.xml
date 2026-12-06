@@ -360,7 +360,11 @@
     <string name="display_financial_current">Kwa sasa: %1$s</string>
     <string name="display_financial_green_short" formatted="false">kijani juu / nyekundu chini</string>
     <string name="display_financial_red_short" formatted="false">nyekundu juu / kijani chini</string>
+    <string name="locale_switcher_trigger">Badili lugha</string>
+    <string name="locale_switcher_flag">Badili kwenda %1$s</string>
+    <string name="locale_switcher_current">Lugha ya sasa: %1$s</string>
     <string name="display_country" formatted="false">Nchi / eneo</string>
+    <string name="display_country_follows">Sawa na lugha</string>
     <string name="market_context_last" formatted="false">Bei ya mwisho</string>
     <string name="market_context_change" formatted="false">Mabadiliko ya saa 24</string>
     <string name="market_context_high" formatted="false">Juu</string>
@@ -617,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Madawati yanayoweza kufikiwa</string>
+    <string name="desk_attach_success_title">Mtazamaji ameongezwa</string>
 </resources>

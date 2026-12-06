@@ -360,7 +360,11 @@
     <string name="display_financial_current">Actuellement : %1$s</string>
     <string name="display_financial_green_short" formatted="false">vert hausse / rouge baisse</string>
     <string name="display_financial_red_short" formatted="false">rouge hausse / vert baisse</string>
+    <string name="locale_switcher_trigger">Changer de langue</string>
+    <string name="locale_switcher_flag">Passer en %1$s</string>
+    <string name="locale_switcher_current">Langue actuelle : %1$s</string>
     <string name="display_country" formatted="false">Pays / région</string>
+    <string name="display_country_follows">Selon la langue choisie</string>
     <string name="market_context_last" formatted="false">Dernier prix</string>
     <string name="market_context_change" formatted="false">Variation sur 24 h</string>
     <string name="market_context_high" formatted="false">Plus haut</string>
@@ -618,4 +622,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Desks accessibles</string>
+    <string name="desk_attach_success_title">Observateur ajouté</string>
 </resources>

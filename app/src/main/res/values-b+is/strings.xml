@@ -360,7 +360,11 @@
     <string name="display_financial_current">Núna: %1$s</string>
     <string name="display_financial_green_short" formatted="false">grænt hækkun / rautt lækkun</string>
     <string name="display_financial_red_short" formatted="false">rautt hækkun / grænt lækkun</string>
+    <string name="locale_switcher_trigger">Skipta um tungumál</string>
+    <string name="locale_switcher_flag">Skipta yfir í %1$s</string>
+    <string name="locale_switcher_current">Núverandi tungumál: %1$s</string>
     <string name="display_country" formatted="false">Land / svæði</string>
+    <string name="display_country_follows">Fylgja völdu tungumáli</string>
     <string name="market_context_last" formatted="false">Síðasta verð</string>
     <string name="market_context_change" formatted="false">24 klst. breyting</string>
     <string name="market_context_high" formatted="false">Hæsta</string>
@@ -617,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Aðgengileg borð</string>
+    <string name="desk_attach_success_title">Skoðanda bætt við</string>
 </resources>

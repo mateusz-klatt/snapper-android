@@ -74,8 +74,8 @@ class SnapperViewModel(
     private val pendingOrders: PendingOrderStore = PendingOrderStore(MemoryPendingSlots(), kotlinx.coroutines.Dispatchers.Unconfined),
     private val deviceLanguages: () -> List<Locale> = { listOf(Locale.getDefault()) },
 ) : ViewModel() {
-    private val languagePreferenceMutex = kotlinx.coroutines.sync.Mutex()
-    private val displayPreferenceMutex = kotlinx.coroutines.sync.Mutex()
+    /** Serializes every locale and display preference write so the combined locale is never split. */
+    private val preferenceMutex = kotlinx.coroutines.sync.Mutex()
     private val mutableState = MutableStateFlow(AppUiState(accountLanguageReady = false, home = HomeState(now = clock.instant())))
     val state = mutableState.asStateFlow()
     private var session: SessionClient? = null
@@ -244,7 +244,7 @@ class SnapperViewModel(
         selectWallet = ::selectWallet,
         logout = ::logout,
         saveBackend = ::saveBackend,
-        selectLanguage = ::selectLanguage,
+        selectLocale = ::selectLocale,
         retryAccountLanguage = accountLanguage::retry,
         push = push?.actions ?: PushActions(),
         loadHome = { loadHome(force = true) },
@@ -267,7 +267,7 @@ class SnapperViewModel(
         loadProcesses = privileged::loadProcesses,
         loadAiReviews = privileged::loadAiReviews,
         openPositionAction = privileged::openPosition,
-        selectCountry = ::selectCountry,
+        selectFormattingRegion = ::selectFormattingRegion,
         selectFinancialColor = ::selectFinancialColor,
         marketContext = features.marketContextActions,
         marketDiagnostics = features.marketDiagnosticsActions,
@@ -709,13 +709,15 @@ class SnapperViewModel(
         }
     }
 
-    fun selectLanguage(language: String) {
-        if (language.isNotEmpty() && ch.snapper.android.data.SupportedLanguages.find(language) == null) return
+    /** One combined locale (iOS `LocaleSwitcher`): a country code sets both the catalog language and the region. */
+    fun selectLocale(code: String) {
+        if (!ch.snapper.android.data.LocaleSelection.isValid(code)) return
         viewModelScope.launch {
-            languagePreferenceMutex.withLock {
+            preferenceMutex.withLock {
                 try {
-                    settings.setLanguage(language)
-                    mutableState.update { it.copy(language = language) }
+                    settings.setLocale(code)
+                    val language = ch.snapper.android.data.LocaleSelection.languageOf(code)
+                    mutableState.update { it.copy(language = language, displayPreferences = it.displayPreferences.copy(countryCode = code)) }
                     AccountLanguageResolver.resolve(language, deviceLanguages())?.let(::chooseAccountLanguage)
                 } catch (_: IOException) {
                     mutableState.update { it.copy(error = UiError.SERVICE) }
@@ -724,9 +726,23 @@ class SnapperViewModel(
         }
     }
 
-    fun selectCountry(country: String) {
-        if (country.isNotEmpty() && ch.snapper.android.data.DisplayCountries.find(country) == null) return
-        updateDisplayPreferences { it.copy(countryCode = country) }
+    /**
+     * The formatting region under the locale grid: a country code, "" for the device's region, or null to follow the
+     * locale again. It changes number, date and currency formats only, never the language.
+     */
+    fun selectFormattingRegion(code: String?) {
+        if (code != null && !ch.snapper.android.data.LocaleSelection.isValid(code)) return
+        viewModelScope.launch {
+            preferenceMutex.withLock {
+                try {
+                    val region = code ?: ch.snapper.android.data.LocaleSelection.localeOf(state.value.language)
+                    val committed = settings.updateDisplayPreferences { it.copy(countryCode = region) }
+                    mutableState.update { it.copy(displayPreferences = it.displayPreferences.copy(countryCode = committed.countryCode)) }
+                } catch (_: IOException) {
+                    mutableState.update { it.copy(error = UiError.SERVICE) }
+                }
+            }
+        }
     }
 
     fun selectFinancialColor(preference: ch.snapper.android.data.FinancialColorPreference) {
@@ -735,14 +751,13 @@ class SnapperViewModel(
 
     private fun updateDisplayPreferences(transform: (ch.snapper.android.data.DisplayPreferences) -> ch.snapper.android.data.DisplayPreferences) {
         viewModelScope.launch {
-            displayPreferenceMutex.lock()
-            try {
-                val committed = settings.updateDisplayPreferences(transform)
-                mutableState.update { it.copy(displayPreferences = committed) }
-            } catch (_: IOException) {
-                mutableState.update { it.copy(error = UiError.SERVICE) }
-            } finally {
-                displayPreferenceMutex.unlock()
+            preferenceMutex.withLock {
+                try {
+                    val committed = settings.updateDisplayPreferences(transform)
+                    mutableState.update { it.copy(displayPreferences = it.displayPreferences.copy(financialColor = committed.financialColor)) }
+                } catch (_: IOException) {
+                    mutableState.update { it.copy(error = UiError.SERVICE) }
+                }
             }
         }
     }
