@@ -93,6 +93,31 @@ class NavStacksTest {
         assertEquals(listOf(Route.MORE), background.stack(Route.MORE))
         val back = moved.normalized(Route.bar(five), Route.overflow(five), all)
         assertEquals(Route.SIGNALS, back.selected)
+        assertEquals(listOf(Route.SIGNALS, Route.MARKET), back.stack())
+        assertEquals(pushed, back.currentEntry)
+        assertEquals(listOf(Route.MORE), back.stack(Route.MORE))
+    }
+
+    @Test
+    fun tabReturningFromMoreKeepsTheStackItBuiltThere() {
+        val all = Route.entries.toSet()
+        val underMore = NavStacks(Route.MORE).push(Route.SETTINGS).push(Route.NOTIFICATIONS)
+            .normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all)
+        val prefs = underMore.currentEntry
+        val visible = Route.TABS - Route.ACCOUNTS - Route.SIGNALS
+        val back = underMore.normalized(Route.bar(visible), Route.overflow(visible), all)
+        assertEquals(Route.SETTINGS, back.selected)
+        assertEquals(listOf(Route.SETTINGS, Route.NOTIFICATIONS), back.stack())
+        assertEquals(prefs, back.currentEntry)
+        assertTrue(back.canPop)
+        assertEquals(Route.SETTINGS, back.pop().current)
+        assertEquals(listOf(Route.MORE), back.stack(Route.MORE))
+        assertEquals(back, back.normalized(Route.bar(visible), Route.overflow(visible), all))
+        val background = underMore.select(Route.HOME).normalized(Route.bar(visible), Route.overflow(visible), all)
+        assertEquals(Route.HOME, background.selected)
+        assertEquals(listOf(Route.SETTINGS, Route.NOTIFICATIONS), background.stack(Route.SETTINGS))
+        val revoked = underMore.normalized(Route.bar(visible), Route.overflow(visible), all - Route.NOTIFICATIONS)
+        assertEquals(listOf(Route.SETTINGS), revoked.stack())
     }
 
     @Test
