@@ -403,7 +403,7 @@
     <string name="push_rejected">De registratie is niet voltooid. Je kunt deze opnieuw aanvragen.</string>
     <string name="push_uncertain">De registratie kon niet worden bevestigd. Controleer de status voordat je opnieuw registreert.</string>
     <string name="push_restart">Sluit en heropen de app voordat je een andere Firebase-configuratie activeert.</string>
-    <string name="push_close">Sluiten</string>
+    <string name="push_open_system_settings">Instellingen openen</string>
     <string name="push_cleanup">Lokale meldingen zijn uitgeschakeld. Opruimen op afstand is nog in behandeling; schakel opnieuw uit terwijl je bent aangemeld om het opnieuw te proberen.</string>
     <string name="home_connection_connected">Verbonden</string>
     <string name="home_connection_connecting">Verbinden…</string>

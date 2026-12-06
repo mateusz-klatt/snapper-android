@@ -28,8 +28,6 @@ import ch.snapper.android.UiError
 import ch.snapper.android.data.AlertDto
 import ch.snapper.android.data.DashboardSnapshot
 import ch.snapper.android.data.UserDto
-import ch.snapper.android.features.push.PushActions
-import ch.snapper.android.features.push.PushState
 import java.time.Instant
 import java.util.Locale
 import org.junit.Assert.assertEquals
@@ -42,7 +40,6 @@ class AlertRecordsUiTest {
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val reader = UserDto("viewer", "viewer", "viewer", effectivePermissions = listOf("read:notifications"))
     private var refreshes = 0
-    private var dismissed = 0
 
     private fun state(alerts: List<AlertDto> = emptyList(), loading: Boolean = false, error: UiError? = null, user: UserDto = reader) =
         AppUiState(user = user, isRestoring = false, isLoading = loading, error = error,
@@ -67,11 +64,7 @@ class AlertRecordsUiTest {
     }
 
     private fun app(screen: MutableState<AppUiState>) {
-        val actions = AppActions({ _, _ -> }, { refreshes++ }, {}, {}, {}, {}, {}, { _, _, _ -> },
-            push = PushActions(dismissAlert = {
-                dismissed++
-                screen.value = screen.value.copy(push = PushState())
-            }))
+        val actions = AppActions({ _, _ -> }, { refreshes++ }, {}, {}, {}, {}, {}, { _, _, _ -> })
         compose.setContent { SnapperTheme { SnapperApp(screen.value, actions) } }
         compose.openTab("alerts")
         title(R.string.alerts_nav_title)
@@ -153,6 +146,7 @@ class AlertRecordsUiTest {
         title(R.string.alerts_detail_navtitle)
         compose.onNodeWithTag("alert.detail.a").assertIsDisplayed()
         compose.onNodeWithTag("alert.row.a").assertDoesNotExist()
+        compose.onAllNodes(hasClickAction() and hasAnyAncestor(hasTestTag("nav.list"))).assertCountEquals(0)
         val order = listOf("type", "priority", "safety", "timestamp", "thread", "source").map { bounds("alert.detail.field.$it").top }
         assertEquals(order.sorted(), order)
         compose.onNodeWithTag("alert.detail.field.safety", useUnmergedTree = true).assert(hasAnyDescendant(hasText(text(R.string.common_yes))))
@@ -185,23 +179,6 @@ class AlertRecordsUiTest {
         compose.onNodeWithText("Alert b").assertDoesNotExist()
         compose.onNodeWithTag("nav.back").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithTag("alert.row.b").assertExists()
-    }
-
-    @Test fun detailHasNoActionsAndThePushedFocusKeepsItsCloseGate() {
-        val target = alert("pushed")
-        val screen = mutableStateOf(state(listOf(alert("a"))))
-        app(screen)
-        tap("alert.row.a")
-        compose.onAllNodes(hasClickAction() and hasAnyAncestor(hasTestTag("nav.list"))).assertCountEquals(0)
-        compose.onNodeWithTag("alert.focus.close").assertDoesNotExist()
-        compose.runOnIdle { screen.value = screen.value.copy(push = PushState(alert = target)) }
-        title(R.string.alerts_nav_title)
-        compose.onNodeWithTag("nav.back").assertDoesNotExist()
-        compose.onNodeWithTag("alert.detail.pushed").assertIsDisplayed()
-        compose.onNodeWithTag("alert.row.a").assertDoesNotExist()
-        compose.onNodeWithTag("alert.focus.close").assertTextEquals(text(R.string.push_close)).performSemanticsAction(SemanticsActions.OnClick)
-        compose.onNodeWithTag("alert.row.a").assertExists()
-        compose.runOnIdle { assertEquals(1, dismissed) }
     }
 
     @Test fun detailIsPrunedWhenTheAlertsPermissionIsRevoked() {

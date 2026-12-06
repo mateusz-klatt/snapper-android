@@ -6,6 +6,7 @@ import ch.snapper.android.R
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.features.access.Capabilities
 import ch.snapper.android.features.access.Surface
+import ch.snapper.android.features.push.PushOpened
 import ch.snapper.android.features.system.SystemFeed
 import java.net.URLDecoder
 import java.net.URLEncoder
@@ -118,20 +119,47 @@ internal data class NavStacks(
     fun pop(): NavStacks = if (canPop) copy(stacks = stacks + (selected to entries().dropLast(1))) else this
 
     /**
+     * Routes a notification tap like iOS `MainTabView.consumePendingDeepLink`: [showAlert] for the tapped alert when it
+     * is still waiting to be routed, was opened for the signed-in [user] on [backendUrl], and [user] may read alerts
+     * (`read:notifications`, the [Route.ALERTS] gate). Anything else leaves the stacks as they are, so a tap that belongs
+     * to another account, or to a screen this session may not open, never opens it.
+     */
+    fun openPushed(opened: PushOpened?, user: UserDto?, backendUrl: String): NavStacks =
+        if (opened != null && !opened.routed && opened.belongsTo(user, backendUrl) && Route.ALERT_DETAIL.isAllowed(user)) {
+            showAlert(opened.alert.publicId)
+        } else {
+            this
+        }
+
+    /**
      * Drops tabs that left the bar and cuts each stack at its first screen the session may no longer open. A tab opened
-     * under [Route.MORE] that is no longer in [overflow] is re-homed: More resets to its list and, if More was showing,
-     * the tab is selected directly when it moved onto the bar.
+     * under [Route.MORE] that is no longer in [overflow] is re-homed: More resets to its list, the tab takes along the
+     * stack it built there ([returnedFromMore]), and, if More was showing, the tab is selected directly when it moved
+     * onto the bar. The reverse follows iOS too: a selected tab that moves
+     * from the bar into [overflow] stays selected under More, its stack (and so its scroll state) carried over.
      */
     fun normalized(bar: List<Route>, overflow: List<Route>, allowed: Set<Route>): NavStacks {
         val moreTab = stack(Route.MORE).getOrNull(1)
         val rehome = moreTab != null && moreTab !in overflow
         val wanted = if (rehome && selected == Route.MORE && moreTab in bar) moreTab else selected
-        val kept = if (rehome) stacks - Route.MORE else stacks
+        val kept = if (rehome && moreTab != null) stacks - Route.MORE + (moreTab to returnedFromMore(moreTab)) else stacks
+        val intoMore = wanted !in bar && wanted in overflow && Route.MORE in bar
+        val moved = if (intoMore) kept + (Route.MORE to listOf(root(Route.MORE)) + entries(wanted)) else kept
         return copy(
-            selected = if (wanted in bar) wanted else bar.firstOrNull() ?: Route.HOME,
-            stacks = kept.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it.route in allowed } },
+            selected = if (intoMore) Route.MORE else if (wanted in bar) wanted else bar.firstOrNull() ?: Route.HOME,
+            stacks = moved.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it.route in allowed } },
             tabs = bar.toSet(),
         )
+    }
+
+    /**
+     * The stack [tab] built under More, re-rooted on its own tab: a tab carried into More already starts with its root;
+     * one opened from the More list starts with that pushed entry, which its root replaces. Every entry above it keeps
+     * its id, so the current screen and its scroll state survive the return.
+     */
+    private fun returnedFromMore(tab: Route): List<NavEntry> {
+        val built = entries(Route.MORE).drop(1)
+        return if (built.firstOrNull() == root(tab)) built else listOf(root(tab)) + built.drop(1)
     }
 
     fun encode(): String = (listOf(selected.name, nextId.toString()) +
@@ -196,6 +224,10 @@ internal data class NavSession(val identity: String, val nav: NavStacks = NavSta
         fun decode(saved: List<String>): NavSession = NavSession(saved[0], NavStacks.decode(saved[1]), saved[2].toBoolean())
     }
 }
+
+/** Whether this tap was opened for [user] acting through the same delegate on [backendUrl]. */
+internal fun PushOpened.belongsTo(user: UserDto?, backendUrl: String): Boolean =
+    user != null && actorPublicId == user.publicId && delegatePublicId == user.delegatePublicId && backend == backendUrl
 
 /**
  * The acting identity that saved navigation belongs to: the user and the delegate it acts as, on one backend. A change

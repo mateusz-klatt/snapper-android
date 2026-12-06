@@ -403,7 +403,7 @@
     <string name="push_rejected">لم يكتمل التسجيل. يمكنك إعادة المحاولة يدويًا.</string>
     <string name="push_uncertain">تعذّر تأكيد التسجيل. تحقّق من الحالة قبل التسجيل مجددًا.</string>
     <string name="push_restart">أغلق التطبيق وأعد فتحه قبل تفعيل إعدادات Firebase مختلفة.</string>
-    <string name="push_close">إغلاق</string>
+    <string name="push_open_system_settings">فتح الإعدادات</string>
     <string name="push_cleanup">الإشعارات المحلية معطّلة. التنظيف عن بُعد قيد الانتظار؛ عطّلها مجددًا أثناء تسجيل الدخول لإعادة المحاولة.</string>
     <string name="home_connection_connected">متصل</string>
     <string name="home_connection_connecting">جارٍ الاتصال…</string>

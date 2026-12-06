@@ -403,7 +403,7 @@
     <string name="push_rejected">Registrácia nebola dokončená. Môžete ju ručne zopakovať.</string>
     <string name="push_uncertain">Registráciu sa nepodarilo potvrdiť. Pred ďalšou registráciou skontrolujte stav.</string>
     <string name="push_restart">Pred aktiváciou inej konfigurácie Firebase aplikáciu zatvorte a znova otvorte.</string>
-    <string name="push_close">Zavrieť</string>
+    <string name="push_open_system_settings">Otvoriť Nastavenia</string>
     <string name="push_cleanup">Miestne oznámenia sú vypnuté. Vzdialené odstránenie čaká; po prihlásení ich znova zakážte a zopakujte pokus.</string>
     <string name="home_connection_connected">Pripojené</string>
     <string name="home_connection_connecting">Pripájanie…</string>

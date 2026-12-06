@@ -403,7 +403,7 @@
     <string name="push_rejected">A regisztráció nem fejeződött be. Kézzel újrapróbálhatja.</string>
     <string name="push_uncertain">A regisztrációt nem sikerült megerősíteni. Újabb regisztráció előtt ellenőrizze az állapotot.</string>
     <string name="push_restart">Másik Firebase-konfiguráció aktiválása előtt zárja be, majd nyissa meg újra az alkalmazást.</string>
-    <string name="push_close">Bezárás</string>
+    <string name="push_open_system_settings">Beállítások megnyitása</string>
     <string name="push_cleanup">A helyi értesítések ki vannak kapcsolva. A távoli törlés függőben van; bejelentkezve tiltsa le újra az újrapróbáláshoz.</string>
     <string name="home_connection_connected">Csatlakozva</string>
     <string name="home_connection_connecting">Csatlakozás…</string>

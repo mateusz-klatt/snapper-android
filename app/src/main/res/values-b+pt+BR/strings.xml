@@ -403,7 +403,7 @@
     <string name="push_rejected">O registro não foi concluído. Você pode solicitá-lo novamente.</string>
     <string name="push_uncertain">Não foi possível confirmar o registro. Verifique o status antes de registrar novamente.</string>
     <string name="push_restart">Feche e reabra o aplicativo antes de ativar outra configuração do Firebase.</string>
-    <string name="push_close">Fechar</string>
+    <string name="push_open_system_settings">Abrir Ajustes</string>
     <string name="push_cleanup">As notificações locais estão desativadas. A limpeza remota está pendente; desative novamente com a sessão iniciada para tentar de novo.</string>
     <string name="home_connection_connected">Conectado</string>
     <string name="home_connection_connecting">Conectando…</string>

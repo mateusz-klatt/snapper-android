@@ -403,7 +403,7 @@
     <string name="push_rejected">Chưa hoàn tất đăng ký. Bạn có thể chủ động thử lại.</string>
     <string name="push_uncertain">Không thể xác nhận đăng ký. Kiểm tra trạng thái trước khi đăng ký lại.</string>
     <string name="push_restart">Đóng và mở lại ứng dụng trước khi kích hoạt cấu hình Firebase khác.</string>
-    <string name="push_close">Đóng</string>
+    <string name="push_open_system_settings">Mở Cài đặt</string>
     <string name="push_cleanup">Thông báo cục bộ đã tắt. Đang chờ dọn dẹp từ xa; tắt lần nữa khi đã đăng nhập để thử lại.</string>
     <string name="home_connection_connected">Đã kết nối</string>
     <string name="home_connection_connecting">Đang kết nối…</string>

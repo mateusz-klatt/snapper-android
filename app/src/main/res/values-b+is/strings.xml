@@ -403,7 +403,7 @@
     <string name="push_rejected">Skráningu var ekki lokið. Þú getur óskað eftir henni aftur.</string>
     <string name="push_uncertain">Ekki tókst að staðfesta skráningu. Athugaðu stöðu áður en þú skráir aftur.</string>
     <string name="push_restart">Lokaðu appinu og opnaðu það aftur áður en þú virkjar aðra Firebase-stillingu.</string>
-    <string name="push_close">Loka</string>
+    <string name="push_open_system_settings">Opna Stillingar</string>
     <string name="push_cleanup">Slökkt er á staðbundnum tilkynningum. Fjarhreinsun er í bið; óvirkjaðu aftur á meðan þú ert innskráð(ur) til að reyna aftur.</string>
     <string name="home_connection_connected">Tengt</string>
     <string name="home_connection_connecting">Tengist…</string>

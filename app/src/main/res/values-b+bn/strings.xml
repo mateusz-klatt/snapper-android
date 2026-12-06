@@ -403,7 +403,7 @@
     <string name="push_rejected">নিবন্ধন সম্পূর্ণ হয়নি। আপনি নিজে আবার চেষ্টা করতে পারেন।</string>
     <string name="push_uncertain">নিবন্ধন নিশ্চিত করা যায়নি। আবার নিবন্ধনের আগে অবস্থা দেখুন।</string>
     <string name="push_restart">ভিন্ন Firebase কনফিগারেশন চালু করার আগে অ্যাপ বন্ধ করে আবার খুলুন।</string>
-    <string name="push_close">বন্ধ করুন</string>
+    <string name="push_open_system_settings">সেটিংস খুলুন</string>
     <string name="push_cleanup">স্থানীয় বিজ্ঞপ্তি বন্ধ আছে। দূরবর্তী পরিষ্কারকরণ বাকি; আবার চেষ্টা করতে সাইন ইন থাকা অবস্থায় পুনরায় বন্ধ করুন।</string>
     <string name="home_connection_connected">সংযুক্ত</string>
     <string name="home_connection_connecting">সংযোগ হচ্ছে…</string>

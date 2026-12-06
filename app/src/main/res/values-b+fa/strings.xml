@@ -403,7 +403,7 @@
     <string name="push_rejected">ثبت کامل نشد. می‌توانید دوباره به‌صورت دستی تلاش کنید.</string>
     <string name="push_uncertain">تأیید ثبت ممکن نشد. پیش از ثبت دوباره، وضعیت را بررسی کنید.</string>
     <string name="push_restart">پیش از فعال کردن پیکربندی متفاوت Firebase، برنامه را ببندید و دوباره باز کنید.</string>
-    <string name="push_close">بستن</string>
+    <string name="push_open_system_settings">باز کردن تنظیمات</string>
     <string name="push_cleanup">اعلان‌های محلی خاموش هستند. پاک‌سازی از راه دور در انتظار است؛ برای تلاش دوباره، پس از ورود مجدداً غیرفعال کنید.</string>
     <string name="home_connection_connected">متصل</string>
     <string name="home_connection_connecting">در حال اتصال…</string>

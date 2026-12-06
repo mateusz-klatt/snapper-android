@@ -403,7 +403,7 @@
     <string name="push_rejected">Înregistrarea nu a fost finalizată. Poți reîncerca manual.</string>
     <string name="push_uncertain">Înregistrarea nu a putut fi confirmată. Verifică starea înainte de o altă înregistrare.</string>
     <string name="push_restart">Închide și redeschide aplicația înainte de a activa o altă configurație Firebase.</string>
-    <string name="push_close">Închide</string>
+    <string name="push_open_system_settings">Deschide Configurări</string>
     <string name="push_cleanup">Notificările locale sunt dezactivate. Ștergerea la distanță este în așteptare; dezactivează din nou cât timp ești conectat pentru a reîncerca.</string>
     <string name="home_connection_connected">Conectat</string>
     <string name="home_connection_connecting">Se conectează…</string>

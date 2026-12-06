@@ -403,7 +403,7 @@
     <string name="push_rejected">Reģistrācija netika pabeigta. Varat manuāli mēģināt vēlreiz.</string>
     <string name="push_uncertain">Reģistrāciju neizdevās apstiprināt. Pirms atkārtotas reģistrācijas pārbaudiet statusu.</string>
     <string name="push_restart">Pirms citas Firebase konfigurācijas aktivizēšanas aizveriet un vēlreiz atveriet lietotni.</string>
-    <string name="push_close">Aizvērt</string>
+    <string name="push_open_system_settings">Atvērt iestatījumus</string>
     <string name="push_cleanup">Lokālie paziņojumi ir izslēgti. Attālā tīrīšana gaida; lai atkārtotu, pierakstieties un atspējojiet vēlreiz.</string>
     <string name="home_connection_connected">Savienots</string>
     <string name="home_connection_connecting">Notiek savienošana…</string>

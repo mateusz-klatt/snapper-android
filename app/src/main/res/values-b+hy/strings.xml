@@ -403,7 +403,7 @@
     <string name="push_rejected">Գրանցումը չի ավարտվել։ Կարող եք ձեռքով կրկին փորձել։</string>
     <string name="push_uncertain">Չհաջողվեց հաստատել գրանցումը։ Կրկին գրանցվելուց առաջ ստուգեք կարգավիճակը։</string>
     <string name="push_restart">Փակեք և կրկին բացեք հավելվածը՝ Firebase-ի այլ կազմաձևում ակտիվացնելուց առաջ։</string>
-    <string name="push_close">Փակել</string>
+    <string name="push_open_system_settings">Բացել Կարգավորումները</string>
     <string name="push_cleanup">Տեղային ծանուցումներն անջատված են։ Հեռավար մաքրումը սպասման մեջ է․ կրկին փորձելու համար մուտք գործած վիճակում նորից անջատեք։</string>
     <string name="home_connection_connected">Միացված</string>
     <string name="home_connection_connecting">Միացում…</string>
