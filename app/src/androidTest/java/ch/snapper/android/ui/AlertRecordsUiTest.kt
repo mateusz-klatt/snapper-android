@@ -247,7 +247,7 @@ class AlertRecordsUiTest {
             MaterialTheme {
                 LazyColumn(Modifier.testTag("alerts")) {
                     alertsScreen(state(listOf(record.value)))
-                    alertDetailScreen(state(listOf(record.value)), "fallback")
+                    alertDetailScreen(state(listOf(record.value)), "fallback") {}
                 }
             }
         }

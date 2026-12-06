@@ -2,12 +2,16 @@ package ch.snapper.android.ui
 
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
+import ch.snapper.android.AppUiState
 import ch.snapper.android.R
+import ch.snapper.android.data.AlertDto
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.features.access.Capabilities
 import ch.snapper.android.features.access.Surface
 import ch.snapper.android.features.push.PushOpened
 import ch.snapper.android.features.system.SystemFeed
+import ch.snapper.android.features.system.SystemFeedState
+import ch.snapper.android.features.system.SystemState
 import java.net.URLDecoder
 import java.net.URLEncoder
 
@@ -236,3 +240,67 @@ internal fun PushOpened.belongsTo(user: UserDto?, backendUrl: String): Boolean =
  */
 internal fun navIdentity(user: UserDto?, backendUrl: String): String =
     listOf(user?.publicId, user?.delegatePublicId, backendUrl).joinToString("|") { it.orEmpty() }
+
+/** What the shell shows: the restoring view, the login, or the signed-in session. */
+internal enum class ShellPhase { RESTORING, LOGIN, SESSION }
+
+/**
+ * The login is shown only once the session is really gone: never while it restores, and never while a restore that
+ * could not reach the backend is pending a retry (#46).
+ */
+internal fun shellPhase(state: AppUiState): ShellPhase = when {
+    state.isRestoring -> ShellPhase.RESTORING
+    state.user != null -> ShellPhase.SESSION
+    state.restorePending -> ShellPhase.RESTORING
+    else -> ShellPhase.LOGIN
+}
+
+/**
+ * The saved navigation the shell keeps in [phase]: all of it while the session restores or runs (a different identity is
+ * still discarded by [NavSession.forIdentity]), none of it once the login shows, so a later sign-in starts from roots.
+ */
+internal fun NavSession.keptIn(phase: ShellPhase): NavSession = if (phase == ShellPhase.LOGIN) NavSession("") else this
+
+/** What a detail screen shows while its data is resolved; [NONE] renders nothing. */
+internal enum class DetailPhase { NONE, LOADING, FAILED, EMPTY, READY }
+
+/** Whether the session or its snapshot is still being resolved, so a detail without its data may keep spinning. */
+internal fun AppUiState.settling(): Boolean = isLoading || isRestoring || restorePending
+
+/**
+ * The alert Alert Detail shows: the snapshot's, else the one a notification tap opened for this same session (#64), so a
+ * pushed alert shows at once even while a restore is still settling or has failed. Another actor's tap never shows.
+ */
+internal fun alertDetailTarget(state: AppUiState, publicId: String?): AlertDto? =
+    state.snapshot?.alerts?.firstOrNull { it.publicId == publicId }
+        ?: state.push.opened?.takeIf { it.alert.publicId == publicId && it.belongsTo(state.user, state.backendUrl) }?.alert
+
+/**
+ * Alert Detail: the alert once found; loading only while the session or snapshot is still [settling]; not-found
+ * ([EMPTY]) only when a loaded snapshot lacks it. A load that settled without a snapshot, failed or silently skipped,
+ * is [FAILED] with Retry, never an endless spinner or a false not-found (#63 review).
+ */
+internal fun alertDetailPhase(state: AppUiState, publicId: String?): DetailPhase = when {
+    alertDetailTarget(state, publicId) != null -> DetailPhase.READY
+    state.settling() -> DetailPhase.LOADING
+    state.snapshot != null -> DetailPhase.EMPTY
+    else -> DetailPhase.FAILED
+}
+
+/**
+ * A System detail feed: before the first refresh of a restored screen its permissions are not known yet, which shows
+ * loading rather than nothing until that refresh finds no session to read them from ([SystemState.unavailable]), which
+ * fails with Retry. Once known, a feed they do not grant renders nothing. An empty list counts as no value.
+ */
+internal fun systemDetailPhase(feed: SystemFeed, system: SystemState, state: SystemFeedState<*>): DetailPhase {
+    val permissions = system.permissions
+    val value = state.value?.takeUnless { it is Collection<*> && it.isEmpty() }
+    return when {
+        permissions.isEmpty() -> if (system.unavailable) DetailPhase.FAILED else DetailPhase.LOADING
+        !feed.isGranted(permissions) -> DetailPhase.NONE
+        value != null -> DetailPhase.READY
+        state.isLoading -> DetailPhase.LOADING
+        state.error != null -> DetailPhase.FAILED
+        else -> DetailPhase.EMPTY
+    }
+}

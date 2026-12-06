@@ -32,6 +32,8 @@ data class SystemFeedState<T>(val value: T? = null, val isLoading: Boolean = fal
 
 data class SystemState(
     val permissions: Set<String> = emptySet(),
+    /** A refresh found no session to read [permissions] from, so a restored detail fails with Retry instead of spinning. */
+    val unavailable: Boolean = false,
     val health: SystemFeedState<SystemHealthCheckDataDto> = SystemFeedState(),
     val status: SystemFeedState<SystemSystemStatusDataDto> = SystemFeedState(),
     val strategies: SystemFeedState<List<SystemStrategyProcessDto>> = SystemFeedState(),
