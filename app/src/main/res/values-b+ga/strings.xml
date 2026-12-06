@@ -417,6 +417,7 @@
     <string name="home_active_orders">Orduithe gníomhacha</string>
     <string name="home_section_latest_alert">Foláireamh is déanaí</string>
     <string name="home_section_recent_orders">Orduithe le déanaí</string>
+    <string name="home_section_open_positions">Suíomhanna oscailte</string>
     <string name="home_entry_market_subtitle" formatted="false">Coinnle beo · tras-mhalartán</string>
     <string name="home_entry_health_subtitle" formatted="false">Naisc, ábhair agus brath bearnaí</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Rití tástála stairiúla straitéise</string>

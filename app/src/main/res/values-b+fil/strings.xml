@@ -417,6 +417,7 @@
     <string name="home_active_orders">Mga aktibong order</string>
     <string name="home_section_latest_alert">Pinakabagong alerto</string>
     <string name="home_section_recent_orders">Mga kamakailang order</string>
+    <string name="home_section_open_positions">Mga bukas na posisyon</string>
     <string name="home_entry_market_subtitle" formatted="false">Live na mga kandila · sa iba’t ibang palitan</string>
     <string name="home_entry_health_subtitle" formatted="false">Mga koneksyon, paksa, at pagtuklas ng puwang</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Mga run ng backtest ng strategy</string>

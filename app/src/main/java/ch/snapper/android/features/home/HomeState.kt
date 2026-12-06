@@ -51,6 +51,11 @@ data class HomeGlanceModel(
     val pendingAiReviewCount: Int,
 )
 
+/** The trader card's stat tiles, in the iOS `systemStatusView` grid order. */
+enum class HomeStatTile { OPEN_POSITIONS, ACTIVE_ORDERS }
+
+data class HomeStat(val tile: HomeStatTile, val value: Int)
+
 object HomeGlanceReducer {
     const val HEARTBEAT_FRESH_SECONDS = 5L
     const val HEARTBEAT_STALE_SECONDS = 30L
@@ -82,6 +87,15 @@ object HomeGlanceReducer {
             }
             HomeConnectionBadge(HomeConnectionLabel.CONNECTED, health, age)
         }
+    }
+
+    /**
+     * The trader card's stat tiles: Open Positions, then Active orders. A tile whose surface the user may not read is
+     * left out rather than shown as zero.
+     */
+    fun statTiles(model: HomeGlanceModel): List<HomeStat> = buildList {
+        if (model.showPositions) add(HomeStat(HomeStatTile.OPEN_POSITIONS, model.openPositions.size))
+        if (model.showOrders) add(HomeStat(HomeStatTile.ACTIVE_ORDERS, model.activeOrderCount))
     }
 
     fun derive(state: AppUiState): HomeGlanceModel {

@@ -417,6 +417,7 @@
     <string name="home_active_orders">Ordini attivi</string>
     <string name="home_section_latest_alert">Ultima allerta</string>
     <string name="home_section_recent_orders">Ordini recenti</string>
+    <string name="home_section_open_positions">Posizioni aperte</string>
     <string name="home_entry_market_subtitle" formatted="false">Candele in tempo reale · su più exchange</string>
     <string name="home_entry_health_subtitle" formatted="false">Connessioni, argomenti e rilevamento delle lacune</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Esecuzioni di backtest della strategia</string>

@@ -417,6 +417,7 @@
     <string name="home_active_orders">سفارش‌های فعال</string>
     <string name="home_section_latest_alert">آخرین هشدار</string>
     <string name="home_section_recent_orders">سفارش‌های اخیر</string>
+    <string name="home_section_open_positions">موقعیت‌های باز</string>
     <string name="home_entry_market_subtitle" formatted="false">کندل‌های زنده · بین‌صرافی</string>
     <string name="home_entry_health_subtitle" formatted="false">اتصالات، موضوعات و تشخیص شکاف</string>
     <string name="home_entry_backtests_subtitle" formatted="false">اجراهای بک‌تست استراتژی</string>

@@ -67,8 +67,12 @@ class HomeScreenUiTest {
         val actions = AppActions({ _, _ -> }, {}, {}, {}, {}, {}, {}, { _, _, _ -> })
         var runningLabel = ""
         var staleMarkLabel = ""
+        var openPositionsLabel = ""
+        var activeOrdersLabel = ""
         compose.setContent {
             runningLabel = stringResource(R.string.system_running)
+            openPositionsLabel = stringResource(R.string.home_section_open_positions)
+            activeOrdersLabel = stringResource(R.string.home_active_orders)
             CompositionLocalProvider(LocalNumberLocale provides Locale.ROOT, LocalDisplayTimeZone provides ZoneOffset.UTC) {
                 staleMarkLabel = stringResource(R.string.positions_mark_stale_as_of, markTime.displayTimestamp())
                 SnapperTheme {
@@ -81,12 +85,22 @@ class HomeScreenUiTest {
         compose.onNodeWithTag("home.connection").assertTextContains("Connected · 3 seconds ago")
         compose.onNodeWithTag("home.latestAlert").assertTextContains("Order filled")
         compose.onNodeWithTag("home.traderStatus").assertTextContains(runningLabel)
+        val positionsTile = compose.onNodeWithTag("home.stat.open_positions", useUnmergedTree = true)
+        val ordersTile = compose.onNodeWithTag("home.stat.active_orders", useUnmergedTree = true)
+        positionsTile.onChildren().assertCountEquals(2).also { it[0].assertTextEquals(openPositionsLabel); it[1].assertTextEquals("2") }
+        ordersTile.onChildren().assertCountEquals(2).also { it[0].assertTextEquals(activeOrdersLabel); it[1].assertTextEquals("1") }
+        val positionsTop = positionsTile.fetchSemanticsNode().positionInRoot
+        val ordersTop = ordersTile.fetchSemanticsNode().positionInRoot
+        assertEquals("stat tiles share one grid row", positionsTop.y, ordersTop.y)
+        assertTrue("Open Positions sits in the first column", positionsTop.x < ordersTop.x)
         compose.onNodeWithTag("home.aiReviews.pendingCount").assertTextEquals("4")
         compose.onNodeWithTag("home.entry.ai_reviews").performScrollTo().performSemanticsAction(SemanticsActions.OnClick)
         compose.runOnIdle { assertEquals(1, openedAiReviews) }
         compose.onNodeWithTag("home.positions").assertExists()
+        compose.onNode(hasText(openPositionsLabel) and hasAnyAncestor(hasTestTag("home.positions"))).assertExists()
         val positionRows = compose.onAllNodesWithTag("home.positions.row").assertCountEquals(2)
-        positionRows[0].performScrollTo().assertTextContains("BTC-USD").assertTextContains("123.456789")
+        positionRows[0].performScrollTo().assertTextContains("BTC-USD")
+            .assertTextContains(positionUsd(BigDecimal("123.456789"), Locale.ROOT))
             .assertTextContains("50900.10").assertTextContains(staleMarkLabel)
         positionRows[1].performScrollTo().assertTextContains("ETH-USD")
         compose.onNodeWithTag("position.p2.mark-staleness", useUnmergedTree = true).assertDoesNotExist()
@@ -122,6 +136,23 @@ class HomeScreenUiTest {
         tops.zipWithNext().forEachIndexed { index, (above, below) ->
             assertTrue("${tags[index]} should sit above ${tags[index + 1]}", above < below)
         }
+    }
+
+    @Test fun statTileForAnUnreadableSurfaceIsLeftOut() {
+        val user = fullUser(setOf("read:positions"))
+        val order = OrderDto("o1", "c1", "ETH-USD", "kraken", "buy", "open", "limit", BigDecimal.ONE, BigDecimal.ZERO, "2026-10-16T11:59:00Z", walletPublicId = "w1")
+        val status = SystemSystemStatusDataDto("s1", SystemProcessStatusDto("running"), emptyMap(), emptyList())
+        show(
+            AppUiState(
+                user = user,
+                snapshot = DashboardSnapshot(user, listOf(WalletDto("w1", "Primary", isPaper = true)), emptyList(), listOf(order), emptyList()),
+                isRestoring = false,
+                system = SystemState(user.effectivePermissions.orEmpty().toSet(), status = SystemFeedState(status)),
+            ),
+        )
+        compose.onNodeWithTag("home.stat.open_positions", useUnmergedTree = true).assertDoesNotExist()
+        compose.onNodeWithTag("home.stat.active_orders", useUnmergedTree = true).assertExists()
+        compose.onNodeWithTag("home.positions").assertDoesNotExist()
     }
 
     @Test fun marketCardNeedsMarketData() = assertGate("market", revoke = setOf("read:market_data"))

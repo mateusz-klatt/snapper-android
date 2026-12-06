@@ -417,6 +417,7 @@
     <string name="home_active_orders">Aktive Orders</string>
     <string name="home_section_latest_alert">Letzter Alarm</string>
     <string name="home_section_recent_orders">Letzte Orders</string>
+    <string name="home_section_open_positions">Offene Positionen</string>
     <string name="home_entry_market_subtitle" formatted="false">Live-Kerzen · börsenübergreifend</string>
     <string name="home_entry_health_subtitle" formatted="false">Verbindungen, Themen und Lückenerkennung</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Strategie-Backtest-Läufe</string>

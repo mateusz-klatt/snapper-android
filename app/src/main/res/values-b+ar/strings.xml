@@ -417,6 +417,7 @@
     <string name="home_active_orders">الأوامر النشطة</string>
     <string name="home_section_latest_alert">آخر تنبيه</string>
     <string name="home_section_recent_orders">الأوامر الحديثة</string>
+    <string name="home_section_open_positions">المراكز المفتوحة</string>
     <string name="home_entry_market_subtitle" formatted="false">شموع مباشرة · عبر البورصات</string>
     <string name="home_entry_health_subtitle" formatted="false">الاتصالات والمواضيع واكتشاف الفجوات</string>
     <string name="home_entry_backtests_subtitle" formatted="false">عمليات تشغيل الاختبار الرجعي للاستراتيجية</string>

@@ -417,6 +417,7 @@
     <string name="home_active_orders">פקודות פעילות</string>
     <string name="home_section_latest_alert">התראה אחרונה</string>
     <string name="home_section_recent_orders">פקודות אחרונות</string>
+    <string name="home_section_open_positions">פוזיציות פתוחות</string>
     <string name="home_entry_market_subtitle" formatted="false">נרות בזמן אמת · בין בורסות</string>
     <string name="home_entry_health_subtitle" formatted="false">חיבורים, נושאים וזיהוי פערים</string>
     <string name="home_entry_backtests_subtitle" formatted="false">הרצות בדיקה לאחור של אסטרטגיה</string>

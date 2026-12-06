@@ -418,6 +418,7 @@
     <string name="home_active_orders">Active Orders</string>
     <string name="home_section_latest_alert">Latest alert</string>
     <string name="home_section_recent_orders">Recent orders</string>
+    <string name="home_section_open_positions">Open positions</string>
     <string name="home_entry_market_subtitle" formatted="false">Live candles · cross-exchange</string>
     <string name="home_entry_health_subtitle" formatted="false">Connections, topics, and gap detection</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Strategy backtest runs</string>
