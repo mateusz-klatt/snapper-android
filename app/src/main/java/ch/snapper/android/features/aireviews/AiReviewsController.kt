@@ -119,6 +119,21 @@ class AiReviewsController(
         mutable.value = mutable.value.copy(confirmation = intent)
     }
 
+    /** Only an allowed segment of the live identity is selectable, so a revoked feed's cached rows never resurface. */
+    fun select(segment: AiReviewsSegment) {
+        val person = identity()
+        if (!active || person == null || person != mutable.value.identity || segment !in mutable.value.segments) return
+        mutable.value = mutable.value.copy(segment = segment)
+    }
+
+    /** A draft is stored only for a live deciding identity and a review still pending; clearing is always allowed. */
+    fun editRationale(reviewId: String, text: String) {
+        val person = identity()
+        if (!active || person == null || person != mutable.value.identity || !person.canDecide) return
+        if (text.isNotEmpty() && mutable.value.pending.none { it.reviewPublicId == reviewId }) return
+        mutable.value = mutable.value.withDraft(reviewId, text)
+    }
+
     fun dismissConfirmation() { mutable.value = mutable.value.copy(confirmation = null) }
 
     fun confirm() {
@@ -178,6 +193,7 @@ class AiReviewsController(
             result.copy(outcome = AiDecisionOutcome.UNKNOWN)
         } else result
         mutable.value = mutable.value.copy(inFlight = mutable.value.inFlight - id,
+            drafts = if (result.outcome == AiDecisionOutcome.ACCEPTED) mutable.value.drafts - id else mutable.value.drafts,
             results = mutable.value.results + (id to effective),
             pending = if (result.outcome in terminalOutcomes) mutable.value.pending.filterNot { it.reviewPublicId == id } else mutable.value.pending)
         if (result.outcome in terminalOutcomes) refresh()

@@ -5,6 +5,7 @@ import ch.snapper.android.features.aireviews.*
 import java.time.Clock
 import java.time.Instant
 import java.time.ZoneOffset
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -242,6 +243,130 @@ class AiReviewsControllerTest {
         client.submit = { response("review_id_expired") }; controller.confirm(); runCurrent()
         assertEquals(AiDecisionOutcome.EXPIRED, controller.state.value.results["review"]?.outcome)
         controller.invalidate()
+    }
+
+    @Test fun rationaleDraftsAreKeyedByReviewSurviveRefreshAndClearOnlyAfterAcceptance() = runTest {
+        val other = row().copy(reviewPublicId = "other")
+        val client = Fake(row()); client.pending = { listOf(row(), other) }
+        client.submit = { response("invalid_rationale", false) }
+        val controller = AiReviewsController(this, client, { identity() }, clock)
+        controller.activate(); runCurrent()
+        controller.editRationale("review", "kept draft"); controller.editRationale("other", "second draft")
+        controller.select(AiReviewsSegment.DECISIONS)
+        controller.refresh(); runCurrent()
+        assertEquals("kept draft", controller.state.value.draft("review"))
+        assertEquals(AiReviewsSegment.DECISIONS, controller.state.value.activeSegment)
+        controller.prepare("review", "approve", controller.state.value.draft("review")); controller.confirm(); runCurrent()
+        assertEquals(AiDecisionOutcome.REJECTED, controller.state.value.results["review"]?.outcome)
+        assertEquals("kept draft", controller.state.value.draft("review"))
+        client.submit = { response() }
+        controller.prepare("other", "reject", controller.state.value.draft("other")); controller.confirm(); runCurrent()
+        assertEquals(AiDecisionPayload("reject", "second draft"), client.posts.last())
+        assertEquals("", controller.state.value.draft("other"))
+        assertFalse("other" in controller.state.value.drafts)
+        assertEquals("kept draft", controller.state.value.draft("review"))
+        controller.editRationale("review", "")
+        assertFalse("review" in controller.state.value.drafts)
+        controller.editRationale("review", "left behind")
+        assertEquals("left behind", controller.state.value.draft("review"))
+        controller.invalidate()
+        assertEquals(AiReviewsSegment.PENDING, controller.state.value.segment)
+        assertTrue(controller.state.value.drafts.isEmpty())
+        controller.activate(); runCurrent()
+        assertTrue(controller.state.value.drafts.isEmpty())
+        assertEquals(AiReviewsSegment.PENDING, controller.state.value.segment)
+        controller.invalidate()
+    }
+
+    @Test fun draftsSurviveEveryNonAcceptedOutcomeAndClearOnlyWhenRetryIsAccepted() = runTest {
+        fun case(outcome: AiDecisionOutcome, reply: suspend () -> AiDecisionResponse) = outcome to reply
+        val cases = listOf(
+            case(AiDecisionOutcome.PEER_RESOLVED) { response("review_already_resolved_by_peer", false) },
+            case(AiDecisionOutcome.EXPIRED) { response("review_id_expired", false) },
+            case(AiDecisionOutcome.MISSING) { response("review_not_found", false) },
+            case(AiDecisionOutcome.DENIED) { response("not_authorized", false) },
+            case(AiDecisionOutcome.REJECTED) { response("invalid_rationale", false) },
+            case(AiDecisionOutcome.UNKNOWN) { error("lost response") },
+            case(AiDecisionOutcome.PREPARATION) { throw AiDecisionPreparationException(IllegalStateException("read failed")) },
+        )
+        assertEquals(AiDecisionOutcome.entries.toSet() - AiDecisionOutcome.ACCEPTED, cases.map { it.first }.toSet())
+        for ((expected, reply) in cases) {
+            val client = Fake(row()); client.submit = reply
+            val controller = AiReviewsController(this, client, { identity() }, clock)
+            controller.activate(); runCurrent()
+            controller.editRationale("review", "draft")
+            controller.prepare("review", "approve", controller.state.value.draft("review")); controller.confirm(); runCurrent()
+            assertEquals(expected, controller.state.value.results["review"]?.outcome)
+            assertEquals("kept after $expected", "draft", controller.state.value.draft("review"))
+            controller.invalidate()
+        }
+        val client = Fake(row()); client.submit = { error("lost response") }
+        val controller = AiReviewsController(this, client, { identity() }, clock)
+        controller.activate(); runCurrent()
+        controller.editRationale("review", "draft")
+        controller.prepare("review", "approve", "draft"); controller.confirm(); runCurrent()
+        controller.refresh(); runCurrent(); controller.retry("review")
+        client.submit = { response() }; controller.confirm(); runCurrent()
+        assertEquals(1, client.retries)
+        assertEquals(AiDecisionOutcome.ACCEPTED, controller.state.value.results["review"]?.outcome)
+        assertFalse("review" in controller.state.value.drafts)
+        controller.invalidate()
+    }
+
+    @Test fun lateAcceptanceFromAnInvalidatedSessionKeepsTheReplacementDraft() = runTest {
+        val client = Fake(row())
+        val reply = CompletableDeferred<AiDecisionResponse>()
+        client.submit = { reply.await() }
+        val controller = AiReviewsController(this, client, { identity() }, clock)
+        controller.activate(); runCurrent()
+        controller.editRationale("review", "old draft")
+        controller.prepare("review", "approve", "old draft"); controller.confirm(); runCurrent()
+        controller.invalidate()
+        controller.activate(); runCurrent()
+        controller.editRationale("review", "replacement draft")
+        reply.complete(response()); runCurrent()
+        assertEquals("replacement draft", controller.state.value.draft("review"))
+        assertTrue(controller.state.value.results.isEmpty())
+        controller.invalidate()
+    }
+
+    @Test fun selectAndEditRationaleAreGuardedByTheLiveIdentity() = runTest {
+        val client = Fake(row())
+        var person: AiReviewIdentity? = identity()
+        val controller = AiReviewsController(this, client, { person }, clock)
+        controller.select(AiReviewsSegment.DECISIONS); controller.editRationale("review", "inactive")
+        assertEquals(AiReviewsSegment.PENDING, controller.state.value.segment)
+        assertTrue(controller.state.value.drafts.isEmpty())
+        controller.activate(); runCurrent()
+        controller.editRationale("unknown-review", "no such row")
+        assertTrue(controller.state.value.drafts.isEmpty())
+        controller.editRationale("review", "draft"); controller.editRationale("unknown-review", "")
+        assertEquals(mapOf("review" to "draft"), controller.state.value.drafts)
+        person = identity(setOf("read:signals", "submit:ai_review_decision"))
+        controller.select(AiReviewsSegment.DECISIONS); controller.editRationale("review", "changed")
+        assertEquals(AiReviewsSegment.PENDING, controller.state.value.segment)
+        assertEquals("draft", controller.state.value.draft("review"))
+        person = null
+        controller.select(AiReviewsSegment.DECISIONS); controller.editRationale("review", "")
+        assertEquals(AiReviewsSegment.PENDING, controller.state.value.segment)
+        assertEquals("draft", controller.state.value.draft("review"))
+        controller.invalidate()
+
+        person = identity(setOf("read:signals", "read:ai_reviews"))
+        controller.activate(); runCurrent()
+        controller.editRationale("review", "observer")
+        assertTrue(controller.state.value.drafts.isEmpty())
+        controller.select(AiReviewsSegment.DECISIONS)
+        assertEquals(AiReviewsSegment.DECISIONS, controller.state.value.segment)
+        controller.invalidate()
+
+        person = identity(setOf("read:signals", "submit:ai_review_decision"))
+        controller.activate(); runCurrent()
+        controller.select(AiReviewsSegment.DECISIONS)
+        assertEquals(AiReviewsSegment.PENDING, controller.state.value.segment)
+        controller.invalidate()
+        controller.select(AiReviewsSegment.DECISIONS); controller.editRationale("review", "after invalidate")
+        assertEquals(AiReviewsState(now = now), controller.state.value)
     }
 
     @Test fun typedOutcomesAndAlreadyRecordedRequireMatchingDecision() {

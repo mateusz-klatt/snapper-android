@@ -15,6 +15,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ch.snapper.android.R
@@ -40,10 +42,10 @@ internal fun Metric(label: Int, value: String, color: Color = LocalContentColor.
 internal fun FinancialMetric(label: Int, value: BigDecimal?) = Metric(label, value.display(), financialColor(value))
 
 @Composable
-internal fun RecordCard(title: String, content: @Composable ColumnScope.() -> Unit) {
+internal fun RecordCard(title: String, titleDescription: String? = null, content: @Composable ColumnScope.() -> Unit) {
     Card(Modifier.fillMaxWidth()) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(title, style = MaterialTheme.typography.titleMedium)
+            Text(title, style = MaterialTheme.typography.titleMedium, modifier = titleDescription?.let { full -> Modifier.semantics { contentDescription = full } } ?: Modifier)
             content()
         }
     }
