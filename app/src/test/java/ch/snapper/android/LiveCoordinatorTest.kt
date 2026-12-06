@@ -236,6 +236,82 @@ class LiveCoordinatorTest {
         coordinator.invalidate()
     }
 
+    @Test fun allTopicsDenialShowsOfflineThroughBackoffKeepsRestFallbackAndRecoversOnLaterAck() = runTest {
+        val transport = Transport(); val bound = binding(transport, identity(setOf("read:market_data")))
+        val snapshots = mutableListOf<MarketLoadTicket>()
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, snapshots::add, {}, {}) { testScheduler.currentTime }
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        runCurrent()
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+
+        // Attempt 0: server denies every requested topic.
+        val first = transport.sockets.single()
+        first.control("auth_required")
+        first.control("auth_complete", """, "available_topics":["market."],"ws_token_exp":"2026-10-16T12:01:40Z"""")
+        runCurrent()
+        val requested = first.sent.last().getValue("topics").jsonArray
+        first.control("subscription_success", """, "action":"subscribe","status":"denied","topics":[],"denied_topics":$requested,"active_subscriptions":[]""")
+        runCurrent()
+
+        assertTrue(first.cancelled)
+        assertEquals(LiveConnectionStatus.RECONNECTING, coordinator.state.status)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        assertEquals(1, snapshots.size)
+        coordinator.snapshotCompleted(snapshots.single(), emptyList())
+        assertFalse(coordinator.state.market.loading)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+
+        // Attempt 1 during reconnect: still Offline before acknowledgement.
+        advanceTimeBy(500); runCurrent()
+        assertEquals(2, transport.sockets.size)
+        val second = transport.sockets.last()
+        second.control("auth_required"); runCurrent()
+        assertEquals(LiveConnectionStatus.AUTHENTICATING, coordinator.state.status)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+
+        // Later attempt acknowledged with the market topics: RECONNECTING, fresh snapshot, then LIVE on first frame.
+        second.control("auth_complete", """, "available_topics":["market."],"ws_token_exp":"2026-10-16T12:01:40Z"""")
+        runCurrent()
+        val retryRequested = second.sent.last().getValue("topics").jsonArray
+        second.control("subscription_success", """, "action":"subscribe","status":"subscribed","topics":$retryRequested,"denied_topics":[],"active_subscriptions":$retryRequested""")
+        runCurrent()
+        assertEquals(LiveConnectionStatus.SUBSCRIBED, coordinator.state.status)
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        assertEquals(2, snapshots.size)
+
+        second.tick(seq = 1); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
+    @Test fun plainNetworkDropShowsReconnectingInsteadOfOffline() = runTest {
+        val transport = Transport(); val bound = binding(transport, identity(setOf("read:market_data")))
+        val snapshots = mutableListOf<MarketLoadTicket>()
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, snapshots::add, {}, {}) { testScheduler.currentTime }
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        runCurrent()
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+
+        val first = transport.sockets.single()
+        first.observer.closed(); runCurrent()
+        assertEquals(LiveConnectionStatus.RECONNECTING, coordinator.state.status)
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        assertEquals(1, snapshots.size)
+
+        advanceTimeBy(500); runCurrent()
+        assertEquals(2, transport.sockets.size)
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        val second = establish(transport)
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        second.tick(seq = 1); runCurrent()
+        assertEquals(MarketStreamState.LIVE, coordinator.marketStream.value)
+
+        second.observer.closed(); runCurrent()
+        assertEquals(LiveConnectionStatus.RECONNECTING, coordinator.state.status)
+        assertEquals(MarketStreamState.RECONNECTING, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
     @Test fun delayedAcknowledgementDoesNotStartRestAndFailedHandshakeRecoversAfterFallback() = runTest {
         val transport = Transport(); val bound = binding(transport)
         val snapshots = mutableListOf<MarketLoadTicket>()
