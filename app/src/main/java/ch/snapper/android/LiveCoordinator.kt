@@ -188,7 +188,8 @@ class LiveCoordinator(
         connection = LiveConnection(scope, owner.tickets, owner.transport,
             { accepted -> subscribed(epoch, accepted) },
             { bytes -> receive(epoch, refreshEpoch, bytes) },
-            { status -> connectionStatus(epoch, status) }, owner.clock::instant)
+            { status -> connectionStatus(epoch, status) }, owner.clock::instant,
+            { denied(epoch) })
         connection?.start(topics)
     }
 
@@ -216,9 +217,15 @@ class LiveCoordinator(
             connectedAt = null,
             lastHeartbeatAt = null,
         )
+        stream.connection(LiveConnectionStatus.STOPPED, false, false)
     }
 
     private fun active(epoch: Long): Boolean = foreground && epoch == connectionEpoch && currentBinding() != null
+
+    private fun denied(epoch: Long) {
+        if (!active(epoch)) return
+        stream.denied()
+    }
 
     private fun subscribed(epoch: Long, topics: Set<String>) {
         if (!active(epoch)) return
