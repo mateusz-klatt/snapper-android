@@ -218,6 +218,35 @@ class LiveConnectionTest {
         }
     }
 
+    @Test fun allTopicsDenialSignalsDeniedCallbackWhileBridgeErrorDoesNot() = runTest {
+        val deniedTransport = Transport(); var deniedCount = 0; var subscribed = 0
+        val deniedEngine = LiveConnection(backgroundScope, { LiveTicket("ticket") }, deniedTransport,
+            { subscribed++ }, {}, now = { epoch }, onDenied = { deniedCount++ })
+        deniedEngine.start(setOf(topic)); runCurrent()
+        val first = deniedTransport.sockets.single(); first.control("auth_required"); runCurrent()
+        first.complete(acknowledge = false); runCurrent()
+        first.ack("", "\"$topic\"", "denied"); runCurrent()
+        assertEquals(1, deniedCount); assertEquals(0, subscribed); assertTrue(first.cancelled)
+
+        // When auth_complete withholds every requested topic and the server returns no_topics, onDenied still fires.
+        advanceTimeBy(500); runCurrent()
+        val second = deniedTransport.sockets.last(); second.control("auth_required"); runCurrent()
+        second.complete("\"orders.events.\"", acknowledge = false); runCurrent()
+        second.ack("", status = "no_topics"); runCurrent()
+        assertEquals(2, deniedCount); assertEquals(0, subscribed); assertTrue(second.cancelled)
+        deniedEngine.stop()
+
+        val errorTransport = Transport(); var errorDenied = 0
+        val errorEngine = LiveConnection(backgroundScope, { LiveTicket("ticket") }, errorTransport,
+            {}, {}, now = { epoch }, onDenied = { errorDenied++ })
+        errorEngine.start(setOf(topic)); runCurrent()
+        val errorSocket = errorTransport.sockets.single(); errorSocket.control("auth_required"); runCurrent()
+        errorSocket.complete(acknowledge = false); runCurrent()
+        errorSocket.control("error", """, "message":"ZMQ bridge is not available""""); runCurrent()
+        assertEquals(0, errorDenied); assertTrue(errorSocket.cancelled)
+        errorEngine.stop()
+    }
+
     @Test fun subscriptionAcknowledgementDeadlineDoesNotReportLive() = runTest {
         val transport = Transport(); var snapshots = 0
         val engine = LiveConnection(backgroundScope, { LiveTicket("ticket") }, transport, { snapshots++ }, {}, now = { epoch })
