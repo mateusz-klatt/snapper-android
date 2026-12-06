@@ -417,6 +417,7 @@
     <string name="home_active_orders">Aktívne pokyny</string>
     <string name="home_section_latest_alert">Posledné upozornenie</string>
     <string name="home_section_recent_orders">Nedávne pokyny</string>
+    <string name="home_section_open_positions">Otvorené pozície</string>
     <string name="home_entry_market_subtitle" formatted="false">Živé sviečky · medzi burzami</string>
     <string name="home_entry_health_subtitle" formatted="false">Pripojenia, témy a detekcia medzier</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Behy backtestov stratégie</string>

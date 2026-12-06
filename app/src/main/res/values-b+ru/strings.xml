@@ -417,6 +417,7 @@
     <string name="home_active_orders">Активные заявки</string>
     <string name="home_section_latest_alert">Последнее оповещение</string>
     <string name="home_section_recent_orders">Последние заявки</string>
+    <string name="home_section_open_positions">Открытые позиции</string>
     <string name="home_entry_market_subtitle" formatted="false">Свечи в реальном времени · по нескольким биржам</string>
     <string name="home_entry_health_subtitle" formatted="false">Соединения, темы и обнаружение пропусков</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Запуски бэктестов стратегии</string>

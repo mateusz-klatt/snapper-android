@@ -417,6 +417,7 @@
     <string name="home_active_orders">လုပ်ဆောင်နေသော အော်ဒါများ</string>
     <string name="home_section_latest_alert">နောက်ဆုံးအချက်ပေးချက်</string>
     <string name="home_section_recent_orders">မကြာသေးမီ အော်ဒါများ</string>
+    <string name="home_section_open_positions">ဖွင့်ထားသော ပိုဇစ်ရှင်များ</string>
     <string name="home_entry_market_subtitle" formatted="false">တိုက်ရိုက် မီးတိုင်များ · ဈေးကွက်များအကြား</string>
     <string name="home_entry_health_subtitle" formatted="false">ချိတ်ဆက်မှုများ၊ ခေါင်းစဉ်များနှင့် ကွက်လပ်ရှာဖွေမှု</string>
     <string name="home_entry_backtests_subtitle" formatted="false">မဟာဗျူဟာ နောက်ကြောင်းပြန် စမ်းသပ်မှု လုပ်ဆောင်ချက်များ</string>

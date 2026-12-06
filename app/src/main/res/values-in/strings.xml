@@ -417,6 +417,7 @@
     <string name="home_active_orders">Pesanan aktif</string>
     <string name="home_section_latest_alert">Peringatan terbaru</string>
     <string name="home_section_recent_orders">Pesanan terbaru</string>
+    <string name="home_section_open_positions">Posisi terbuka</string>
     <string name="home_entry_market_subtitle" formatted="false">Candle real-time · lintas bursa</string>
     <string name="home_entry_health_subtitle" formatted="false">Koneksi, topik, dan deteksi celah</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Eksekusi backtest strategi</string>

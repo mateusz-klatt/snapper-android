@@ -417,6 +417,7 @@
     <string name="home_active_orders">Aktywne zlecenia</string>
     <string name="home_section_latest_alert">Ostatni alert</string>
     <string name="home_section_recent_orders">Ostatnie zlecenia</string>
+    <string name="home_section_open_positions">Otwarte pozycje</string>
     <string name="home_entry_market_subtitle" formatted="false">Świece na żywo · wiele giełd</string>
     <string name="home_entry_health_subtitle" formatted="false">Połączenia, tematy i wykrywanie luk</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Przebiegi backtestów strategii</string>

@@ -417,6 +417,7 @@
     <string name="home_active_orders">Pesanan Aktif</string>
     <string name="home_section_latest_alert">Amaran terkini</string>
     <string name="home_section_recent_orders">Pesanan terkini</string>
+    <string name="home_section_open_positions">Posisi terbuka</string>
     <string name="home_entry_market_subtitle" formatted="false">Candlestick masa nyata · merentas bursa</string>
     <string name="home_entry_health_subtitle" formatted="false">Sambungan, topik dan pengesanan jurang</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Larian backtest strategi</string>

@@ -417,6 +417,7 @@
     <string name="home_active_orders">Urdhra aktivë</string>
     <string name="home_section_latest_alert">Sinjalizimi i fundit</string>
     <string name="home_section_recent_orders">Urdhrat e fundit</string>
+    <string name="home_section_open_positions">Pozicionet e hapura</string>
     <string name="home_entry_market_subtitle" formatted="false">Qirinj drejtpërdrejt · ndër-bursore</string>
     <string name="home_entry_health_subtitle" formatted="false">Lidhjet, temat dhe zbulimi i boshllëqeve</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Ekzekutimet e testit historik të strategjisë</string>

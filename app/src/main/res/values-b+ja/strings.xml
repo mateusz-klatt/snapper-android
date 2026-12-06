@@ -417,6 +417,7 @@
     <string name="home_active_orders">有効注文</string>
     <string name="home_section_latest_alert">最新アラート</string>
     <string name="home_section_recent_orders">最近の注文</string>
+    <string name="home_section_open_positions">オープンポジション</string>
     <string name="home_entry_market_subtitle" formatted="false">リアルタイムローソク足・複数取引所</string>
     <string name="home_entry_health_subtitle" formatted="false">接続、トピック、ギャップ検出</string>
     <string name="home_entry_backtests_subtitle" formatted="false">戦略バックテストの実行</string>

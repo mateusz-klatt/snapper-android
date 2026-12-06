@@ -417,6 +417,7 @@
     <string name="home_active_orders">एक्टिव ऑर्डर</string>
     <string name="home_section_latest_alert">नवीनतम अलर्ट</string>
     <string name="home_section_recent_orders">हालिया ऑर्डर</string>
+    <string name="home_section_open_positions">ओपन पोज़ीशन</string>
     <string name="home_entry_market_subtitle" formatted="false">लाइव कैंडल्स · क्रॉस-एक्सचेंज</string>
     <string name="home_entry_health_subtitle" formatted="false">कनेक्शन, विषय और गैप डिटेक्शन</string>
     <string name="home_entry_backtests_subtitle" formatted="false">रणनीति बैकटेस्ट रन</string>

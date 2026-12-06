@@ -141,20 +141,18 @@ private fun LatestAlertCard(alert: AlertDto) {
 @Composable
 private fun TraderStatusSection(glance: HomeGlanceModel, retry: () -> Unit) {
     when {
-        glance.traderStatus != null -> TraderStatusCard(glance.traderStatus, glance.showPositions, glance.openPositions.size, glance.showOrders, glance.activeOrderCount)
+        glance.traderStatus != null -> TraderStatusCard(glance.traderStatus, HomeGlanceReducer.statTiles(glance))
         glance.traderLoading -> LinearProgressIndicator(Modifier.fillMaxWidth())
         glance.traderError != null -> ErrorCard(glance.traderError, retry)
     }
 }
 
+/**
+ * iOS `systemStatusView`: the trader status pill, the active strategies row, then a divider over a two-column grid of
+ * stat tiles. A lone tile keeps its column width, as in the iOS `LazyVGrid`.
+ */
 @Composable
-private fun TraderStatusCard(
-    status: SystemSystemStatusDataDto,
-    showPositions: Boolean,
-    openPositionCount: Int,
-    showOrders: Boolean,
-    activeOrderCount: Int,
-) {
+private fun TraderStatusCard(status: SystemSystemStatusDataDto, tiles: List<HomeStat>) {
     val running = status.trader.status == "running"
     Card(Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.testTag("home.traderStatus")) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -169,31 +167,50 @@ private fun TraderStatusCard(
                     Text(status.strategies.size.toString(), style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.SemiBold)
                 }
             }
-            if (showPositions || showOrders) {
+            if (tiles.isNotEmpty()) {
                 HorizontalDivider()
-                Row(Modifier.fillMaxWidth()) {
-                    if (showPositions) StatCell(R.string.venue_accounts_positions, openPositionCount)
-                    if (showOrders) StatCell(R.string.home_active_orders, activeOrderCount)
-                }
+                StatGrid(tiles)
             }
         }
     }
 }
 
-/** One cell of the trader card's two-column stat grid (iOS `statView`): caption label over a headline value. */
 @Composable
-private fun RowScope.StatCell(label: Int, value: Int) {
-    Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(stringResource(label), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        Text(value.toString(), style = MaterialTheme.typography.titleMedium)
+private fun StatGrid(tiles: List<HomeStat>) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        tiles.chunked(HOME_STAT_COLUMNS).forEach { row ->
+            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
+                row.forEach { StatTile(it) }
+                repeat(HOME_STAT_COLUMNS - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
     }
 }
+
+/** One tile of the trader card's stat grid (iOS `statView`): caption label over a headline value. */
+@Composable
+private fun RowScope.StatTile(stat: HomeStat) {
+    Column(Modifier.weight(1f).testTag(homeStatTag(stat.tile)), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        Text(stringResource(homeStatLabelRes(stat.tile)), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stat.value.toString(), style = MaterialTheme.typography.titleMedium)
+    }
+}
+
+private const val HOME_STAT_COLUMNS = 2
+
+/** iOS `home.section.openPositions` and `home.systemStatus.activeOrders`. */
+internal fun homeStatLabelRes(tile: HomeStatTile): Int = when (tile) {
+    HomeStatTile.OPEN_POSITIONS -> R.string.home_section_open_positions
+    HomeStatTile.ACTIVE_ORDERS -> R.string.home_active_orders
+}
+
+internal fun homeStatTag(tile: HomeStatTile): String = "home.stat.${tile.name.lowercase(Locale.ROOT)}"
 
 @Composable
 private fun HomePositionsCard(positions: List<PositionDto>) {
     Card(Modifier.fillMaxWidth().testTag("home.positions")) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.venue_accounts_positions), style = MaterialTheme.typography.titleMedium)
+            Text(stringResource(R.string.home_section_open_positions), style = MaterialTheme.typography.titleMedium)
             positions.forEachIndexed { index, position ->
                 if (index > 0) HorizontalDivider()
                 HomePositionRow(position)
@@ -222,7 +239,7 @@ private fun HomePositionRow(position: PositionDto) {
                 )
             }
             Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(position.unrealizedPnl.display(), style = MaterialTheme.typography.titleSmall, color = positionPnlColor(position))
+                Text(positionUsd(position.unrealizedPnl, LocalNumberLocale.current), style = MaterialTheme.typography.titleSmall, color = positionPnlColor(position))
                 Text(stringResource(R.string.positions_timeline_chart_unrealized), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

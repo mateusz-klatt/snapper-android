@@ -417,6 +417,7 @@
     <string name="home_active_orders">คำสั่งที่ใช้งานอยู่</string>
     <string name="home_section_latest_alert">การแจ้งเตือนล่าสุด</string>
     <string name="home_section_recent_orders">คำสั่งล่าสุด</string>
+    <string name="home_section_open_positions">สถานะที่เปิดอยู่</string>
     <string name="home_entry_market_subtitle" formatted="false">แท่งเทียนเรียลไทม์ · ข้ามเอ็กซ์เชนจ์</string>
     <string name="home_entry_health_subtitle" formatted="false">การเชื่อมต่อ หัวข้อ และการตรวจจับช่องว่าง</string>
     <string name="home_entry_backtests_subtitle" formatted="false">การรันแบ็กเทสต์กลยุทธ์</string>

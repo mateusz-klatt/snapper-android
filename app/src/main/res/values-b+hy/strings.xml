@@ -417,6 +417,7 @@
     <string name="home_active_orders">Ակտիվ հանձնարարականներ</string>
     <string name="home_section_latest_alert">Վերջին ազդանշան</string>
     <string name="home_section_recent_orders">Վերջին հանձնարարականներ</string>
+    <string name="home_section_open_positions">Բաց դիրքեր</string>
     <string name="home_entry_market_subtitle" formatted="false">Ուղիղ մոմեր · միջբորսայական</string>
     <string name="home_entry_health_subtitle" formatted="false">Կապեր, թեմաներ և բացերի հայտնաբերում</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Ռազմավարության հետադարձ թեստի գործարկումներ</string>

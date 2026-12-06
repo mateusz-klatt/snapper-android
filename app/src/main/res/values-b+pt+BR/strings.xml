@@ -417,6 +417,7 @@
     <string name="home_active_orders">Ordens ativas</string>
     <string name="home_section_latest_alert">Último alerta</string>
     <string name="home_section_recent_orders">Ordens recentes</string>
+    <string name="home_section_open_positions">Posições abertas</string>
     <string name="home_entry_market_subtitle" formatted="false">Candles ao vivo · entre corretoras</string>
     <string name="home_entry_health_subtitle" formatted="false">Conexões, tópicos e detecção de lacunas</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Execuções de backtest de estratégia</string>

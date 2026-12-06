@@ -417,6 +417,7 @@
     <string name="home_active_orders">Aktive ordrer</string>
     <string name="home_section_latest_alert">Siste varsel</string>
     <string name="home_section_recent_orders">Nylige ordrer</string>
+    <string name="home_section_open_positions">Åpne posisjoner</string>
     <string name="home_entry_market_subtitle" formatted="false">Live lys · på tvers av børser</string>
     <string name="home_entry_health_subtitle" formatted="false">Tilkoblinger, emner og hulldeteksjon</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Backtestkjøringer for strategi</string>

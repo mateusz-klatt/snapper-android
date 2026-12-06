@@ -417,6 +417,7 @@
     <string name="home_active_orders">Aktiva ordrar</string>
     <string name="home_section_latest_alert">Senaste larm</string>
     <string name="home_section_recent_orders">Senaste ordrar</string>
+    <string name="home_section_open_positions">Öppna positioner</string>
     <string name="home_entry_market_subtitle" formatted="false">Realtidsljus · över flera börser</string>
     <string name="home_entry_health_subtitle" formatted="false">Anslutningar, ämnen och luckdetektering</string>
     <string name="home_entry_backtests_subtitle" formatted="false">Backtestkörningar för strategi</string>
