@@ -88,14 +88,19 @@ class LiveCoordinator(
         if (value && foreground) beginSnapshot()
     }
 
+    /**
+     * A different instrument or timeframe resets the chart. A forced refresh of the same selection is a snapshot Retry:
+     * the displayed candles stay until REST answers (see [LiveMarketReducer]).
+     */
     fun selectMarket(selection: LiveSelection, forceRefresh: Boolean = false) {
         synchronizeBinding()
         if (!LiveFrameDecoder.validSelection(selection)) return
-        if (view.market.selection == selection && !forceRefresh) return
-        view = view.copy(market = LiveMarketReducer.select(view.market, selection).copy(loading = false))
+        val retry = view.market.selection == selection
+        if (retry && !forceRefresh) return
+        if (!retry) view = view.copy(market = LiveMarketReducer.select(view.market, selection).copy(loading = false))
         emit()
         connectIfNeeded()
-        if (foreground && marketVisible) beginSnapshot()
+        if (foreground && marketVisible) beginSnapshot(retry)
     }
 
     fun snapshotCompleted(ticket: MarketLoadTicket, rows: List<CandleDto>) {
@@ -142,11 +147,12 @@ class LiveCoordinator(
         emit()
     }
 
-    private fun beginSnapshot() {
+    /** Every load but a same-selection Retry starts from an empty chart, as on master. */
+    private fun beginSnapshot(retry: Boolean = false) {
         val owner = currentBinding() ?: return
         val selection = view.market.selection ?: return
         if (!foreground || !marketVisible || "read:market_data" !in owner.identity.auth.effectivePermissions) return
-        view = view.copy(market = LiveMarketReducer.select(view.market, selection))
+        view = view.copy(market = if (retry) LiveMarketReducer.retry(view.market) else LiveMarketReducer.select(view.market, selection))
         emit()
         pendingSnapshot = MarketLoadTicket(owner.identity, selection, view.market.generation)
         when {
