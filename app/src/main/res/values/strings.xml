@@ -361,7 +361,11 @@
     <string name="display_financial_current">Currently: %1$s</string>
     <string name="display_financial_green_short" formatted="false">green up / red down</string>
     <string name="display_financial_red_short" formatted="false">red up / green down</string>
+    <string name="locale_switcher_trigger">Switch language</string>
+    <string name="locale_switcher_flag">Switch to %1$s</string>
+    <string name="locale_switcher_current">Current language: %1$s</string>
     <string name="display_country" formatted="false">Country / region</string>
+    <string name="display_country_follows">Same as language</string>
     <string name="market_context_last" formatted="false">Last price</string>
     <string name="market_context_change" formatted="false">24h change</string>
     <string name="market_context_high" formatted="false">High</string>
@@ -404,7 +408,7 @@
     <string name="push_rejected">Registration was not completed. You can try again explicitly.</string>
     <string name="push_uncertain">Registration could not be confirmed. Check status before another registration.</string>
     <string name="push_restart">Close and reopen the app before activating a different Firebase configuration.</string>
-    <string name="push_close">Close</string>
+    <string name="push_open_system_settings">Open Settings</string>
     <string name="push_cleanup">Local notifications are off. Remote cleanup is pending; disable again while signed in to retry.</string>
     <string name="home_connection_connected">Connected</string>
     <string name="home_connection_connecting">Connecting…</string>
@@ -620,4 +624,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Accessible desks</string>
+    <string name="desk_attach_success_title">Viewer attached</string>
 </resources>

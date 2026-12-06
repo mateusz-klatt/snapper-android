@@ -360,7 +360,11 @@
     <string name="display_financial_current">Aktuálne: %1$s</string>
     <string name="display_financial_green_short" formatted="false">zelená rast / červená pokles</string>
     <string name="display_financial_red_short" formatted="false">červená rast / zelená pokles</string>
+    <string name="locale_switcher_trigger">Zmeniť jazyk</string>
+    <string name="locale_switcher_flag">Prepnúť na %1$s</string>
+    <string name="locale_switcher_current">Aktuálny jazyk: %1$s</string>
     <string name="display_country" formatted="false">Krajina / oblasť</string>
+    <string name="display_country_follows">Podľa jazyka</string>
     <string name="market_context_last" formatted="false">Posledná cena</string>
     <string name="market_context_change" formatted="false">Zmena za 24 h</string>
     <string name="market_context_high" formatted="false">Najvyššia</string>
@@ -403,7 +407,7 @@
     <string name="push_rejected">Registrácia nebola dokončená. Môžete ju ručne zopakovať.</string>
     <string name="push_uncertain">Registráciu sa nepodarilo potvrdiť. Pred ďalšou registráciou skontrolujte stav.</string>
     <string name="push_restart">Pred aktiváciou inej konfigurácie Firebase aplikáciu zatvorte a znova otvorte.</string>
-    <string name="push_close">Zavrieť</string>
+    <string name="push_open_system_settings">Otvoriť Nastavenia</string>
     <string name="push_cleanup">Miestne oznámenia sú vypnuté. Vzdialené odstránenie čaká; po prihlásení ich znova zakážte a zopakujte pokus.</string>
     <string name="home_connection_connected">Pripojené</string>
     <string name="home_connection_connecting">Pripájanie…</string>
@@ -619,4 +623,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Dostupné desky</string>
+    <string name="desk_attach_success_title">Pozorovateľ pridaný</string>
 </resources>

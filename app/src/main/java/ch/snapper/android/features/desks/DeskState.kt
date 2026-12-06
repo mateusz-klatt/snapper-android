@@ -18,6 +18,15 @@ data class DeskState(
 ) {
     val canSubmit: Boolean get() = canManage && loaded && !loading && !submitting &&
         issue != DeskIssue.UNKNOWN && desks.any { it.publicId == selectedDeskPublicId }
+
+    /** In-place reload (Refresh button and pull-to-refresh) is offered whenever no load or submission is in flight. */
+    val canReload: Boolean get() = !loading && !submitting
+
+    /**
+     * iOS `DeskViewModel.shouldShowLoadError`: the load-failed page replaces the content only when the catalogue is
+     * empty and the issue is a load failure; any other issue with a loaded empty catalogue keeps the empty state.
+     */
+    val showsLoadError: Boolean get() = desks.isEmpty() && issue == DeskIssue.LOAD && !loading
 }
 
 data class DeskActions(

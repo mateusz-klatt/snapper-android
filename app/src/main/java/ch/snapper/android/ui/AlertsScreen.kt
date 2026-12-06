@@ -33,25 +33,13 @@ import java.time.Instant
  * iOS `AlertsView`: a centred spinner with "Loading alerts…" while the first load runs, "Couldn't load alerts" with the
  * reason and Retry when a load failed with nothing to show, the "No alerts" view, or one [AlertRow] per alert. A tap
  * calls [open] with the alert, which pushes its Alert Detail. Rows already shown stay after a failed refresh, under the
- * error card. A Refresh button stands in for the iOS pull-to-refresh. A [focusedAlert] opened from a push notification
- * shows only its detail and a Close button.
+ * error card. A Refresh button stands in for the iOS pull-to-refresh. A notification tap opens the Alert Detail instead.
  */
 internal fun LazyListScope.alertsScreen(
     state: AppUiState,
     open: (AlertDto) -> Unit = {},
     refresh: () -> Unit = {},
-    focusedAlert: AlertDto? = null,
-    dismissAlert: () -> Unit = {},
 ) {
-    if (focusedAlert != null) {
-        item(key = "focused-alert.${focusedAlert.publicId}") {
-            Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-                AlertDetail(focusedAlert)
-                OutlinedButton(onClick = dismissAlert, modifier = Modifier.testTag("alert.focus.close")) { Text(stringResource(R.string.push_close)) }
-            }
-        }
-        return
-    }
     val records = state.snapshot?.alerts.orEmpty()
     val error = state.error
     when {
@@ -80,12 +68,14 @@ internal fun LazyListScope.alertsScreen(
 }
 
 /**
- * The pushed iOS `AlertDetailView` for [publicId], re-resolved from the current snapshot on every change. While the
+ * The pushed iOS `AlertDetailView` for [publicId], re-resolved from the current snapshot on every change. An alert a
+ * notification tap opened for this session is the fallback while the snapshot does not hold it yet. Otherwise, while the
  * session or snapshot is still settling it shows the spinner; a load that settled without a snapshot shows the failed
  * state with Retry; an alert that is not (or no longer) in a loaded snapshot shows the empty state ([alertDetailPhase]).
  */
 internal fun LazyListScope.alertDetailScreen(state: AppUiState, publicId: String?, retry: () -> Unit) {
     val alert = state.snapshot?.alerts?.firstOrNull { it.publicId == publicId }
+        ?: state.push.opened?.takeIf { it.alert.publicId == publicId && it.belongsTo(state.user, state.backendUrl) }?.alert
     val phase = alertDetailPhase(state, publicId)
     item(key = "alert.detail") {
         when {

@@ -360,7 +360,11 @@
     <string name="display_financial_current">در حال حاضر: %1$s</string>
     <string name="display_financial_green_short" formatted="false">سبز صعود / قرمز نزول</string>
     <string name="display_financial_red_short" formatted="false">قرمز صعود / سبز نزول</string>
+    <string name="locale_switcher_trigger">تغییر زبان</string>
+    <string name="locale_switcher_flag">تغییر به %1$s</string>
+    <string name="locale_switcher_current">زبان فعلی: %1$s</string>
     <string name="display_country" formatted="false">کشور / منطقه</string>
+    <string name="display_country_follows">بر اساس زبان</string>
     <string name="market_context_last" formatted="false">آخرین قیمت</string>
     <string name="market_context_change" formatted="false">تغییر 24ساعته</string>
     <string name="market_context_high" formatted="false">بیشترین</string>
@@ -403,7 +407,7 @@
     <string name="push_rejected">ثبت کامل نشد. می‌توانید دوباره به‌صورت دستی تلاش کنید.</string>
     <string name="push_uncertain">تأیید ثبت ممکن نشد. پیش از ثبت دوباره، وضعیت را بررسی کنید.</string>
     <string name="push_restart">پیش از فعال کردن پیکربندی متفاوت Firebase، برنامه را ببندید و دوباره باز کنید.</string>
-    <string name="push_close">بستن</string>
+    <string name="push_open_system_settings">باز کردن تنظیمات</string>
     <string name="push_cleanup">اعلان‌های محلی خاموش هستند. پاک‌سازی از راه دور در انتظار است؛ برای تلاش دوباره، پس از ورود مجدداً غیرفعال کنید.</string>
     <string name="home_connection_connected">متصل</string>
     <string name="home_connection_connecting">در حال اتصال…</string>
@@ -617,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">میزهای در دسترس</string>
+    <string name="desk_attach_success_title">بیننده افزوده شد</string>
 </resources>

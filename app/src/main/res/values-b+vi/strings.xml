@@ -360,7 +360,11 @@
     <string name="display_financial_current">Hiện tại: %1$s</string>
     <string name="display_financial_green_short" formatted="false">xanh lá tăng / đỏ giảm</string>
     <string name="display_financial_red_short" formatted="false">đỏ tăng / xanh lá giảm</string>
+    <string name="locale_switcher_trigger">Đổi ngôn ngữ</string>
+    <string name="locale_switcher_flag">Chuyển sang %1$s</string>
+    <string name="locale_switcher_current">Ngôn ngữ hiện tại: %1$s</string>
     <string name="display_country" formatted="false">Quốc gia / khu vực</string>
+    <string name="display_country_follows">Theo ngôn ngữ đã chọn</string>
     <string name="market_context_last" formatted="false">Giá mới nhất</string>
     <string name="market_context_change" formatted="false">Thay đổi 24h</string>
     <string name="market_context_high" formatted="false">Cao nhất</string>
@@ -403,7 +407,7 @@
     <string name="push_rejected">Chưa hoàn tất đăng ký. Bạn có thể chủ động thử lại.</string>
     <string name="push_uncertain">Không thể xác nhận đăng ký. Kiểm tra trạng thái trước khi đăng ký lại.</string>
     <string name="push_restart">Đóng và mở lại ứng dụng trước khi kích hoạt cấu hình Firebase khác.</string>
-    <string name="push_close">Đóng</string>
+    <string name="push_open_system_settings">Mở Cài đặt</string>
     <string name="push_cleanup">Thông báo cục bộ đã tắt. Đang chờ dọn dẹp từ xa; tắt lần nữa khi đã đăng nhập để thử lại.</string>
     <string name="home_connection_connected">Đã kết nối</string>
     <string name="home_connection_connecting">Đang kết nối…</string>
@@ -616,4 +620,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Bàn giao dịch có thể truy cập</string>
+    <string name="desk_attach_success_title">Đã thêm người xem</string>
 </resources>

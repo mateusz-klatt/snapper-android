@@ -360,7 +360,11 @@
     <string name="display_financial_current">वर्तमान: %1$s</string>
     <string name="display_financial_green_short" formatted="false">हरा ऊपर / लाल नीचे</string>
     <string name="display_financial_red_short" formatted="false">लाल ऊपर / हरा नीचे</string>
+    <string name="locale_switcher_trigger">भाषा स्विच करें</string>
+    <string name="locale_switcher_flag">%1$s पर स्विच करें</string>
+    <string name="locale_switcher_current">वर्तमान भाषा: %1$s</string>
     <string name="display_country" formatted="false">देश / क्षेत्र</string>
+    <string name="display_country_follows">भाषा के समान</string>
     <string name="market_context_last" formatted="false">अंतिम कीमत</string>
     <string name="market_context_change" formatted="false">24 घंटे का बदलाव</string>
     <string name="market_context_high" formatted="false">हाई</string>
@@ -403,7 +407,7 @@
     <string name="push_rejected">पंजीकरण पूरा नहीं हुआ। आप मैन्युअल रूप से फिर कोशिश कर सकते हैं।</string>
     <string name="push_uncertain">पंजीकरण की पुष्टि नहीं हो सकी। दोबारा पंजीकरण से पहले स्थिति जाँचें।</string>
     <string name="push_restart">अलग Firebase कॉन्फ़िगरेशन सक्रिय करने से पहले ऐप बंद करके दोबारा खोलें।</string>
-    <string name="push_close">बंद करें</string>
+    <string name="push_open_system_settings">सेटिंग्स खोलें</string>
     <string name="push_cleanup">स्थानीय सूचनाएँ बंद हैं। रिमोट सफ़ाई लंबित है; फिर कोशिश करने के लिए साइन इन रहते हुए दोबारा अक्षम करें।</string>
     <string name="home_connection_connected">कनेक्टेड</string>
     <string name="home_connection_connecting">कनेक्ट हो रहा है…</string>
@@ -617,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">ऐक्सेस किए जा सकने वाले डेस्क</string>
+    <string name="desk_attach_success_title">व्यूअर जोड़ा गया</string>
 </resources>

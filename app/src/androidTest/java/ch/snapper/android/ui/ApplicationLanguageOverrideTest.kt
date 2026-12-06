@@ -39,8 +39,8 @@ class ApplicationLanguageOverrideTest {
         val settings = DataStoreSettings(context)
         val preferences = runBlocking { settings.preferences.first() }
         try {
-            compose.onNodeWithTag("language.menu").performScrollTo().performClick()
-            compose.onNodeWithTag("language.option.default").performScrollTo().performClick()
+            compose.onNodeWithTag("locale.switcher.trigger").performScrollTo().performClick()
+            compose.onNodeWithTag("locale.option.default").performScrollTo().performClick()
             compose.waitUntil(10_000) { runBlocking { settings.preferences.first().language.isEmpty() } }
             manager.applicationLocales = LocaleList.forLanguageTags("fr")
             val french = "Nom d'utilisateur"
@@ -50,9 +50,9 @@ class ApplicationLanguageOverrideTest {
             assertEquals("French must be packaged rather than falling back to English", french, packagedFrench)
             compose.waitUntil(10_000) { compose.onAllNodesWithText(french).fetchSemanticsNodes().isNotEmpty() }
             assertEquals("fr", AccountLanguageResolver.resolve("", applicationLanguages(context)))
-            compose.onNodeWithTag("language.menu").performScrollTo().performClick()
-            compose.onNodeWithTag("language.search").performTextInput("pl")
-            compose.onNodeWithTag("language.option.pl").performScrollTo().performClick()
+            compose.onNodeWithTag("locale.switcher.trigger").performScrollTo().performClick()
+            compose.onNodeWithTag("locale.search").performTextInput("pl")
+            compose.onNodeWithTag("locale.option.pl").performScrollTo().performClick()
             compose.waitUntil(10_000) { runBlocking { settings.preferences.first().language == "pl" } }
             val polish = "Nazwa użytkownika"
             val packagedPolish = context.createConfigurationContext(Configuration(context.resources.configuration).apply {
@@ -62,9 +62,9 @@ class ApplicationLanguageOverrideTest {
             compose.waitUntil(10_000) { compose.onAllNodesWithText(polish).fetchSemanticsNodes().isNotEmpty() }
             assertEquals("pl", AccountLanguageResolver.resolve("pl", applicationLanguages(context)))
             assertEquals("fr", manager.applicationLocales[0].language)
-            assertEquals(preferences.displayPreferences, runBlocking { settings.preferences.first().displayPreferences })
+            assertEquals(preferences.displayPreferences.copy(countryCode = "pl"), runBlocking { settings.preferences.first().displayPreferences })
         } finally {
-            runBlocking { settings.setLanguage(preferences.language) }
+            runBlocking { settings.restoreLocale(preferences) }
             val activityBeforeRestore = compose.activity
             val originalLocaleTags = LocaleList(*originalConfigurationLocales.toTypedArray()).toLanguageTags()
             val recreationExpected = activityBeforeRestore.resources.configuration.locales.toLanguageTags() != originalLocaleTags

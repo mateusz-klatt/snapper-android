@@ -360,7 +360,11 @@
     <string name="display_financial_current">Tällä hetkellä: %1$s</string>
     <string name="display_financial_green_short" formatted="false">vihreä ylös / punainen alas</string>
     <string name="display_financial_red_short" formatted="false">punainen ylös / vihreä alas</string>
+    <string name="locale_switcher_trigger">Vaihda kieli</string>
+    <string name="locale_switcher_flag">Vaihda kieleksi %1$s</string>
+    <string name="locale_switcher_current">Nykyinen kieli: %1$s</string>
     <string name="display_country" formatted="false">Maa / alue</string>
+    <string name="display_country_follows">Sama kuin kieli</string>
     <string name="market_context_last" formatted="false">Viimeisin hinta</string>
     <string name="market_context_change" formatted="false">24 h:n muutos</string>
     <string name="market_context_high" formatted="false">Korkein</string>
@@ -403,7 +407,7 @@
     <string name="push_rejected">Rekisteröintiä ei saatu valmiiksi. Voit pyytää sitä uudelleen.</string>
     <string name="push_uncertain">Rekisteröintiä ei voitu vahvistaa. Tarkista tila ennen uutta rekisteröintiä.</string>
     <string name="push_restart">Sulje ja avaa sovellus uudelleen ennen toisen Firebase-määrityksen käyttöönottoa.</string>
-    <string name="push_close">Sulje</string>
+    <string name="push_open_system_settings">Avaa asetukset</string>
     <string name="push_cleanup">Paikalliset ilmoitukset ovat pois käytöstä. Etäsiivous odottaa; poista ilmoitukset uudelleen käytöstä kirjautuneena yrittääksesi uudelleen.</string>
     <string name="home_connection_connected">Yhdistetty</string>
     <string name="home_connection_connecting">Yhdistetään…</string>
@@ -617,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Käytettävissä olevat kaupankäyntiyksiköt</string>
+    <string name="desk_attach_success_title">Katselija lisätty</string>
 </resources>

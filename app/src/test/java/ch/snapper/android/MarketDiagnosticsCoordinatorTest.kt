@@ -101,7 +101,7 @@ class MarketDiagnosticsCoordinatorTest {
         val settings = object : SettingsStore {
             override val preferences = MutableStateFlow(ClientPreferences(null))
             override suspend fun setBackendUrl(origin: String) = Unit
-            override suspend fun setLanguage(language: String) = Unit
+            override suspend fun setLocale(code: String) = Unit
             override suspend fun updateDisplayPreferences(transform: (DisplayPreferences) -> DisplayPreferences) = transform(preferences.value.displayPreferences)
         }
         try {

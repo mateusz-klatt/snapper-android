@@ -360,7 +360,11 @@
     <string name="display_financial_current">Aktuell: %1$s</string>
     <string name="display_financial_green_short" formatted="false">grün aufwärts / rot abwärts</string>
     <string name="display_financial_red_short" formatted="false">rot aufwärts / grün abwärts</string>
+    <string name="locale_switcher_trigger">Sprache wechseln</string>
+    <string name="locale_switcher_flag">Zu %1$s wechseln</string>
+    <string name="locale_switcher_current">Aktuelle Sprache: %1$s</string>
     <string name="display_country" formatted="false">Land / Region</string>
+    <string name="display_country_follows">Nach Spracheinstellung</string>
     <string name="market_context_last" formatted="false">Letzter Preis</string>
     <string name="market_context_change" formatted="false">24h-Änderung</string>
     <string name="market_context_high" formatted="false">Hoch</string>
@@ -403,7 +407,7 @@
     <string name="push_rejected">Die Registrierung wurde nicht abgeschlossen. Du kannst sie erneut anfordern.</string>
     <string name="push_uncertain">Die Registrierung konnte nicht bestätigt werden. Prüfe den Status, bevor du dich erneut registrierst.</string>
     <string name="push_restart">Schließe die App und öffne sie erneut, bevor du eine andere Firebase-Konfiguration aktivierst.</string>
-    <string name="push_close">Schließen</string>
+    <string name="push_open_system_settings">Einstellungen öffnen</string>
     <string name="push_cleanup">Lokale Benachrichtigungen sind deaktiviert. Die Bereinigung auf dem Server steht noch aus; deaktiviere sie erneut, während du angemeldet bist.</string>
     <string name="home_connection_connected">Verbunden</string>
     <string name="home_connection_connecting">Verbinden…</string>
@@ -617,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Zugängliche Desks</string>
+    <string name="desk_attach_success_title">Betrachter hinzugefügt</string>
 </resources>

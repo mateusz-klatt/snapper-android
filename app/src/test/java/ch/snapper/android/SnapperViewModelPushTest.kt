@@ -74,12 +74,13 @@ class SnapperViewModelPushTest {
             assertEquals(0, client.push.details)
             client.languageGate!!.complete(Unit); advanceUntilIdle()
             assertEquals(1, client.push.details)
-            assertEquals(ALERT_ID, model.state.value.push.alert?.publicId)
+            assertEquals(ALERT_ID, model.state.value.push.opened?.alert?.publicId)
+            assertEquals(false, model.state.value.push.opened?.routed)
             assertEquals(0, platform.registrations)
         } finally { client.languageGate?.complete(Unit); store.clear(); Dispatchers.resetMain() }
     }
 
-    @Test fun repeatedForegroundHintsReuseImmutableClientAndDismissOnlyLocalDetail() = runTest {
+    @Test fun repeatedForegroundHintsReuseImmutableClientAndRouteEachTapOnce() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler)); val store = ViewModelStore()
         try {
             val client = PushSession(); val platform = FakePlatform()
@@ -87,9 +88,10 @@ class SnapperViewModelPushTest {
             store.put("vm", model); advanceUntilIdle(); accept(platform, client.profile)
             val bindings = client.bindings.size
             model.openPushHint(hint()); advanceUntilIdle()
-            assertEquals("Private detail", model.state.value.push.alert?.body)
-            model.actions.push.dismissAlert(); runCurrent(); assertNull(model.state.value.push.alert)
+            assertEquals("Private detail", model.state.value.push.opened?.alert?.body)
+            model.actions.push.alertRouted(ALERT_ID); runCurrent(); assertEquals(true, model.state.value.push.opened?.routed)
             model.openPushHint(hint()); advanceUntilIdle()
+            assertEquals(false, model.state.value.push.opened?.routed)
             assertEquals(2, client.push.details)
             assertEquals(bindings, client.bindings.size)
             assertEquals(0, client.push.posts)
@@ -108,13 +110,13 @@ class SnapperViewModelPushTest {
             client.push.preferenceRows = listOf(rule)
             model.actions.push.refresh(); advanceUntilIdle()
             model.openPushHint(hint()); advanceUntilIdle()
-            assertNotNull(model.state.value.push.alert)
+            assertNotNull(model.state.value.push.opened?.alert)
 
             model.selectWallet("second-wallet"); advanceUntilIdle()
 
             assertEquals("second-wallet", model.state.value.user?.activeWalletPublicId)
             assertEquals("second-wallet", client.bindings.last().actor.activeWalletPublicId)
-            assertNull(model.state.value.push.alert)
+            assertNull(model.state.value.push.opened?.alert)
             assertEquals(saved, platform.store.accepted)
             assertEquals(listOf(saved.registration), client.push.rows)
             assertEquals(PushStatus.ACCEPTED, model.state.value.push.status)
@@ -168,13 +170,13 @@ class SnapperViewModelPushTest {
             client.user.value = client.profile.copy(activeWalletPublicId = "other-wallet")
             runCurrent(); gate.complete(Unit); advanceUntilIdle()
 
-            assertNull(model.state.value.push.alert)
+            assertNull(model.state.value.push.opened?.alert)
             assertEquals(saved, platform.store.accepted)
             assertEquals(listOf(rule), model.state.value.push.preferences)
             assertEquals(0, platform.unregisters)
             model.openPushHint(hint()); advanceUntilIdle()
             assertEquals(2, client.push.details)
-            assertEquals(ALERT_ID, model.state.value.push.alert?.publicId)
+            assertEquals(ALERT_ID, model.state.value.push.opened?.alert?.publicId)
         } finally { gate.complete(Unit); store.clear(); Dispatchers.resetMain() }
     }
 
@@ -192,7 +194,7 @@ class SnapperViewModelPushTest {
 
             assertNull(platform.store.accepted)
             assertFalse(platform.delivery.matches(hint()))
-            assertNull(model.state.value.push.alert)
+            assertNull(model.state.value.push.opened?.alert)
             assertTrue(model.state.value.push.preferences.isEmpty())
             assertEquals(1, platform.unregisters)
         } finally { store.clear(); Dispatchers.resetMain() }
@@ -262,7 +264,7 @@ class SnapperViewModelPushTest {
                 model.openPushHint(hint()); runCurrent(); assertEquals(1, client.push.details)
                 client.user.value = change(client.profile); runCurrent()
                 gate.complete(Unit); advanceUntilIdle()
-                assertNull(model.state.value.push.alert)
+                assertNull(model.state.value.push.opened?.alert)
                 assertNull(platform.delivery.binding())
                 model.openPushHint(hint()); advanceUntilIdle()
                 assertEquals(1, client.push.details)
@@ -279,10 +281,10 @@ class SnapperViewModelPushTest {
             store.put("vm", model); advanceUntilIdle(); accept(platform, client.profile)
             client.push.detailGate = gate; model.openPushHint(hint()); runCurrent()
             model.logout(); runCurrent(); gate.complete(Unit); advanceUntilIdle()
-            assertNull(model.state.value.user); assertNull(model.state.value.push.alert)
+            assertNull(model.state.value.user); assertNull(model.state.value.push.opened?.alert)
             assertNull(platform.delivery.binding())
             model.login("viewer", "synthetic"); advanceUntilIdle()
-            assertEquals(1, client.push.details); assertNull(model.state.value.push.alert)
+            assertEquals(1, client.push.details); assertNull(model.state.value.push.opened?.alert)
         } finally { gate.complete(Unit); store.clear(); Dispatchers.resetMain() }
     }
 
@@ -298,7 +300,7 @@ class SnapperViewModelPushTest {
             client.user.value = client.profile.copy(effectivePermissions = emptyList()); advanceUntilIdle()
             accept(platform, requireNotNull(client.user.value))
             model.openPushHint(hint()); advanceUntilIdle()
-            assertEquals(0, client.push.details); assertNull(model.state.value.push.alert)
+            assertEquals(0, client.push.details); assertNull(model.state.value.push.opened?.alert)
         } finally { store.clear(); Dispatchers.resetMain() }
     }
 
@@ -314,7 +316,7 @@ class SnapperViewModelPushTest {
 
 private class PushSettings : SettingsStore {
     override val preferences = MutableStateFlow(ClientPreferences(null, "en"))
-    override suspend fun setLanguage(language: String) { preferences.value = preferences.value.copy(language = language) }
+    override suspend fun setLocale(code: String) { preferences.value = preferences.value.withLocale(code) }
     override suspend fun setBackendUrl(origin: String) { preferences.value = preferences.value.copy(backendUrl = origin) }
     override suspend fun updateDisplayPreferences(transform: (DisplayPreferences) -> DisplayPreferences): DisplayPreferences =
         transform(preferences.value.displayPreferences).also { preferences.value = preferences.value.copy(displayPreferences = it) }

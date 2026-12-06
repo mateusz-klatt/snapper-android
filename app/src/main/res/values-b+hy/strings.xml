@@ -360,7 +360,11 @@
     <string name="display_financial_current">Ներկա պահին՝ %1$s</string>
     <string name="display_financial_green_short" formatted="false">կանաչ աճ / կարմիր անկում</string>
     <string name="display_financial_red_short" formatted="false">կարմիր աճ / կանաչ անկում</string>
+    <string name="locale_switcher_trigger">Փոխել լեզուն</string>
+    <string name="locale_switcher_flag">Անցնել %1$s-ին</string>
+    <string name="locale_switcher_current">Ընթացիկ լեզու՝ %1$s</string>
     <string name="display_country" formatted="false">Երկիր / տարածաշրջան</string>
+    <string name="display_country_follows">Ըստ ընտրված լեզվի</string>
     <string name="market_context_last" formatted="false">Վերջին գին</string>
     <string name="market_context_change" formatted="false">24ժ փոփոխություն</string>
     <string name="market_context_high" formatted="false">Առավելագույն</string>
@@ -403,7 +407,7 @@
     <string name="push_rejected">Գրանցումը չի ավարտվել։ Կարող եք ձեռքով կրկին փորձել։</string>
     <string name="push_uncertain">Չհաջողվեց հաստատել գրանցումը։ Կրկին գրանցվելուց առաջ ստուգեք կարգավիճակը։</string>
     <string name="push_restart">Փակեք և կրկին բացեք հավելվածը՝ Firebase-ի այլ կազմաձևում ակտիվացնելուց առաջ։</string>
-    <string name="push_close">Փակել</string>
+    <string name="push_open_system_settings">Բացել Կարգավորումները</string>
     <string name="push_cleanup">Տեղային ծանուցումներն անջատված են։ Հեռավար մաքրումը սպասման մեջ է․ կրկին փորձելու համար մուտք գործած վիճակում նորից անջատեք։</string>
     <string name="home_connection_connected">Միացված</string>
     <string name="home_connection_connecting">Միացում…</string>
@@ -617,4 +621,6 @@
     <string name="order_cancel_stale">This order changed or is no longer open, so nothing was cancelled.</string>
     <string name="order_cancel_unknown_warning">This cancellation may have been applied. Check Orders before cancelling again.</string>
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
+    <string name="desk_section_accessible">Հասանելի առևտրային բաժիններ</string>
+    <string name="desk_attach_success_title">Դիտողն ավելացվեց</string>
 </resources>
