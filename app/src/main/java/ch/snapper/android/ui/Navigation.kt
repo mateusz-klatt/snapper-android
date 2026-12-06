@@ -133,19 +133,33 @@ internal data class NavStacks(
 
     /**
      * Drops tabs that left the bar and cuts each stack at its first screen the session may no longer open. A tab opened
-     * under [Route.MORE] that is no longer in [overflow] is re-homed: More resets to its list and, if More was showing,
-     * the tab is selected directly when it moved onto the bar.
+     * under [Route.MORE] that is no longer in [overflow] is re-homed: More resets to its list, the tab takes along the
+     * stack it built there ([returnedFromMore]), and, if More was showing, the tab is selected directly when it moved
+     * onto the bar. The reverse follows iOS too: a selected tab that moves
+     * from the bar into [overflow] stays selected under More, its stack (and so its scroll state) carried over.
      */
     fun normalized(bar: List<Route>, overflow: List<Route>, allowed: Set<Route>): NavStacks {
         val moreTab = stack(Route.MORE).getOrNull(1)
         val rehome = moreTab != null && moreTab !in overflow
         val wanted = if (rehome && selected == Route.MORE && moreTab in bar) moreTab else selected
-        val kept = if (rehome) stacks - Route.MORE else stacks
+        val kept = if (rehome && moreTab != null) stacks - Route.MORE + (moreTab to returnedFromMore(moreTab)) else stacks
+        val intoMore = wanted !in bar && wanted in overflow && Route.MORE in bar
+        val moved = if (intoMore) kept + (Route.MORE to listOf(root(Route.MORE)) + entries(wanted)) else kept
         return copy(
-            selected = if (wanted in bar) wanted else bar.firstOrNull() ?: Route.HOME,
-            stacks = kept.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it.route in allowed } },
+            selected = if (intoMore) Route.MORE else if (wanted in bar) wanted else bar.firstOrNull() ?: Route.HOME,
+            stacks = moved.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it.route in allowed } },
             tabs = bar.toSet(),
         )
+    }
+
+    /**
+     * The stack [tab] built under More, re-rooted on its own tab: a tab carried into More already starts with its root;
+     * one opened from the More list starts with that pushed entry, which its root replaces. Every entry above it keeps
+     * its id, so the current screen and its scroll state survive the return.
+     */
+    private fun returnedFromMore(tab: Route): List<NavEntry> {
+        val built = entries(Route.MORE).drop(1)
+        return if (built.firstOrNull() == root(tab)) built else listOf(root(tab)) + built.drop(1)
     }
 
     fun encode(): String = (listOf(selected.name, nextId.toString()) +
