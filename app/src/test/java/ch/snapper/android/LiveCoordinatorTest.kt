@@ -307,6 +307,61 @@ class LiveCoordinatorTest {
         coordinator.invalidate()
     }
 
+    @Test fun sameSelectionRetryDuringAllTopicsDenialKeepsTheChartAndTheOfflineDot() = runTest {
+        val transport = Transport(); val bound = binding(transport, identity(setOf("read:market_data")))
+        val snapshots = mutableListOf<MarketLoadTicket>()
+        val coordinator = LiveCoordinator(backgroundScope, { bound }, snapshots::add, {}, {}) { testScheduler.currentTime }
+        coordinator.setMarketVisible(true); coordinator.selectMarket(selection); coordinator.setForeground(true)
+        runCurrent()
+
+        // Attempt 0 denies every requested topic; the REST fallback displays a candle.
+        val first = transport.sockets.single()
+        first.control("auth_required")
+        first.control("auth_complete", """, "available_topics":["market."],"ws_token_exp":"2026-10-16T12:01:40Z"""")
+        runCurrent()
+        val requested = first.sent.last().getValue("topics").jsonArray
+        first.control("subscription_success", """, "action":"subscribe","status":"denied","topics":[],"denied_topics":$requested,"active_subscriptions":[]""")
+        runCurrent()
+        assertEquals(LiveConnectionStatus.RECONNECTING, coordinator.state.status)
+        val row = CandleDto("BTC", "venue", "1m", "2026-10-16T11:59:00Z",
+            java.math.BigDecimal.ONE, java.math.BigDecimal.ONE, java.math.BigDecimal.ONE,
+            java.math.BigDecimal.ONE, java.math.BigDecimal.ZERO, complete = true)
+        coordinator.snapshotCompleted(snapshots.single(), listOf(row))
+        val candle = coordinator.state.market.candles.single()
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+
+        // Retry during the reconnect backoff: REST is asked at once, the chart and the Offline dot stay.
+        coordinator.selectMarket(selection, forceRefresh = true)
+        assertEquals(2, snapshots.size)
+        assertEquals(coordinator.state.market.generation, snapshots.last().generation)
+        assertEquals(listOf(candle), coordinator.state.market.candles)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        runCurrent()
+        assertEquals(1, transport.sockets.size)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.snapshotFailed(snapshots.last())
+        assertEquals(listOf(candle), coordinator.state.market.candles)
+
+        // Retry during a later attempt's initial authentication: same outcome.
+        advanceTimeBy(500); runCurrent()
+        assertEquals(2, transport.sockets.size)
+        val second = transport.sockets.last()
+        second.control("auth_required"); runCurrent()
+        assertEquals(LiveConnectionStatus.AUTHENTICATING, coordinator.state.status)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.selectMarket(selection, forceRefresh = true)
+        assertEquals(3, snapshots.size)
+        assertEquals(coordinator.state.market.generation, snapshots.last().generation)
+        assertEquals(listOf(candle), coordinator.state.market.candles)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        runCurrent()
+        assertEquals(2, transport.sockets.size)
+        assertFalse(second.cancelled)
+        assertEquals(LiveConnectionStatus.AUTHENTICATING, coordinator.state.status)
+        assertEquals(MarketStreamState.DISCONNECTED, coordinator.marketStream.value)
+        coordinator.invalidate()
+    }
+
     @Test fun plainNetworkDropShowsReconnectingInsteadOfOffline() = runTest {
         val transport = Transport(); val bound = binding(transport, identity(setOf("read:market_data")))
         val snapshots = mutableListOf<MarketLoadTicket>()
