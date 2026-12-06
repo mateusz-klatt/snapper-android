@@ -364,6 +364,7 @@
     <string name="locale_switcher_flag">Přepnout na %1$s</string>
     <string name="locale_switcher_current">Aktuální jazyk: %1$s</string>
     <string name="display_country" formatted="false">Země / oblast</string>
+    <string name="display_country_follows">Podle jazyka</string>
     <string name="market_context_last" formatted="false">Poslední cena</string>
     <string name="market_context_change" formatted="false">Změna 24h</string>
     <string name="market_context_high" formatted="false">Maximum</string>

@@ -364,6 +364,7 @@
     <string name="locale_switcher_flag">التبديل إلى %1$s</string>
     <string name="locale_switcher_current">اللغة الحالية: %1$s</string>
     <string name="display_country" formatted="false">البلد / المنطقة</string>
+    <string name="display_country_follows">مثل اللغة</string>
     <string name="market_context_last" formatted="false">آخر سعر</string>
     <string name="market_context_change" formatted="false">التغير خلال 24 ساعة</string>
     <string name="market_context_high" formatted="false">الأعلى</string>

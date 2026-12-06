@@ -364,6 +364,7 @@
     <string name="locale_switcher_flag">Skipta yfir í %1$s</string>
     <string name="locale_switcher_current">Núverandi tungumál: %1$s</string>
     <string name="display_country" formatted="false">Land / svæði</string>
+    <string name="display_country_follows">Sama og tungumál</string>
     <string name="market_context_last" formatted="false">Síðasta verð</string>
     <string name="market_context_change" formatted="false">24 klst. breyting</string>
     <string name="market_context_high" formatted="false">Hæsta</string>

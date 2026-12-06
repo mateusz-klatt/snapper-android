@@ -364,6 +364,7 @@
     <string name="locale_switcher_flag">Prebaci na %1$s</string>
     <string name="locale_switcher_current">Trenutni jezik: %1$s</string>
     <string name="display_country" formatted="false">Država / regija</string>
+    <string name="display_country_follows">Isto kao jezik</string>
     <string name="market_context_last" formatted="false">Poslednja cena</string>
     <string name="market_context_change" formatted="false">Promena 24h</string>
     <string name="market_context_high" formatted="false">Najviše</string>

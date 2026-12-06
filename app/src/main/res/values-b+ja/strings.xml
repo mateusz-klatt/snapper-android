@@ -364,6 +364,7 @@
     <string name="locale_switcher_flag">%1$sに切り替える</string>
     <string name="locale_switcher_current">現在の言語：%1$s</string>
     <string name="display_country" formatted="false">国 / 地域</string>
+    <string name="display_country_follows">言語と同じ</string>
     <string name="market_context_last" formatted="false">最新価格</string>
     <string name="market_context_change" formatted="false">24時間変動</string>
     <string name="market_context_high" formatted="false">高値</string>

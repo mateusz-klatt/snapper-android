@@ -364,6 +364,7 @@
     <string name="locale_switcher_flag">Перемкнути на %1$s</string>
     <string name="locale_switcher_current">Поточна мова: %1$s</string>
     <string name="display_country" formatted="false">Країна / регіон</string>
+    <string name="display_country_follows">Як мова</string>
     <string name="market_context_last" formatted="false">Остання ціна</string>
     <string name="market_context_change" formatted="false">Зміна за 24 год</string>
     <string name="market_context_high" formatted="false">Максимум</string>

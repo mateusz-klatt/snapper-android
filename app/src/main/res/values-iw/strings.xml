@@ -364,6 +364,7 @@
     <string name="locale_switcher_flag">מעבר ל-%1$s</string>
     <string name="locale_switcher_current">שפה נוכחית: %1$s</string>
     <string name="display_country" formatted="false">מדינה / אזור</string>
+    <string name="display_country_follows">כמו השפה</string>
     <string name="market_context_last" formatted="false">מחיר אחרון</string>
     <string name="market_context_change" formatted="false">שינוי 24 שעות</string>
     <string name="market_context_high" formatted="false">גבוה</string>

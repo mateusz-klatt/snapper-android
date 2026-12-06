@@ -364,6 +364,7 @@
     <string name="locale_switcher_flag">Mudar para %1$s</string>
     <string name="locale_switcher_current">Idioma atual: %1$s</string>
     <string name="display_country" formatted="false">País / região</string>
+    <string name="display_country_follows">Igual ao idioma</string>
     <string name="market_context_last" formatted="false">Último preço</string>
     <string name="market_context_change" formatted="false">Variação 24h</string>
     <string name="market_context_high" formatted="false">Máxima</string>

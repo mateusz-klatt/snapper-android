@@ -364,6 +364,7 @@
     <string name="locale_switcher_flag">Beralih ke %1$s</string>
     <string name="locale_switcher_current">Bahasa saat ini: %1$s</string>
     <string name="display_country" formatted="false">Negara / wilayah</string>
+    <string name="display_country_follows">Sama dengan bahasa</string>
     <string name="market_context_last" formatted="false">Harga terakhir</string>
     <string name="market_context_change" formatted="false">Perubahan 24 jam</string>
     <string name="market_context_high" formatted="false">Tertinggi</string>

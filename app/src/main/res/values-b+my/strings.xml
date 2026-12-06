@@ -364,6 +364,7 @@
     <string name="locale_switcher_flag">%1$s သို့ ပြောင်းပါ</string>
     <string name="locale_switcher_current">လက်ရှိဘာသာစကား: %1$s</string>
     <string name="display_country" formatted="false">နိုင်ငံ / ဒေသ</string>
+    <string name="display_country_follows">ဘာသာစကားအတိုင်း</string>
     <string name="market_context_last" formatted="false">နောက်ဆုံးဈေးနှုန်း</string>
     <string name="market_context_change" formatted="false">၂၄ နာရီ ပြောင်းလဲမှု</string>
     <string name="market_context_high" formatted="false">အမြင့်ဆုံး</string>

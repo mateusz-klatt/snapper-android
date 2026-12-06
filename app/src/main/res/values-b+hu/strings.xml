@@ -364,6 +364,7 @@
     <string name="locale_switcher_flag">Váltás erre: %1$s</string>
     <string name="locale_switcher_current">Jelenlegi nyelv: %1$s</string>
     <string name="display_country" formatted="false">Ország / régió</string>
+    <string name="display_country_follows">Mint a nyelv</string>
     <string name="market_context_last" formatted="false">Utolsó ár</string>
     <string name="market_context_change" formatted="false">24 órás változás</string>
     <string name="market_context_high" formatted="false">Legmagasabb</string>
