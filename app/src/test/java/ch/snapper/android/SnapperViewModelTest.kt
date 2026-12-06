@@ -5,6 +5,7 @@ import ch.snapper.android.data.CandleDto
 import ch.snapper.android.data.DashboardSnapshot
 import ch.snapper.android.data.OrderDto
 import ch.snapper.android.data.SessionClient
+import ch.snapper.android.data.SessionExpiredException
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.data.WalletDto
 import ch.snapper.android.data.CreateOrderPayload
@@ -24,11 +25,14 @@ import ch.snapper.android.data.PendingSlots
 import ch.snapper.android.data.encodeOrderWire
 import ch.snapper.android.data.PendingPhase
 import ch.snapper.android.data.PendingOutcome
+import ch.snapper.android.ui.DetailPhase
 import ch.snapper.android.ui.ShellPhase
+import ch.snapper.android.ui.alertDetailPhase
 import ch.snapper.android.ui.shellPhase
 import kotlinx.serialization.SerializationException
 import java.io.IOException
 import java.math.BigDecimal
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
@@ -277,6 +281,108 @@ class SnapperViewModelTest {
         second.actions.clearError()
         assertFalse(second.state.value.restorePending)
         assertEquals(ShellPhase.LOGIN, shellPhase(second.state.value))
+    }
+
+    @Test
+    fun restoreThrowingSessionExpiredOr401GoesToLoginWithoutAPendingRetry() = runTest(dispatcher) {
+        listOf(SessionExpiredException(), HttpException(Response.error<Unit>(401, "gone".toResponseBody()))).forEachIndexed { index, failure ->
+            client.restoredUser = profile()
+            client.restoreFailure = failure
+            val model = SnapperViewModel(settings, { client }, "https://snapper.example", false, pendingOrders = store)
+                .also { models.put("expired$index", it) }
+            advanceUntilIdle()
+            assertFalse(model.state.value.restorePending)
+            assertNull(model.state.value.user)
+            assertEquals(UiError.SESSION_EXPIRED, model.state.value.error)
+            assertEquals(ShellPhase.LOGIN, shellPhase(model.state.value))
+        }
+    }
+
+    @Test
+    fun signInDuringARetriedRestoreClosesItsGenerationSoALateRestoreCannotReturn() = runTest(dispatcher) {
+        client.restoredUser = profile()
+        client.restoreFailure = IOException("offline")
+        val model = model()
+        advanceUntilIdle()
+        assertTrue(model.state.value.restorePending)
+        client.restoreDelay = 1_000
+        model.refresh()
+        runCurrent()
+        assertTrue(model.state.value.isLoading)
+        model.actions.clearError()
+        advanceUntilIdle()
+        assertNull(model.state.value.user)
+        assertFalse(model.state.value.restorePending)
+        assertFalse(model.state.value.isLoading)
+        assertEquals(ShellPhase.LOGIN, shellPhase(model.state.value))
+        client.restoreDelay = 0
+        model.login("bob", "secret")
+        advanceUntilIdle()
+        assertEquals(profile(), model.state.value.user)
+    }
+
+    @Test
+    fun aRetriedRestoreThatFailsAgainAfterSignInCannotPullTheUserBack() = runTest(dispatcher) {
+        client.restoreFailure = IOException("offline")
+        val model = model()
+        advanceUntilIdle()
+        client.restoreDelay = 1_000
+        client.restoreFailure = IOException("still offline")
+        model.refresh()
+        runCurrent()
+        model.actions.clearError()
+        advanceUntilIdle()
+        assertFalse(model.state.value.restorePending)
+        assertNull(model.state.value.error)
+        assertEquals(ShellPhase.LOGIN, shellPhase(model.state.value))
+    }
+
+    @Test
+    fun logoutDuringTheInitialRestoreKeepsTheUserSignedOut() = runTest(dispatcher) {
+        client.restoredUser = profile()
+        client.restoreDelay = 1_000
+        val model = model()
+        runCurrent()
+        assertEquals(ShellPhase.RESTORING, shellPhase(model.state.value))
+        model.logout()
+        advanceUntilIdle()
+        assertNull(model.state.value.user)
+        assertFalse(model.state.value.restorePending)
+        assertEquals(ShellPhase.LOGIN, shellPhase(model.state.value))
+    }
+
+    @Test
+    fun aCancelledRestoreLeavesNoPendingRetry() = runTest(dispatcher) {
+        client.restoredUser = profile()
+        client.restoreFailure = CancellationException("superseded")
+        val model = model()
+        advanceUntilIdle()
+        assertFalse(model.state.value.restorePending)
+        assertNull(model.state.value.user)
+        client.restoreDelay = 1_000
+        val cancelled = SnapperViewModel(settings, { client }, "https://snapper.example", false, pendingOrders = store)
+            .also { models.put("cancelled", it) }
+        runCurrent()
+        models.clear()
+        advanceUntilIdle()
+        assertNull(cancelled.state.value.user)
+        assertFalse(cancelled.state.value.restorePending)
+    }
+
+    @Test
+    fun aSnapshotFailureOnARestoredAlertDetailFailsWithRetryInsteadOfNotFound() = runTest(dispatcher) {
+        client.restoredUser = profile()
+        client.beforeSnapshot = { throw IOException("snapshot down") }
+        val model = model()
+        advanceUntilIdle()
+        assertEquals(profile(), model.state.value.user)
+        assertNull(model.state.value.snapshot)
+        assertEquals(UiError.NETWORK, model.state.value.error)
+        assertEquals(DetailPhase.FAILED, alertDetailPhase(model.state.value, "alert-a"))
+        client.beforeSnapshot = {}
+        model.refresh()
+        advanceUntilIdle()
+        assertEquals(DetailPhase.EMPTY, alertDetailPhase(model.state.value, "alert-a"))
     }
 
     @Test
@@ -1227,7 +1333,11 @@ private class FakeSessionClient : SessionClient {
     /** Thrown once by the next [restore], as a backend that cannot be reached would. */
     var restoreFailure: Exception? = null
 
+    /** Holds the next [restore] in flight this long, so a test can act while it runs. */
+    var restoreDelay = 0L
+
     override suspend fun restore(): UserDto? {
+        if (restoreDelay > 0) delay(restoreDelay)
         restoreFailure?.let { restoreFailure = null; throw it }
         return restoredUser.also { user.value = it }
     }

@@ -9,6 +9,7 @@ import ch.snapper.android.features.access.Capabilities
 import ch.snapper.android.features.access.Surface
 import ch.snapper.android.features.system.SystemFeed
 import ch.snapper.android.features.system.SystemFeedState
+import ch.snapper.android.features.system.SystemState
 import java.net.URLDecoder
 import java.net.URLEncoder
 
@@ -230,24 +231,31 @@ internal fun NavSession.keptIn(phase: ShellPhase): NavSession = if (phase == She
 /** What a detail screen shows while its data is resolved; [NONE] renders nothing. */
 internal enum class DetailPhase { NONE, LOADING, FAILED, EMPTY, READY }
 
+/** Whether the session or its snapshot is still being resolved, so a detail without its data may keep spinning. */
+internal fun AppUiState.settling(): Boolean = isLoading || isRestoring || restorePending
+
 /**
- * Alert Detail: the alert once found; loading while the snapshot loads or has not loaded yet (a restored stack can reach
- * the detail first); not-found ([EMPTY]) only once a loaded snapshot lacks it or the load failed.
+ * Alert Detail: the alert once found; loading only while the session or snapshot is still [settling]; not-found
+ * ([EMPTY]) only when a loaded snapshot lacks it. A load that settled without a snapshot, failed or silently skipped,
+ * is [FAILED] with Retry, never an endless spinner or a false not-found (#63 review).
  */
 internal fun alertDetailPhase(state: AppUiState, publicId: String?): DetailPhase = when {
     state.snapshot?.alerts?.any { it.publicId == publicId } == true -> DetailPhase.READY
-    state.isLoading || (state.snapshot == null && state.error == null) -> DetailPhase.LOADING
-    else -> DetailPhase.EMPTY
+    state.settling() -> DetailPhase.LOADING
+    state.snapshot != null -> DetailPhase.EMPTY
+    else -> DetailPhase.FAILED
 }
 
 /**
  * A System detail feed: before the first refresh of a restored screen its permissions are not known yet, which shows
- * loading rather than nothing; once known, a feed they do not grant renders nothing. An empty list counts as no value.
+ * loading rather than nothing until that refresh finds no session to read them from ([SystemState.unavailable]), which
+ * fails with Retry. Once known, a feed they do not grant renders nothing. An empty list counts as no value.
  */
-internal fun systemDetailPhase(feed: SystemFeed, permissions: Set<String>, state: SystemFeedState<*>): DetailPhase {
+internal fun systemDetailPhase(feed: SystemFeed, system: SystemState, state: SystemFeedState<*>): DetailPhase {
+    val permissions = system.permissions
     val value = state.value?.takeUnless { it is Collection<*> && it.isEmpty() }
     return when {
-        permissions.isEmpty() -> DetailPhase.LOADING
+        permissions.isEmpty() -> if (system.unavailable) DetailPhase.FAILED else DetailPhase.LOADING
         !feed.isGranted(permissions) -> DetailPhase.NONE
         value != null -> DetailPhase.READY
         state.isLoading -> DetailPhase.LOADING

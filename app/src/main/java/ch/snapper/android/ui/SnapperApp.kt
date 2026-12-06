@@ -256,7 +256,7 @@ private fun LazyListScope.routeContent(current: Route, state: AppUiState, action
         Route.POSITIONS -> if (context.timeline) item { PnlTimelineScreen(state.pnl, actions.pnl) } else positionsScreen(state, actions)
         Route.ORDERS -> ordersScreen(state, actions.orders, state.records, actions.records, actions.refresh)
         Route.ALERTS -> alertsScreen(state, { context.push(Route.ALERT_DETAIL, it.publicId) }, actions.refresh, context.focusedAlert, actions.push.dismissAlert)
-        Route.ALERT_DETAIL -> alertDetailScreen(state, context.key)
+        Route.ALERT_DETAIL -> alertDetailScreen(state, context.key, actions.refresh)
         Route.ACCOUNTS -> venueAccountsScreen(state.venueAccounts, actions.refreshVenueAccounts)
         Route.SIGNALS -> signalsScreen(state.signals, actions.signals)
         Route.SETTINGS -> item { Column(verticalArrangement = Arrangement.spacedBy(16.dp)) { SettingsScreen(state, actions, context.open) } }

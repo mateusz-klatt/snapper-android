@@ -125,14 +125,14 @@ private fun <T> LazyListScope.systemDetail(
     empty: EmptyContent,
     content: LazyListScope.(T) -> Unit,
 ) {
-    val phase = systemDetailPhase(feed, state.permissions, feedState)
+    val phase = systemDetailPhase(feed, state, feedState)
     if (phase == DetailPhase.NONE) return
     val tag = feed.tag
     val value = feedState.value?.takeUnless { it is Collection<*> && it.isEmpty() }
     val error = feedState.error
     when {
         phase == DetailPhase.LOADING -> item(key = "$tag.loading") { LoadingState(tag) }
-        phase == DetailPhase.FAILED && error != null -> item(key = "$tag.error") { LoadFailedState(tag, error) { actions.refresh(feed) } }
+        phase == DetailPhase.FAILED -> item(key = "$tag.error") { LoadFailedState(tag, error ?: UiError.UNKNOWN) { actions.refresh(feed) } }
         value == null -> item(key = "$tag.empty") { Unavailable("$tag.empty", empty.icon, empty.title, stringResource(empty.message)) }
         else -> content(value)
     }
@@ -170,7 +170,7 @@ private fun LoadingState(tag: String) {
 }
 
 @Composable
-private fun LoadFailedState(tag: String, error: UiError, retry: () -> Unit) {
+internal fun LoadFailedState(tag: String, error: UiError, retry: () -> Unit) {
     Unavailable("$tag.error", R.drawable.ic_warning, R.string.system_load_failed_title, stringResource(errorMessageRes(error))) {
         Button(onClick = retry, modifier = Modifier.testTag("error.action")) { Text(stringResource(R.string.retry)) }
     }

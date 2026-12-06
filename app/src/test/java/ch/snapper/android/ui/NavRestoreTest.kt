@@ -54,13 +54,21 @@ class NavRestoreTest {
         assertEquals("alert-a", session.nav.currentEntry.key)
 
         val signedIn = AppUiState(backendUrl = backend, user = reader, isRestoring = false)
-        assertEquals(DetailPhase.LOADING, alertDetailPhase(signedIn, "alert-a"))
         assertEquals(DetailPhase.LOADING, alertDetailPhase(signedIn.copy(isLoading = true), "alert-a"))
+        assertEquals(DetailPhase.LOADING, alertDetailPhase(signedIn.copy(isRestoring = true), "alert-a"))
+        assertEquals(DetailPhase.LOADING, alertDetailPhase(pending, "alert-a"))
         val alert = AlertDto("alert-a", "2026-12-06T10:00:00Z", "price", "high")
         val loaded = signedIn.copy(snapshot = DashboardSnapshot(reader, emptyList(), emptyList(), emptyList(), listOf(alert)))
         assertEquals(DetailPhase.READY, alertDetailPhase(loaded, "alert-a"))
         assertEquals(DetailPhase.EMPTY, alertDetailPhase(loaded, "alert-b"))
-        assertEquals(DetailPhase.EMPTY, alertDetailPhase(signedIn.copy(error = UiError.SERVICE), "alert-a"))
+        assertEquals(DetailPhase.LOADING, alertDetailPhase(loaded.copy(isLoading = true), "alert-b"))
+    }
+
+    @Test fun restoredAlertDetailFailsWithRetryWhenTheLoadSettlesWithoutASnapshot() {
+        val signedIn = AppUiState(backendUrl = backend, user = user("read:notifications"), isRestoring = false)
+        assertEquals(DetailPhase.FAILED, alertDetailPhase(signedIn, "alert-a"))
+        assertEquals(DetailPhase.FAILED, alertDetailPhase(signedIn.copy(error = UiError.SERVICE), "alert-a"))
+        assertEquals(DetailPhase.FAILED, alertDetailPhase(signedIn.copy(error = UiError.NETWORK), "alert-a"))
     }
 
     @Test fun restoredSystemDetailKeepsTheStackAndShowsLoadingBeforeItsFirstLoad() {
@@ -70,13 +78,14 @@ class NavRestoreTest {
 
         val feed = SystemFeed.HEALTH
         val notYet = SystemState()
-        assertEquals(DetailPhase.LOADING, systemDetailPhase(feed, notYet.permissions, notYet.health))
-        val known = setOf("read:system_status")
+        assertEquals(DetailPhase.LOADING, systemDetailPhase(feed, notYet, notYet.health))
+        assertEquals(DetailPhase.FAILED, systemDetailPhase(feed, notYet.copy(unavailable = true), notYet.health))
+        val known = SystemState(setOf("read:system_status"))
         assertEquals(DetailPhase.LOADING, systemDetailPhase(feed, known, SystemFeedState<Unit>(isLoading = true)))
         assertEquals(DetailPhase.FAILED, systemDetailPhase(feed, known, SystemFeedState<Unit>(error = UiError.NETWORK)))
         assertEquals(DetailPhase.EMPTY, systemDetailPhase(feed, known, SystemFeedState<Unit>()))
         assertEquals(DetailPhase.READY, systemDetailPhase(feed, known, SystemFeedState(Unit)))
-        assertEquals(DetailPhase.EMPTY, systemDetailPhase(SystemFeed.USERS, setOf("read:users"), SystemFeedState(emptyList<String>())))
+        assertEquals(DetailPhase.EMPTY, systemDetailPhase(SystemFeed.USERS, SystemState(setOf("read:users")), SystemFeedState(emptyList<String>())))
         assertEquals(DetailPhase.NONE, systemDetailPhase(SystemFeed.USERS, known, SystemFeedState(listOf("u"))))
     }
 

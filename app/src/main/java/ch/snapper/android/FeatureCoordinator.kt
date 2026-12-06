@@ -459,10 +459,10 @@ internal class FeatureCoordinator(
     }
 
     private fun refreshSystem(feed: SystemFeed) {
-        val context = context() ?: return
+        val context = context() ?: return update { it.copy(system = it.system.copy(unavailable = true)) }
         val api = context.client as? SystemClient ?: return
+        update { it.copy(system = it.system.copy(permissions = context.scope.effectivePermissions, unavailable = false)) }
         if (!feed.isAllowed(Capabilities.of(context.scope)) || systemJobs[feed]?.isActive == true) return
-        update { it.copy(system = it.system.copy(permissions = context.scope.effectivePermissions)) }
         systemJobs[feed] = coroutineScope.launch {
             when (feed) {
                 SystemFeed.HEALTH -> loadFeed(context, state().system.health, { api.systemHealth() }) { value -> copy(health = value) }

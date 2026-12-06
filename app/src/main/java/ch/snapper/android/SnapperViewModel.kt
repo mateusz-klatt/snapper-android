@@ -327,9 +327,15 @@ class SnapperViewModel(
         runOperation { request -> restoreSession(request) }
     }
 
-    /** Leaves a pending restore for the login; otherwise only clears the visible error. */
+    /**
+     * Clears the visible error. Dismissing a pending restore (the restoring view's Sign in) also closes its generation,
+     * as [clearVisibleSession] does: a restore still in flight is cancelled and can no longer publish a user (#63 review).
+     */
     private fun clearError() {
-        mutableState.update { it.copy(error = null, restorePending = false) }
+        if (!state.value.restorePending) return mutableState.update { it.copy(error = null) }
+        revision++
+        operation?.cancel()
+        mutableState.update { it.copy(error = null, restorePending = false, isLoading = false, isRestoring = false) }
     }
 
     fun onForeground() {
