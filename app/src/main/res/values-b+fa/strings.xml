@@ -363,6 +363,7 @@
     <string name="locale_switcher_trigger">تغییر زبان</string>
     <string name="locale_switcher_flag">تغییر به %1$s</string>
     <string name="locale_switcher_current">زبان فعلی: %1$s</string>
+    <string name="display_country" formatted="false">کشور / منطقه</string>
     <string name="market_context_last" formatted="false">آخرین قیمت</string>
     <string name="market_context_change" formatted="false">تغییر 24ساعته</string>
     <string name="market_context_high" formatted="false">بیشترین</string>

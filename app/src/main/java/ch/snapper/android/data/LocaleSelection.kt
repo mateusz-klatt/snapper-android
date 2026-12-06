@@ -22,6 +22,12 @@ object LocaleSelection {
     /** Catalog language of [code], or "" (follow the device) for the system default. */
     fun languageOf(code: String): String = DisplayCountries.find(code)?.catalogLanguage.orEmpty()
 
+    /** The locale code whose catalog is [language] ("" for the system default), the inverse of [languageOf]. */
+    fun localeOf(language: String): String = countryFor(language)?.code.orEmpty()
+
+    /** Whether the formatting region [country] follows the locale of [language] rather than overriding it. */
+    fun follows(language: String, country: String): Boolean = country == localeOf(language)
+
     /** The single country whose catalog is [language]. */
     fun countryFor(language: String): DisplayCountry? = DisplayCountries.all.firstOrNull { it.catalogLanguage == language }
 

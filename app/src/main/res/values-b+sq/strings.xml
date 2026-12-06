@@ -363,6 +363,7 @@
     <string name="locale_switcher_trigger">Ndërro gjuhën</string>
     <string name="locale_switcher_flag">Kalo në %1$s</string>
     <string name="locale_switcher_current">Gjuha aktuale: %1$s</string>
+    <string name="display_country" formatted="false">Shteti / rajoni</string>
     <string name="market_context_last" formatted="false">Çmimi i fundit</string>
     <string name="market_context_change" formatted="false">Ndryshim 24h</string>
     <string name="market_context_high" formatted="false">I lartë</string>

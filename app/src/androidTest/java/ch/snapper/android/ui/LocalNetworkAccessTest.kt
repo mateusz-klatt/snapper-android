@@ -32,11 +32,11 @@ class LocalNetworkAccessTest {
     val compose = createAndroidComposeRule<MainActivity>()
 
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
-    private var originalLocale = ""
+    private var original = ch.snapper.android.ClientPreferences(null)
     private var originalRequested = false
 
     @Before fun isolatePreferences() {
-        originalLocale = runBlocking { DataStoreSettings(context).preferences.first().displayPreferences.countryCode }
+        original = runBlocking { DataStoreSettings(context).preferences.first() }
         val preferences = context.getSharedPreferences("local_network_permission", Context.MODE_PRIVATE)
         originalRequested = preferences.getBoolean("requested", false)
         assertTrue(preferences.edit().putBoolean("requested", false).commit())
@@ -45,7 +45,7 @@ class LocalNetworkAccessTest {
     }
 
     @After fun restorePreferences() {
-        runBlocking { DataStoreSettings(context).setLocale(originalLocale) }
+        runBlocking { DataStoreSettings(context).restoreLocale(original) }
         assertTrue(context.getSharedPreferences("local_network_permission", Context.MODE_PRIVATE)
             .edit().putBoolean("requested", originalRequested).commit())
     }

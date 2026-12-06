@@ -207,7 +207,6 @@ class SnapperAppTest {
             }
         }
         compose.openTab("settings")
-        compose.onNodeWithTag("display.country").assertDoesNotExist()
         compose.onNodeWithTag("locale.switcher.trigger").performScrollTo().performClick()
         compose.onNodeWithTag("locale.option.default").assertIsSelected()
         compose.onNodeWithTag("locale.option.de").assertIsNotSelected()

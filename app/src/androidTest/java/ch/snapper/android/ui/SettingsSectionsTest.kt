@@ -50,6 +50,7 @@ class SettingsSectionsTest {
         show()
         mapOf(
             "locale.switcher.trigger" to "language",
+            "display.country" to "language",
             "display.financial.auto" to "financialColor",
             "settings.desks" to "account",
             "settings.backend" to "connection",

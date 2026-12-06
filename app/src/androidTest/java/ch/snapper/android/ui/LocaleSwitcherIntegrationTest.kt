@@ -29,16 +29,16 @@ class LocaleSwitcherIntegrationTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
 
-    private var originalLocale = ""
+    private var original = ch.snapper.android.ClientPreferences(null)
 
     @Before fun isolateLocale() {
-        originalLocale = runBlocking { DataStoreSettings(context).preferences.first().displayPreferences.countryCode }
+        original = runBlocking { DataStoreSettings(context).preferences.first() }
         runBlocking { DataStoreSettings(context).setLocale("") }
         compose.activityRule.scenario.recreate()
     }
 
     @After fun restoreLocale() {
-        runBlocking { DataStoreSettings(context).setLocale(originalLocale) }
+        runBlocking { DataStoreSettings(context).restoreLocale(original) }
     }
 
     @Test fun oneChoiceSetsLanguageRegionAndDirectionAndSurvivesRecreation() {

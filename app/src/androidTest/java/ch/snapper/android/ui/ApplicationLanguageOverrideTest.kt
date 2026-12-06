@@ -64,7 +64,7 @@ class ApplicationLanguageOverrideTest {
             assertEquals("fr", manager.applicationLocales[0].language)
             assertEquals(preferences.displayPreferences.copy(countryCode = "pl"), runBlocking { settings.preferences.first().displayPreferences })
         } finally {
-            runBlocking { settings.setLocale(preferences.displayPreferences.countryCode) }
+            runBlocking { settings.restoreLocale(preferences) }
             val activityBeforeRestore = compose.activity
             val originalLocaleTags = LocaleList(*originalConfigurationLocales.toTypedArray()).toLanguageTags()
             val recreationExpected = activityBeforeRestore.resources.configuration.locales.toLanguageTags() != originalLocaleTags

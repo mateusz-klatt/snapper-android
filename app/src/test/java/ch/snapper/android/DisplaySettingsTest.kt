@@ -23,7 +23,8 @@ class DisplaySettingsTest {
         assertEquals("ja", restored.language)
         assertEquals(DisplayPreferences("jp", FinancialColorPreference.RISING_GREEN), restored.displayPreferences)
         settings.updateDisplayPreferences { it.copy(countryCode = "pl") }
-        assertEquals(restored.displayPreferences, settings.preferences.first().displayPreferences)
+        assertEquals(DisplayPreferences("pl", FinancialColorPreference.RISING_GREEN), settings.preferences.first().displayPreferences)
+        assertEquals("ja", settings.preferences.first().language)
         settings.setLocale("fr")
         assertEquals(DisplayPreferences("fr", FinancialColorPreference.RISING_GREEN), settings.preferences.first().displayPreferences)
     }

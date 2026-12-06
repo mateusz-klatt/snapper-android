@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="privacy_policy">Privacy policy</string>
     <string name="username">Username</string>
     <string name="password">Password</string>
@@ -364,6 +364,8 @@
     <string name="locale_switcher_trigger">Switch language</string>
     <string name="locale_switcher_flag">Switch to %1$s</string>
     <string name="locale_switcher_current">Current language: %1$s</string>
+    <string name="display_country" formatted="false">Country / region</string>
+    <string name="display_country_follows" tools:ignore="MissingTranslation">Same as language</string>
     <string name="market_context_last" formatted="false">Last price</string>
     <string name="market_context_change" formatted="false">24h change</string>
     <string name="market_context_high" formatted="false">High</string>

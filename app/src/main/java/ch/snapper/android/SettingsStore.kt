@@ -29,12 +29,18 @@ data class ClientPreferences(val backendUrl: String?, val language: String = "",
 interface SettingsStore {
     val preferences: Flow<ClientPreferences>
     suspend fun setBackendUrl(origin: String)
+    /** Writes the financial color and the formatting region ([DisplayPreferences.countryCode]); never the language. */
     suspend fun updateDisplayPreferences(transform: (DisplayPreferences) -> DisplayPreferences): DisplayPreferences
-    /** Persists the combined locale: a [ch.snapper.android.data.DisplayCountries] code, or "" for the system default. */
+    /** Persists the combined locale and resets the formatting region to follow it: a [ch.snapper.android.data.DisplayCountries] code, or "" for the system default. */
     suspend fun setLocale(code: String)
 }
 
-/** Stored keys of the combined locale and of the separate Language and Country choices it replaced. */
+/**
+ * Stored keys. [locale] is the combined choice; [language] mirrors its catalog for older builds; [country] is the
+ * formatting region. The region "follows" the locale when [country] equals [locale] (what [write] stores); any other
+ * valid value, including "" for the device's own region, is an explicit override. Older builds read [language] and
+ * [country] as the same independent pair they always stored, so they see exactly the user's language and formatting.
+ */
 internal object LocaleKeys {
     val locale = stringPreferencesKey("locale")
     val language = stringPreferencesKey("language")
@@ -48,20 +54,29 @@ internal object LocaleKeys {
         ?.takeIf(LocaleSelection::isValid)
         ?: if (values.contains(locale)) "" else LocaleSelection.migrate(values[language].orEmpty(), values[country].orEmpty(), deviceLanguage())
 
-    /** Writes [code], mirroring it into the legacy keys so an older build still reads a consistent pair. */
-    fun write(values: MutablePreferences, code: String) {
-        require(LocaleSelection.isValid(code))
+    /** The formatting region: a valid stored [country] (also before migration, the legacy choice), else the locale. */
+    fun readCountry(values: Preferences, localeCode: String): String =
+        values[country]?.takeIf(LocaleSelection::isValid) ?: localeCode
+
+    /** Writes [code] and its catalog mirror; the region becomes [region], by default following [code]. */
+    fun write(values: MutablePreferences, code: String, region: String = code) {
+        require(LocaleSelection.isValid(code) && LocaleSelection.isValid(region))
         values[locale] = code
         values[language] = LocaleSelection.languageOf(code)
-        values[country] = code
+        values[country] = region
     }
 }
 
-/** One-time fold of the separate Language and Country keys into the combined [LocaleKeys.locale] key. */
+/**
+ * One-time fold of the separate Language and Country keys into the combined [LocaleKeys.locale] key. The legacy
+ * country is kept as the formatting region (an override unless it equals the new locale), so neither the visible
+ * language nor the number, date and currency formats change on upgrade.
+ */
 internal class LegacyLocaleMigration(private val deviceLanguage: () -> String) : DataMigration<Preferences> {
     override suspend fun shouldMigrate(currentData: Preferences): Boolean = !currentData.contains(LocaleKeys.locale)
     override suspend fun migrate(currentData: Preferences): Preferences = currentData.toMutablePreferences().apply {
-        LocaleKeys.write(this, LocaleKeys.read(currentData, deviceLanguage))
+        val code = LocaleKeys.read(currentData, deviceLanguage)
+        LocaleKeys.write(this, code, LocaleKeys.readCountry(currentData, code))
     }
     override suspend fun cleanUp() = Unit
 }
@@ -88,14 +103,15 @@ class DataStoreSettings internal constructor(
     private fun locale(values: Preferences): String = LocaleKeys.read(values, deviceLanguage)
 
     private fun displayPreferences(values: Preferences): DisplayPreferences = DisplayPreferences(
-        countryCode = locale(values),
+        countryCode = LocaleKeys.readCountry(values, locale(values)),
         financialColor = values[financialColorKey]?.let(FinancialColorPreference::parse) ?: FinancialColorPreference.AUTO,
     )
 
-    /** Writes only the financial color; the country belongs to the combined locale, which only [setLocale] changes. */
     override suspend fun updateDisplayPreferences(transform: (DisplayPreferences) -> DisplayPreferences): DisplayPreferences {
         val committed = store.edit { values ->
-            values[financialColorKey] = transform(displayPreferences(values)).financialColor.wireValue
+            val updated = transform(displayPreferences(values))
+            values[LocaleKeys.country] = updated.countryCode
+            values[financialColorKey] = updated.financialColor.wireValue
         }
         return displayPreferences(committed)
     }

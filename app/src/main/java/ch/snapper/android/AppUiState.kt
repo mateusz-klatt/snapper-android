@@ -120,6 +120,8 @@ data class AppActions(
     val loadProcesses: () -> Unit = {},
     val loadAiReviews: () -> Unit = {},
     val openPositionAction: (PositionDto, PositionActionKind) -> Unit = { _, _ -> },
+    /** The formatting region: a country code, "" for the device's region, or null to follow the locale. */
+    val selectFormattingRegion: (String?) -> Unit = {},
     val selectFinancialColor: (FinancialColorPreference) -> Unit = {},
     val marketVisible: (Boolean) -> Unit = {},
     val selectMarket: (String, String, String) -> Unit = { _, _, _ -> },

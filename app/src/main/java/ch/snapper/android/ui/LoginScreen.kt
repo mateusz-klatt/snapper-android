@@ -26,7 +26,7 @@ internal fun LoginScreen(state: AppUiState, actions: AppActions) {
     var password by remember { mutableStateOf("") }
     Column(Modifier.fillMaxSize().safeDrawingPadding().imePadding().verticalScroll(rememberScrollState()).padding(24.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        LocaleSwitcher(state.displayPreferences.countryCode, actions.selectLocale)
+        LocaleSwitcher(ch.snapper.android.data.LocaleSelection.localeOf(state.language), actions.selectLocale)
         Image(painterResource(R.drawable.snapper_logo), contentDescription = null, modifier = Modifier.size(80.dp))
         Text(stringResource(R.string.app_name), style = MaterialTheme.typography.headlineLarge)
         Text(stringResource(R.string.subtitle))

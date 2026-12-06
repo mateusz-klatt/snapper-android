@@ -3,6 +3,7 @@ package ch.snapper.android
 import androidx.lifecycle.ViewModelStore
 import ch.snapper.android.data.*
 import java.io.IOException
+import java.util.Locale
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -89,6 +90,33 @@ class LocaleViewModelTest {
         } finally { models.clear(); Dispatchers.resetMain() }
     }
 
+    @Test fun formattingRegionOverrideChangesFormattingButNotLanguageUntilTheLocaleChanges() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        val models = ViewModelStore()
+        try {
+            val settings = Settings()
+            val model = SnapperViewModel(settings, { error("No session expected") }, "", false)
+            models.put("region", model)
+            advanceUntilIdle()
+            model.selectLocale("us"); advanceUntilIdle()
+            model.selectFormattingRegion("pl"); advanceUntilIdle()
+            assertEquals("en", model.state.value.language)
+            assertEquals("pl", model.state.value.displayPreferences.countryCode)
+            assertEquals(Locale.forLanguageTag("pl-PL"), model.state.value.displayPreferences.formattingLocale(Locale.US).stripExtensions())
+            assertFalse(LocaleSelection.follows(model.state.value.language, model.state.value.displayPreferences.countryCode))
+            model.selectFormattingRegion("XX"); advanceUntilIdle()
+            assertEquals("pl", model.state.value.displayPreferences.countryCode)
+            model.selectLocale("de"); advanceUntilIdle()
+            assertEquals("de", model.state.value.language)
+            assertEquals("de", model.state.value.displayPreferences.countryCode)
+            model.selectFormattingRegion(""); advanceUntilIdle()
+            assertEquals("", model.state.value.displayPreferences.countryCode)
+            assertEquals("de", model.state.value.language)
+            model.selectFormattingRegion(null); advanceUntilIdle()
+            assertEquals("de", model.state.value.displayPreferences.countryCode)
+        } finally { models.clear(); Dispatchers.resetMain() }
+    }
+
     @Test fun failedPersistenceDoesNotPublishAnUncommittedLocale() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler))
         val models = ViewModelStore()
@@ -128,7 +156,7 @@ class LocaleViewModelTest {
         override suspend fun updateDisplayPreferences(transform: (DisplayPreferences) -> DisplayPreferences): DisplayPreferences {
             gate?.await()
             if (fail) throw IOException("Unavailable")
-            val updated = transform(preferences.value.displayPreferences).copy(countryCode = preferences.value.displayPreferences.countryCode)
+            val updated = transform(preferences.value.displayPreferences)
             preferences.value = preferences.value.copy(displayPreferences = updated)
             colorGate?.await()
             return updated

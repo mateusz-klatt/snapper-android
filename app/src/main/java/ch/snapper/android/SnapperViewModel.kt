@@ -265,6 +265,7 @@ class SnapperViewModel(
         loadProcesses = privileged::loadProcesses,
         loadAiReviews = privileged::loadAiReviews,
         openPositionAction = privileged::openPosition,
+        selectFormattingRegion = ::selectFormattingRegion,
         selectFinancialColor = ::selectFinancialColor,
         marketContext = features.marketContextActions,
         marketDiagnostics = features.marketDiagnosticsActions,
@@ -716,6 +717,25 @@ class SnapperViewModel(
                     val language = ch.snapper.android.data.LocaleSelection.languageOf(code)
                     mutableState.update { it.copy(language = language, displayPreferences = it.displayPreferences.copy(countryCode = code)) }
                     AccountLanguageResolver.resolve(language, deviceLanguages())?.let(::chooseAccountLanguage)
+                } catch (_: IOException) {
+                    mutableState.update { it.copy(error = UiError.SERVICE) }
+                }
+            }
+        }
+    }
+
+    /**
+     * The formatting region under the locale grid: a country code, "" for the device's region, or null to follow the
+     * locale again. It changes number, date and currency formats only, never the language.
+     */
+    fun selectFormattingRegion(code: String?) {
+        if (code != null && !ch.snapper.android.data.LocaleSelection.isValid(code)) return
+        viewModelScope.launch {
+            preferenceMutex.withLock {
+                try {
+                    val region = code ?: ch.snapper.android.data.LocaleSelection.localeOf(state.value.language)
+                    val committed = settings.updateDisplayPreferences { it.copy(countryCode = region) }
+                    mutableState.update { it.copy(displayPreferences = it.displayPreferences.copy(countryCode = committed.countryCode)) }
                 } catch (_: IOException) {
                     mutableState.update { it.copy(error = UiError.SERVICE) }
                 }

@@ -363,6 +363,7 @@
     <string name="locale_switcher_trigger">切換語言</string>
     <string name="locale_switcher_flag">切換至 %1$s</string>
     <string name="locale_switcher_current">目前語言：%1$s</string>
+    <string name="display_country" formatted="false">國家 / 地區</string>
     <string name="market_context_last" formatted="false">最新價</string>
     <string name="market_context_change" formatted="false">24小時變動</string>
     <string name="market_context_high" formatted="false">最高</string>

@@ -363,6 +363,7 @@
     <string name="locale_switcher_trigger">Сменить язык</string>
     <string name="locale_switcher_flag">Переключить на %1$s</string>
     <string name="locale_switcher_current">Текущий язык: %1$s</string>
+    <string name="display_country" formatted="false">Страна / регион</string>
     <string name="market_context_last" formatted="false">Последняя цена</string>
     <string name="market_context_change" formatted="false">Изменение за 24 ч</string>
     <string name="market_context_high" formatted="false">Максимум</string>

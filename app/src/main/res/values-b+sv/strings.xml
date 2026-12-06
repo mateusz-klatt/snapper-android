@@ -363,6 +363,7 @@
     <string name="locale_switcher_trigger">Byt språk</string>
     <string name="locale_switcher_flag">Växla till %1$s</string>
     <string name="locale_switcher_current">Aktuellt språk: %1$s</string>
+    <string name="display_country" formatted="false">Land / region</string>
     <string name="market_context_last" formatted="false">Senaste pris</string>
     <string name="market_context_change" formatted="false">24-timmarsförändring</string>
     <string name="market_context_high" formatted="false">Högsta</string>

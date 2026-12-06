@@ -363,6 +363,7 @@
     <string name="locale_switcher_trigger">Փոխել լեզուն</string>
     <string name="locale_switcher_flag">Անցնել %1$s-ին</string>
     <string name="locale_switcher_current">Ընթացիկ լեզու՝ %1$s</string>
+    <string name="display_country" formatted="false">Երկիր / տարածաշրջան</string>
     <string name="market_context_last" formatted="false">Վերջին գին</string>
     <string name="market_context_change" formatted="false">24ժ փոփոխություն</string>
     <string name="market_context_high" formatted="false">Առավելագույն</string>

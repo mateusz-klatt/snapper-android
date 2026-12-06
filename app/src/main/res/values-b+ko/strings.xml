@@ -363,6 +363,7 @@
     <string name="locale_switcher_trigger">언어 전환</string>
     <string name="locale_switcher_flag">%1$s(으)로 전환</string>
     <string name="locale_switcher_current">현재 언어: %1$s</string>
+    <string name="display_country" formatted="false">국가 / 지역</string>
     <string name="market_context_last" formatted="false">최신 가격</string>
     <string name="market_context_change" formatted="false">24시간 변동</string>
     <string name="market_context_high" formatted="false">고가</string>

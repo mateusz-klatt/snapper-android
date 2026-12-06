@@ -363,6 +363,7 @@
     <string name="locale_switcher_trigger">Promijeni jezik</string>
     <string name="locale_switcher_flag">Prebaci na %1$s</string>
     <string name="locale_switcher_current">Trenutni jezik: %1$s</string>
+    <string name="display_country" formatted="false">Država / regija</string>
     <string name="market_context_last" formatted="false">Zadnja cijena</string>
     <string name="market_context_change" formatted="false">Promjena u 24 h</string>
     <string name="market_context_high" formatted="false">Najviša cijena</string>

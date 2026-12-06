@@ -28,6 +28,7 @@ import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
 import ch.snapper.android.BuildConfig
 import ch.snapper.android.R
+import ch.snapper.android.data.LocaleSelection
 import ch.snapper.android.data.OrderScope
 
 /**
@@ -40,7 +41,8 @@ internal fun SettingsScreen(state: AppUiState, actions: AppActions, open: (Route
     var confirmation by remember(state.backendUrl, sessionScope) { mutableStateOf<AccountConfirmation?>(null) }
     var pendingBackend by remember(state.backendUrl, state.user?.publicId) { mutableStateOf("") }
     SettingsSection(R.string.settings_section_language, "language") {
-        LocaleSwitcher(state.displayPreferences.countryCode, actions.selectLocale)
+        LocaleSwitcher(LocaleSelection.localeOf(state.language), actions.selectLocale)
+        FormattingRegionPreference(state.language, state.displayPreferences.countryCode, actions.selectFormattingRegion)
         AccountLanguageStatusContent(state.accountLanguage, actions.retryAccountLanguage)
     }
     SettingsSection(R.string.settings_section_financial_color, "financialColor") {

@@ -363,6 +363,7 @@
     <string name="locale_switcher_trigger">Palitan ang wika</string>
     <string name="locale_switcher_flag">Lumipat sa %1$s</string>
     <string name="locale_switcher_current">Kasalukuyang wika: %1$s</string>
+    <string name="display_country" formatted="false">Bansa / rehiyon</string>
     <string name="market_context_last" formatted="false">Huling presyo</string>
     <string name="market_context_change" formatted="false">Pagbabago sa 24 oras</string>
     <string name="market_context_high" formatted="false">Mataas</string>

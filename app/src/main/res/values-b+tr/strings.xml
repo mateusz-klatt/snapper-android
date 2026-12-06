@@ -363,6 +363,7 @@
     <string name="locale_switcher_trigger">Dili değiştir</string>
     <string name="locale_switcher_flag">%1$s diline geç</string>
     <string name="locale_switcher_current">Geçerli dil: %1$s</string>
+    <string name="display_country" formatted="false">Ülke / bölge</string>
     <string name="market_context_last" formatted="false">Son fiyat</string>
     <string name="market_context_change" formatted="false">24 saatlik değişim</string>
     <string name="market_context_high" formatted="false">En yüksek</string>
