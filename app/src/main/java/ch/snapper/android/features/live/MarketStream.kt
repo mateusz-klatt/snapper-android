@@ -20,11 +20,12 @@ object MarketStream {
      * events never moves the dot. Live once that subscription has delivered an accepted market frame (a re-authentication
      * keeps the socket and its subscription); stale once it goes quiet. Like the iOS Home badge, which is orange while
      * connecting or connected without a heartbeat, every attempt in progress and an acknowledged subscription still
-     * waiting for its first frame are orange RECONNECTING. Stopped, failed, not requested, or subscribed without the market
-     * topics is DISCONNECTED.
+     * waiting for its first frame are orange RECONNECTING. Stopped, failed, not requested, subscribed without the market
+     * topics, or holding an all-topics denial is DISCONNECTED.
      */
     fun derive(
         status: LiveConnectionStatus, marketRequested: Boolean, marketSubscribed: Boolean, delivered: Boolean, stale: Boolean,
+        denied: Boolean = false,
     ): MarketStreamState = when {
         !marketRequested -> MarketStreamState.DISCONNECTED
         marketSubscribed && status in subscribedStatuses -> when {
@@ -32,6 +33,7 @@ object MarketStream {
             delivered -> MarketStreamState.LIVE
             else -> MarketStreamState.RECONNECTING
         }
+        denied -> MarketStreamState.DISCONNECTED
         status in attemptStatuses -> MarketStreamState.RECONNECTING
         else -> MarketStreamState.DISCONNECTED
     }
@@ -58,6 +60,7 @@ class MarketStreamMonitor(
     val state: StateFlow<MarketStreamState> = mutable.asStateFlow()
     private var status = LiveConnectionStatus.STOPPED
     private var acknowledged = false
+    private var denied = false
     private var requested = false
     private var subscribed = false
     private var delivered = false
@@ -73,12 +76,17 @@ class MarketStreamMonitor(
     private var watchdog: Job? = null
 
     fun connection(status: LiveConnectionStatus, marketRequested: Boolean, marketSubscribed: Boolean) {
-        if (status == this.status && marketRequested == requested && marketSubscribed == subscribed) return
+        val clearsDenial = status == LiveConnectionStatus.SUBSCRIBED ||
+            status == LiveConnectionStatus.STOPPED ||
+            status == LiveConnectionStatus.FAILED
+        if (status == this.status && marketRequested == requested && marketSubscribed == subscribed &&
+            !(denied && clearsDenial)) return
         acknowledged = when (status) {
             LiveConnectionStatus.SUBSCRIBED -> true
             LiveConnectionStatus.AUTHENTICATING -> acknowledged
             else -> false
         }
+        denied = if (clearsDenial) false else denied
         this.status = status
         requested = marketRequested
         if (marketSubscribed && !subscribed) {
@@ -88,6 +96,13 @@ class MarketStreamMonitor(
             watermarks.clear()
         }
         subscribed = marketSubscribed
+        publish()
+    }
+
+    /** Every requested topic on this connection attempt was denied; keeps the dot Offline until a later attempt is acknowledged or stopped. */
+    fun denied() {
+        if (denied) return
+        denied = true
         publish()
     }
 
@@ -107,7 +122,7 @@ class MarketStreamMonitor(
     }
 
     private fun publish() {
-        mutable.value = MarketStream.derive(effectiveStatus(), requested, subscribed, delivered, stale)
+        mutable.value = MarketStream.derive(effectiveStatus(), requested, subscribed, delivered, stale, denied)
         if (requested && subscribed && !stale) watch(staleAfterMillis)
         else {
             watchdog?.cancel()

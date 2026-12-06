@@ -36,6 +36,8 @@ import java.io.IOException
 import java.util.UUID
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.withContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -1083,7 +1085,9 @@ class SnapperViewModel(
 
     /**
      * Persists the result first, even when the scope moved on, and only for the record the slot still holds; a stale
-     * result never settles another intent. The UI changes only if the request is still current.
+     * result never settles another intent. The UI changes only if the request is still current. The settle and, when
+     * it is refused, the recovery entry and its tombstone run as one non-cancellable step, so a view model torn down
+     * after the send can neither skip them nor release the claim between them.
      */
     private suspend fun settleCreate(client: SessionClient, record: PendingOrderRecord, request: Long, error: Exception?, retry: Boolean) {
         val result = classifyCreate(error, retry)
@@ -1092,14 +1096,16 @@ class SnapperViewModel(
             CreateResult.ALREADY_SUBMITTED -> record.copy(phase = PendingPhase.UNKNOWN, alreadySubmitted = true)
             CreateResult.UNKNOWN -> record.copy(phase = PendingPhase.UNKNOWN)
         }
-        val stored = try {
-            if (settled == null) pendingOrders.delete(record.namespace, record.idempotencyKey) else pendingOrders.replace(settled)
-        } catch (error: CancellationException) {
-            throw error
-        } catch (_: Exception) {
-            false
+        withContext(NonCancellable) {
+            val stored = try {
+                if (settled == null) pendingOrders.delete(record.namespace, record.idempotencyKey) else pendingOrders.replace(settled)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                false
+            }
+            if (!stored) pendingOrders.remember(record.namespace, record.idempotencyKey, knownOutcome(result))
         }
-        if (!stored) pendingOrders.remember(record.namespace, record.idempotencyKey, knownOutcome(result))
         if (inFlightKey == record.idempotencyKey) inFlightKey = null
         createJob = null
         if (!orderCurrent(client, record.scope, request)) {

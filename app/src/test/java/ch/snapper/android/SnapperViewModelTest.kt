@@ -966,6 +966,77 @@ class SnapperViewModelTest {
     }
 
     @Test
+    fun aRecoveryEntrySurvivesARestartAndGatesCreatesUntilAcknowledged() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        val key = requireNotNull(model.state.value.orders.review).body.idempotencyKey
+        client.createAction = { slots.remove(namespace); plan() }
+        model.submitOrder()
+        advanceUntilIdle()
+        assertEquals(PendingRecovery(key, PendingOutcome.CREATED), slots.readRecovery(namespace))
+        models.clear()
+        val restarted = SnapperViewModel(settings, { client }, "https://snapper.example", false,
+            pendingOrders = PendingOrderStore(slots, dispatcher)).also { models.put("restarted", it) }
+        advanceUntilIdle()
+        val restored = requireNotNull(restarted.state.value.orders.unresolved)
+        assertEquals(PendingOutcome.CREATED, restored.knownOutcome)
+        assertFalse(restored.canRetry)
+        restarted.openOrder()
+        assertNull(restarted.state.value.orders.draft)
+        restarted.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertNull(slots.readRecovery(namespace))
+        assertNull(restarted.state.value.orders.unresolved)
+        restarted.openOrder()
+        advanceUntilIdle()
+        assertTrue(restarted.state.value.orders.draft != null)
+    }
+
+    /**
+     * The view model is torn down while the send is in flight; the settle then finds the slot emptied. The refused
+     * settle, the recovery entry and its tombstone still land before the claim is released.
+     */
+    @Test
+    fun aViewModelTornDownDuringTheSendStillPersistsTheRecoveryTombstone() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        val key = requireNotNull(model.state.value.orders.review).body.idempotencyKey
+        client.createAction = { withContext(NonCancellable) { delay(100); slots.remove(namespace); plan() } }
+        model.submitOrder()
+        runCurrent()
+        assertEquals(setOf(namespace), store.state.value.inFlight)
+        models.clear()
+        advanceUntilIdle()
+        assertEquals(PendingRecovery(key, PendingOutcome.CREATED), slots.readRecovery(namespace))
+        assertEquals(PendingRecovery(key, PendingOutcome.CREATED), store.state.value.recoveries[namespace])
+        assertTrue(store.state.value.inFlight.isEmpty())
+    }
+
+    @Test
+    fun anUnreadableTombstoneAfterARestartGatesCreatesUntilCleared() = runTest(dispatcher) {
+        slots.writeRecovery(namespace, PendingRecovery.UNREADABLE)
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        val stuck = requireNotNull(model.state.value.orders.unresolved)
+        assertEquals(PendingOutcome.UNKNOWN, stuck.knownOutcome)
+        assertFalse(stuck.canRetry)
+        model.openOrder()
+        assertNull(model.state.value.orders.draft)
+        model.actions.orders.acknowledgeUnknown()
+        advanceUntilIdle()
+        assertNull(slots.readRecovery(namespace))
+        assertNull(model.state.value.orders.unresolved)
+        model.openOrder()
+        advanceUntilIdle()
+        assertTrue(model.state.value.orders.draft != null)
+    }
+
+    @Test
     fun anUnreadableSlotAfterARefused409ShowsAlreadySubmittedWithoutRetry() = runTest(dispatcher) {
         client.restoredUser = tradingProfile()
         val model = model()
@@ -1420,4 +1491,7 @@ private class TestSlots : PendingSlots {
         unreadable = false
         inner.remove(namespace)
     }
+    override fun readRecovery(namespace: String): PendingRecovery? = inner.readRecovery(namespace)
+    override fun writeRecovery(namespace: String, recovery: PendingRecovery) = inner.writeRecovery(namespace, recovery)
+    override fun removeRecovery(namespace: String) = inner.removeRecovery(namespace)
 }
