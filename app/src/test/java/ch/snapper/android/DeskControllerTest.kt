@@ -8,6 +8,7 @@ import ch.snapper.android.data.OrderScope
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.features.desks.DeskController
 import ch.snapper.android.features.desks.DeskIssue
+import ch.snapper.android.features.desks.DeskState
 import java.io.IOException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.CompletableDeferred
@@ -28,9 +29,12 @@ class DeskControllerTest {
         var failure: Exception? = null
         var gate: CompletableDeferred<Unit>? = null
         var loadGate: CompletableDeferred<Unit>? = null
+        var catalogue = listOf(DeskDto("desk-a", "A"))
+        var loadFailure: Exception? = null
         override suspend fun desks(): List<DeskDto> {
             loadGate?.await()
-            return listOf(DeskDto("desk-a", "A"))
+            loadFailure?.let { throw it }
+            return catalogue
         }
         override suspend fun attachViewer(scope: OrderScope, operatorPublicId: String, username: String) {
             calls++
@@ -205,4 +209,36 @@ class DeskControllerTest {
         assertFalse(controller.state.value.canSubmit)
     }
 
+    @Test
+    fun loadFailedPageIsOnlyForLoadIssuesAndReloadIsGatedOnInFlightWork() = runTest {
+        val client = Client()
+        val controller = DeskController(this, client, user)
+        controller.load()
+        runCurrent()
+        controller.actions.attach()
+        assertEquals(DeskIssue.INVALID_USERNAME, controller.state.value.issue)
+
+        client.catalogue = emptyList()
+        controller.actions.reload()
+        assertFalse(controller.state.value.canReload)
+        assertFalse(controller.state.value.showsLoadError)
+        runCurrent()
+        assertTrue(controller.state.value.desks.isEmpty())
+        assertEquals(DeskIssue.INVALID_USERNAME, controller.state.value.issue)
+        assertFalse(controller.state.value.showsLoadError)
+        assertTrue(controller.state.value.canReload)
+
+        client.loadFailure = IOException("Offline")
+        controller.actions.reload()
+        runCurrent()
+        assertEquals(DeskIssue.LOAD, controller.state.value.issue)
+        assertTrue(controller.state.value.showsLoadError)
+
+        for (issue in DeskIssue.entries - DeskIssue.LOAD) {
+            assertFalse(DeskState(loaded = true, issue = issue).showsLoadError)
+        }
+        assertFalse(DeskState(desks = listOf(DeskDto("desk-a", "A")), loaded = true, issue = DeskIssue.LOAD).showsLoadError)
+        assertFalse(DeskState(loading = true, issue = DeskIssue.LOAD).showsLoadError)
+        assertFalse(DeskState(loaded = true, submitting = true).canReload)
+    }
 }
