@@ -364,7 +364,7 @@
     <string name="locale_switcher_flag">เปลี่ยนเป็น %1$s</string>
     <string name="locale_switcher_current">ภาษาปัจจุบัน: %1$s</string>
     <string name="display_country" formatted="false">ประเทศ / ภูมิภาค</string>
-    <string name="display_country_follows">เหมือนภาษา</string>
+    <string name="display_country_follows">ตามภาษาที่เลือก</string>
     <string name="market_context_last" formatted="false">ราคาล่าสุด</string>
     <string name="market_context_change" formatted="false">เปลี่ยนแปลง 24 ชม.</string>
     <string name="market_context_high" formatted="false">สูงสุด</string>

@@ -364,7 +364,7 @@
     <string name="locale_switcher_flag">Skift til %1$s</string>
     <string name="locale_switcher_current">Aktuelt sprog: %1$s</string>
     <string name="display_country" formatted="false">Land / region</string>
-    <string name="display_country_follows">Samme som sprog</string>
+    <string name="display_country_follows">Følg det valgte sprog</string>
     <string name="market_context_last" formatted="false">Seneste pris</string>
     <string name="market_context_change" formatted="false">24t ændring</string>
     <string name="market_context_high" formatted="false">Højeste</string>

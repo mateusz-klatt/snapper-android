@@ -364,7 +364,7 @@
     <string name="locale_switcher_flag">Pārslēgt uz %1$s</string>
     <string name="locale_switcher_current">Pašreizējā valoda: %1$s</string>
     <string name="display_country" formatted="false">Valsts / reģions</string>
-    <string name="display_country_follows">Kā valoda</string>
+    <string name="display_country_follows">Atbilstoši valodai</string>
     <string name="market_context_last" formatted="false">Pēdējā cena</string>
     <string name="market_context_change" formatted="false">24h izmaiņas</string>
     <string name="market_context_high" formatted="false">Augstākā cena</string>

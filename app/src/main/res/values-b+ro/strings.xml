@@ -364,7 +364,7 @@
     <string name="locale_switcher_flag">Comută la %1$s</string>
     <string name="locale_switcher_current">Limba curentă: %1$s</string>
     <string name="display_country" formatted="false">Țară / regiune</string>
-    <string name="display_country_follows">Ca limba</string>
+    <string name="display_country_follows">În funcție de limbă</string>
     <string name="market_context_last" formatted="false">Ultimul preț</string>
     <string name="market_context_change" formatted="false">Variație 24h</string>
     <string name="market_context_high" formatted="false">Maxim</string>

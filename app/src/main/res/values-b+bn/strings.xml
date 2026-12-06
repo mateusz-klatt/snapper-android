@@ -364,7 +364,7 @@
     <string name="locale_switcher_flag">ভাষা %1$s-এ বদলান</string>
     <string name="locale_switcher_current">বর্তমান ভাষা: %1$s</string>
     <string name="display_country" formatted="false">দেশ / অঞ্চল</string>
-    <string name="display_country_follows">ভাষার মতো</string>
+    <string name="display_country_follows">ভাষা অনুযায়ী</string>
     <string name="market_context_last" formatted="false">সর্বশেষ দাম</string>
     <string name="market_context_change" formatted="false">২৪ ঘণ্টার পরিবর্তন</string>
     <string name="market_context_high" formatted="false">সর্বোচ্চ</string>

@@ -364,7 +364,7 @@
     <string name="locale_switcher_flag">Kalo në %1$s</string>
     <string name="locale_switcher_current">Gjuha aktuale: %1$s</string>
     <string name="display_country" formatted="false">Shteti / rajoni</string>
-    <string name="display_country_follows">Si gjuha</string>
+    <string name="display_country_follows">Sipas gjuhës</string>
     <string name="market_context_last" formatted="false">Çmimi i fundit</string>
     <string name="market_context_change" formatted="false">Ndryshim 24h</string>
     <string name="market_context_high" formatted="false">I lartë</string>
