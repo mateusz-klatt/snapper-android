@@ -2,9 +2,14 @@ package ch.snapper.android.data
 
 import java.io.File
 import java.math.BigDecimal
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
 import javax.crypto.KeyGenerator
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonObject
@@ -332,5 +337,42 @@ class PendingOrderStoreTest {
         File(tombstone(), "child").writeText("x")
         store.remember(record.namespace, record.idempotencyKey, PendingOutcome.CREATED)
         assertEquals(PendingRecovery(record.idempotencyKey, PendingOutcome.CREATED), store.state.value.recoveries[record.namespace])
+    }
+
+    /**
+     * The caller is cancelled while its remember waits for the store lock (held by a slot read): the tombstone still
+     * lands, and a restarted store restores it.
+     */
+    @Test fun aRememberWhoseCallerIsCancelledWhileWaitingForTheLockStillLandsTheTombstone() = runBlocking {
+        val inner = slots()
+        val entered = CountDownLatch(1)
+        val release = CountDownLatch(1)
+        val blocking = object : PendingSlots by inner {
+            override fun read(namespace: String): PendingLoad {
+                entered.countDown()
+                assertTrue(release.await(5, TimeUnit.SECONDS))
+                return inner.read(namespace)
+            }
+        }
+        val store = PendingOrderStore(blocking, Dispatchers.IO)
+        val holder = launch(Dispatchers.IO) { store.load(record.namespace) }
+        assertTrue(entered.await(5, TimeUnit.SECONDS))
+        val caller = launch(Dispatchers.IO) { store.remember(record.namespace, record.idempotencyKey, PendingOutcome.CREATED) }
+        withTimeout(5_000) { store.state.first { record.namespace in it.recoveries } }
+        caller.cancel()
+        assertFalse(tombstone().exists())
+        release.countDown()
+        holder.join()
+        caller.join()
+        assertEquals(PendingRecovery(record.idempotencyKey, PendingOutcome.CREATED), slots().readRecovery(record.namespace))
+        val restarted = PendingOrderStore(slots(), Dispatchers.IO)
+        restarted.load(record.namespace)
+        assertEquals(PendingRecovery(record.idempotencyKey, PendingOutcome.CREATED), restarted.state.value.recoveries[record.namespace])
+    }
+
+    @Test fun removingATombstoneNeverSyncsAMissingDirectory() {
+        slots().removeRecovery(record.namespace)
+        assertFalse(orders.exists())
+        assertTrue(synced.isEmpty())
     }
 }

@@ -850,6 +850,28 @@ class SnapperViewModelTest {
         assertTrue(restarted.state.value.orders.draft != null)
     }
 
+    /**
+     * The view model is torn down while the send is in flight; the settle then finds the slot emptied. The refused
+     * settle, the recovery entry and its tombstone still land before the claim is released.
+     */
+    @Test
+    fun aViewModelTornDownDuringTheSendStillPersistsTheRecoveryTombstone() = runTest(dispatcher) {
+        client.restoredUser = tradingProfile()
+        val model = model()
+        advanceUntilIdle()
+        readyOrder(model)
+        val key = requireNotNull(model.state.value.orders.review).body.idempotencyKey
+        client.createAction = { withContext(NonCancellable) { delay(100); slots.remove(namespace); plan() } }
+        model.submitOrder()
+        runCurrent()
+        assertEquals(setOf(namespace), store.state.value.inFlight)
+        models.clear()
+        advanceUntilIdle()
+        assertEquals(PendingRecovery(key, PendingOutcome.CREATED), slots.readRecovery(namespace))
+        assertEquals(PendingRecovery(key, PendingOutcome.CREATED), store.state.value.recoveries[namespace])
+        assertTrue(store.state.value.inFlight.isEmpty())
+    }
+
     @Test
     fun anUnreadableTombstoneAfterARestartGatesCreatesUntilCleared() = runTest(dispatcher) {
         slots.writeRecovery(namespace, PendingRecovery.UNREADABLE)

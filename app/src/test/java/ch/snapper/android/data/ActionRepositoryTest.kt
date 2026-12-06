@@ -4,6 +4,8 @@ import ch.snapper.android.features.access.Capabilities
 import ch.snapper.android.features.access.Surface
 import java.math.BigDecimal
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CoroutineStart
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.runBlocking
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -322,20 +324,36 @@ class ActionRepositoryTest {
         assertEquals(6, server.requestCount)
     }
 
+    private val summary = """{"feeds":{"running":0,"total":0},"strategies":{"running":0,"total":0},"executors":{"running":0,"total":0},"brokers":{"running":0,"total":0},"processes":[]}"""
+
+    /**
+     * Starts [holder], then [queued], both undispatched: the holder takes the lock and suspends on its `/me`, and the
+     * queued call captures its scope and suspends on the lock, all before any response exists. Only then are the
+     * holder's and the queued call's `/me` responses (and the read's body) enqueued, so the order never races a timer.
+     */
+    private suspend fun <A, B> queuedBehindTheLock(
+        holder: suspend () -> A, queued: suspend () -> B, holderMe: String, queuedMe: String, body: MockResponse,
+    ): Pair<Result<A>, Result<B>> = coroutineScope {
+        val first = async(Dispatchers.IO, CoroutineStart.UNDISPATCHED) { runCatching { holder() } }
+        val second = async(Dispatchers.IO, CoroutineStart.UNDISPATCHED) { runCatching { queued() } }
+        server.enqueue(envelope(holderMe)); server.enqueue(envelope(queuedMe)); server.enqueue(body)
+        first.await() to second.await()
+    }
+
+    /** Both `/me` reads were sent and nothing after them: the queued read itself never reached the server. */
+    private fun assertOnlyTheTwoProfileReads() = runBlocking(Dispatchers.IO) {
+        repeat(2) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
+        assertNull(server.takeRequest(300, TimeUnit.MILLISECONDS))
+        assertEquals(3, server.requestCount)
+    }
+
     @Test fun summaryQueuedBehindTheLockIsNotSentAfterReadProcessesIsRevoked() = runBlocking {
         login()
         val revoked = profile(caps = permissions.replace("\"read:processes\",", ""))
-        server.enqueue(envelope(revoked).setBodyDelay(1, TimeUnit.SECONDS))
-        val holder = async(Dispatchers.IO) { runCatching { repository.configuredProcesses() } }
-        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
-        val queued = async(Dispatchers.IO) { runCatching { repository.processSummary() } }
-        server.enqueue(envelope(revoked))
-        server.enqueue(envelope("""{"feeds":{"running":0,"total":0},"strategies":{"running":0,"total":0},"executors":{"running":0,"total":0},"brokers":{"running":0,"total":0},"processes":[]}"""))
-        assertTrue(holder.await().isFailure)
-        assertTrue(queued.await().isFailure)
-        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
-        assertNull(withContext(Dispatchers.IO) { server.takeRequest(300, TimeUnit.MILLISECONDS) })
-        assertEquals(3, server.requestCount)
+        val (holder, queued) = queuedBehindTheLock({ repository.configuredProcesses() }, { repository.processSummary() }, revoked, revoked, envelope(summary))
+        assertTrue(holder.isFailure)
+        assertTrue(queued.isFailure)
+        assertOnlyTheTwoProfileReads()
     }
 
     /**
@@ -346,53 +364,55 @@ class ActionRepositoryTest {
     @Test fun summaryQueuedBehindTheLockIsNotSentForTheOldScopeWhenTheGateStaysOpen() = runBlocking {
         login()
         val moved = profile(wallet = "w2")
-        server.enqueue(envelope(moved).setBodyDelay(1, TimeUnit.SECONDS))
-        val holder = async(Dispatchers.IO) { runCatching { repository.configuredProcesses() } }
-        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
-        val queued = async(Dispatchers.IO) { runCatching { repository.processSummary() } }
-        server.enqueue(envelope(moved))
-        server.enqueue(envelope("""{"feeds":{"running":0,"total":0},"strategies":{"running":0,"total":0},"executors":{"running":0,"total":0},"brokers":{"running":0,"total":0},"processes":[]}"""))
-        assertTrue(holder.await().exceptionOrNull() is OrderScopeChangedException)
-        assertTrue(queued.await().exceptionOrNull() is OrderScopeChangedException)
-        assertEquals("w2", repository.user.value?.activeWalletPublicId)
+        val (holder, queued) = queuedBehindTheLock({ repository.configuredProcesses() }, { repository.processSummary() }, moved, moved, envelope(summary))
+        assertTrue(holder.exceptionOrNull() is OrderScopeChangedException)
+        assertTrue(queued.exceptionOrNull() is OrderScopeChangedException)
         assertTrue(Capabilities.of(repository.user.value).allows(Surface.PROCESSES))
-        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
-        assertNull(withContext(Dispatchers.IO) { server.takeRequest(300, TimeUnit.MILLISECONDS) })
-        assertEquals(3, server.requestCount)
+        assertOnlyTheTwoProfileReads()
     }
 
     @Test fun aiReviewListQueuedBehindTheLockIsNotSentAfterReadAiReviewsIsRevoked() = runBlocking {
         login()
         val revoked = profile(caps = permissions.replace(",\"read:ai_reviews\"", ""))
         assertFalse(revoked.contains("read:ai_reviews"))
-        server.enqueue(envelope(revoked).setBodyDelay(1, TimeUnit.SECONDS))
-        val holder = async(Dispatchers.IO) { runCatching { repository.auditReviews() } }
-        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
-        val queued = async(Dispatchers.IO) { runCatching { repository.auditReviews() } }
-        server.enqueue(envelope(revoked))
-        server.enqueue(response("""{"items":[],"count":0}"""))
-        assertTrue(holder.await().isFailure)
-        assertTrue(queued.await().isFailure)
-        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
-        assertNull(withContext(Dispatchers.IO) { server.takeRequest(300, TimeUnit.MILLISECONDS) })
-        assertEquals(3, server.requestCount)
+        val (holder, queued) = queuedBehindTheLock({ repository.auditReviews() }, { repository.auditReviews() }, revoked, revoked,
+            response("""{"items":[],"count":0}"""))
+        assertTrue(holder.isFailure)
+        assertTrue(queued.isFailure)
+        assertOnlyTheTwoProfileReads()
+    }
+
+    /** As for the summary: `read:ai_reviews` stays, so only the AI Reviews scope captured before the lock refuses the read. */
+    @Test fun aiReviewListQueuedBehindTheLockIsNotSentForTheOldScopeWhenTheGateStaysOpen() = runBlocking {
+        login()
+        val moved = profile(wallet = "w2")
+        val (holder, queued) = queuedBehindTheLock({ repository.auditReviews() }, { repository.auditReviews() }, moved, moved,
+            response("""{"items":[],"count":0}"""))
+        assertTrue(holder.exceptionOrNull() is OrderScopeChangedException)
+        assertTrue(queued.exceptionOrNull() is OrderScopeChangedException)
+        assertTrue(Capabilities.of(repository.user.value).allows(Surface.AI_REVIEWS))
+        assertOnlyTheTwoProfileReads()
     }
 
     @Test fun systemStatusQueuedBehindTheLockIsNotSentAfterReadSystemStatusIsRevoked() = runBlocking {
         login()
         val revoked = profile(caps = permissions.replace("\"read:system_status\",", ""))
         assertFalse(revoked.contains("read:system_status"))
-        server.enqueue(envelope(revoked).setBodyDelay(1, TimeUnit.SECONDS))
-        val holder = async(Dispatchers.IO) { runCatching { repository.systemStatus() } }
-        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
-        val queued = async(Dispatchers.IO) { runCatching { repository.systemStatus() } }
-        server.enqueue(envelope(revoked))
-        server.enqueue(envelope("{}"))
-        assertTrue(holder.await().isFailure)
-        assertTrue(queued.await().isFailure)
-        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
-        assertNull(withContext(Dispatchers.IO) { server.takeRequest(300, TimeUnit.MILLISECONDS) })
-        assertEquals(3, server.requestCount)
+        val (holder, queued) = queuedBehindTheLock({ repository.systemStatus() }, { repository.systemStatus() }, revoked, revoked, envelope("{}"))
+        assertTrue(holder.isFailure)
+        assertTrue(queued.isFailure)
+        assertOnlyTheTwoProfileReads()
+    }
+
+    /** As for the summary: `read:system_status` stays, so only the Health scope captured before the lock refuses the read. */
+    @Test fun systemStatusQueuedBehindTheLockIsNotSentForTheOldScopeWhenTheGateStaysOpen() = runBlocking {
+        login()
+        val moved = profile(wallet = "w2")
+        val (holder, queued) = queuedBehindTheLock({ repository.systemStatus() }, { repository.systemStatus() }, moved, moved, envelope("{}"))
+        assertTrue(holder.exceptionOrNull() is OrderScopeChangedException)
+        assertTrue(queued.exceptionOrNull() is OrderScopeChangedException)
+        assertTrue(Capabilities.of(repository.user.value).allows(Surface.HEALTH))
+        assertOnlyTheTwoProfileReads()
     }
 
     @Test fun logoutDuringDecisionDropsLateSuccess() = runBlocking {

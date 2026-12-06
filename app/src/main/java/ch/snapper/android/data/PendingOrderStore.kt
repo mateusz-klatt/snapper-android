@@ -17,6 +17,7 @@ import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -219,9 +220,10 @@ class PendingOrderStore(private val slots: PendingSlots, private val io: Corouti
     /**
      * Records, for [namespace], the outcome of the attempt with [key] whose local record could not be settled, so every
      * instance shows it and gates new creates there until it is cleared. The entry gates at once, in memory; it is then
-     * persisted as the namespace's recovery tombstone, best effort, since the storage has just failed.
+     * persisted as the namespace's recovery tombstone, best effort, since the storage has just failed. The write is
+     * not cancellable: a caller torn down while it waits for the lock still lands the tombstone.
      */
-    suspend fun remember(namespace: String, key: String, outcome: PendingOutcome) {
+    suspend fun remember(namespace: String, key: String, outcome: PendingOutcome) = withContext(NonCancellable) {
         val entry = PendingRecovery(key, outcome)
         mutableState.update { it.copy(recoveries = it.recoveries + (namespace to entry)) }
         locked {
@@ -414,6 +416,6 @@ class FilePendingSlots(
     override fun removeRecovery(namespace: String) {
         val file = tombstone(namespace)
         if (file.exists() && !file.delete()) throw IOException("Could not remove the recovery tombstone")
-        syncDirectory(directory)
+        if (directory.isDirectory) syncDirectory(directory)
     }
 }
