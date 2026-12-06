@@ -8,7 +8,16 @@ import com.android.build.api.variant.ScopedArtifacts
 import org.gradle.api.file.Directory
 import org.gradle.api.file.RegularFile
 import org.gradle.api.provider.ListProperty
+import org.gradle.api.DefaultTask
+import org.gradle.api.file.RegularFileProperty
+import org.gradle.api.tasks.InputFiles
 import org.gradle.api.tasks.Internal
+import org.gradle.api.tasks.OutputFile
+import org.gradle.api.tasks.PathSensitive
+import org.gradle.api.tasks.PathSensitivity
+import org.gradle.api.tasks.TaskAction
+import java.security.MessageDigest
+import java.util.zip.ZipFile
 import org.gradle.testing.jacoco.tasks.JacocoReport
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -223,12 +232,72 @@ abstract class CombinedCoverageReport : JacocoReport() {
     abstract val compiledDirectories: ListProperty<Directory>
 }
 
+/**
+ * Lists every application class that coverage is reported against with the SHA-256 of its bytes.
+ * JaCoCo matches execution data to classes by a hash of their bytes, so device coverage recorded
+ * by a CI shard can only be merged into another job's report when both digests are identical.
+ */
+abstract class CoverageClassDigest : DefaultTask() {
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val compiledJars: ListProperty<RegularFile>
+
+    @get:InputFiles
+    @get:PathSensitive(PathSensitivity.RELATIVE)
+    abstract val compiledDirectories: ListProperty<Directory>
+
+    @get:OutputFile
+    abstract val digestFile: RegularFileProperty
+
+    init {
+        outputs.upToDateWhen { false }
+    }
+
+    @TaskAction
+    fun write() {
+        fun sha256(bytes: ByteArray) = MessageDigest.getInstance("SHA-256").digest(bytes)
+            .joinToString("") { "%02x".format(it) }
+        val lines = mutableListOf<String>()
+        compiledDirectories.get().map { it.asFile }.filter { it.isDirectory }.forEach { root ->
+            root.walkTopDown().filter { it.isFile && it.name.endsWith(".class") }.forEach {
+                lines += "${it.relativeTo(root).invariantSeparatorsPath} ${sha256(it.readBytes())}"
+            }
+        }
+        compiledJars.get().map { it.asFile }.filter { it.isFile }.forEach { jar ->
+            ZipFile(jar).use { zip ->
+                zip.entries().asSequence().filter { !it.isDirectory && it.name.endsWith(".class") }.forEach {
+                    lines += "${it.name} ${sha256(zip.getInputStream(it).use { input -> input.readBytes() })}"
+                }
+            }
+        }
+        check(lines.isNotEmpty()) { "No application classes found for the coverage digest." }
+        digestFile.get().asFile.apply {
+            parentFile.mkdirs()
+            writeText(lines.sorted().joinToString(separator = "\n", postfix = "\n"))
+        }
+    }
+}
+
+// CI runs the device tests in sharded jobs and passes -Psnapper.prebuiltDeviceCoverage=true to the job
+// that merges their downloaded execution data, so the report must not run the device tests itself.
+val prebuiltDeviceCoverage = providers.gradleProperty("snapper.prebuiltDeviceCoverage")
+    .map { it.toBooleanStrict() }.orElse(false).get()
+
 androidComponents {
     onVariants(selector().withBuildType("debug")) { variant ->
+        val digest = tasks.register<CoverageClassDigest>("debugCoverageClassDigest") {
+            group = "verification"
+            description = "Write the SHA-256 of every class that device and JVM coverage is reported against."
+            digestFile.set(layout.buildDirectory.file("reports/coverage-class-digest/debug.txt"))
+        }
+        variant.artifacts.forScope(ScopedArtifacts.Scope.PROJECT)
+            .use(digest)
+            .toGet(ScopedArtifact.CLASSES, CoverageClassDigest::compiledJars, CoverageClassDigest::compiledDirectories)
         val report = tasks.register<CombinedCoverageReport>("combinedDebugCoverageReport") {
             group = "verification"
             description = "Combine JVM and device execution data against the original application classes."
-            dependsOn("testDebugUnitTest", "connectedDebugAndroidTest")
+            dependsOn("testDebugUnitTest")
+            if (!prebuiltDeviceCoverage) dependsOn("connectedDebugAndroidTest")
             classDirectories.from(compiledJars, compiledDirectories)
             sourceDirectories.from(variant.sources.java?.all, variant.sources.kotlin?.all)
             val unitData = fileTree(layout.buildDirectory.dir("outputs/unit_test_code_coverage/debugUnitTest")) {
