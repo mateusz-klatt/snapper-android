@@ -5,7 +5,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -27,7 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
-import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -90,19 +88,10 @@ fun DeskScreen(state: DeskState, actions: DeskActions) {
     }
 }
 
-/**
- * iOS `.refreshable` on the desk list: wraps the scrolling host of [DeskScreen] in a Material 3 pull-to-refresh box.
- * It must surround the scrollable container, not a lazy item, so the pull gesture reaches it via nested scroll.
- */
-@OptIn(ExperimentalMaterial3Api::class)
+/** iOS `.refreshable` on the desk list: the shell's [PullToRefresh] with the [deskPullRefresh] of [state]. */
 @Composable
-internal fun DeskPullToRefresh(state: DeskState, actions: DeskActions, content: @Composable () -> Unit) {
-    PullToRefreshBox(
-        isRefreshing = state.loading,
-        onRefresh = { if (state.canReload) actions.reload() },
-        modifier = Modifier.fillMaxSize().testTag("desk.pullToRefresh"),
-    ) { content() }
-}
+internal fun DeskPullToRefresh(state: DeskState, actions: DeskActions, content: @Composable () -> Unit) =
+    PullToRefresh(deskPullRefresh(state, actions), content)
 
 @Composable
 private fun DeskReloadButton(state: DeskState, actions: DeskActions) {
