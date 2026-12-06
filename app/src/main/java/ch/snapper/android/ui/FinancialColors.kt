@@ -19,8 +19,12 @@ val LocalFinancialColorConvention = staticCompositionLocalOf { FinancialColorCon
 
 /** Supply a signed value; zero/unavailable remain neutral. Severity colors are independent. */
 @Composable
-fun financialColor(value: BigDecimal?, convention: FinancialColorConvention = LocalFinancialColorConvention.current): Color = when (financialDirectionColor(value, convention)) {
+fun financialColor(value: BigDecimal?, convention: FinancialColorConvention = LocalFinancialColorConvention.current): Color =
+    financialDirectionPaletteColor(financialDirectionColor(value, convention), MaterialTheme.colorScheme.onSurfaceVariant)
+
+/** The app palette for a financial direction; [neutral] is the theme's neutral tone. */
+fun financialDirectionPaletteColor(direction: FinancialDirectionColor, neutral: Color): Color = when (direction) {
     FinancialDirectionColor.GREEN -> FinancialGreen
     FinancialDirectionColor.RED -> LossRed
-    FinancialDirectionColor.NEUTRAL -> MaterialTheme.colorScheme.onSurfaceVariant
+    FinancialDirectionColor.NEUTRAL -> neutral
 }
