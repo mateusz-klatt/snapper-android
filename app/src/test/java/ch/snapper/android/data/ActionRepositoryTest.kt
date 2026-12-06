@@ -1,5 +1,7 @@
 package ch.snapper.android.data
 
+import ch.snapper.android.features.access.Capabilities
+import ch.snapper.android.features.access.Surface
 import java.math.BigDecimal
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.runBlocking
@@ -329,6 +331,63 @@ class ActionRepositoryTest {
         val queued = async(Dispatchers.IO) { runCatching { repository.processSummary() } }
         server.enqueue(envelope(revoked))
         server.enqueue(envelope("""{"feeds":{"running":0,"total":0},"strategies":{"running":0,"total":0},"executors":{"running":0,"total":0},"brokers":{"running":0,"total":0},"processes":[]}"""))
+        assertTrue(holder.await().isFailure)
+        assertTrue(queued.await().isFailure)
+        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
+        assertNull(withContext(Dispatchers.IO) { server.takeRequest(300, TimeUnit.MILLISECONDS) })
+        assertEquals(3, server.requestCount)
+    }
+
+    /**
+     * The holder's `/me` moves the wallet while every permission stays: the Processes gate stays open, so only the scope
+     * captured before the lock (the old wallet) refuses the queued summary. Capturing it inside the lock would take the
+     * new scope and send the read.
+     */
+    @Test fun summaryQueuedBehindTheLockIsNotSentForTheOldScopeWhenTheGateStaysOpen() = runBlocking {
+        login()
+        val moved = profile(wallet = "w2")
+        server.enqueue(envelope(moved).setBodyDelay(1, TimeUnit.SECONDS))
+        val holder = async(Dispatchers.IO) { runCatching { repository.configuredProcesses() } }
+        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
+        val queued = async(Dispatchers.IO) { runCatching { repository.processSummary() } }
+        server.enqueue(envelope(moved))
+        server.enqueue(envelope("""{"feeds":{"running":0,"total":0},"strategies":{"running":0,"total":0},"executors":{"running":0,"total":0},"brokers":{"running":0,"total":0},"processes":[]}"""))
+        assertTrue(holder.await().exceptionOrNull() is OrderScopeChangedException)
+        assertTrue(queued.await().exceptionOrNull() is OrderScopeChangedException)
+        assertEquals("w2", repository.user.value?.activeWalletPublicId)
+        assertTrue(Capabilities.of(repository.user.value).allows(Surface.PROCESSES))
+        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
+        assertNull(withContext(Dispatchers.IO) { server.takeRequest(300, TimeUnit.MILLISECONDS) })
+        assertEquals(3, server.requestCount)
+    }
+
+    @Test fun aiReviewListQueuedBehindTheLockIsNotSentAfterReadAiReviewsIsRevoked() = runBlocking {
+        login()
+        val revoked = profile(caps = permissions.replace(",\"read:ai_reviews\"", ""))
+        assertFalse(revoked.contains("read:ai_reviews"))
+        server.enqueue(envelope(revoked).setBodyDelay(1, TimeUnit.SECONDS))
+        val holder = async(Dispatchers.IO) { runCatching { repository.auditReviews() } }
+        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
+        val queued = async(Dispatchers.IO) { runCatching { repository.auditReviews() } }
+        server.enqueue(envelope(revoked))
+        server.enqueue(response("""{"items":[],"count":0}"""))
+        assertTrue(holder.await().isFailure)
+        assertTrue(queued.await().isFailure)
+        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
+        assertNull(withContext(Dispatchers.IO) { server.takeRequest(300, TimeUnit.MILLISECONDS) })
+        assertEquals(3, server.requestCount)
+    }
+
+    @Test fun systemStatusQueuedBehindTheLockIsNotSentAfterReadSystemStatusIsRevoked() = runBlocking {
+        login()
+        val revoked = profile(caps = permissions.replace("\"read:system_status\",", ""))
+        assertFalse(revoked.contains("read:system_status"))
+        server.enqueue(envelope(revoked).setBodyDelay(1, TimeUnit.SECONDS))
+        val holder = async(Dispatchers.IO) { runCatching { repository.systemStatus() } }
+        withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
+        val queued = async(Dispatchers.IO) { runCatching { repository.systemStatus() } }
+        server.enqueue(envelope(revoked))
+        server.enqueue(envelope("{}"))
         assertTrue(holder.await().isFailure)
         assertTrue(queued.await().isFailure)
         withContext(Dispatchers.IO) { assertEquals("/api/auth/me", server.takeRequest(1, TimeUnit.SECONDS)?.path) }
