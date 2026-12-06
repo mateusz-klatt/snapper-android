@@ -78,6 +78,20 @@ class PushSettingsContentTest {
         compose.onNodeWithTag("push.disable").performClick()
         compose.onNodeWithText(context.getString(ch.snapper.android.R.string.refresh)).performClick()
         compose.runOnIdle { assertEquals(1, disables); assertEquals(1, refreshes); assertEquals(0, enables) }
+        val launched = mutableListOf<Intent>()
+        val withoutNotificationSettings = object : android.content.ContextWrapper(context) {
+            override fun startActivity(intent: Intent) {
+                launched += intent
+                if (intent.action == android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS) throw android.content.ActivityNotFoundException()
+            }
+        }
+        openNotificationSettings(withoutNotificationSettings)
+        assertEquals(
+            listOf(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS, android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS),
+            launched.map { it.action },
+        )
+        assertEquals("package:" + context.packageName, launched.last().dataString)
+        assertEquals(Intent.FLAG_ACTIVITY_NEW_TASK, launched.last().flags and Intent.FLAG_ACTIVITY_NEW_TASK)
     }
 
     @Test fun mergedManifestHasOnlyOwnedDeliveryServiceAndNoAutomaticFirebaseInitializer() {

@@ -1,7 +1,10 @@
 package ch.snapper.android.ui
 
 import android.Manifest
+import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
+import android.net.Uri
 import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -38,9 +41,7 @@ internal fun PushSettingsContent(
         }
         if (state.status == PushStatus.PERMISSION_REQUIRED) {
             TextButton(onClick = {
-                /* LocalContext is the localized configuration context, not the activity, so the intent needs a new task. */
-                context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
-                    .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+                openNotificationSettings(context)
             }, modifier = Modifier.testTag("push.openSystemSettings")) { Text(stringResource(R.string.push_open_system_settings)) }
         }
         if (state.status == PushStatus.UNCERTAIN) TextButton(onClick = actions.reconcile, modifier = Modifier.testTag("push.reconcile")) { Text(stringResource(R.string.push_check)) }
@@ -59,4 +60,22 @@ private fun statusResource(status: PushStatus): Int = when (status) {
     PushStatus.REJECTED -> R.string.push_rejected
     PushStatus.UNCERTAIN -> R.string.push_uncertain
     PushStatus.RESTART_REQUIRED -> R.string.push_restart
+}
+
+/**
+ * Opens this app's notification settings, falling back to its App info page on devices without the notification
+ * settings screen. [context] is the localized configuration context rather than the activity, so both intents need a
+ * new task.
+ */
+internal fun openNotificationSettings(context: Context) {
+    val notifications = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+        .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    try {
+        context.startActivity(notifications)
+    } catch (_: ActivityNotFoundException) {
+        context.startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", context.packageName, null))
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+        )
+    }
 }
