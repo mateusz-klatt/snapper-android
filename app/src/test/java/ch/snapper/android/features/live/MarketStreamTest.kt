@@ -30,7 +30,8 @@ class MarketStreamTest {
     private fun TestScope.monitor() = MarketStreamMonitor(backgroundScope, elapsedMillis = { testScheduler.currentTime })
 
     private fun derive(status: LiveConnectionStatus, requested: Boolean = true, subscribed: Boolean = false,
-        delivered: Boolean = false, stale: Boolean = false) = MarketStream.derive(status, requested, subscribed, delivered, stale)
+        delivered: Boolean = false, stale: Boolean = false, denied: Boolean = false) =
+        MarketStream.derive(status, requested, subscribed, delivered, stale, denied)
 
     @Test fun derivationCoversEveryConnectionStatus() {
         assertEquals(LIVE, derive(SUBSCRIBED, subscribed = true, delivered = true))
@@ -41,8 +42,9 @@ class MarketStreamTest {
         // A re-authentication keeps the socket and its subscription.
         assertEquals(LIVE, derive(AUTHENTICATING, subscribed = true, delivered = true))
         listOf(CONNECTING, AUTHENTICATING, RECONNECTING).forEach { assertEquals(waiting, derive(it)) }
-        // Subscribed without the market topics (denied).
+        // Subscribed without the market topics (denied), or holding an all-topics denial during reconnect attempts.
         assertEquals(DISCONNECTED, derive(SUBSCRIBED))
+        listOf(CONNECTING, AUTHENTICATING, RECONNECTING).forEach { assertEquals(DISCONNECTED, derive(it, denied = true)) }
         assertEquals(DISCONNECTED, derive(STOPPED))
         assertEquals(DISCONNECTED, derive(FAILED))
         // A socket that does not ask for the selected market (event topics only, or no market selected).
@@ -189,5 +191,52 @@ class MarketStreamTest {
             stream.connection(status, false, false)
             assertEquals(DISCONNECTED, stream.state.value)
         }
+    }
+
+    @Test fun allTopicsDenialShowsOfflineAcrossRetriesUntilLaterAckRecovers() = runTest {
+        val stream = monitor()
+        stream.connection(CONNECTING, true, false)
+        assertEquals(waiting, stream.state.value)
+        stream.connection(AUTHENTICATING, true, false)
+        assertEquals(waiting, stream.state.value)
+
+        // All topics denied: Offline through backoff and subsequent reconnect attempts until a later ack arrives.
+        stream.denied()
+        assertEquals(DISCONNECTED, stream.state.value)
+        listOf(RECONNECTING, CONNECTING, AUTHENTICATING, RECONNECTING, CONNECTING, AUTHENTICATING).forEach { status ->
+            stream.connection(status, true, false)
+            assertEquals(DISCONNECTED, stream.state.value)
+        }
+
+        // Acknowledged with market topics: recovers to RECONNECTING, then LIVE on the first frame.
+        stream.connection(SUBSCRIBED, true, true)
+        assertEquals(waiting, stream.state.value)
+        stream.frame()
+        assertEquals(LIVE, stream.state.value)
+
+        // A later drop on the recovered stream shows RECONNECTING as usual.
+        stream.connection(RECONNECTING, true, false)
+        assertEquals(waiting, stream.state.value)
+    }
+
+    @Test fun allTopicsDenialClearedByNonMarketAckOrStop() = runTest {
+        val stream = monitor()
+        stream.connection(CONNECTING, true, false)
+        stream.denied()
+        assertEquals(DISCONNECTED, stream.state.value)
+
+        // Partial ack without market topics clears the all-topics denial while keeping the dot Offline.
+        stream.connection(SUBSCRIBED, true, false)
+        assertEquals(DISCONNECTED, stream.state.value)
+        stream.connection(RECONNECTING, true, false)
+        assertEquals(waiting, stream.state.value)
+
+        // Stopping a denied connection clears the denial for the replacement connection.
+        stream.denied()
+        assertEquals(DISCONNECTED, stream.state.value)
+        stream.connection(STOPPED, false, false)
+        assertEquals(DISCONNECTED, stream.state.value)
+        stream.connection(CONNECTING, true, false)
+        assertEquals(waiting, stream.state.value)
     }
 }
