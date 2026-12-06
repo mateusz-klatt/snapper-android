@@ -33,6 +33,8 @@ object Permission {
     const val READ_AI_INTEGRATION = "read:ai_integration"
     const val MANAGE_SELF_ACCOUNT = "manage:self_account"
     const val MANAGE_DESK_MEMBERSHIPS = "manage:desk_memberships"
+    /** Global read scope; with a content read it lets a read-only token subscribe to that content's live topics. */
+    const val READ_ALL_SCOPES = "read:all_scopes"
 }
 
 /**
