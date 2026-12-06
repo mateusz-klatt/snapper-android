@@ -154,7 +154,8 @@ private fun AuthenticatedApp(
         }
         Box(Modifier.weight(1f)) { lists.SaveableStateProvider(session.listKey) {
             val listState = rememberLazyListState()
-            LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl) { if (focusedAlert != null) listState.scrollToItem(0) }
+            val scrollToAlert = scrollsToFocusedAlert(current, focusedAlert != null)
+            LaunchedEffect(focusedAlert?.publicId, sessionScope, state.backendUrl, scrollToAlert) { if (scrollToAlert) listState.scrollToItem(0) }
             LazyColumn(Modifier.fillMaxSize().padding(16.dp).testTag("nav.list"), state = listState, verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 val ownStatus = (current == Route.POSITIONS && !timeline) || current == Route.ORDERS || current in Route.ALERT_SCREENS
                 if ((state.isLoading || state.error != null) && !ownStatus) {

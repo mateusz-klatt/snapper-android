@@ -76,6 +76,12 @@ internal fun Route.Companion.allowed(user: UserDto?): Set<Route> = Route.entries
  * One screen on a stack. [id] is unique per pushed entry, so its saved scroll state never leaks to a later push. [key]
  * names the record a detail screen shows, such as the alert public id of [Route.ALERT_DETAIL].
  */
+/**
+ * Whether a focused push alert may scroll the visible list to the top: only once Alerts is the current screen, so the
+ * tab that was showing when the push arrived keeps its scroll offset (#34).
+ */
+internal fun scrollsToFocusedAlert(current: Route, focusedAlert: Boolean): Boolean = focusedAlert && current == Route.ALERTS
+
 internal data class NavEntry(val route: Route, val id: Long, val key: String? = null)
 
 /**
@@ -120,16 +126,19 @@ internal data class NavStacks(
     /**
      * Drops tabs that left the bar and cuts each stack at its first screen the session may no longer open. A tab opened
      * under [Route.MORE] that is no longer in [overflow] is re-homed: More resets to its list and, if More was showing,
-     * the tab is selected directly when it moved onto the bar.
+     * the tab is selected directly when it moved onto the bar. The reverse follows iOS too: a selected tab that moves
+     * from the bar into [overflow] stays selected under More, its stack (and so its scroll state) carried over.
      */
     fun normalized(bar: List<Route>, overflow: List<Route>, allowed: Set<Route>): NavStacks {
         val moreTab = stack(Route.MORE).getOrNull(1)
         val rehome = moreTab != null && moreTab !in overflow
         val wanted = if (rehome && selected == Route.MORE && moreTab in bar) moreTab else selected
         val kept = if (rehome) stacks - Route.MORE else stacks
+        val intoMore = wanted !in bar && wanted in overflow && Route.MORE in bar
+        val moved = if (intoMore) kept + (Route.MORE to listOf(root(Route.MORE)) + entries(wanted)) else kept
         return copy(
-            selected = if (wanted in bar) wanted else bar.firstOrNull() ?: Route.HOME,
-            stacks = kept.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it.route in allowed } },
+            selected = if (intoMore) Route.MORE else if (wanted in bar) wanted else bar.firstOrNull() ?: Route.HOME,
+            stacks = moved.filterKeys { it in bar }.mapValues { (_, stack) -> stack.takeWhile { it.route in allowed } },
             tabs = bar.toSet(),
         )
     }

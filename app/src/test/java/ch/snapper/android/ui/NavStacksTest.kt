@@ -75,6 +75,38 @@ class NavStacksTest {
     }
 
     @Test
+    fun selectedTabMovingIntoTheOverflowStaysSelectedUnderMore() {
+        val all = Route.entries.toSet()
+        val five = Route.TABS - Route.ACCOUNTS - Route.SETTINGS
+        val signals = NavStacks().select(Route.SIGNALS).push(Route.MARKET).normalized(Route.bar(five), Route.overflow(five), all)
+        val pushed = signals.currentEntry
+        val moved = signals.normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all)
+        assertEquals(Route.MORE, moved.selected)
+        assertEquals(listOf(Route.MORE, Route.SIGNALS, Route.MARKET), moved.stack())
+        assertEquals(pushed, moved.currentEntry)
+        assertTrue(NavStacks.root(Route.SIGNALS).id in moved.liveIds)
+        assertEquals(moved, moved.normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all))
+        val revoked = moved.normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all - Route.MARKET)
+        assertEquals(listOf(Route.MORE, Route.SIGNALS), revoked.stack())
+        val background = signals.select(Route.HOME).normalized(Route.bar(Route.TABS), Route.overflow(Route.TABS), all)
+        assertEquals(Route.HOME, background.selected)
+        assertEquals(listOf(Route.MORE), background.stack(Route.MORE))
+        val back = moved.normalized(Route.bar(five), Route.overflow(five), all)
+        assertEquals(Route.SIGNALS, back.selected)
+    }
+
+    @Test
+    fun pushAlertScrollsOnlyOnceAlertsIsTheCurrentScreen() {
+        assertTrue(scrollsToFocusedAlert(Route.ALERTS, focusedAlert = true))
+        assertFalse(scrollsToFocusedAlert(Route.ALERTS, focusedAlert = false))
+        (Route.entries - Route.ALERTS).forEach { assertFalse(scrollsToFocusedAlert(it, focusedAlert = true)) }
+        val onSignals = NavStacks().select(Route.SIGNALS)
+        assertFalse(scrollsToFocusedAlert(onSignals.current, focusedAlert = true))
+        val opened = onSignals.copy(selected = Route.ALERTS, stacks = onSignals.stacks - Route.ALERTS)
+        assertTrue(scrollsToFocusedAlert(opened.current, focusedAlert = true))
+    }
+
+    @Test
     fun everyPushGetsAFreshIdAndDroppedEntriesLeaveTheLiveSet() {
         val first = NavStacks().push(Route.MARKET)
         val firstId = first.currentEntry.id
