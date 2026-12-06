@@ -6,6 +6,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusManager
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.v2.createComposeRule
@@ -67,8 +69,13 @@ class AiReviewsScreenTest {
         val actions = AiReviewsActions(prepare = { id, decision, rationale ->
             state.value = state.value.copy(confirmation = AiDecisionIntent(id, AiDecisionPayload(decision, rationale)))
         }).local(state)
-        compose.setContent { AiReviewsContent(state.value, actions) }
+        lateinit var focus: FocusManager
+        compose.setContent {
+            focus = LocalFocusManager.current
+            AiReviewsContent(state.value, actions)
+        }
         compose.onNodeWithTag("ai.rationale.review-0").performScrollTo().performTextInput("kept while scrolled away")
+        compose.runOnIdle { focus.clearFocus() }
         compose.onNodeWithTag("ai.reviews.list").performScrollToNode(hasTestTag("ai.approve.review-29"))
         compose.onNodeWithTag("ai.rationale.review-0").assertDoesNotExist()
         compose.onNodeWithTag("ai.reviews.list").performScrollToNode(hasTestTag("ai.rationale.review-0"))
