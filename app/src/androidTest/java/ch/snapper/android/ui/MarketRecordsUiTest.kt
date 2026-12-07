@@ -18,7 +18,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class MarketRecordsUiTest {
+class MarketRecordsUiTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
 
     @Test fun flatCandlesWithDifferentDecimalScalesRenderFinitePriceAxes() {

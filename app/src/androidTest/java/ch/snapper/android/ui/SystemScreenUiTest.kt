@@ -24,7 +24,7 @@ import org.junit.Rule
 import org.junit.Test
 
 /** The five iOS-parity detail screens: Health, Backtests, Strategies, Users and AI Delegates. */
-class SystemScreenUiTest {
+class SystemScreenUiTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private fun text(id: Int): String = InstrumentationRegistry.getInstrumentation().targetContext.getString(id)
 

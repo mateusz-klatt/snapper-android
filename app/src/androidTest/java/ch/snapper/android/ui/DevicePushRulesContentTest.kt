@@ -28,7 +28,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-class DevicePushRulesContentTest {
+class DevicePushRulesContentTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
 
     private val desk = DeskDto("desk-public-id", "Research desk")

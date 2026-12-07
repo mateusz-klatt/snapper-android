@@ -13,7 +13,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class NotificationDefaultsScreenUiTest {
+class NotificationDefaultsScreenUiTest : ComposeUiTest() {
     @Test fun auditorCanRefreshButCannotChangeNotificationDefaults() {
         val state = NotificationDefaultsState(active = true, loaded = true, canManage = false)
         compose.setContent { LazyColumn { notificationDefaultsScreen(state, NotificationDefaultsActions({}, { _, _ -> }, { _, _ -> }, {})) } }

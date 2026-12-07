@@ -12,7 +12,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class SignalsScreenUiTest {
+class SignalsScreenUiTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
 
     @Test fun strategySelectionChangesExportableRowsAndRevocationRemovesControls() {

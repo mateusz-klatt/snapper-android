@@ -16,7 +16,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class FeatureNavigationTest {
+class FeatureNavigationTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val viewer = UserDto("viewer", "viewer", "viewer-id", effectivePermissions = emptyList())
     private fun actions(logout: () -> Unit = {}) = AppActions({ _, _ -> }, {}, {}, logout, {}, {}, {}, { _, _, _ -> })
