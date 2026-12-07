@@ -40,7 +40,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-class SnapperAppTest {
+class SnapperAppTest : ComposeUiTest() {
     @get:Rule
     val compose = createComposeRule()
 

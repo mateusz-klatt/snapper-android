@@ -17,7 +17,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class PnlLineChartTest {
+class PnlLineChartTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private fun points(): List<PnlTimelinePointDto> = Json.decodeFromString("""[
       {"point_time":"2026-10-16T10:00:00Z","net_pnl":1.25,"realized_pnl":100,"unrealized_pnl":-2,"fee_pnl":0,"accrual_pnl":0,"equity":null,"cash":null,"position_value":null,"drawdown":null,"valuation_status":"complete","incompleteness_reasons":[],"per_instrument":[],"attribution":[]},

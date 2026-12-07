@@ -12,7 +12,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class PositionActionDialogsTest {
+class PositionActionDialogsTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     @Test fun reviewAndConfirmAreSeparateAndScopeClearRemovesDialog() {
         val scope = OrderScope("u", "user", "w", setOf("create:orders"))

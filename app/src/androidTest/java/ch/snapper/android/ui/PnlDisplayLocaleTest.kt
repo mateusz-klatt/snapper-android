@@ -19,7 +19,7 @@ import java.util.Locale
 import org.junit.Rule
 import org.junit.Test
 
-class PnlDisplayLocaleTest {
+class PnlDisplayLocaleTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
 
     @Test fun countryChangesDecimalSeparatorWithoutChangingTranslatedLabelOrFinancialPrecision() {

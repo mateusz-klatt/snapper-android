@@ -13,7 +13,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class PnlNavigationLifecycleTest {
+class PnlNavigationLifecycleTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
 
     @Test fun arrivingWalletCatalogueAndSameIdModeChangeReloadVisibleTimeline() {

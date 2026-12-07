@@ -27,7 +27,7 @@ import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 
-class LocalNetworkAccessTest {
+class LocalNetworkAccessTest : ComposeUiTest() {
     @get:Rule
     val compose = createAndroidComposeRule<MainActivity>()
 

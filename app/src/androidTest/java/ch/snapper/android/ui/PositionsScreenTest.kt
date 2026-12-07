@@ -33,7 +33,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-class PositionsScreenTest {
+class PositionsScreenTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val trader = listOf("read:positions", "read:market_data", "create:orders")
     private val wallet = WalletDto("w", "Paper", isPaper = true)

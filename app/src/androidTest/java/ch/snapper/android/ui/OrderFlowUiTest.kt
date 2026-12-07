@@ -65,7 +65,7 @@ import org.junit.Rule
 import org.junit.Test
 
 @OptIn(ExperimentalTestApi::class)
-class OrderFlowUiTest {
+class OrderFlowUiTest : ComposeUiTest() {
     @get:Rule
     val compose = createComposeRule()
 

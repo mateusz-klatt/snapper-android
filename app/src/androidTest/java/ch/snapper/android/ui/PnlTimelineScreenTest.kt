@@ -20,7 +20,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class PnlTimelineScreenTest {
+class PnlTimelineScreenTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     @Test fun requiresWalletAndAllowsManualFineWindowSelection() {
         val state = mutableStateOf(PnlState())

@@ -19,7 +19,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class MarketContextContentTest {
+class MarketContextContentTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
 
     @Composable

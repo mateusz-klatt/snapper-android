@@ -22,7 +22,7 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 
-class PositionActionInputsTest {
+class PositionActionInputsTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val scope = OrderScope("u", "user", "w", setOf("create:orders"))
     private val wallet = WalletDto("w", "Test wallet", isPaper = true)

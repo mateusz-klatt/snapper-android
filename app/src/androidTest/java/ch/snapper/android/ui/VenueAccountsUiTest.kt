@@ -14,7 +14,7 @@ import java.time.Instant
 import org.junit.Rule
 import org.junit.Test
 
-class VenueAccountsUiTest {
+class VenueAccountsUiTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private fun copyText(id: Int): String = InstrumentationRegistry.getInstrumentation().targetContext.getString(id)
     private val now = Instant.parse("2026-10-16T12:00:00Z")

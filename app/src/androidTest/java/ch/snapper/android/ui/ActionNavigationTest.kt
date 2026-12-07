@@ -23,7 +23,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class ActionNavigationTest {
+class ActionNavigationTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
 
     private fun actions() = AppActions({ _, _ -> }, {}, {}, {}, {}, {}, {}, { _, _, _ -> })

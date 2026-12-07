@@ -28,7 +28,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class MarketDiagnosticsContentTest {
+class MarketDiagnosticsContentTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val selection = MarketDiagnosticsSelection("venue", "BTC", "5m")
     private fun pair(symbol: String, r: String? = null, p: String? = null, warm: Boolean = true) = MarketPairStatsDto(

@@ -36,7 +36,7 @@ import org.junit.Test
 
 private fun isHeading() = SemanticsMatcher.keyIsDefined(SemanticsProperties.Heading)
 
-class DeskScreenTest {
+class DeskScreenTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private fun text(id: Int): String = context.getString(id)
