@@ -89,6 +89,14 @@ jobs:
           if [ -d app/build/outputs/androidTest-results ]; then cp -R app/build/outputs/androidTest-results "$STAGE/androidTest-results"; fi
           if [ -d app/build/reports/androidTests ]; then cp -R app/build/reports/androidTests "$STAGE/androidTests"; fi
           if [ -f "$RUNNER_TEMP/snapper-emulator.log" ]; then cp "$RUNNER_TEMP/snapper-emulator.log" "$STAGE/snapper-emulator.log"; fi
+          # The disposable PIN travels as the snapperTestDevicePin instrumentation argument and as a shell argument
+          # of locksettings and input text. Refuse to upload anything that records one of those, so a future AGP,
+          # UTP or test change cannot leak the PIN into artifacts.
+          if grep -rlaqE -e 'snapperTestDevicePin' -e 'locksettings (verify|set-pin)' -e 'input text' "$STAGE"; then
+            echo '::error::Staged device-test reports record a PIN-carrying argument; nothing will be uploaded.' >&2
+            rm -rf "$STAGE"
+            exit 1
+          fi
       - name: Upload shard coverage and reports
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
