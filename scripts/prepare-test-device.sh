@@ -5,12 +5,17 @@ set -euo pipefail
 : "${SNAPPER_TEST_DEVICE_PIN:?The disposable emulator PIN is required}"
 [[ "$ANDROID_SERIAL" == emulator-* && "$SNAPPER_TEST_DEVICE_PIN" =~ ^[0-9]{6}$ ]]
 
+# Capture the whole dump before parsing: piping adb into an awk that exits early can SIGPIPE adb,
+# which pipefail plus set -e would turn into a spurious script failure.
 read_keyguard_state() {
-    adb shell dumpsys window policy | tr -d '\r' | awk '
+    local policy
+    policy=$(adb shell dumpsys window policy)
+    awk '
+        { sub(/\r$/, "") }
         $1 == "KeyguardServiceDelegate" { active = 1; next }
         active { print }
         active && /^ *interactiveState=/ { exit }
-    '
+    ' <<< "$policy"
 }
 
 adb shell svc power stayon true
@@ -34,10 +39,13 @@ while ((SECONDS < deadline)); do
         if ((stable == 3)); then break; fi
     else
         stable=0
+        # Wake whenever the screen state is unconfirmed (the #76 dump had no screen lines at all),
+        # and independently dismiss and enter the PIN whenever the keyguard is showing.
         if ! grep -qx ' *screenState=SCREEN_STATE_ON' <<< "$keyguard" ||
             ! grep -qx ' *interactiveState=INTERACTIVE_STATE_AWAKE' <<< "$keyguard"; then
             adb shell input keyevent KEYCODE_WAKEUP
-        elif ((pin_submissions < 4 && SECONDS >= next_pin_attempt)) && grep -qx ' *showing=true' <<< "$keyguard"; then
+        fi
+        if ((pin_submissions < 4 && SECONDS >= next_pin_attempt)) && grep -qx ' *showing=true' <<< "$keyguard"; then
             adb shell wm dismiss-keyguard
             sleep 2
             current_keyguard=$(read_keyguard_state)
