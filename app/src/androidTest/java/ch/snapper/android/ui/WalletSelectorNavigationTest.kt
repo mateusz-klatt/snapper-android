@@ -64,7 +64,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.rules.Timeout
 
-class WalletSelectorNavigationTest {
+class WalletSelectorNavigationTest : ComposeUiTest() {
     @get:Rule(order = 0)
     val compose = createComposeRule()
 

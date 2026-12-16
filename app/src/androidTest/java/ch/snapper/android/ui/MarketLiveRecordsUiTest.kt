@@ -29,7 +29,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class MarketLiveRecordsUiTest {
+class MarketLiveRecordsUiTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
 
     private val catalog = MarketCatalogState(

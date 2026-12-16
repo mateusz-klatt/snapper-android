@@ -25,7 +25,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-class NavigationShellTest {
+class NavigationShellTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val allTabs = listOf("read:positions", "read:orders", "read:notifications", "read:account_state", "read:signals", "read:market_data")

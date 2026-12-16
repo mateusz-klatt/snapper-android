@@ -26,7 +26,7 @@ import org.junit.Assume.assumeTrue
 import org.junit.Rule
 import org.junit.Test
 
-class ApplicationLanguageOverrideTest {
+class ApplicationLanguageOverrideTest : ComposeUiTest() {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
     @Test fun platformAppLanguageIsSharedWithBackendResolverAndExplicitChoiceStillWins() {

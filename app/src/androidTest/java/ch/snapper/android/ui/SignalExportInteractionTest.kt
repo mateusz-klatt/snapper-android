@@ -28,7 +28,7 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 
-class SignalExportInteractionTest {
+class SignalExportInteractionTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val row = SignalDto("one", "BTC", "venue", "buy", BigDecimal("0.8500"), "price, moved",
         "2026-10-16T12:00:00Z", BigDecimal("12.3400"), "chosen")

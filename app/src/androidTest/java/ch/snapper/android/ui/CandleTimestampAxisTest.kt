@@ -12,7 +12,7 @@ import java.util.Locale
 import org.junit.Rule
 import org.junit.Test
 
-class CandleTimestampAxisTest {
+class CandleTimestampAxisTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
 
     @Test fun daylightSavingOverlapRetainsDistinctOffsetsAndDeviceZoneChangesReformatAxes() {

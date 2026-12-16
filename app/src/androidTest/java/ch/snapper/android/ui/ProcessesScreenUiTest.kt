@@ -14,7 +14,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class ProcessesScreenUiTest {
+class ProcessesScreenUiTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private fun fixture(): ProcessesState {
         val count = ProcessCategoryDto(1, 1)

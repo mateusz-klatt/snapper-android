@@ -49,7 +49,7 @@ import org.junit.Test
  * Drives the real view model: retry refusals, 409, restore after recreation and logout with an unresolved create. The
  * notice is in the authenticated shell, so every case acts on it from Home or Settings, not from Orders.
  */
-class OrderIntentUiTest {
+class OrderIntentUiTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val models = ViewModelStore()
     private val memory = MemoryPendingSlots()

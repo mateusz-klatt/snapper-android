@@ -18,7 +18,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class AiReviewsScreenTest {
+class AiReviewsScreenTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val row = AiPendingReviewDto("review", "delegate", "wallet", 1, "pending", "2026-10-16T12:01:00Z", "2026-10-16T12:00:00Z", "BTC-USD")
     private fun state(permissions: Set<String>) = AiReviewsState(

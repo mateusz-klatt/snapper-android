@@ -35,7 +35,7 @@ import org.junit.Test
  * screen is pruned from the stack, and mutating buttons need their own permission. Users carry role "admin" throughout,
  * so nothing here can pass by reading the role.
  */
-class CapabilityGatesTest {
+class CapabilityGatesTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val actions = AppActions({ _, _ -> }, {}, {}, {}, {}, {}, {}, { _, _, _ -> })

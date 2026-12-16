@@ -19,7 +19,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class SignalsDetailsUiTest {
+class SignalsDetailsUiTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private fun text(id: Int): String = InstrumentationRegistry.getInstrumentation().targetContext.getString(id)
 

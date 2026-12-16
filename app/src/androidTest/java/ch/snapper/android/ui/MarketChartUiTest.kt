@@ -38,7 +38,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-class MarketChartUiTest {
+class MarketChartUiTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
 
     private fun instrument(symbol: String, tradable: Boolean = true) =

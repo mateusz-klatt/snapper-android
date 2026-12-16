@@ -19,7 +19,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class PushSettingsContentTest {
+class PushSettingsContentTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     @Test fun permissionResultControlsExplicitRegistrationWithoutLaunchingSystemUi() {
         val registry = PushPermissionRegistry()

@@ -35,7 +35,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-class AlertRecordsUiTest {
+class AlertRecordsUiTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val reader = UserDto("viewer", "viewer", "viewer", effectivePermissions = listOf("read:notifications"))

@@ -17,7 +17,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class DisplayPreferencesContentTest {
+class DisplayPreferencesContentTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
 
     @Test fun explicitConventionOverridesAutomaticAndCurrentSubtitleOnlyAppearsForAuto() {

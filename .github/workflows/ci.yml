@@ -78,7 +78,8 @@ jobs:
           grep -q 'verified successfully' <<< "$pin_output" || { echo 'Disposable emulator PIN was not set and verified.' >&2; exit 1; }
           SNAPPER_TEST_DEVICE_PIN="$SNAPPER_TEST_DEVICE_PIN" bash scripts/prepare-test-device.sh
           ./gradlew --no-daemon --max-workers=2 -Pandroid.injected.device.serial=emulator-5554 "-Pandroid.testInstrumentationRunnerArguments.snapperTestDevicePin=$SNAPPER_TEST_DEVICE_PIN" "-Pandroid.testInstrumentationRunnerArguments.numShards=$DEVICE_TEST_SHARDS" "-Pandroid.testInstrumentationRunnerArguments.shardIndex=$DEVICE_TEST_SHARD_INDEX" :app:connectedDebugAndroidTest
-      - name: Stage shard coverage and reports
+      - name: Stage and scan shard coverage and reports
+        id: stage
         if: always()
         shell: bash
         run: |
@@ -89,8 +90,26 @@ jobs:
           if [ -d app/build/outputs/androidTest-results ]; then cp -R app/build/outputs/androidTest-results "$STAGE/androidTest-results"; fi
           if [ -d app/build/reports/androidTests ]; then cp -R app/build/reports/androidTests "$STAGE/androidTests"; fi
           if [ -f "$RUNNER_TEMP/snapper-emulator.log" ]; then cp "$RUNNER_TEMP/snapper-emulator.log" "$STAGE/snapper-emulator.log"; fi
+          # The disposable PIN travels as the snapperTestDevicePin instrumentation argument and as a shell argument
+          # of locksettings and input text. Refuse to upload anything that records one of those, so a future AGP,
+          # UTP or test change cannot leak the PIN into artifacts. The scan fails closed: only grep's exit 1
+          # (no match, no error) marks the stage as clean; a match (0) or a scan error (2+) blocks the upload.
+          scan_status=0
+          grep -rlaqE -e 'snapperTestDevicePin' -e 'locksettings (verify|set-pin)' -e 'input text' "$STAGE" || scan_status=$?
+          if ((scan_status == 1)); then
+            echo 'scan_ok=true' >> "$GITHUB_OUTPUT"
+          elif ((scan_status == 0)); then
+            echo '::error::Staged device-test reports record a PIN-carrying argument; nothing will be uploaded.' >&2
+            rm -rf "$STAGE"
+            exit 1
+          else
+            echo "::error::Scanning the staged device-test reports failed (grep exit $scan_status); nothing will be uploaded." >&2
+            rm -rf "$STAGE"
+            exit 1
+          fi
       - name: Upload shard coverage and reports
-        if: always()
+        # Upload only after an affirmative clean scan; an incomplete stage or scan leaves scan_ok unset.
+        if: always() && steps.stage.outputs.scan_ok == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: device-test-shard-${{ matrix.shard }}

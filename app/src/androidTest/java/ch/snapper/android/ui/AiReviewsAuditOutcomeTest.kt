@@ -20,7 +20,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 
-class AiReviewsAuditOutcomeTest {
+class AiReviewsAuditOutcomeTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val now = Instant.parse("2026-10-16T12:00:00Z")
     private fun text(id: Int) = InstrumentationRegistry.getInstrumentation().targetContext.getString(id)

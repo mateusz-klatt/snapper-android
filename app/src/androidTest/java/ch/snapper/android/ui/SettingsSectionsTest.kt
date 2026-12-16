@@ -19,7 +19,7 @@ import org.junit.Rule
 import org.junit.Test
 
 /** Settings follows the iOS `SettingsView.swift` section order and grouping. */
-class SettingsSectionsTest {
+class SettingsSectionsTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val context = InstrumentationRegistry.getInstrumentation().targetContext
     private val user = UserDto("u", "viewer", "u", email = "u@example.com", effectivePermissions = emptyList())

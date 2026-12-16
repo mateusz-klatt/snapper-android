@@ -25,7 +25,7 @@ import org.junit.Rule
 import org.junit.Test
 
 /** The combined chooser through the real activity: one choice sets the catalog, the region and the layout direction. */
-class LocaleSwitcherIntegrationTest {
+class LocaleSwitcherIntegrationTest : ComposeUiTest() {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
     private val context get() = InstrumentationRegistry.getInstrumentation().targetContext
 

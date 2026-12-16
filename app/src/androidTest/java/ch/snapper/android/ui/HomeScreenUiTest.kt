@@ -27,7 +27,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
-class HomeScreenUiTest {
+class HomeScreenUiTest : ComposeUiTest() {
     @get:Rule val compose = createComposeRule()
     private val base = Instant.parse("2026-10-16T12:00:00Z")
 
