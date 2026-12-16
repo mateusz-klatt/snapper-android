@@ -100,7 +100,9 @@ internal fun pinKeyCodes(pin: String): IntArray {
  *
  * Any [Exception] counts as a failure, including the IOException a blocking shell read can throw.
  * Only a sanitized cause is kept: the exception class and a bounded message with every run of four
- * or more digits redacted, so a PIN can never be carried into later failure messages.
+ * or more digits redacted. The first failure is rethrown as a new IllegalStateException built from
+ * that description, with the original stack frames but no cause, so neither the first nor any later
+ * failure message that JUnit reports can carry a PIN.
  */
 class UnlockBudget {
     @Volatile private var failure: String? = null
@@ -113,8 +115,9 @@ class UnlockBudget {
         try {
             unlock()
         } catch (error: Exception) {
-            failure = sanitizedCause(error)
-            throw error
+            val cause = sanitizedCause(error)
+            failure = cause
+            throw IllegalStateException("Could not unlock the device ($cause)").apply { stackTrace = error.stackTrace }
         }
     }
 

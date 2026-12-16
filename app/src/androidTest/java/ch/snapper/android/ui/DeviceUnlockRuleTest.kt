@@ -36,7 +36,8 @@ class DeviceUnlockRuleTest {
                 error("did not unlock")
             }
         }
-        assertEquals("did not unlock", first.message)
+        assertEquals("Could not unlock the device (java.lang.IllegalStateException: did not unlock)", first.message)
+        assertNull(first.cause)
         val later = assertThrows(IllegalStateException::class.java) { budget.attempt { attempts++ } }
         assertTrue(later.message.orEmpty().contains("did not unlock"))
         assertEquals(2, attempts)
@@ -46,18 +47,21 @@ class DeviceUnlockRuleTest {
         val budget = UnlockBudget()
         var attempts = 0
         val io = IOException("shell read failed after   typing 135790\nbroken pipe")
-        val first = assertThrows(IOException::class.java) {
+        val first = assertThrows(IllegalStateException::class.java) {
             budget.attempt {
                 attempts++
                 throw io
             }
         }
-        assertEquals(io, first)
         val later = assertThrows(IllegalStateException::class.java) { budget.attempt { attempts++ } }
-        val message = later.message.orEmpty()
-        assertTrue(message, message.contains("java.io.IOException: shell read failed after typing <redacted> broken pipe"))
-        assertFalse(message, message.contains("135790"))
-        assertNull(later.cause)
+        listOf(first, later).forEach { failure ->
+            val message = failure.message.orEmpty()
+            assertTrue(message, message.contains("java.io.IOException: shell read failed after typing <redacted> broken pipe"))
+            assertFalse(message, message.contains("135790"))
+            assertNull(failure.cause)
+            assertFalse(failure.toString(), failure.toString().contains("135790"))
+        }
+        assertArrayEquals(io.stackTrace, first.stackTrace)
         assertEquals(1, attempts)
     }
 
