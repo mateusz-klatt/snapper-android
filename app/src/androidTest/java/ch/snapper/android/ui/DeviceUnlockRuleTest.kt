@@ -1,9 +1,11 @@
 package ch.snapper.android.ui
 
 import android.view.KeyEvent
+import java.io.IOException
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -38,5 +40,30 @@ class DeviceUnlockRuleTest {
         val later = assertThrows(IllegalStateException::class.java) { budget.attempt { attempts++ } }
         assertTrue(later.message.orEmpty().contains("did not unlock"))
         assertEquals(2, attempts)
+    }
+
+    @Test fun unlockBudgetLatchesIoFailuresAndStoresOnlyASanitizedCause() {
+        val budget = UnlockBudget()
+        var attempts = 0
+        val io = IOException("shell read failed after   typing 135790\nbroken pipe")
+        val first = assertThrows(IOException::class.java) {
+            budget.attempt {
+                attempts++
+                throw io
+            }
+        }
+        assertEquals(io, first)
+        val later = assertThrows(IllegalStateException::class.java) { budget.attempt { attempts++ } }
+        val message = later.message.orEmpty()
+        assertTrue(message, message.contains("java.io.IOException: shell read failed after typing <redacted> broken pipe"))
+        assertFalse(message, message.contains("135790"))
+        assertNull(later.cause)
+        assertEquals(1, attempts)
+    }
+
+    @Test fun sanitizedCauseNamesTheClassWhenThereIsNoMessageAndCapsLongMessages() {
+        assertEquals("java.io.IOException", sanitizedCause(IOException()))
+        val long = sanitizedCause(IllegalStateException("x".repeat(500)))
+        assertEquals("java.lang.IllegalStateException: " + "x".repeat(200), long)
     }
 }

@@ -90,13 +90,17 @@ class DeviceUnlockRule(private val budget: UnlockBudget = UnlockBudget.process) 
  * digits. The error message never contains the PIN.
  */
 internal fun pinKeyCodes(pin: String): IntArray {
-    require(pin.matches(Regex("[0-9]{4,16}"))) { "Invalid snapperTestDevicePin instrumentation argument" }
+    require(pin.matches(Regex("[0-9]{4,16}"))) { "Invalid test device PIN instrumentation argument" }
     return IntArray(pin.length) { KeyEvent.KEYCODE_0 + (pin[it] - '0') }
 }
 
 /**
  * Remembers the first failed unlock so that a device that never unlocks costs one unlock budget
  * per instrumentation process, not one per Compose test.
+ *
+ * Any [Exception] counts as a failure, including the IOException a blocking shell read can throw.
+ * Only a sanitized cause is kept: the exception class and a bounded message with every run of four
+ * or more digits redacted, so a PIN can never be carried into later failure messages.
  */
 class UnlockBudget {
     @Volatile private var failure: String? = null
@@ -108,8 +112,8 @@ class UnlockBudget {
         }
         try {
             unlock()
-        } catch (error: RuntimeException) {
-            failure = error.message ?: error.javaClass.name
+        } catch (error: Exception) {
+            failure = sanitizedCause(error)
             throw error
         }
     }
@@ -118,6 +122,19 @@ class UnlockBudget {
         /** The budget shared by every Compose test in this instrumentation process. */
         val process = UnlockBudget()
     }
+}
+
+/**
+ * Describes [error] by class and message only, with digit runs of four or more redacted, whitespace
+ * collapsed and the message capped at 200 characters. The raw exception is never retained.
+ */
+internal fun sanitizedCause(error: Exception): String {
+    val message = error.message.orEmpty()
+        .replace(Regex("[0-9]{4,}"), "<redacted>")
+        .replace(Regex("\\s+"), " ")
+        .trim()
+        .take(200)
+    return if (message.isEmpty()) error.javaClass.name else "${error.javaClass.name}: $message"
 }
 
 /**
