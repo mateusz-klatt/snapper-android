@@ -624,4 +624,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Հասանելի առևտրային բաժիններ</string>
     <string name="desk_attach_success_title">Դիտողն ավելացվեց</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Իրական առևտուրը կանգնեցված է</string>
+    <string name="alert_argument_halt_none" formatted="false">չկա</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">հաստատված չկա</string>
+    <string name="alert_argument_halt_pending" formatted="false">սպասման մեջ</string>
+    <string name="alert_argument_halt_unknown" formatted="false">անհայտ</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Նախկինում պահպանված նվազեցնող պատվերը՝ %1$s %2$s (%3$s), չեղարկվել է կանգառի ընթացքում (%4$s)։</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Նախկինում պահպանված նվազեցնող պատվերը՝ %1$s %2$s reduce-only (%3$s), չեղարկվել է կանգառի ընթացքում (%4$s)։</string>
+    <string name="alert_body_live_halt_protection_incomplete">Չեղարկված պաշտպանիչ պատվերներ՝ %1$s։ Բորսայի մնացորդը կամ չեղարկման վերջնական արդյունքները մնում են անհայտ։ Բաց դիրքեր՝ %2$s։</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Չեղարկված պաշտպանիչ պատվերներ՝ %1$s։ Բորսայի մնացորդը կամ չեղարկման վերջնական արդյունքները մնում են անհայտ։ Բաց դիրքեր՝ %2$s։ Պահպանված նվազեցնող պատվերներ՝ %3$s։</string>
+    <string name="alert_body_live_halt_protection_known">Չեղարկված պաշտպանիչ պատվերներ՝ %1$s։ Բաց դիրքեր՝ %2$s։</string>
+    <string name="alert_body_live_halt_protection_known_kept">Չեղարկված պաշտպանիչ պատվերներ՝ %1$s։ Բաց դիրքեր՝ %2$s։ Պահպանված նվազեցնող պատվերներ՝ %3$s։</string>
+    <string name="alert_body_live_halt_protection_partial">Չեղարկված պաշտպանիչ պատվերներ՝ %1$s (այլ արդյունքներ՝ %2$s)։ Բորսայի մնացորդը կամ չեղարկման վերջնական արդյունքները մնում են անհայտ։ Բաց դիրքեր՝ %3$s։</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Չեղարկված պաշտպանիչ պատվերներ՝ %1$s (այլ արդյունքներ՝ %2$s)։ Բորսայի մնացորդը կամ չեղարկման վերջնական արդյունքները մնում են անհայտ։ Բաց դիրքեր՝ %3$s։ Պահպանված նվազեցնող պատվերներ՝ %4$s։</string>
+    <string name="alert_body_live_loss_equity_unknown">%1$s դրամապանակը 2 րոպե չունի սեփական կապիտալի վավեր չափում։ Նոր դիրքերի բացումն արգելափակված է։ 15 րոպե անց իրական առևտուրը կկանգնեցվի, եթե հաշվում կարող է լինել բաց դիրք։</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken-ի մատյանի %1$s (%2$s) գրառումը տեղափոխել է %3$s %4$s։ Նոր դիրքերի բացումն արգելափակված է մինչև ադմինիստրատորը հաստատի EUR գումարը։ 15 րոպե անց իրական առևտուրը կկանգնեցվի, եթե հաշվում կարող է լինել բաց դիրք։</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Իրական առևտրի կանգառը ամրագրվել է։ Գործող իրական պատվերները չեղարկվում են։ Պաշտպանիչ չեղարկումների արդյունքները սպասման մեջ են։ Բաց դիրքերն անհայտ են։</string>
+    <string name="alert_body_live_wallet_credential_changed">Վերագործարկեք Kraken կատարողը %1$s դրամապանակի համար, նախքան այն կկարողանա առևտուր անել կամ մարել պատվերները։</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken-ը հաղորդել է %1$s կատարված ծավալ %2$s պատվերի համար, սակայն կատարման իրադարձությունները ցույց են տալիս %3$s։ Ամբողջ ամրագրումը պահպանվում է, իսկ մնացորդը գերազանցող փակումները սպասում են գրառման համադրմանը։</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken-ը հաղորդել է %1$s կատարված ծավալ %2$s պատվերի համար, սակայն կատարման իրադարձությունները ցույց են տալիս %3$s։ Գրանցված կուտակային ծավալը %4$s է։ Ամբողջ ամրագրումը պահպանվում է, իսկ մնացորդը գերազանցող փակումները սպասում են համադրմանը։</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">%1$s պատվերն ունի անվավեր վերջնական կատարման հանրագումար։ Ամբողջ ամրագրումը պահպանվում է, իսկ մնացորդը գերազանցող փակումները սպասում են համադրմանը։</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken-ն ընդունել է %1$s պատվերը, սակայն Snapper-ը չի կարողացել պահպանել դրա Kraken պատվերի ID-ն։</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken-ը ավելի քան 10 րոպե առաջ հաղորդել է %1$s %2$s պատվերի կատարման մասին։ Այն դեռ զբաղեցնում է իրական դրամապանակի սահմանաչափը։</string>
+    <string name="alert_body_live_wallet_unsent_order">%1$s պատվերը երբեք չի ուղարկվել Kraken, սակայն ավելի քան 10 րոպե Snapper-ը չի կարողացել ավարտել այն։ Դրամապանակի նրա մասնաբաժինը մնում է արգելափակված։ Ստուգեք Kraken կատարողի մատյանը և վերագործարկեք այն, կամ ազատեք պատվերը live-wallet-release հրամանով։</string>
+    <string name="alert_body_order_cancel_unknown">%1$s (%2$s) չեղարկման կարգավիճակն անհայտ է՝ %3$s — բորսայի ստուգումը սպասման մեջ է, մի ենթադրեք, որ պատվերը չեղարկված է</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s․ %4$s-ում առկա է այս պատվերը, սակայն Snapper-ի սեփական գրառումը հակասում է դրան, ուստի Snapper-ն այն չի կառավարում։ Ստուգեք պատվերը բորսայում։</string>
+    <string name="alert_body_portfolio_drift_detected">%1$s-ում %2$s դրամապանակի համար %3$s հաջորդական լրիվ անհամապատասխանությունից հետո հայտնաբերվել է պորտֆելի շեղում</string>
+    <string name="alert_body_portfolio_drift_resolved">%1$s-ում %2$s դրամապանակի պորտֆելի շեղումը վերացվել է՝ համադրումը համընկավ</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">%1$s-ում %2$s դրամապանակի պորտֆելի շեղումը վերացվել է՝ %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s-ը դադարեցրել է խախտված զույգի մեկ կողմը փակելու փորձերը՝ %2$s (%3$s-ում)՝ %4$s։ Դիրքը բաց է և չհեջավորված, օպերատորը պետք է փակի այն։</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s-ը դեռ չի կարող փակել խախտված զույգի մեկ կողմը՝ %2$s (%3$s-ում)՝ %4$s։ Դիրքը բաց է և չհեջավորված։ Snapper-ը շարունակում է փորձել։</string>
+    <string name="alert_body_strategy_close_refused">%1$s-ը չկարողացավ փակել %2$s-ը %3$s-ում՝ %4$s։ Դիրքը կարող է դեռ բաց լինել։</string>
+    <string name="alert_body_strategy_stop_ended">%1$s պլանը (%2$s-ի համար, %3$s-ում) ավարտվել է առանց դիրքը փակելու՝ %4$s։ Ստուգեք դիրքը, ապա սահմանեք նոր ստոպ կամ փակեք ձեռքով։</string>
+    <string name="alert_body_strategy_stop_ended_durable">%1$s պլանը (%2$s-ի համար, %3$s-ում) ավարտվել է առանց դիրքը փակելու։ Ստուգեք դիրքը և պլանի մատյանը, ապա սահմանեք նոր ստոպ կամ փակեք ձեռքով։</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s պլանը (%2$s-ի համար, %3$s-ում) դեռ չի կարող փակել դիրքը՝ %4$s։ Snapper-ը կրկին փորձում է, քանի դեռ գինը ստոպից այն կողմ է։ Ստուգեք դիրքն ու սահմանաչափերը կամ փակեք ձեռքով։</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Կանգառի ժամանակ պահպանված պատվերը չեղարկվել է</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Իրական առևտրի կանգառի պաշտպանության թարմացում</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Իրական հաշվի սեփական կապիտալն անհայտ է</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Իրական հաշվի միջոցների շարժը հաստատման կարիք ունի</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Իրական առևտուրը կանգնեցված է</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Kraken դրամապանակի հավատարմագրերը փոխվել են</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Իրական դրամապանակի փակումները պահվում են</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Չհաջողվեց պահպանել Kraken պատվերի ID-ն</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Իրական դրամապանակի պատվերը չի մարվել</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Չուղարկված Kraken պատվերը դեռ զբաղեցնում է դրամապանակի սահմանաչափը</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Պատվերի չեղարկման կարգավիճակն անհայտ է</string>
+    <string name="alert_title_order_manual_check" formatted="false">Պատվերը ձեռքով ստուգման կարիք ունի</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Հայտնաբերվել է պորտֆելի շեղում</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Պորտֆելի շեղումը վերացվել է</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Ռազմավարության փակումը մերժվել է</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Ստոպն ավարտվել է</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Ստոպը սպասման մեջ է</string>
 </resources>

@@ -624,4 +624,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Käytettävissä olevat kaupankäyntiyksiköt</string>
     <string name="desk_attach_success_title">Katselija lisätty</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Live-kaupankäynti pysäytetty</string>
+    <string name="alert_argument_halt_none" formatted="false">ei yhtään</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">ei vahvistettuja</string>
+    <string name="alert_argument_halt_pending" formatted="false">odottaa</string>
+    <string name="alert_argument_halt_unknown" formatted="false">tuntematon</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Aiemmin säilytetty pienentävä toimeksianto %1$s %2$s (%3$s) peruutettiin live-pysäytyksen aikana (%4$s).</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Aiemmin säilytetty pienentävä toimeksianto %1$s %2$s reduce-only (%3$s) peruutettiin live-pysäytyksen aikana (%4$s).</string>
+    <string name="alert_body_live_halt_protection_incomplete">Peruutetut suojatoimeksiannot: %1$s. Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Peruutetut suojatoimeksiannot: %1$s. Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: %2$s. Säilytetyt pienentävät toimeksiannot: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Peruutetut suojatoimeksiannot: %1$s. Avoimet positiot: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Peruutetut suojatoimeksiannot: %1$s. Avoimet positiot: %2$s. Säilytetyt pienentävät toimeksiannot: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Peruutetut suojatoimeksiannot: %1$s (muut tulokset: %2$s). Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Peruutetut suojatoimeksiannot: %1$s (muut tulokset: %2$s). Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: %3$s. Säilytetyt pienentävät toimeksiannot: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Lompakolla %1$s ei ole kelvollista oman pääoman mittausta 2 minuuttiin. Uusi riski on estetty. 15 minuutin kuluttua live-kaupankäynti pysähtyy, jos tilillä voi olla positiota.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken-kirjanpitomerkintä %1$s (%2$s) siirsi %3$s %4$s. Uusi riski on estetty, kunnes ylläpitäjä vahvistaa sen EUR-määrän. 15 minuutin kuluttua live-kaupankäynti pysähtyy, jos tilillä voi olla positiota.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Live-pysäytys lukittiin. Avoimia live-toimeksiantoja peruutetaan. Suojaavien peruutusten tulokset odottavat. Avoimet positiot ovat tuntemattomia.</string>
+    <string name="alert_body_live_wallet_credential_changed">Käynnistä Kraken-suoritin uudelleen lompakolle %1$s ennen kuin se voi käydä kauppaa tai selvittää.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken ilmoitti toteutuneeksi %1$s toimeksiannolle %2$s, mutta toteutustapahtumat näyttävät %3$s. Täysi varaus säilyy, ja jäljellä olevan määrän ylittävät sulkemiset odottavat täsmäytystä.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken ilmoitti toteutuneeksi %1$s toimeksiannolle %2$s, mutta toteutustapahtumat näyttävät %3$s. Kirjattu kertymä on %4$s. Täysi varaus säilyy, ja jäljellä olevan määrän ylittävät sulkemiset odottavat täsmäytystä.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Toimeksiannolla %1$s on käyttökelvoton lopullinen toteutussumma. Täysi varaus säilyy, ja jäljellä olevan määrän ylittävät sulkemiset odottavat täsmäytystä.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken hyväksyi toimeksiannon %1$s, mutta Snapper ei voinut tallentaa sen Kraken-toimeksiantotunnusta.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken ilmoitti %1$s-toimeksiannon %2$s toteutuneeksi yli 10 minuuttia sitten. Se käyttää yhä live-lompakon kapasiteettia.</string>
+    <string name="alert_body_live_wallet_unsent_order">Toimeksiantoa %1$s ei koskaan lähetetty Krakeniin, mutta yli 10 minuuttiin Snapper ei pystynyt päättämään sitä. Sen osuus lompakosta pysyy varattuna. Tarkista Kraken-suorittimen loki ja käynnistä suoritin uudelleen. Jos se ei auta, vapauta toimeksianto komennolla live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Peruutus %1$s (%2$s) tila tuntematon: %3$s — pörssin vahvistus odottaa, älä oleta toimeksiannon peruuntuneen</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: pörssillä %4$s on tämä toimeksianto, mutta Snapperin oma tietue on ristiriidassa sen kanssa, joten Snapper ei hallinnoi sitä. Tarkista toimeksianto pörssissä.</string>
+    <string name="alert_body_portfolio_drift_detected">Salkun poikkeama havaittu pörssissä %1$s lompakolle %2$s %3$s peräkkäisen täyden täsmäytysvirheen jälkeen</string>
+    <string name="alert_body_portfolio_drift_resolved">Salkun poikkeama korjaantui pörssissä %1$s lompakolle %2$s: täsmäytys täsmää</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Salkun poikkeama korjaantui pörssissä %1$s lompakolle %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s lopetti rikkoutuneen parin toisen osan sulkemisyritykset, %2$s pörssissä %3$s: %4$s. Positio on auki ja suojaamaton. Operaattorin on suljettava se.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s ei voi vielä sulkea rikkoutuneen parin toista osaa, %2$s pörssissä %3$s: %4$s. Positio on auki ja suojaamaton. Snapper yrittää edelleen.</string>
+    <string name="alert_body_strategy_close_refused">%1$s ei voinut sulkea kohdetta %2$s pörssissä %3$s: %4$s. Positio saattaa yhä olla avoinna.</string>
+    <string name="alert_body_strategy_stop_ended">%1$s-suunnitelma kohteelle %2$s pörssissä %3$s päättyi sulkematta positiota: %4$s. Tarkista positio ja aseta uusi stop tai sulje se käsin.</string>
+    <string name="alert_body_strategy_stop_ended_durable">%1$s-suunnitelma kohteelle %2$s pörssissä %3$s päättyi sulkematta positiota. Tarkista positio ja suunnitelmaloki ja aseta uusi stop tai sulje se käsin.</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s-suunnitelma kohteelle %2$s pörssissä %3$s ei voi vielä sulkea positiota: %4$s. Snapper yrittää uudelleen hinnan ollessa stop-tason ulkopuolella. Tarkista positio ja rajat tai sulje se käsin.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Live-pysäytyksessä säilytetty toimeksianto peruutettu</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Live-pysäytyksen suojauspäivitys</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Live-tilin oma pääoma tuntematon</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Live-tilin rahaliikenne vaatii vahvistuksen</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Live-kaupankäynti pysäytetty</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Kraken-lompakon tunnistetiedot muuttuivat</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Live-lompakon sulkemiset pidätetty</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Kraken-toimeksiannon tunnusta ei voitu tallentaa</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Live-lompakon toimeksiantoa ei ole selvitetty</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Lähettämätön Kraken-toimeksianto varaa yhä lompakon tilaa</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Toimeksiannon peruutustila tuntematon</string>
+    <string name="alert_title_order_manual_check" formatted="false">Toimeksianto vaatii manuaalisen tarkistuksen</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Salkun poikkeama havaittu</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Salkun poikkeama korjaantui</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Strategian sulkeminen hylättiin</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop päättyi</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop odottaa</string>
 </resources>

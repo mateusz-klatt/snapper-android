@@ -624,4 +624,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Mga naa-access na desk</string>
     <string name="desk_attach_success_title">Naidagdag ang tagapanood</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Itinigil ang live trading</string>
+    <string name="alert_argument_halt_none" formatted="false">wala</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">walang nakumpirma</string>
+    <string name="alert_argument_halt_pending" formatted="false">nakabinbin</string>
+    <string name="alert_argument_halt_unknown" formatted="false">hindi alam</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Kinansela ang dating pinanatiling reducing order na %1$s %2$s (%3$s) sa panahon ng live halt (%4$s).</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Kinansela ang dating pinanatiling reducing order na %1$s %2$s reduce-only (%3$s) sa panahon ng live halt (%4$s).</string>
+    <string name="alert_body_live_halt_protection_incomplete">Mga kinanselang protective order: %1$s. Hindi pa rin alam ang imbentaryo sa exchange o ang pinal na resulta ng pagkansela. Mga bukas na posisyon: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Mga kinanselang protective order: %1$s. Hindi pa rin alam ang imbentaryo sa exchange o ang pinal na resulta ng pagkansela. Mga bukas na posisyon: %2$s. Mga pinanatiling reducing order: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Mga kinanselang protective order: %1$s. Mga bukas na posisyon: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Mga kinanselang protective order: %1$s. Mga bukas na posisyon: %2$s. Mga pinanatiling reducing order: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Mga kinanselang protective order: %1$s (iba pang resulta: %2$s). Hindi pa rin alam ang imbentaryo sa exchange o ang pinal na resulta ng pagkansela. Mga bukas na posisyon: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Mga kinanselang protective order: %1$s (iba pang resulta: %2$s). Hindi pa rin alam ang imbentaryo sa exchange o ang pinal na resulta ng pagkansela. Mga bukas na posisyon: %3$s. Mga pinanatiling reducing order: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Walang valid na sample ng equity ang wallet na %1$s sa loob ng 2 minuto. Naka-block ang bagong exposure. Pagkalipas ng 15 minuto, hihinto ang live trading kung maaaring may exposure ang account.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Naglipat ang Kraken ledger entry na %1$s (%2$s) ng %3$s %4$s. Naka-block ang bagong exposure hanggang kumpirmahin ng admin ang halaga nito sa EUR. Pagkalipas ng 15 minuto, hihinto ang live trading kung maaaring may exposure.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Na-latch ang live halt. Kinakansela ang mga aktibong live order. Nakabinbin ang resulta ng protective cancel. Hindi pa alam ang mga bukas na posisyon.</string>
+    <string name="alert_body_live_wallet_credential_changed">I-restart ang Kraken executor para sa wallet na %1$s bago ito makapag-trade o makapag-settle.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Nag-ulat ang Kraken ng %1$s na naisakatuparan para sa order na %2$s, ngunit %3$s ang ipinapakita ng mga fill event nito. Pinananatili nito ang buong reserbasyon at naghihintay ng rekonsilyasyon ang mas malalaking paglabas.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Nag-ulat ang Kraken ng %1$s na naisakatuparan para sa order na %2$s, ngunit %3$s ang ipinapakita ng mga fill event nito. Ang naitalang cumulative ay %4$s. Pinananatili nito ang buong reserbasyon hanggang ma-reconcile.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">May hindi magagamit na pinal na kabuuan ng pagpapatupad ang order na %1$s. Pinananatili nito ang buong reserbasyon hanggang ma-reconcile ang tala.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Tinanggap ng Kraken ang order na %1$s, ngunit hindi na-store ng Snapper ang Kraken order ID nito.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Iniulat ng Kraken na na-fill ang %1$s order na %2$s mahigit 10 minuto na ang nakalipas. Ginagamit pa rin nito ang kapasidad ng live wallet.</string>
+    <string name="alert_body_live_wallet_unsent_order">Hindi naipadala sa Kraken ang order na %1$s, ngunit mahigit 10 minuto nang hindi ito matapos ng Snapper. Nananatiling naka-block ang bahagi nito sa wallet. Suriin ang log ng Kraken executor at i-restart ito. Kung hindi makatulong, palayain ang order gamit ang live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Pagkansela ng %1$s (%2$s) hindi alam ang estado: %3$s — nakabinbin ang beripikasyon sa exchange, huwag ipagpalagay na kanselado na ang order</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: nasa %4$s ang order na ito, ngunit salungat ito sa sariling tala ng Snapper kaya hindi ito pinamamahalaan ng Snapper. Suriin ang order sa exchange.</string>
+    <string name="alert_body_portfolio_drift_detected">May natukoy na portfolio drift sa %1$s para sa wallet na %2$s matapos ang %3$s magkakasunod na buong hindi pagtutugma</string>
+    <string name="alert_body_portfolio_drift_resolved">Nalutas na ang portfolio drift sa %1$s para sa wallet na %2$s: nagtugma ang rekonsilyasyon</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Nalutas na ang portfolio drift sa %1$s para sa wallet na %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">Huminto na ang %1$s sa pagsubok na isara ang isang binti ng nasirang pares, %2$s sa %3$s: %4$s. Bukas at walang hedge ang posisyon. Kailangan itong isara ng operator.</string>
+    <string name="alert_body_strategy_close_pair_waiting">Hindi pa maisara ng %1$s ang isang binti ng nasirang pares, %2$s sa %3$s: %4$s. Bukas at walang hedge ang posisyon. Patuloy na sumusubok ang Snapper.</string>
+    <string name="alert_body_strategy_close_refused">Hindi maisara ng %1$s ang %2$s sa %3$s: %4$s. Maaaring bukas pa rin ang posisyon.</string>
+    <string name="alert_body_strategy_stop_ended">Natapos ang %1$s plan para sa %2$s sa %3$s nang hindi naisasara ang posisyon: %4$s. Suriin ang posisyon, magtakda ng bagong stop o isara nang manu-mano.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Natapos ang %1$s plan para sa %2$s sa %3$s nang hindi naisasara ang posisyon. Suriin ang posisyon at log ng plan, magtakda ng bagong stop o isara nang manu-mano.</string>
+    <string name="alert_body_strategy_stop_waiting">Hindi pa maisara ng %1$s plan para sa %2$s sa %3$s ang posisyon: %4$s. Susubok muli ang Snapper habang lampas ang presyo sa stop. Suriin ang posisyon at mga limitasyon, o isara nang manu-mano.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Kinansela ang pinanatiling order sa live halt</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Update sa proteksiyon ng live halt</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Hindi alam ang equity ng live account</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Kailangan ng kumpirmasyon sa pondo ng live account</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Itinigil ang live trading</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Nagbago ang kredensyal ng Kraken wallet</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Pinigil ang mga paglabas ng live wallet</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Hindi ma-store ang Kraken order ID</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Hindi pa na-settle ang order ng live wallet</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Hinaharangan pa rin ng hindi naipadalang Kraken order ang kapasidad ng wallet</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Hindi alam ang estado ng pagkansela ng order</string>
+    <string name="alert_title_order_manual_check" formatted="false">Kailangan ng manu-manong pagsusuri sa order</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">May natukoy na portfolio drift</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Nalutas na ang portfolio drift</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Tinanggihan ang pagsasara ng strategy</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Natapos ang stop</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Naghihintay ang stop</string>
 </resources>

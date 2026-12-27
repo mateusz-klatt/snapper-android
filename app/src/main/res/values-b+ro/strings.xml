@@ -625,4 +625,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Birouri accesibile</string>
     <string name="desk_attach_success_title">Observator adăugat</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Tranzacționarea live oprită</string>
+    <string name="alert_argument_halt_none" formatted="false">niciuna</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">niciunul confirmat</string>
+    <string name="alert_argument_halt_pending" formatted="false">în așteptare</string>
+    <string name="alert_argument_halt_unknown" formatted="false">necunoscut</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Ordinul de reducere păstrat anterior %1$s %2$s (%3$s) a fost anulat în timpul opririi live (%4$s).</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Ordinul de reducere păstrat anterior %1$s %2$s reduce-only (%3$s) a fost anulat în timpul opririi live (%4$s).</string>
+    <string name="alert_body_live_halt_protection_incomplete">Ordine de protecție anulate: %1$s. Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Ordine de protecție anulate: %1$s. Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: %2$s. Ordine de reducere păstrate: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Ordine de protecție anulate: %1$s. Poziții deschise: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Ordine de protecție anulate: %1$s. Poziții deschise: %2$s. Ordine de reducere păstrate: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Ordine de protecție anulate: %1$s (alte rezultate: %2$s). Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Ordine de protecție anulate: %1$s (alte rezultate: %2$s). Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: %3$s. Ordine de reducere păstrate: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Portofelul %1$s nu are o citire validă a capitalului timp de 2 minute. Expunerea nouă este blocată. După 15 minute tranzacționarea live se oprește dacă contul poate avea expunere.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Înregistrarea din registrul Kraken %1$s (%2$s) a mutat %3$s %4$s. Expunerea nouă este blocată până când un administrator confirmă suma în EUR. După 15 minute tranzacționarea live se oprește dacă contul poate avea expunere.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Oprirea live a fost blocată. Ordinele live active sunt în curs de anulare. Rezultatele anulărilor de protecție sunt în așteptare. Pozițiile deschise sunt necunoscute.</string>
+    <string name="alert_body_live_wallet_credential_changed">Reporniți executorul Kraken pentru portofelul %1$s înainte de a putea tranzacționa sau deconta.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken a raportat %1$s executat pentru ordinul %2$s, dar evenimentele de execuție arată %3$s. Rezervarea completă se păstrează, iar ieșirile mai mari decât restul așteaptă reconcilierea.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken a raportat %1$s executat pentru ordinul %2$s, dar evenimentele de execuție arată %3$s. Cumulul înregistrat este %4$s. Rezervarea completă se păstrează, iar ieșirile mai mari decât restul așteaptă reconcilierea.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Ordinul %1$s are un total final de execuție inutilizabil. Rezervarea completă se păstrează, iar ieșirile mai mari decât restul așteaptă reconcilierea.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken a acceptat ordinul %1$s, dar Snapper nu a putut stoca ID-ul ordinului Kraken.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken a raportat ordinul %1$s %2$s ca executat acum mai bine de 10 minute. Acesta ocupă încă din capacitatea portofelului live.</string>
+    <string name="alert_body_live_wallet_unsent_order">Ordinul %1$s nu a fost trimis niciodată către Kraken, dar timp de peste 10 minute Snapper nu l-a putut închide. Cota sa din portofel rămâne blocată. Verificați jurnalul executorului Kraken și reporniți executorul. Dacă nu ajută, eliberați ordinul cu live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Anulare %1$s (%2$s) stare necunoscută: %3$s — verificare la bursă în așteptare, nu presupuneți că ordinul este anulat</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s are acest ordin, dar înregistrarea internă a Snapper îl contrazice, astfel că Snapper nu îl gestionează. Verificați ordinul la bursă.</string>
+    <string name="alert_body_portfolio_drift_detected">Abatere de portofoliu detectată pe %1$s pentru portofelul %2$s după %3$s neconcordanțe complete consecutive</string>
+    <string name="alert_body_portfolio_drift_resolved">Abaterea de portofoliu a fost rezolvată pe %1$s pentru portofelul %2$s: reconcilierea corespunde</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Abaterea de portofoliu a fost rezolvată pe %1$s pentru portofelul %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s a încetat să mai încerce închiderea unui picior al unei perechi rupte, %2$s pe %3$s: %4$s. Poziția este deschisă și neacoperită. Un operator trebuie să o închidă.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s nu poate închide încă un picior al unei perechi rupte, %2$s pe %3$s: %4$s. Poziția este deschisă și neacoperită. Snapper încă încearcă.</string>
+    <string name="alert_body_strategy_close_refused">%1$s nu a putut închide %2$s pe %3$s: %4$s. Poziția poate fi încă deschisă.</string>
+    <string name="alert_body_strategy_stop_ended">Planul %1$s pentru %2$s pe %3$s s-a încheiat fără a închide poziția: %4$s. Verificați poziția, apoi setați un nou stop sau închideți manual.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Planul %1$s pentru %2$s pe %3$s s-a încheiat fără a închide poziția. Verificați poziția și jurnalul planului, apoi setați un nou stop sau închideți manual.</string>
+    <string name="alert_body_strategy_stop_waiting">Planul %1$s pentru %2$s pe %3$s nu poate închide încă poziția: %4$s. Snapper încearcă din nou cât timp prețul este dincolo de stop. Verificați poziția și limitele sau închideți manual.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Ordinul păstrat la oprirea live a fost anulat</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Actualizare protecție la oprirea live</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Capitalul contului live este necunoscut</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Mișcarea de fonduri din contul live necesită confirmare</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Tranzacționarea live oprită</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Acreditările portofelului Kraken s-au schimbat</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Ieșirile din portofelul live sunt reținute</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">ID-ul ordinului Kraken nu a putut fi stocat</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Ordinul din portofelul live nu este decontat</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Ordinul Kraken netrimis încă blochează capacitatea portofelului</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Starea anulării ordinului este necunoscută</string>
+    <string name="alert_title_order_manual_check" formatted="false">Ordinul necesită verificare manuală</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Abatere de portofoliu detectată</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Abaterea de portofoliu a fost rezolvată</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Închiderea strategiei a fost refuzată</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop încheiat</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop în așteptare</string>
 </resources>

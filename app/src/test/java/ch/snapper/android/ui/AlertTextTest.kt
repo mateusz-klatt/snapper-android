@@ -100,4 +100,67 @@ class AlertTextTest {
             resolveAlertText(alert.copy(titleLocKey = "alerts.body.position_stop_loss_fired", bodyLocKey = "alerts.body.unknown"), resources::getValue),
         )
     }
+
+    @Test
+    fun urgentSafetyAlertsRenderLocalizedHaltSummaryCancelReasonAndManualSide() {
+        val resources = mapOf(
+            R.string.alert_title_live_trading_stopped to "Handel na żywo zatrzymany",
+            R.string.alert_body_live_trading_stopped to "Zatrzymano.",
+            R.string.alert_title_live_halt_protection_update to "Aktualizacja ochrony",
+            R.string.alert_body_live_halt_protection_partial to "Anulowane: %1\$s (%2\$s). Pozycje: %3\$s.",
+            R.string.alert_argument_halt_pending to "w toku",
+            R.string.alert_argument_halt_unknown to "nieznane",
+            R.string.alert_title_order_cancel_unknown to "Stan anulowania nieznany",
+            R.string.alert_body_order_cancel_unknown to "Anulowanie %1\$s (%2\$s): %3\$s",
+            R.string.alert_argument_reason_ambiguous to "Niejednoznaczna odpowiedź giełdy",
+            R.string.alert_title_order_manual_check to "Sprawdź ręcznie",
+            R.string.alert_body_order_manual_check to "%1\$s %2\$s %3\$s na %4\$s",
+            R.string.alert_argument_side_buy to "KUPNO",
+        )
+        assertEquals(
+            AlertText("Handel na żywo zatrzymany", "Zatrzymano."),
+            resolveAlertText(
+                source.copy(
+                    alertType = "live_halt_latched",
+                    titleLocKey = "alerts.title.live_trading_stopped",
+                    bodyLocKey = "alerts.body.live_trading_stopped",
+                ),
+                resources::getValue,
+            ),
+        )
+        assertEquals(
+            AlertText("Aktualizacja ochrony", "Anulowane: BTC-EUR limit (o1) (w toku). Pozycje: nieznane."),
+            resolveAlertText(
+                source.copy(
+                    alertType = "live_halt_latched",
+                    titleLocKey = "alerts.title.live_halt_protection_update",
+                    bodyLocKey = "alerts.body.live_halt_protection_partial",
+                    bodyLocArgs = listOf("BTC-EUR limit (o1)", "pending", "unknown"),
+                ),
+                resources::getValue,
+            ),
+        )
+        assertEquals(
+            AlertText("Stan anulowania nieznany", "Anulowanie BTC-EUR (ex-1): Niejednoznaczna odpowiedź giełdy"),
+            resolveAlertText(
+                source.copy(
+                    titleLocKey = "alerts.title.order_cancel_unknown",
+                    bodyLocKey = "alerts.body.order_cancel_unknown",
+                    bodyLocArgs = listOf("BTC-EUR", "ex-1", "ambiguous venue response"),
+                ),
+                resources::getValue,
+            ),
+        )
+        assertEquals(
+            AlertText("Sprawdź ręcznie", "KUPNO 0.5 BTC-EUR na kraken"),
+            resolveAlertText(
+                source.copy(
+                    titleLocKey = "alerts.title.order_manual_check",
+                    bodyLocKey = "alerts.body.order_manual_check",
+                    bodyLocArgs = listOf("BUY", "0.5", "BTC-EUR", "kraken"),
+                ),
+                resources::getValue,
+            ),
+        )
+    }
 }

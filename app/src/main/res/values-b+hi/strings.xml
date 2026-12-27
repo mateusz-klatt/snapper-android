@@ -624,4 +624,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">ऐक्सेस किए जा सकने वाले डेस्क</string>
     <string name="desk_attach_success_title">व्यूअर जोड़ा गया</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">लाइव ट्रेडिंग रोकी गई</string>
+    <string name="alert_argument_halt_none" formatted="false">कोई नहीं</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">कोई पुष्ट नहीं</string>
+    <string name="alert_argument_halt_pending" formatted="false">लंबित</string>
+    <string name="alert_argument_halt_unknown" formatted="false">अज्ञात</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">पहले रखा गया घटाने वाला ऑर्डर %1$s %2$s (%3$s) लाइव हॉल्ट के दौरान रद्द कर दिया गया (%4$s)।</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">पहले रखा गया घटाने वाला ऑर्डर %1$s %2$s reduce-only (%3$s) लाइव हॉल्ट के दौरान रद्द कर दिया गया (%4$s)।</string>
+    <string name="alert_body_live_halt_protection_incomplete">रद्द किए गए सुरक्षात्मक ऑर्डर: %1$s। एक्सचेंज बैलेंस या अंतिम रद्दीकरण परिणाम अभी भी अज्ञात हैं। खुली पोज़िशन: %2$s।</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">रद्द किए गए सुरक्षात्मक ऑर्डर: %1$s। एक्सचेंज बैलेंस या अंतिम रद्दीकरण परिणाम अभी भी अज्ञात हैं। खुली पोज़िशन: %2$s। रखे गए घटाने वाले ऑर्डर: %3$s।</string>
+    <string name="alert_body_live_halt_protection_known">रद्द किए गए सुरक्षात्मक ऑर्डर: %1$s। खुली पोज़िशन: %2$s।</string>
+    <string name="alert_body_live_halt_protection_known_kept">रद्द किए गए सुरक्षात्मक ऑर्डर: %1$s। खुली पोज़िशन: %2$s। रखे गए घटाने वाले ऑर्डर: %3$s।</string>
+    <string name="alert_body_live_halt_protection_partial">रद्द किए गए सुरक्षात्मक ऑर्डर: %1$s (अन्य परिणाम: %2$s)। एक्सचेंज बैलेंस या अंतिम रद्दीकरण परिणाम अभी भी अज्ञात हैं। खुली पोज़िशन: %3$s।</string>
+    <string name="alert_body_live_halt_protection_partial_kept">रद्द किए गए सुरक्षात्मक ऑर्डर: %1$s (अन्य परिणाम: %2$s)। एक्सचेंज बैलेंस या अंतिम रद्दीकरण परिणाम अभी भी अज्ञात हैं। खुली पोज़िशन: %3$s। रखे गए घटाने वाले ऑर्डर: %4$s।</string>
+    <string name="alert_body_live_loss_equity_unknown">वॉलेट %1$s के लिए 2 मिनट से कोई मान्य इक्विटी नमूना नहीं मिला। नया एक्सपोज़र ब्लॉक है। यदि खाते में एक्सपोज़र हो सकता है तो 15 मिनट बाद लाइव ट्रेडिंग रुक जाएगी।</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken लेजर प्रविष्टि %1$s (%2$s) ने %3$s %4$s स्थानांतरित किया। व्यवस्थापक द्वारा इसकी EUR राशि की पुष्टि तक नया एक्सपोज़र ब्लॉक है। यदि खाते में एक्सपोज़र हो सकता है तो 15 मिनट बाद लाइव ट्रेडिंग रुक जाएगी।</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">लाइव हॉल्ट लॉक कर दिया गया है। सक्रिय लाइव ऑर्डर रद्द किए जा रहे हैं। सुरक्षात्मक रद्दीकरण के परिणाम लंबित हैं। खुली पोज़िशन अज्ञात हैं।</string>
+    <string name="alert_body_live_wallet_credential_changed">ट्रेडिंग या निपटान से पहले वॉलेट %1$s के लिए Kraken एक्ज़ीक्यूटर को रीस्टार्ट करें।</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken ने निष्पादित मात्रा %1$s (ऑर्डर %2$s) रिपोर्ट की, लेकिन फ़िल इवेंट %3$s दिखाते हैं। इसका पूरा दावा बना रहता है और शेष से बड़े एग्ज़िट रिकॉर्ड मिलान तक प्रतीक्षा करते हैं।</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken ने निष्पादित मात्रा %1$s (ऑर्डर %2$s) रिपोर्ट की, लेकिन फ़िल इवेंट %3$s दिखाते हैं। दर्ज संचयी मात्रा %4$s है। इसका पूरा दावा बना रहता है और शेष से बड़े एग्ज़िट रिकॉर्ड मिलान तक प्रतीक्षा करते हैं।</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">ऑर्डर %1$s का अंतिम निष्पादन कुल मान अमान्य है। इसका पूरा दावा बना रहता है और शेष से बड़े एग्ज़िट रिकॉर्ड मिलान तक प्रतीक्षा करते हैं।</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken ने ऑर्डर %1$s स्वीकार कर लिया, लेकिन Snapper इसका Kraken ऑर्डर आईडी सहेज नहीं सका।</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken ने 10 मिनट से अधिक पहले %1$s ऑर्डर %2$s को फ़िल रिपोर्ट किया था। यह अभी भी लाइव वॉलेट क्षमता का उपयोग कर रहा है।</string>
+    <string name="alert_body_live_wallet_unsent_order">ऑर्डर %1$s कभी Kraken को नहीं भेजा गया, लेकिन 10 मिनट से अधिक समय तक Snapper इसे समाप्त नहीं कर सका। वॉलेट में इसका हिस्सा ब्लॉक है। इस ऑर्डर के लिए Kraken एक्ज़ीक्यूटर लॉग जाँचें और रीस्टार्ट करें। यदि मदद न मिले तो live-wallet-release से मुक्त करें।</string>
+    <string name="alert_body_order_cancel_unknown">रद्द करना %1$s (%2$s) स्थिति अज्ञात: %3$s — एक्सचेंज सत्यापन लंबित है, यह न मानें कि ऑर्डर रद्द हो चुका है</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s पर यह ऑर्डर मौजूद है, लेकिन Snapper का अपना रिकॉर्ड इससे मेल नहीं खाता, इसलिए Snapper इसे प्रबंधित नहीं करता। एक्सचेंज पर ऑर्डर जाँचें।</string>
+    <string name="alert_body_portfolio_drift_detected">%1$s पर वॉलेट %2$s के लिए लगातार %3$s पूर्ण असमानताओं के बाद पोर्टफ़ोलियो विचलन का पता चला</string>
+    <string name="alert_body_portfolio_drift_resolved">%1$s पर वॉलेट %2$s के लिए पोर्टफ़ोलियो विचलन हल हो गया: मिलान सफल</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">%1$s पर वॉलेट %2$s के लिए पोर्टफ़ोलियो विचलन हल हो गया: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s ने टूटे हुए जोड़े के एक हिस्से को क्लोज़ करने का प्रयास रोक दिया है, %2$s (%3$s पर): %4$s। यह हिस्सा खुला और अनहेज्ड है। ऑपरेटर को इसे बंद करना होगा।</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s टूटे हुए जोड़े के एक हिस्से को अभी क्लोज़ नहीं कर पा रहा है, %2$s (%3$s पर): %4$s। यह हिस्सा खुला और अनहेज्ड है। Snapper अभी भी प्रयास कर रहा है।</string>
+    <string name="alert_body_strategy_close_refused">%1$s ने %2$s (%3$s पर) क्लोज़ नहीं किया: %4$s। पोज़िशन अभी भी खुली हो सकती है।</string>
+    <string name="alert_body_strategy_stop_ended">%1$s योजना (%2$s के लिए, %3$s पर) पोज़िशन बंद किए बिना समाप्त हो गई है: %4$s। पोज़िशन जाँचें, फिर नया स्टॉप लगाएँ या स्वयं बंद करें।</string>
+    <string name="alert_body_strategy_stop_ended_durable">%1$s योजना (%2$s के लिए, %3$s पर) पोज़िशन बंद किए बिना समाप्त हो गई है। पोज़िशन और प्लान लॉग जाँचें, फिर नया स्टॉप लगाएँ या स्वयं बंद करें।</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s योजना (%2$s के लिए, %3$s पर) अभी पोज़िशन क्लोज़ नहीं कर पा रही है: %4$s। कीमत स्टॉप के पार रहने तक Snapper पुनः प्रयास करता है। पोज़िशन और सीमाएँ जाँचें, या स्वयं बंद करें।</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">लाइव हॉल्ट में रखा गया ऑर्डर रद्द हुआ</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">लाइव हॉल्ट सुरक्षा अपडेट</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">लाइव खाते की इक्विटी अज्ञात है</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">लाइव खाते की फंडिंग की पुष्टि आवश्यक है</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">लाइव ट्रेडिंग रोकी गई</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Kraken वॉलेट क्रेडेंशियल बदल गया</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">लाइव वॉलेट एग्ज़िट रोके गए</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Kraken ऑर्डर आईडी सहेजा नहीं जा सका</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">लाइव वॉलेट ऑर्डर निपटान नहीं हुआ</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">न भेजा गया Kraken ऑर्डर अभी भी वॉलेट क्षमता रोक रहा है</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">ऑर्डर रद्द करने की स्थिति अज्ञात</string>
+    <string name="alert_title_order_manual_check" formatted="false">ऑर्डर की मैन्युअल जाँच आवश्यक है</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">पोर्टफ़ोलियो विचलन का पता चला</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">पोर्टफ़ोलियो विचलन हल हो गया</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">रणनीति क्लोज़ अस्वीकृत</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">स्टॉप समाप्त हुआ</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">स्टॉप प्रतीक्षारत</string>
 </resources>

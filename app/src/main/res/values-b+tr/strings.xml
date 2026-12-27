@@ -624,4 +624,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Erişilebilir masalar</string>
     <string name="desk_attach_success_title">İzleyici eklendi</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Canlı işlem durduruldu</string>
+    <string name="alert_argument_halt_none" formatted="false">yok</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">doğrulanan yok</string>
+    <string name="alert_argument_halt_pending" formatted="false">beklemede</string>
+    <string name="alert_argument_halt_unknown" formatted="false">bilinmiyor</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Önceden korunan azaltıcı emir %1$s %2$s (%3$s) canlı durdurma sırasında iptal edildi (%4$s).</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Önceden korunan azaltıcı emir %1$s %2$s reduce-only (%3$s) canlı durdurma sırasında iptal edildi (%4$s).</string>
+    <string name="alert_body_live_halt_protection_incomplete">İptal edilen koruyucu emirler: %1$s. Borsa bakiyesi veya nihai iptal sonuçları hâlâ bilinmiyor. Açık pozisyonlar: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">İptal edilen koruyucu emirler: %1$s. Borsa bakiyesi veya nihai iptal sonuçları hâlâ bilinmiyor. Açık pozisyonlar: %2$s. Korunan azaltıcı emirler: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">İptal edilen koruyucu emirler: %1$s. Açık pozisyonlar: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">İptal edilen koruyucu emirler: %1$s. Açık pozisyonlar: %2$s. Korunan azaltıcı emirler: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">İptal edilen koruyucu emirler: %1$s (diğer sonuçlar: %2$s). Borsa bakiyesi veya nihai iptal sonuçları hâlâ bilinmiyor. Açık pozisyonlar: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">İptal edilen koruyucu emirler: %1$s (diğer sonuçlar: %2$s). Borsa bakiyesi veya nihai iptal sonuçları hâlâ bilinmiyor. Açık pozisyonlar: %3$s. Korunan azaltıcı emirler: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">%1$s cüzdanı için 2 dakikadır geçerli özsermaye örneği yok. Yeni pozisyon açılması engellendi. Hesapta açık risk olabilecekse 15 dakika sonra canlı işlem durur.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken defter kaydı %1$s (%2$s), %3$s %4$s taşıdı. Bir yönetici EUR tutarını onaylayana kadar yeni pozisyon açılması engellendi. Hesapta açık risk olabilecekse 15 dakika sonra canlı işlem durur.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Canlı işlem durdurması kilitlendi. Açık canlı emirler iptal ediliyor. Koruyucu iptal sonuçları beklemede. Açık pozisyonlar bilinmiyor.</string>
+    <string name="alert_body_live_wallet_credential_changed">İşlem yapabilmesi veya mutabakat sağlayabilmesi için %1$s cüzdanının Kraken yürütücüsünü yeniden başlatın.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken, yürütülen %1$s tutarını %2$s emri için bildirdi, ancak gerçekleşme olayları %3$s gösteriyor. Tam bloke korunur ve kalan kısmı aşan çıkışlar kayıt mutabakatını bekler.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken, yürütülen %1$s tutarını %2$s emri için bildirdi, ancak gerçekleşme olayları %3$s gösteriyor. Kayıtlı kümülatif tutar: %4$s. Tam bloke korunur ve kalan kısmı aşan çıkışlar kayıt mutabakatını bekler.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">%1$s emrinin nihai gerçekleşme toplamı geçersiz. Tam bloke korunur ve kalan kısmı aşan çıkışlar kayıt mutabakatını bekler.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken %1$s emrini kabul etti ancak Snapper, Kraken emir kimliğini kaydedemedi.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken, %1$s için %2$s emrinin 10 dakikadan uzun süre önce gerçekleştiğini bildirdi. Emir hâlâ canlı cüzdan kapasitesini kullanıyor.</string>
+    <string name="alert_body_live_wallet_unsent_order">%1$s emri Kraken\'e hiç gönderilmedi ancak Snapper 10 dakikadan uzun süredir emri sonlandıramadı. Cüzdandaki payı bloke kalmaya devam ediyor. Bu emir için Kraken yürütücü günlüğünü kontrol edip yürütücüyü yeniden başlatın. İşe yaramazsa live-wallet-release ile serbest bırakın.</string>
+    <string name="alert_body_order_cancel_unknown">%1$s (%2$s) iptal durumu bilinmiyor: %3$s — platform doğrulaması bekleniyor; emrin iptal edildiğini varsaymayın</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s üzerinde bu emir var ancak Snapper\'ın kendi kaydıyla çeliştiği için Snapper bu emri yönetmiyor. Emri borsada kontrol edin.</string>
+    <string name="alert_body_portfolio_drift_detected">%1$s üzerinde %2$s cüzdanı için ardışık %3$s tam uyuşmazlık sonrasında portföy sapması tespit edildi</string>
+    <string name="alert_body_portfolio_drift_resolved">%1$s üzerinde %2$s cüzdanı için portföy sapması giderildi: mutabakat eşleşti</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">%1$s üzerinde %2$s cüzdanı için portföy sapması giderildi: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s bozulan bir çiftin bir ayağını kapatma denemesini durdurdu, %2$s (%3$s): %4$s. Ayak açık ve korumasız. Bir operatörün kapatması gerekiyor.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s bozulan bir çiftin bir ayağını henüz kapatamıyor, %2$s (%3$s): %4$s. Ayak açık ve korumasız. Snapper denemeye devam ediyor.</string>
+    <string name="alert_body_strategy_close_refused">%1$s, %2$s için %3$s üzerinde kapatma yapamadı: %4$s. Pozisyon hâlâ açık olabilir.</string>
+    <string name="alert_body_strategy_stop_ended">%1$s planı (%2$s, %3$s) pozisyonu kapatmadan sona erdi: %4$s. Pozisyonu kontrol edin, ardından yeni bir stop belirleyin veya elle kapatın.</string>
+    <string name="alert_body_strategy_stop_ended_durable">%1$s planı (%2$s, %3$s) pozisyonu kapatmadan sona erdi. Pozisyonu ve plan günlüğünü kontrol edin, ardından yeni bir stop belirleyin veya elle kapatın.</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s için %2$s (%3$s) üzerindeki pozisyon henüz kapatılamıyor: %4$s. Fiyat stop seviyesinin ötesindeyken Snapper yeniden dener. Pozisyonu ve limitleri kontrol edin veya elle kapatın.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Canlı durdurmada korunan emir iptal edildi</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Canlı durdurma koruma güncellemesi</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Canlı hesap özsermayesi bilinmiyor</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Canlı hesap fon hareketi onay gerektiriyor</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Canlı işlem durduruldu</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Kraken cüzdan kimlik bilgisi değişti</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Canlı cüzdan çıkışları bekletiliyor</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Kraken emir kimliği kaydedilemedi</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Canlı cüzdan emri kapatılmadı</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Gönderilmemiş Kraken emri cüzdan kapasitesini hâlâ bloke ediyor</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Emir iptal durumu bilinmiyor</string>
+    <string name="alert_title_order_manual_check" formatted="false">Emir manuel kontrol gerektiriyor</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Portföy sapması tespit edildi</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Portföy sapması giderildi</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Strateji kapatma isteği reddedildi</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop sona erdi</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop beklemede</string>
 </resources>

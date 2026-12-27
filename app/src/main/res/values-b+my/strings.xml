@@ -623,4 +623,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">ဝင်ရောက်နိုင်သော ဒက်စ်များ</string>
     <string name="desk_attach_success_title">ကြည့်ရှုသူကို ထည့်ပြီးပါပြီ</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">တိုက်ရိုက်ကုန်သွယ်မှု ရပ်တန့်ထားသည်</string>
+    <string name="alert_argument_halt_none" formatted="false">မရှိပါ</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">အတည်ပြုပြီး မရှိပါ</string>
+    <string name="alert_argument_halt_pending" formatted="false">စောင့်ဆိုင်းဆဲ</string>
+    <string name="alert_argument_halt_unknown" formatted="false">မသိရပါ</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">ယခင်ထိန်းသိမ်းထားသော လျှော့ချရေးအော်ဒါ %1$s %2$s (%3$s) ကို တိုက်ရိုက်ရပ်တန့်ချိန်အတွင်း ပယ်ဖျက်ခဲ့သည် (%4$s)။</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">ယခင်ထိန်းသိမ်းထားသော လျှော့ချရေးအော်ဒါ %1$s %2$s reduce-only (%3$s) ကို တိုက်ရိုက်ရပ်တန့်ချိန်အတွင်း ပယ်ဖျက်ခဲ့သည် (%4$s)။</string>
+    <string name="alert_body_live_halt_protection_incomplete">ပယ်ဖျက်ပြီး အကာအကွယ်အော်ဒါများ: %1$s။ ပလက်ဖောင်းလက်ကျန် သို့မဟုတ် နောက်ဆုံးပယ်ဖျက်မှုရလဒ်များကို မသိရသေးပါ။ ဖွင့်ထားသော ပိုဇီရှင်များ: %2$s။</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">ပယ်ဖျက်ပြီး အကာအကွယ်အော်ဒါများ: %1$s။ ပလက်ဖောင်းလက်ကျန် သို့မဟုတ် နောက်ဆုံးပယ်ဖျက်မှုရလဒ်များကို မသိရသေးပါ။ ဖွင့်ထားသော ပိုဇီရှင်များ: %2$s။ ဆက်ထိန်းထားသော လျှော့ချရေးအော်ဒါများ: %3$s။</string>
+    <string name="alert_body_live_halt_protection_known">ပယ်ဖျက်ပြီး အကာအကွယ်အော်ဒါများ: %1$s။ ဖွင့်ထားသော ပိုဇီရှင်များ: %2$s။</string>
+    <string name="alert_body_live_halt_protection_known_kept">ပယ်ဖျက်ပြီး အကာအကွယ်အော်ဒါများ: %1$s။ ဖွင့်ထားသော ပိုဇီရှင်များ: %2$s။ ဆက်ထိန်းထားသော လျှော့ချရေးအော်ဒါများ: %3$s။</string>
+    <string name="alert_body_live_halt_protection_partial">ပယ်ဖျက်ပြီး အကာအကွယ်အော်ဒါများ: %1$s (အခြားရလဒ်များ: %2$s)။ ပလက်ဖောင်းလက်ကျန် သို့မဟုတ် နောက်ဆုံးပယ်ဖျက်မှုရလဒ်များကို မသိရသေးပါ။ ဖွင့်ထားသော ပိုဇီရှင်များ: %3$s။</string>
+    <string name="alert_body_live_halt_protection_partial_kept">ပယ်ဖျက်ပြီး အကာအကွယ်အော်ဒါများ: %1$s (အခြားရလဒ်များ: %2$s)။ ပလက်ဖောင်းလက်ကျန် သို့မဟုတ် နောက်ဆုံးပယ်ဖျက်မှုရလဒ်များကို မသိရသေးပါ။ ဖွင့်ထားသော ပိုဇီရှင်များ: %3$s။ ဆက်ထိန်းထားသော လျှော့ချရေးအော်ဒါများ: %4$s။</string>
+    <string name="alert_body_live_loss_equity_unknown">ပိုက်ဆံအိတ် %1$s တွင် ၂ မိနစ်ကြာ အကျုံးဝင်သော ပိုင်ဆိုင်မှုတန်ဖိုး နမူနာ မရှိပါ။ ပိုဇီရှင်အသစ်ဖွင့်ခြင်းကို ပိတ်ထားသည်။ အကောင့်တွင် ပိုဇီရှင်ရှိနိုင်ပါက ၁၅ မိနစ်အကြာတွင် တိုက်ရိုက်ကုန်သွယ်မှု ရပ်တန့်မည်။</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken စာရင်းမှတ်တမ်း %1$s (%2$s) သည် %3$s %4$s ရွှေ့ပြောင်းခဲ့သည်။ စီမံခန့်ခွဲသူက EUR ပမာဏကို အတည်မပြုမချင်း ပိုဇီရှင်အသစ်ဖွင့်ခြင်းကို ပိတ်ထားသည်။ အကောင့်တွင် ပိုဇီရှင်ရှိနိုင်ပါက ၁၅ မိနစ်အကြာတွင် တိုက်ရိုက်ကုန်သွယ်မှု ရပ်တန့်မည်။</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">တိုက်ရိုက်ရပ်တန့်မှုကို လော့ခ်ချလိုက်ပါပြီ။ လက်ရှိ တိုက်ရိုက်အော်ဒါများကို ပယ်ဖျက်နေပါသည်။ အကာအကွယ်ပယ်ဖျက်မှု ရလဒ်များကို စောင့်ဆိုင်းနေဆဲဖြစ်သည်။ ဖွင့်ထားသော ပိုဇီရှင်များကို မသိရသေးပါ။</string>
+    <string name="alert_body_live_wallet_credential_changed">ကုန်သွယ်မှု သို့မဟုတ် စာရင်းရှင်းလင်းမှု မပြုလုပ်မီ ပိုက်ဆံအိတ် %1$s အတွက် Kraken executor ကို ပြန်လည်စတင်ပါ။</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken က ပမာဏ %1$s (အော်ဒါ %2$s) ဆောင်ရွက်ပြီးကြောင်း အစီရင်ခံသော်လည်း အမှန်ဖြည့်ဆည်းမှုမှတ်တမ်းတွင် %3$s ဟု ပြနေသည်။ ပမာဏအပြည့် ဆက်လက်ချုပ်ထားပြီး ပိုနေသော ထွက်ခွာမှုများသည် စာရင်းတိုက်ဆိုင်စစ်ဆေးပြီးသည်အထိ စောင့်ဆိုင်းရမည်။</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken က ပမာဏ %1$s (အော်ဒါ %2$s) ဆောင်ရွက်ပြီးကြောင်း အစီရင်ခံသော်လည်း အမှန်ဖြည့်ဆည်းမှုမှတ်တမ်းတွင် %3$s ဟု ပြနေသည်။ မှတ်တမ်းတင်ထားသော စုစုပေါင်းမှာ %4$s ဖြစ်သည်။ ပမာဏအပြည့် ဆက်လက်ချုပ်ထားပြီး ပိုနေသော ထွက်ခွာမှုများသည် စာရင်းတိုက်ဆိုင်စစ်ဆေးပြီးသည်အထိ စောင့်ဆိုင်းရမည်။</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">အော်ဒါ %1$s တွင် အသုံးပြု၍မရသော နောက်ဆုံးဆောင်ရွက်မှု စုစုပေါင်း ရှိနေသည်။ ပမာဏအပြည့် ဆက်လက်ချုပ်ထားပြီး ပိုနေသော ထွက်ခွာမှုများသည် စာရင်းတိုက်ဆိုင်စစ်ဆေးပြီးသည်အထိ စောင့်ဆိုင်းရမည်။</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken က အော်ဒါ %1$s ကို လက်ခံခဲ့သော်လည်း Snapper က ၎င်း၏ Kraken အော်ဒါ ID ကို သိမ်းဆည်းနိုင်ခြင်း မရှိပါ။</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken က %1$s အော်ဒါ %2$s သည် လွန်ခဲ့သော ၁၀ မိနစ်ကျော်က ဖြည့်ဆည်းပြီးကြောင်း အစီရင်ခံခဲ့သည်။ ၎င်းသည် တိုက်ရိုက်ပိုက်ဆံအိတ် ပမာဏကို အသုံးပြုနေဆဲဖြစ်သည်။</string>
+    <string name="alert_body_live_wallet_unsent_order">အော်ဒါ %1$s ကို Kraken သို့ လုံးဝမပို့ခဲ့သော်လည်း ၁၀ မိနစ်ကျော်ကြာသည်အထိ Snapper က အဆုံးမသတ်နိုင်ခဲ့ပါ။ ပိုက်ဆံအိတ်ပမာဏသည် ဆက်လက်ပိတ်ဆို့ခံထားရသည်။ Kraken executor မှတ်တမ်းကို စစ်ဆေးပြီး ပြန်စတင်ပါ။ မပြေလည်ပါက live-wallet-release ဖြင့် ပြန်လွှတ်ပေးပါ။</string>
+    <string name="alert_body_order_cancel_unknown">%1$s (%2$s) ပယ်ဖျက်မှု — အခြေအနေ မသိရပါ: %3$s — ပလက်ဖောင်း၏ အတည်ပြုချက်ကို စောင့်ဆိုင်းနေသည်၊ အော်ဒါ ပယ်ဖျက်ပြီးပြီဟု မယူဆပါနှင့်</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s တွင် ဤအော်ဒါရှိနေသော်လည်း Snapper ၏ ကိုယ်ပိုင်မှတ်တမ်းနှင့် ကွဲလွဲနေသဖြင့် Snapper က မစီမံပါ။ ပလက်ဖောင်းတွင် တိုက်ရိုက်စစ်ဆေးပါ။</string>
+    <string name="alert_body_portfolio_drift_detected">%1$s ပေါ်ရှိ ပိုက်ဆံအိတ် %2$s အတွက် ဆက်တိုက် %3$s ကြိမ် အပြည့်အဝ ကွဲလွဲပြီးနောက် ပို့တ်ဖိုလီယို ကွဲလွဲမှု တွေ့ရှိရသည်</string>
+    <string name="alert_body_portfolio_drift_resolved">%1$s ပေါ်ရှိ ပိုက်ဆံအိတ် %2$s အတွက် ပို့တ်ဖိုလီယို ကွဲလွဲမှု ပြေလည်သွားပြီ: စာရင်းတိုက်ဆိုင်မှု ကိုက်ညီသည်</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">%1$s ပေါ်ရှိ ပိုက်ဆံအိတ် %2$s အတွက် ပို့တ်ဖိုလီယို ကွဲလွဲမှု ပြေလည်သွားပြီ: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s သည် ပျက်သွားသော အတွဲ၏ ခြေတစ်ဖက်ဖြစ်သည့် %2$s (%3$s ပေါ်) ကို ပိတ်ရန် ကြိုးပမ်းမှု ရပ်လိုက်ပြီ: %4$s။ ၎င်းသည် အကာအကွယ်မဲ့ ပွင့်နေပြီး အော်ပရေတာက ပိတ်ပေးရမည်။</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s သည် ပျက်သွားသော အတွဲ၏ ခြေတစ်ဖက်ဖြစ်သည့် %2$s (%3$s ပေါ်) ကို မပိတ်နိုင်သေးပါ: %4$s။ ၎င်းသည် အကာအကွယ်မဲ့ ပွင့်နေပြီး Snapper က ဆက်လက်ကြိုးစားနေသည်။</string>
+    <string name="alert_body_strategy_close_refused">%1$s သည် %2$s (%3$s ပေါ်) ကို မပိတ်နိုင်ခဲ့ပါ: %4$s။ ပိုဇီရှင် ဖွင့်ထားဆဲဖြစ်နိုင်သည်။</string>
+    <string name="alert_body_strategy_stop_ended">%1$s အစီအစဉ် (%2$s၊ %3$s ပေါ်) သည် ပိုဇီရှင်မပိတ်ဘဲ ပြီးဆုံးသွားပြီ: %4$s။ ပိုဇီရှင်ကို စစ်ဆေးပြီး stop အသစ်သတ်မှတ်ပါ သို့မဟုတ် ကိုယ်တိုင်ပိတ်ပါ။</string>
+    <string name="alert_body_strategy_stop_ended_durable">%1$s အစီအစဉ် (%2$s၊ %3$s ပေါ်) သည် ပိုဇီရှင်မပိတ်ဘဲ ပြီးဆုံးသွားပြီ။ ပိုဇီရှင်နှင့် အစီအစဉ်မှတ်တမ်းကို စစ်ဆေးပြီး stop အသစ်သတ်မှတ်ပါ သို့မဟုတ် ကိုယ်တိုင်ပိတ်ပါ။</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s အစီအစဉ် (%2$s၊ %3$s ပေါ်) သည် ပိုဇီရှင်ကို မပိတ်နိုင်သေးပါ: %4$s။ စျေးနှုန်းသည် stop အလွန်တွင် ရှိနေသမျှ Snapper က ထပ်မံကြိုးစားမည်။ ပိုဇီရှင်နှင့် ကန့်သတ်ချက်များကို စစ်ဆေးပါ သို့မဟုတ် ကိုယ်တိုင်ပိတ်ပါ။</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">တိုက်ရိုက်ရပ်တန့်ချိန် ဆက်ထိန်းထားသော အော်ဒါ ပယ်ဖျက်ခံရသည်</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">တိုက်ရိုက်ရပ်တန့်မှု အကာအကွယ် အပ်ဒိတ်</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">တိုက်ရိုက်အကောင့် ပိုင်ဆိုင်မှုတန်ဖိုး မသိရပါ</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">တိုက်ရိုက်အကောင့် ငွေကြေးရွှေ့ပြောင်းမှု အတည်ပြုရန် လိုအပ်သည်</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">တိုက်ရိုက်ကုန်သွယ်မှု ရပ်တန့်ထားသည်</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Kraken ပိုက်ဆံအိတ် အထောက်အထား ပြောင်းလဲသွားသည်</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">တိုက်ရိုက်ပိုက်ဆံအိတ် ထွက်ခွာမှုများကို ဆိုင်းငံ့ထားသည်</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Kraken အော်ဒါ ID ကို သိမ်းဆည်း၍မရပါ</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">တိုက်ရိုက်ပိုက်ဆံအိတ် အော်ဒါ စာရင်းရှင်းလင်းခြင်း မပြီးသေးပါ</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">မပို့ရသေးသော Kraken အော်ဒါက ပိုက်ဆံအိတ်ပမာဏကို ပိတ်ဆို့ထားဆဲဖြစ်သည်</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">အော်ဒါ ပယ်ဖျက်မှု အခြေအနေ မသိရပါ</string>
+    <string name="alert_title_order_manual_check" formatted="false">အော်ဒါကို ကိုယ်တိုင်စစ်ဆေးရန် လိုအပ်သည်</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">ပို့တ်ဖိုလီယို ကွဲလွဲမှု တွေ့ရှိရသည်</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">ပို့တ်ဖိုလီယို ကွဲလွဲမှု ပြေလည်သွားပြီ</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">မဟာဗျူဟာ ပိတ်သိမ်းမှု ငြင်းပယ်ခံရသည်</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop ပြီးဆုံးသွားပြီ</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop စောင့်ဆိုင်းနေသည်</string>
 </resources>

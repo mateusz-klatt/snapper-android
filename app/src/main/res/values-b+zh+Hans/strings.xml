@@ -623,4 +623,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">可访问的交易台</string>
     <string name="desk_attach_success_title">已添加查看者</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">实盘交易已停止</string>
+    <string name="alert_argument_halt_none" formatted="false">无</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">无已确认项</string>
+    <string name="alert_argument_halt_pending" formatted="false">待处理</string>
+    <string name="alert_argument_halt_unknown" formatted="false">未知</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">此前保留的减仓订单 %1$s %2$s（%3$s）已在实盘停机期间取消（%4$s）。</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">此前保留的减仓订单 %1$s %2$s reduce-only（%3$s）已在实盘停机期间取消（%4$s）。</string>
+    <string name="alert_body_live_halt_protection_incomplete">已撤销的保护性订单：%1$s。交易所持仓或最终撤单结果仍未知。当前持仓：%2$s。</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">已撤销的保护性订单：%1$s。交易所持仓或最终撤单结果仍未知。当前持仓：%2$s。保留的减仓订单：%3$s。</string>
+    <string name="alert_body_live_halt_protection_known">已撤销的保护性订单：%1$s。当前持仓：%2$s。</string>
+    <string name="alert_body_live_halt_protection_known_kept">已撤销的保护性订单：%1$s。当前持仓：%2$s。保留的减仓订单：%3$s。</string>
+    <string name="alert_body_live_halt_protection_partial">已撤销的保护性订单：%1$s（其余结果：%2$s）。交易所持仓或最终撤单结果仍未知。当前持仓：%3$s。</string>
+    <string name="alert_body_live_halt_protection_partial_kept">已撤销的保护性订单：%1$s（其余结果：%2$s）。交易所持仓或最终撤单结果仍未知。当前持仓：%3$s。保留的减仓订单：%4$s。</string>
+    <string name="alert_body_live_loss_equity_unknown">钱包 %1$s 已连续 2 分钟无有效净值采样。新开仓已被阻止。若账户可能持有敞口，15 分钟后将停止实盘交易。</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken 账本条目 %1$s（%2$s）变动了 %3$s %4$s。在管理员确认其 EUR 金额前已阻止新开仓。若账户可能持有敞口，15 分钟后将停止实盘交易。</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">实盘停机已锁定。正在撤销活跃的实盘订单。保护性撤单结果待定。当前持仓未知。</string>
+    <string name="alert_body_live_wallet_credential_changed">请先重启钱包 %1$s 的 Kraken 执行器，然后才能继续交易或结算。</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken 报告已成交 %1$s（订单 %2$s），但其成交事件显示为 %3$s。该订单保留全部占用额度，超出剩余部分的资产平仓需等待记录核对完成。</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken 报告已成交 %1$s（订单 %2$s），但其成交事件显示为 %3$s。已记录累计成交为 %4$s。该订单保留全部占用额度，超出剩余部分的资产平仓需等待记录核对完成。</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">订单 %1$s 的最终累计成交值无效。该订单保留全部占用额度，超出剩余部分的资产平仓需等待记录核对完成。</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken 已接受订单 %1$s，但 Snapper 无法存储其 Kraken 订单 ID。</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken 在 10 分钟前已报告 %1$s 订单 %2$s 成交，但该订单仍占用实盘钱包额度。</string>
+    <string name="alert_body_live_wallet_unsent_order">订单 %1$s 从未发送至 Kraken，但超过 10 分钟 Snapper 仍无法将其结束，其占用的钱包额度保持锁定。请检查该订单的 Kraken 执行器日志并重启执行器；若仍未解决，请使用 live-wallet-release 释放该订单。</string>
+    <string name="alert_body_order_cancel_unknown">撤单 %1$s（%2$s）状态未知：%3$s — 交易所核验待定，请勿假定该订单已撤销</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s：%4$s 存在该订单，但与 Snapper 自身记录冲突，因此 Snapper 不再托管该订单。请前往交易所核查。</string>
+    <string name="alert_body_portfolio_drift_detected">在 %1$s 上检测到钱包 %2$s 连续 %3$s 次完整核对不一致，出现投资组合偏差</string>
+    <string name="alert_body_portfolio_drift_resolved">%1$s 上钱包 %2$s 的投资组合偏差已恢复：对账一致</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">%1$s 上钱包 %2$s 的投资组合偏差已恢复：%3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s 已停止尝试平掉断裂配对的一条腿，%2$s（位于 %3$s）：%4$s。该单腿处于未对冲敞口状态，必须由操作员手动平仓。</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s 暂无法平掉断裂配对的一条腿，%2$s（位于 %3$s）：%4$s。该单腿处于未对冲敞口状态，Snapper 仍在重试。</string>
+    <string name="alert_body_strategy_close_refused">%1$s 无法平仓 %2$s（位于 %3$s）：%4$s。该持仓可能仍处于开启状态。</string>
+    <string name="alert_body_strategy_stop_ended">%1$s 计划（针对 %2$s，位于 %3$s）已结束但未平仓：%4$s。请检查持仓，然后重新设置止损或手动平仓。</string>
+    <string name="alert_body_strategy_stop_ended_durable">%1$s 计划（针对 %2$s，位于 %3$s）已结束但未平仓。请检查持仓与计划日志，然后重新设置止损或手动平仓。</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s 计划（针对 %2$s，位于 %3$s）暂无法平仓：%4$s。只要价格越过止损线，Snapper 会持续重试。请检查持仓和限额，或手动平仓。</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">实盘停机期间保留的订单已取消</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">实盘停机保护更新</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">实盘账户净值未知</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">实盘账户资金变动需确认</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">实盘交易已停止</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Kraken 钱包凭证已更改</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">实盘钱包平仓暂缓</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">无法存储 Kraken 订单 ID</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">实盘钱包订单未结算</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">未发送的 Kraken 订单仍占用钱包额度</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">订单撤单状态未知</string>
+    <string name="alert_title_order_manual_check" formatted="false">订单需要人工核查</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">检测到投资组合偏差</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">投资组合偏差已恢复</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">策略平仓被拒绝</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">止损计划已结束</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">止损等待重试</string>
 </resources>

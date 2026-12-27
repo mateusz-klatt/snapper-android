@@ -624,4 +624,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Elérhető kereskedési részlegek</string>
     <string name="desk_attach_success_title">Megfigyelő hozzáadva</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Élő kereskedés leállítva</string>
+    <string name="alert_argument_halt_none" formatted="false">nincs</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">nincs megerősített</string>
+    <string name="alert_argument_halt_pending" formatted="false">függőben</string>
+    <string name="alert_argument_halt_unknown" formatted="false">ismeretlen</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">A korábban megtartott %1$s %2$s (%3$s) csökkentő megbízás az élő leállítás során törölve lett (%4$s).</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">A korábban megtartott %1$s %2$s reduce-only (%3$s) csökkentő megbízás az élő leállítás során törölve lett (%4$s).</string>
+    <string name="alert_body_live_halt_protection_incomplete">Törölt védelmi megbízások: %1$s. A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Törölt védelmi megbízások: %1$s. A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: %2$s. Megtartott csökkentő megbízások: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Törölt védelmi megbízások: %1$s. Nyitott pozíciók: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Törölt védelmi megbízások: %1$s. Nyitott pozíciók: %2$s. Megtartott csökkentő megbízások: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Törölt védelmi megbízások: %1$s (további eredmények: %2$s). A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Törölt védelmi megbízások: %1$s (további eredmények: %2$s). A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: %3$s. Megtartott csökkentő megbízások: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">A(z) %1$s tárcának 2 perce nincs érvényes tőkemintája. Az új kitettség blokkolva van. 15 perc után az élő kereskedés leáll, ha a számlán lehet kitettség.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">A Kraken főkönyvi bejegyzése %1$s (%2$s) %3$s %4$s összeget mozgatott. Az új kitettség blokkolva van, amíg egy adminisztrátor meg nem erősíti az EUR-összeget. 15 perc után az élő kereskedés leáll, ha a számlán lehet kitettség.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Az élő kereskedési leállítás reteszelve lett. A futó élő megbízások törlése folyamatban van. A védelmi törlések eredménye függőben van. A nyitott pozíciók ismeretlenek.</string>
+    <string name="alert_body_live_wallet_credential_changed">Indítsa újra a Kraken végrehajtót a(z) %1$s tárcához, mielőtt kereskedhetne vagy elszámolhatna.</string>
+    <string name="alert_body_live_wallet_exits_held_back">A Kraken %1$s teljesülést jelentett a(z) %2$s megbízásra, de a teljesülési események %3$s értéket mutatnak. A teljes foglalás megmarad, és a fennmaradó részt meghaladó kiszállások az egyeztetésig várnak.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">A Kraken %1$s teljesülést jelentett a(z) %2$s megbízásra, de a teljesülési események %3$s értéket mutatnak. A rögzített halmozott érték %4$s. A teljes foglalás megmarad, és a fennmaradó részt meghaladó kiszállások az egyeztetésig várnak.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">A(z) %1$s megbízás végső teljesülési összege használhatatlan. A teljes foglalás megmarad, és a fennmaradó részt meghaladó kiszállások az egyeztetésig várnak.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">A Kraken elfogadta a(z) %1$s megbízást, de a Snapper nem tudta menteni a Kraken-megbízásazonosítót.</string>
+    <string name="alert_body_live_wallet_order_not_settled">A Kraken több mint 10 perce teljesültként jelentette a(z) %1$s %2$s megbízást. Továbbra is foglalja az élő tárca kapacitását.</string>
+    <string name="alert_body_live_wallet_unsent_order">A(z) %1$s megbízást soha nem küldték el a Krakennek, de a Snapper több mint 10 perce nem tudta lezárni. A tárcakeret rá eső része blokkolva marad. Ellenőrizze a Kraken végrehajtó naplóját és indítsa újra a végrehajtót. Ha ez nem segít, szabadítsa fel a live-wallet-release paranccsal.</string>
+    <string name="alert_body_order_cancel_unknown">%1$s (%2$s) törlési állapota ismeretlen: %3$s — tőzsdei ellenőrzés függőben, ne feltételezze, hogy a megbízás törölve lett</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: a(z) %4$s rendelkezik ezzel a megbízással, de a Snapper saját nyilvántartása ellentmond neki, ezért a Snapper nem kezeli. Ellenőrizze a tőzsdén.</string>
+    <string name="alert_body_portfolio_drift_detected">Portfólióeltérés észlelve itt: %1$s, tárca: %2$s, %3$s egymást követő teljes eltérés után</string>
+    <string name="alert_body_portfolio_drift_resolved">Portfólióeltérés megszűnt itt: %1$s, tárca: %2$s: az egyeztetés egyezik</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Portfólióeltérés megszűnt itt: %1$s, tárca: %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">A(z) %1$s felhagyott egy megbomlott pár egyik lábának lezárásával, %2$s itt: %3$s: %4$s. A láb nyitott és fedezetlen. Egy operátornak kell lezárnia.</string>
+    <string name="alert_body_strategy_close_pair_waiting">A(z) %1$s még nem tudja lezárni egy megbomlott pár egyik lábát, %2$s itt: %3$s: %4$s. A láb nyitott és fedezetlen. A Snapper tovább próbálkozik.</string>
+    <string name="alert_body_strategy_close_refused">A(z) %1$s nem tudta lezárni a(z) %2$s pozíciót itt: %3$s: %4$s. A pozíció még nyitva lehet.</string>
+    <string name="alert_body_strategy_stop_ended">A(z) %1$s terv (%2$s itt: %3$s) a pozíció lezárása nélkül ért véget: %4$s. Ellenőrizze a pozíciót, majd állítson be új stopot vagy zárja le kézzel.</string>
+    <string name="alert_body_strategy_stop_ended_durable">A(z) %1$s terv (%2$s itt: %3$s) a pozíció lezárása nélkül ért véget. Ellenőrizze a pozíciót és a tervnaplót, majd állítson be új stopot vagy zárja le kézzel.</string>
+    <string name="alert_body_strategy_stop_waiting">A(z) %1$s terv (%2$s itt: %3$s) még nem tudja lezárni a pozíciót: %4$s. A Snapper újra próbálkozik, amíg az ár túl van a stopon. Ellenőrizze a pozíciót és a korlátokat, vagy zárja le kézzel.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Megtartott élő leállítási megbízás törölve</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Élő leállítás védelmi frissítése</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Élő számla tőkéje ismeretlen</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Élő számla pénzmozgása megerősítést igényel</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Élő kereskedés leállítva</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Kraken-tárca hitelesítő adatai megváltoztak</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Élő tárca kiszállásai visszatartva</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">A Kraken-megbízás azonosítóját nem sikerült menteni</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Élő tárca megbízása nincs elszámolva</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">El nem küldött Kraken-megbízás továbbra is foglalja a tárca keretét</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Megbízás törlési állapota ismeretlen</string>
+    <string name="alert_title_order_manual_check" formatted="false">A megbízás kézi ellenőrzést igényel</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Portfólióeltérés észlelve</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Portfólióeltérés megszűnt</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Stratégiai pozíciózárás elutasítva</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop véget ért</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop várakozik</string>
 </resources>

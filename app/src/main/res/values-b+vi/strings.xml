@@ -623,4 +623,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Bàn giao dịch có thể truy cập</string>
     <string name="desk_attach_success_title">Đã thêm người xem</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Giao dịch trực tiếp đã dừng</string>
+    <string name="alert_argument_halt_none" formatted="false">không có</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">chưa xác nhận lệnh nào</string>
+    <string name="alert_argument_halt_pending" formatted="false">đang chờ</string>
+    <string name="alert_argument_halt_unknown" formatted="false">không rõ</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Lệnh giảm vị thế được giữ trước đó %1$s %2$s (%3$s) đã bị hủy trong khi dừng giao dịch (%4$s).</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Lệnh giảm vị thế được giữ trước đó %1$s %2$s reduce-only (%3$s) đã bị hủy trong khi dừng giao dịch (%4$s).</string>
+    <string name="alert_body_live_halt_protection_incomplete">Lệnh bảo vệ đã hủy: %1$s. Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Lệnh bảo vệ đã hủy: %1$s. Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: %2$s. Lệnh giảm vị thế được giữ lại: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Lệnh bảo vệ đã hủy: %1$s. Vị thế đang mở: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Lệnh bảo vệ đã hủy: %1$s. Vị thế đang mở: %2$s. Lệnh giảm vị thế được giữ lại: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Lệnh bảo vệ đã hủy: %1$s (kết quả khác: %2$s). Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Lệnh bảo vệ đã hủy: %1$s (kết quả khác: %2$s). Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: %3$s. Lệnh giảm vị thế được giữ lại: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Ví %1$s không có mẫu vốn chủ sở hữu hợp lệ trong 2 phút. Mở vị thế mới đã bị chặn. Sau 15 phút, giao dịch trực tiếp sẽ dừng nếu tài khoản có thể đang giữ vị thế.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Bút toán sổ cái Kraken %1$s (%2$s) đã chuyển %3$s %4$s. Mở vị thế mới bị chặn cho đến khi quản trị viên xác nhận giá trị EUR. Sau 15 phút, giao dịch trực tiếp sẽ dừng nếu tài khoản có thể đang giữ vị thế.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Đã chốt dừng giao dịch trực tiếp. Các lệnh trực tiếp đang hoạt động đang được hủy. Kết quả hủy bảo vệ đang chờ xử lý. Chưa rõ các vị thế đang mở.</string>
+    <string name="alert_body_live_wallet_credential_changed">Khởi động lại trình thực thi Kraken cho ví %1$s trước khi có thể giao dịch hoặc quyết toán.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken báo cáo đã khớp %1$s cho lệnh %2$s, nhưng các sự kiện khớp lệnh hiển thị %3$s. Lệnh giữ nguyên toàn bộ mức giữ chỗ và các lệnh thoát vượt phần còn lại phải chờ đối soát.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken báo cáo đã khớp %1$s cho lệnh %2$s, nhưng các sự kiện khớp lệnh hiển thị %3$s. Tổng lũy kế đã ghi nhận là %4$s. Lệnh giữ nguyên toàn bộ mức giữ chỗ và các lệnh thoát vượt phần còn lại phải chờ đối soát.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Lệnh %1$s có tổng khối lượng khớp cuối cùng không hợp lệ. Lệnh giữ nguyên toàn bộ mức giữ chỗ và các lệnh thoát vượt phần còn lại phải chờ đối soát.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken đã chấp nhận lệnh %1$s, nhưng Snapper không thể lưu ID lệnh Kraken của lệnh đó.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken đã báo cáo lệnh %1$s %2$s khớp hơn 10 phút trước nhưng lệnh vẫn đang chiếm hạn mức ví trực tiếp.</string>
+    <string name="alert_body_live_wallet_unsent_order">Lệnh %1$s chưa từng được gửi tới Kraken, nhưng hơn 10 phút qua Snapper không thể kết thúc lệnh. Phần hạn mức ví của lệnh vẫn bị khóa. Hãy kiểm tra nhật ký trình thực thi Kraken và khởi động lại; nếu không hiệu quả, giải phóng bằng live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Hủy lệnh %1$s (%2$s) chưa rõ trạng thái: %3$s — đang chờ sàn xác minh, không giả định lệnh đã được hủy</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s có lệnh này nhưng bản ghi của Snapper mâu thuẫn với nó nên Snapper không quản lý lệnh. Hãy kiểm tra trực tiếp trên sàn.</string>
+    <string name="alert_body_portfolio_drift_detected">Phát hiện sai lệch danh mục trên %1$s cho ví %2$s sau %3$s lần đối soát không khớp hoàn toàn liên tiếp</string>
+    <string name="alert_body_portfolio_drift_resolved">Đã khắc phục sai lệch danh mục trên %1$s cho ví %2$s: đối soát khớp</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Đã khắc phục sai lệch danh mục trên %1$s cho ví %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s đã ngừng thử đóng một chân của cặp giao dịch bị lệch, %2$s trên %3$s: %4$s. Chân này đang mở và chưa được phòng hộ. Vận hành viên phải đóng thủ công.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s chưa thể đóng một chân của cặp giao dịch bị lệch, %2$s trên %3$s: %4$s. Chân này đang mở và chưa được phòng hộ. Snapper vẫn đang thử lại.</string>
+    <string name="alert_body_strategy_close_refused">%1$s không thể đóng %2$s trên %3$s: %4$s. Vị thế có thể vẫn đang mở.</string>
+    <string name="alert_body_strategy_stop_ended">Kế hoạch %1$s cho %2$s trên %3$s đã kết thúc mà chưa đóng vị thế: %4$s. Hãy kiểm tra vị thế, đặt lệnh dừng mới hoặc đóng thủ công.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Kế hoạch %1$s cho %2$s trên %3$s đã kết thúc mà chưa đóng vị thế. Hãy kiểm tra vị thế và nhật ký kế hoạch, đặt lệnh dừng mới hoặc đóng thủ công.</string>
+    <string name="alert_body_strategy_stop_waiting">Kế hoạch %1$s cho %2$s trên %3$s chưa thể đóng vị thế: %4$s. Snapper sẽ thử lại khi giá vẫn vượt ngưỡng dừng. Hãy kiểm tra vị thế và giới hạn, hoặc đóng thủ công.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Lệnh giữ lại khi dừng giao dịch đã bị hủy</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Cập nhật bảo vệ khi dừng giao dịch trực tiếp</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Không rõ vốn chủ sở hữu tài khoản trực tiếp</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Biến động vốn tài khoản trực tiếp cần xác nhận</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Giao dịch trực tiếp đã dừng</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Thông tin xác thực ví Kraken đã thay đổi</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Tạm giữ lệnh thoát của ví trực tiếp</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Không thể lưu ID lệnh Kraken</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Lệnh ví trực tiếp chưa được quyết toán</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Lệnh Kraken chưa gửi vẫn chiếm hạn mức ví</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Không rõ trạng thái hủy lệnh</string>
+    <string name="alert_title_order_manual_check" formatted="false">Lệnh cần kiểm tra thủ công</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Phát hiện sai lệch danh mục</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Đã khắc phục sai lệch danh mục</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Từ chối đóng vị thế chiến lược</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Lệnh dừng đã kết thúc</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Lệnh dừng đang chờ</string>
 </resources>

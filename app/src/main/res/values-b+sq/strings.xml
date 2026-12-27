@@ -624,4 +624,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Tryezat e aksesueshme të tregtimit</string>
     <string name="desk_attach_success_title">Vëzhguesi u shtua</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Tregtimi live u ndal</string>
+    <string name="alert_argument_halt_none" formatted="false">asnjë</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">asnjë i konfirmuar</string>
+    <string name="alert_argument_halt_pending" formatted="false">në pritje</string>
+    <string name="alert_argument_halt_unknown" formatted="false">e panjohur</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Urdhri reduktues i mbajtur më parë %1$s %2$s (%3$s) u anulua gjatë ndalimit live (%4$s).</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Urdhri reduktues i mbajtur më parë %1$s %2$s reduce-only (%3$s) u anulua gjatë ndalimit live (%4$s).</string>
+    <string name="alert_body_live_halt_protection_incomplete">Urdhrat mbrojtës të anuluar: %1$s. Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Urdhrat mbrojtës të anuluar: %1$s. Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: %2$s. Urdhrat reduktues të mbajtur: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Urdhrat mbrojtës të anuluar: %1$s. Pozicionet e hapura: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Urdhrat mbrojtës të anuluar: %1$s. Pozicionet e hapura: %2$s. Urdhrat reduktues të mbajtur: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Urdhrat mbrojtës të anuluar: %1$s (rezultatet e tjera: %2$s). Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Urdhrat mbrojtës të anuluar: %1$s (rezultatet e tjera: %2$s). Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: %3$s. Urdhrat reduktues të mbajtur: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Portofoli %1$s nuk ka kampion të vlefshëm kapitali prej 2 minutash. Ekspozimi i ri është i bllokuar. Pas 15 minutash tregtimi live ndalon nëse llogaria mund të ketë ekspozim.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Shënimi i librit Kraken %1$s (%2$s) lëvizi %3$s %4$s. Ekspozimi i ri është i bllokuar derisa një administrator të konfirmojë shumën në EUR. Pas 15 minutash tregtimi live ndalon nëse llogaria mund të ketë ekspozim.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Ndalimi live u bllokua. Urdhrat aktivë live po anulohen. Rezultatet e anulimeve mbrojtëse janë në pritje. Pozicionet e hapura nuk dihen.</string>
+    <string name="alert_body_live_wallet_credential_changed">Rinisni ekzekutuesin Kraken për portofolin %1$s përpara se të mund të tregtojë ose shlyejë.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken raportoi %1$s të ekzekutuar për urdhrin %2$s, por ngjarjet e ekzekutimit tregojnë %3$s. Ai ruan rezervimin e plotë dhe daljet më të mëdha se pjesa e mbetur presin rakordimin.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken raportoi %1$s të ekzekutuar për urdhrin %2$s, por ngjarjet e ekzekutimit tregojnë %3$s. Shuma kumulative e regjistruar është %4$s. Ai ruan rezervimin e plotë dhe daljet më të mëdha presin rakordimin.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Urdhri %1$s ka një total përfundimtar ekzekutimi të papërdorshëm. Ai ruan rezervimin e plotë dhe daljet më të mëdha presin rakordimin.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken pranoi urdhrin %1$s, por Snapper nuk mundi të ruante ID-në e tij të urdhrit në Kraken.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken raportoi urdhrin %1$s %2$s si të ekzekutuar më shumë se 10 minuta më parë. Ai ende përdor kapacitetin e portofolit live.</string>
+    <string name="alert_body_live_wallet_unsent_order">Urdhri %1$s nuk u dërgua kurrë në Kraken, por për më shumë se 10 minuta Snapper nuk mundi ta mbyllte. Pjesa e tij e portofolit mbetet e bllokuar. Kontrolloni regjistrin e ekzekutuesit Kraken dhe riniseni. Nëse kjo nuk ndihmon, lirojeni me live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Anulimi %1$s (%2$s) gjendja e panjohur: %3$s — verifikimi i bursës në pritje, mos supozoni se urdhri është anuluar</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s e ka këtë urdhër, por regjistri i vetë Snapper bie në kundërshtim me të, ndaj Snapper nuk e menaxhon. Kontrolloni urdhrin në bursë.</string>
+    <string name="alert_body_portfolio_drift_detected">U zbulua shmangie e portofolit në %1$s për portofolin %2$s pas %3$s mospërputhjeve të plota radhazi</string>
+    <string name="alert_body_portfolio_drift_resolved">Shmangia e portofolit u zgjidh në %1$s për portofolin %2$s: rakordimi përputhet</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Shmangia e portofolit u zgjidh në %1$s për portofolin %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s ndaloi së provuari të mbyllë njërën këmbë të një çifti të prishur, %2$s në %3$s: %4$s. Këmba është e hapur dhe e pambrojtur. Një operator duhet ta mbyllë.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s nuk mund të mbyllë ende njërën këmbë të një çifti të prishur, %2$s në %3$s: %4$s. Këmba është e hapur dhe e pambrojtur. Snapper po provon ende.</string>
+    <string name="alert_body_strategy_close_refused">%1$s nuk mundi të mbyllte %2$s në %3$s: %4$s. Pozicioni mund të jetë ende i hapur.</string>
+    <string name="alert_body_strategy_stop_ended">Plani %1$s për %2$s në %3$s ka përfunduar pa mbyllur pozicionin: %4$s. Kontrolloni pozicionin, pastaj vendosni një stop të ri ose mbylleni manualisht.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Plani %1$s për %2$s në %3$s ka përfunduar pa mbyllur pozicionin. Kontrolloni pozicionin dhe regjistrin e planit, pastaj vendosni një stop të ri ose mbylleni manualisht.</string>
+    <string name="alert_body_strategy_stop_waiting">Plani %1$s për %2$s në %3$s nuk mund ta mbyllë ende pozicionin: %4$s. Snapper provon përsëri ndërsa çmimi është përtej stopit. Kontrolloni pozicionin dhe kufijtë, ose mbylleni manualisht.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Urdhri i mbajtur gjatë ndalimit live u anulua</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Përditësim i mbrojtjes së ndalimit live</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Kapitali i llogarisë live i panjohur</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Lëvizja e fondeve në llogarinë live kërkon konfirmim</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Tregtimi live u ndal</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Kredencialet e portofolit Kraken ndryshuan</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Daljet nga portofoli live janë mbajtur pezull</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">ID-ja e urdhrit Kraken nuk mund të ruhej</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Urdhri i portofolit live nuk është shlyer</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Urdhri i padërguar në Kraken ende bllokon hapësirën e portofolit</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Gjendja e anulimit të urdhrit e panjohur</string>
+    <string name="alert_title_order_manual_check" formatted="false">Urdhri kërkon kontroll manual</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">U zbulua shmangie e portofolit</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Shmangia e portofolit u zgjidh</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Mbyllja e strategjisë u refuzua</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop përfundoi</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop në pritje</string>
 </resources>

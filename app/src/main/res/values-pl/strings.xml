@@ -626,4 +626,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Dostępne deski tradingowe</string>
     <string name="desk_attach_success_title">Obserwator został dodany</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Handel na żywo zatrzymany</string>
+    <string name="alert_argument_halt_none" formatted="false">brak</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">brak potwierdzonych</string>
+    <string name="alert_argument_halt_pending" formatted="false">w toku</string>
+    <string name="alert_argument_halt_unknown" formatted="false">nieznane</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Wcześniej zachowane zlecenie redukujące %1$s %2$s (%3$s) zostało anulowane podczas zatrzymania handlu (%4$s).</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Wcześniej zachowane zlecenie redukujące %1$s %2$s reduce-only (%3$s) zostało anulowane podczas zatrzymania handlu (%4$s).</string>
+    <string name="alert_body_live_halt_protection_incomplete">Anulowane zlecenia ochronne: %1$s. Stan na giełdzie lub ostateczne wyniki anulowania pozostają nieznane. Otwarte pozycje: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Anulowane zlecenia ochronne: %1$s. Stan na giełdzie lub ostateczne wyniki anulowania pozostają nieznane. Otwarte pozycje: %2$s. Zachowane zlecenia redukujące: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Anulowane zlecenia ochronne: %1$s. Otwarte pozycje: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Anulowane zlecenia ochronne: %1$s. Otwarte pozycje: %2$s. Zachowane zlecenia redukujące: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Anulowane zlecenia ochronne: %1$s (pozostałe wyniki: %2$s). Stan na giełdzie lub ostateczne wyniki anulowania pozostają nieznane. Otwarte pozycje: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Anulowane zlecenia ochronne: %1$s (pozostałe wyniki: %2$s). Stan na giełdzie lub ostateczne wyniki anulowania pozostają nieznane. Otwarte pozycje: %3$s. Zachowane zlecenia redukujące: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Portfel %1$s nie ma poprawnego odczytu kapitału od 2 minut. Nowa ekspozycja jest zablokowana. Po 15 minutach handel na żywo zostanie zatrzymany, jeśli konto może mieć otwartą ekspozycję.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Wpis księgi Kraken %1$s (%2$s) przesunął %3$s %4$s. Nowa ekspozycja jest zablokowana, dopóki administrator nie potwierdzi jego kwoty w EUR. Po 15 minutach handel na żywo zostanie zatrzymany, jeśli konto może mieć otwartą ekspozycję.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Zatrzymanie handlu na żywo zostało zatrzaśnięte. Aktywne zlecenia live są anulowane. Wyniki ochronnego anulowania są w toku. Otwarte pozycje są nieznane.</string>
+    <string name="alert_body_live_wallet_credential_changed">Uruchom ponownie egzekutor Kraken dla portfela %1$s, zanim będzie mógł handlować lub rozliczać zlecenia.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken zgłosił wykonanie %1$s dla zlecenia %2$s, ale zdarzenia realizacji pokazują %3$s. Zlecenie zachowuje pełną rezerwację, a wyjścia dla tego aktywa przekraczające pozostałą część czekają na uzgodnienie zapisu.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken zgłosił wykonanie %1$s dla zlecenia %2$s, ale zdarzenia realizacji pokazują %3$s. Zapisana suma skumulowana wynosi %4$s. Zlecenie zachowuje pełną rezerwację, a wyjścia dla tego aktywa przekraczające pozostałą część czekają na uzgodnienie zapisu.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Zlecenie %1$s ma nieprawidłową końcową sumę wykonania. Zachowuje pełną rezerwację, a wyjścia dla tego aktywa przekraczające pozostałą część czekają na uzgodnienie zapisu.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken przyjął zlecenie %1$s, ale Snapper nie mógł zapisać jego identyfikatora zlecenia Kraken.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken zgłosił realizację zlecenia %1$s %2$s ponad 10 minut temu. Zlecenie nadal zajmuje limit portfela live.</string>
+    <string name="alert_body_live_wallet_unsent_order">Zlecenie %1$s nigdy nie zostało wysłane do Krakena, ale przez ponad 10 minut Snapper nie mógł go zakończyć. Jego część limitu portfela pozostaje zablokowana. Sprawdź log egzekutora Kraken dla tego zlecenia i zrestartuj egzekutor. Jeśli to nie pomoże, zwolnij zlecenie poleceniem live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Anulowanie %1$s (%2$s) — stan nieznany: %3$s — oczekiwanie na weryfikację giełdy; nie zakładaj, że zlecenie zostało anulowane</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s posiada to zlecenie, ale własny zapis Snappera jest z nim sprzeczny, więc Snapper nim nie zarządza. Sprawdź zlecenie bezpośrednio na giełdzie.</string>
+    <string name="alert_body_portfolio_drift_detected">Wykryto odchylenie portfela na %1$s dla portfela %2$s po %3$s kolejnych pełnych niezgodnościach</string>
+    <string name="alert_body_portfolio_drift_resolved">Odchylenie portfela ustąpiło na %1$s dla portfela %2$s: uzgodnienie zgodne</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Odchylenie portfela ustąpiło na %1$s dla portfela %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s przestała próbować zamknąć jedną nogę rozbitej pary, %2$s na %3$s: %4$s. Noga jest otwarta i niezabezpieczona. Operator musi ją zamknąć ręcznie.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s nie może jeszcze zamknąć jednej nogi rozbitej pary, %2$s na %3$s: %4$s. Noga jest otwarta i niezabezpieczona. Snapper nadal próbuje.</string>
+    <string name="alert_body_strategy_close_refused">%1$s nie mogła zamknąć %2$s na %3$s: %4$s. Pozycja może nadal być otwarta.</string>
+    <string name="alert_body_strategy_stop_ended">Plan %1$s dla %2$s na %3$s zakończył się bez zamknięcia pozycji: %4$s. Sprawdź pozycję, a następnie ustaw nowy stop albo zamknij ją ręcznie.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Plan %1$s dla %2$s na %3$s zakończył się bez zamknięcia pozycji. Sprawdź pozycję oraz log planu, a następnie ustaw nowy stop albo zamknij ją ręcznie.</string>
+    <string name="alert_body_strategy_stop_waiting">Plan %1$s dla %2$s na %3$s nie może jeszcze zamknąć pozycji: %4$s. Snapper ponawia próby, dopóki cena przekracza poziom stop. Sprawdź pozycję oraz limity albo zamknij ją ręcznie.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Zachowane zlecenie z zatrzymania handlu anulowane</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Aktualizacja ochrony po zatrzymaniu handlu</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Nieznana wartość kapitału konta live</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Przepływ środków na koncie live wymaga potwierdzenia</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Handel na żywo zatrzymany</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Zmieniono poświadczenia portfela Kraken</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Wyjścia z portfela live wstrzymane</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Nie udało się zapisać identyfikatora zlecenia Kraken</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Zlecenie portfela live nie zostało rozliczone</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Niewysłane zlecenie Kraken nadal blokuje limit portfela</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Stan anulowania zlecenia nieznany</string>
+    <string name="alert_title_order_manual_check" formatted="false">Zlecenie wymaga ręcznego sprawdzenia</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Wykryto odchylenie portfela</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Odchylenie portfela ustąpiło</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Odrzucono zamknięcie pozycji strategii</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Zlecenie stop zakończone</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Zlecenie stop oczekuje</string>
 </resources>

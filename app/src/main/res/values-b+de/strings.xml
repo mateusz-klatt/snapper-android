@@ -624,4 +624,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Zugängliche Desks</string>
     <string name="desk_attach_success_title">Betrachter hinzugefügt</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Live-Handel gestoppt</string>
+    <string name="alert_argument_halt_none" formatted="false">keine</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">keine bestätigt</string>
+    <string name="alert_argument_halt_pending" formatted="false">ausstehend</string>
+    <string name="alert_argument_halt_unknown" formatted="false">unbekannt</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Die zuvor beibehaltene reduzierende Order %1$s %2$s (%3$s) wurde während des Live-Stopps storniert (%4$s).</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Die zuvor beibehaltene reduzierende Order %1$s %2$s reduce-only (%3$s) wurde während des Live-Stopps storniert (%4$s).</string>
+    <string name="alert_body_live_halt_protection_incomplete">Stornierte Schutzorders: %1$s. Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Stornierte Schutzorders: %1$s. Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: %2$s. Beibehaltene reduzierende Orders: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Stornierte Schutzorders: %1$s. Offene Positionen: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Stornierte Schutzorders: %1$s. Offene Positionen: %2$s. Beibehaltene reduzierende Orders: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Stornierte Schutzorders: %1$s (weitere Ergebnisse: %2$s). Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Stornierte Schutzorders: %1$s (weitere Ergebnisse: %2$s). Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: %3$s. Beibehaltene reduzierende Orders: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Für Wallet %1$s liegt seit 2 Minuten kein gültiger Eigenkapitalwert vor. Neue Positionen sind blockiert. Nach 15 Minuten stoppt der Live-Handel, falls das Konto Risiko halten könnte.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken-Buchungseintrag %1$s (%2$s) bewegte %3$s %4$s. Neue Positionen sind blockiert, bis ein Administrator den EUR-Betrag bestätigt. Nach 15 Minuten stoppt der Live-Handel, falls das Konto Risiko halten könnte.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Der Live-Handelsstopp wurde verriegelt. Aktive Live-Orders werden storniert. Die Ergebnisse der Schutzstornierungen stehen aus. Offene Positionen sind unbekannt.</string>
+    <string name="alert_body_live_wallet_credential_changed">Starten Sie den Kraken-Executor für Wallet %1$s neu, bevor gehandelt oder abgerechnet werden kann.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken meldete %1$s ausgeführt für Order %2$s, aber die Ausführungsereignisse zeigen %3$s. Der volle Anspruch bleibt bestehen, und größere Ausstiege dieses Vermögenswerts warten bis zum Abgleich.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken meldete %1$s ausgeführt für Order %2$s, aber die Ausführungsereignisse zeigen %3$s. Die erfasste Summe beträgt %4$s. Der volle Anspruch bleibt bestehen, und größere Ausstiege dieses Vermögenswerts warten bis zum Abgleich.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Order %1$s hat eine unbrauchbare endgültige Ausführungssumme. Der volle Anspruch bleibt bestehen, und größere Ausstiege dieses Vermögenswerts warten bis zum Abgleich.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken hat Order %1$s angenommen, aber Snapper konnte die Kraken-Order-ID nicht speichern.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken meldete %1$s-Order %2$s vor mehr als 10 Minuten als ausgeführt. Sie belegt weiterhin Live-Wallet-Kapazität.</string>
+    <string name="alert_body_live_wallet_unsent_order">Order %1$s wurde nie an Kraken gesendet, konnte von Snapper aber seit über 10 Minuten nicht beendet werden. Ihr Anteil an der Wallet bleibt blockiert. Prüfen Sie das Kraken-Executor-Log für diese Order und starten Sie den Executor neu. Hilft das nicht, geben Sie die Order mit live-wallet-release frei.</string>
+    <string name="alert_body_order_cancel_unknown">Stornierung %1$s (%2$s) Status unbekannt: %3$s — Börsenprüfung ausstehend, gehen Sie nicht davon aus, dass die Order storniert ist</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s führt diese Order, aber Snappers eigener Datensatz widerspricht ihr, sodass Snapper sie nicht verwaltet. Prüfen Sie die Order an der Börse.</string>
+    <string name="alert_body_portfolio_drift_detected">Portfolioabweichung auf %1$s für Wallet %2$s nach %3$s aufeinanderfolgenden vollständigen Abweichungen erkannt</string>
+    <string name="alert_body_portfolio_drift_resolved">Portfolioabweichung auf %1$s für Wallet %2$s behoben: Abgleich stimmt überein</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Portfolioabweichung auf %1$s für Wallet %2$s behoben: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s hat aufgehört zu versuchen, ein Bein eines unterbrochenen Paares zu schließen, %2$s auf %3$s: %4$s. Das Bein ist offen und ungesichert. Ein Operator muss es schließen.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s kann ein Bein eines unterbrochenen Paares noch nicht schließen, %2$s auf %3$s: %4$s. Das Bein ist offen und ungesichert. Snapper versucht es weiter.</string>
+    <string name="alert_body_strategy_close_refused">%1$s konnte %2$s auf %3$s nicht schließen: %4$s. Die Position ist möglicherweise noch offen.</string>
+    <string name="alert_body_strategy_stop_ended">Der %1$s-Plan für %2$s auf %3$s wurde beendet, ohne die Position zu schließen: %4$s. Prüfen Sie die Position und setzen Sie einen neuen Stop oder schließen Sie manuell.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Der %1$s-Plan für %2$s auf %3$s wurde beendet, ohne die Position zu schließen. Prüfen Sie die Position und das Plan-Log und setzen Sie einen neuen Stop oder schließen Sie manuell.</string>
+    <string name="alert_body_strategy_stop_waiting">Der %1$s-Plan für %2$s auf %3$s kann die Position noch nicht schließen: %4$s. Snapper versucht es erneut, solange der Preis jenseits des Stops liegt. Prüfen Sie Position und Limits oder schließen Sie manuell.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Beibehaltene Live-Stopp-Order storniert</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Schutzstatus nach Live-Handelsstopp</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Eigenkapital des Live-Kontos unbekannt</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Kontobewegung auf Live-Konto erfordert Bestätigung</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Live-Handel gestoppt</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Zugangsdaten der Kraken-Wallet geändert</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Ausstiege der Live-Wallet zurückgehalten</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Kraken-Order-ID konnte nicht gespeichert werden</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Order der Live-Wallet nicht abgerechnet</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Nicht gesendete Kraken-Order blockiert weiterhin Wallet-Kapazität</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Stornierungsstatus der Order unbekannt</string>
+    <string name="alert_title_order_manual_check" formatted="false">Order erfordert manuelle Prüfung</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Portfolioabweichung erkannt</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Portfolioabweichung behoben</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Strategie-Schließung abgelehnt</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop beendet</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop wartet</string>
 </resources>

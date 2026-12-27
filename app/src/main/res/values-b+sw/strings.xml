@@ -624,4 +624,55 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Madawati yanayoweza kufikiwa</string>
     <string name="desk_attach_success_title">Mtazamaji ameongezwa</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Biashara ya moja kwa moja imesimamishwa</string>
+    <string name="alert_argument_halt_none" formatted="false">hakuna</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">hakuna iliyothibitishwa</string>
+    <string name="alert_argument_halt_pending" formatted="false">inasubiri</string>
+    <string name="alert_argument_halt_unknown" formatted="false">haijulikani</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Agizo la kupunguza lililohifadhiwa awali %1$s %2$s (%3$s) limeghairiwa wakati wa kusimamishwa (%4$s).</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Agizo la kupunguza lililohifadhiwa awali %1$s %2$s reduce-only (%3$s) limeghairiwa wakati wa kusimamishwa (%4$s).</string>
+    <string name="alert_body_live_halt_protection_incomplete">Maagizo ya kinga yaliyoghairiwa: %1$s. Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Maagizo ya kinga yaliyoghairiwa: %1$s. Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: %2$s. Maagizo ya kupunguza yaliyohifadhiwa: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Maagizo ya kinga yaliyoghairiwa: %1$s. Nafasi zilizo wazi: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Maagizo ya kinga yaliyoghairiwa: %1$s. Nafasi zilizo wazi: %2$s. Maagizo ya kupunguza yaliyohifadhiwa: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Maagizo ya kinga yaliyoghairiwa: %1$s (matokeo mengine: %2$s). Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Maagizo ya kinga yaliyoghairiwa: %1$s (matokeo mengine: %2$s). Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: %3$s. Maagizo ya kupunguza yaliyohifadhiwa: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Pochi %1$s haina sampuli halali ya mtaji kwa dakika 2. Mfiduo mpya umezuiwa. Baada ya dakika 15 biashara ya moja kwa moja inasimama ikiwa akaunti inaweza kuwa na mfiduo.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Ingizo la leja ya Kraken %1$s (%2$s) limehamisha %3$s %4$s. Mfiduo mpya umezuiwa hadi msimamizi athibitishe kiasi chake cha EUR. Baada ya dakika 15 biashara inasimama ikiwa akaunti inaweza kuwa na mfiduo.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Kusimamishwa kwa biashara mubashara kumefungwa. Maagizo yanayoendelea yanaghairiwa. Matokeo ya ughairi wa kinga yanasubiri. Nafasi zilizo wazi hazijulikani.</string>
+    <string name="alert_body_live_wallet_credential_changed">Anzisha upya kitekelezaji cha Kraken kwa pochi %1$s kabla hakijaweza kufanya biashara au kukamilisha malipo.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken iliripoti %1$s imetekelezwa kwa agizo %2$s, lakini matukio ya utekelezaji yanaonyesha %3$s. Inahifadhi dai lake kamili na kutoka kuzidi salio kunasubiri upatanisho.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken iliripoti %1$s imetekelezwa kwa agizo %2$s, lakini matukio ya utekelezaji yanaonyesha %3$s. Jumla iliyorekodiwa ni %4$s. Inahifadhi dai lake kamili na kutoka kuzidi salio kunasubiri upatanisho.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Agizo %1$s lina jumla ya mwisho ya utekelezaji isiyotumika. Inahifadhi dai lake kamili na kutoka kuzidi salio kunasubiri upatanisho.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken ilikubali agizo %1$s, lakini Snapper haikuweza kuhifadhi kitambulisho chake cha agizo la Kraken.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken iliripoti agizo la %1$s %2$s limetekelezwa zaidi ya dakika 10 zilizopita. Bado linatumia uwezo wa pochi ya moja kwa moja.</string>
+    <string name="alert_body_live_wallet_unsent_order">Agizo %1$s halikutumwa kamwe kwa Kraken, lakini kwa zaidi ya dakika 10 Snapper haikuweza kulimaliza. Sehemu yake ya pochi inabaki imezuiwa. Angalia kumbukumbu ya kitekelezaji cha Kraken na uanze upya. Ikiwa haisaidii, achilia agizo kwa live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Kughairi %1$s (%2$s) hali haijulikani: %3$s — uthibitisho wa soko unasubiri, usidhani agizo limeghairiwa</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s ina agizo hili, lakini kumbukumbu ya Snapper inapingana nalo, kwa hivyo Snapper hailisimamii. Angalia agizo kwenye soko.</string>
+    <string name="alert_body_portfolio_drift_detected">Mkengeuko wa kwingineko umegunduliwa kwenye %1$s kwa pochi %2$s baada ya kutolingana kamili %3$s mfululizo</string>
+    <string name="alert_body_portfolio_drift_resolved">Mkengeuko wa kwingineko umetatuliwa kwenye %1$s kwa pochi %2$s: upatanisho umelingana</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Mkengeuko wa kwingineko umetatuliwa kwenye %1$s kwa pochi %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s imeacha kujaribu kufunga upande mmoja wa jozi iliyovunjika, %2$s kwenye %3$s: %4$s. Upande uko wazi bila kinga. Opereta lazima aufunge.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s bado haiwezi kufunga upande mmoja wa jozi iliyovunjika, %2$s kwenye %3$s: %4$s. Upande uko wazi bila kinga. Snapper bado inajaribu.</string>
+    <string name="alert_body_strategy_close_refused">%1$s haikuweza kufunga %2$s kwenye %3$s: %4$s. Nafasi inaweza bado kuwa wazi.</string>
+    <string name="alert_body_strategy_stop_ended">Mpango wa %1$s kwa %2$s kwenye %3$s umemalizika bila kufunga nafasi: %4$s. Angalia nafasi, kisha weka stop mpya au ufunge kwa mkono.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Mpango wa %1$s kwa %2$s kwenye %3$s umemalizika bila kufunga nafasi. Angalia nafasi na kumbukumbu ya mpango, kisha weka stop mpya au ufunge kwa mkono.</string>
+    <string name="alert_body_strategy_stop_waiting">Mpango wa %1$s kwa %2$s kwenye %3$s bado hauwezi kufunga nafasi: %4$s. Snapper inajaribu tena wakati bei iko nje ya stop. Angalia nafasi na vikomo, au ufunge kwa mkono.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Agizo lililohifadhiwa wakati wa kusimamishwa limeghairiwa</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Sasisho la ulinzi wa kusimamisha biashara mubashara</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Mtaji wa akaunti ya moja kwa moja haujulikani</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Ufadhili wa akaunti ya moja kwa moja unahitaji uthibitisho</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Biashara ya moja kwa moja imesimamishwa</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Kitambulisho cha pochi ya Kraken kimebadilika</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Kutoka kwenye pochi ya moja kwa moja kumezuiliwa</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Kitambulisho cha agizo la Kraken hakikuweza kuhifadhiwa</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Agizo la pochi ya moja kwa moja halijakamilishwa</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Agizo la Kraken ambalo halijatumwa bado linazuia nafasi ya pochi</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Hali ya kughairi agizo haijulikani</string>
+    <string name="alert_title_order_manual_check" formatted="false">Agizo linahitaji ukaguzi wa mkono</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Mkengeuko wa kwingineko umegunduliwa</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Mkengeuko wa kwingineko umetatuliwa</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Kufunga mkakati kumekataliwa</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop imekamilika</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop inasubiri</string>
 </resources>
