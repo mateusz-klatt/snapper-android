@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Τα πορτοφόλια δεν είναι διαθέσιμα</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Το πεδίο πορτοφολιού απαιτεί επιλεγμένο χειριστή.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Αμφίσημη απόκριση του ανταλλακτηρίου</string>
+    <string name="alert_argument_reason_matched" formatted="false">ταυτισμένο</string>
     <string name="alert_argument_reason_unknown" formatted="false">Άγνωστη αιτία</string>
     <string name="alert_argument_side_buy" formatted="false">ΑΓΟΡΑ</string>
     <string name="alert_argument_side_sell" formatted="false">ΠΩΛΗΣΗ</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">κανένα επιβεβαιωμένο</string>
     <string name="alert_argument_halt_pending" formatted="false">σε εκκρεμότητα</string>
     <string name="alert_argument_halt_unknown" formatted="false">άγνωστο</string>
+    <string name="alert_argument_halt_more_count">(+%1$s ακόμη)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Η προηγουμένως διατηρημένη εντολή μείωσης %1$s %2$s (%3$s) ακυρώθηκε κατά τη διακοπή (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Η προηγουμένως διατηρημένη εντολή μείωσης %1$s %2$s reduce-only (%3$s) ακυρώθηκε κατά τη διακοπή (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Ακυρωμένες προστατευτικές εντολές: %1$s. Το απόθεμα στο ανταλλακτήριο ή τα τελικά αποτελέσματα ακύρωσης παραμένουν άγνωστα. Ανοιχτές θέσεις: %2$s.</string>
@@ -657,7 +659,7 @@
     <string name="alert_body_strategy_close_refused">Η %1$s δεν μπόρεσε να κλείσει το %2$s στο %3$s: %4$s. Η θέση ενδέχεται να είναι ακόμη ανοιχτή.</string>
     <string name="alert_body_strategy_stop_ended">Το πλάνο %1$s για %2$s στο %3$s ολοκληρώθηκε χωρίς να κλείσει τη θέση: %4$s. Ελέγξτε τη θέση και ορίστε νέο stop ή κλείστε την χειροκίνητα.</string>
     <string name="alert_body_strategy_stop_ended_durable">Το πλάνο %1$s για %2$s στο %3$s ολοκληρώθηκε χωρίς να κλείσει τη θέση. Ελέγξτε τη θέση και το αρχείο καταγραφής του πλάνου και ορίστε νέο stop ή κλείστε την χειροκίνητα.</string>
-    <string name="alert_body_strategy_stop_waiting">Το πλάνο %1$s για %2$s στο %3$s δεν μπορεί ακόμη να κλείσει τη θέση: %4$s. Το Snapper προσπαθεί ξανά όσο η τιμή υπερβαίνει το stop. Ελέγξτε τη θέση και τα όρια ή κλείστε την χειροκίνητα.</string>
+    <string name="alert_body_strategy_stop_waiting">Το πλάνο %1$s για %2$s στο %3$s δεν μπορεί ακόμη να κλείσει τη θέση: %4$s. Το Snapper προσπαθεί ξανά όσο η τιμή παραμένει πέρα από το stop. Ελέγξτε τη θέση και τα όρια ή κλείστε την χειροκίνητα.</string>
     <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Η διατηρημένη εντολή διακοπής ακυρώθηκε</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Ενημέρωση προστασίας διακοπής ζωντανών συναλλαγών</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Άγνωστα ίδια κεφάλαια ζωντανού λογαριασμού</string>

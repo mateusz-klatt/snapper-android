@@ -535,6 +535,7 @@
     <string name="device_rules_no_wallets" formatted="false">Carteiras indisponíveis</string>
     <string name="device_rule_wallet_scope_help" formatted="false">O escopo de carteira exige um operador selecionado.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Resposta ambígua da exchange</string>
+    <string name="alert_argument_reason_matched" formatted="false">correspondente</string>
     <string name="alert_argument_reason_unknown" formatted="false">Motivo desconhecido</string>
     <string name="alert_argument_side_buy" formatted="false">COMPRA</string>
     <string name="alert_argument_side_sell" formatted="false">VENDA</string>
@@ -630,6 +631,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">nenhuma confirmada</string>
     <string name="alert_argument_halt_pending" formatted="false">pendente</string>
     <string name="alert_argument_halt_unknown" formatted="false">desconhecido</string>
+    <string name="alert_argument_halt_more_count">(+%1$s mais)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">A ordem redutora mantida anteriormente %1$s %2$s (%3$s) foi cancelada durante a parada ao vivo (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">A ordem redutora mantida anteriormente %1$s %2$s reduce-only (%3$s) foi cancelada durante a parada ao vivo (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Ordens protetivas canceladas: %1$s. O saldo na corretora ou os resultados finais de cancelamento permanecem desconhecidos. Posições abertas: %2$s.</string>

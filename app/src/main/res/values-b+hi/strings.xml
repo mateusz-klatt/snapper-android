@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">वॉलेट उपलब्ध नहीं हैं</string>
     <string name="device_rule_wallet_scope_help" formatted="false">वॉलेट स्कोप के लिए चुना हुआ ऑपरेटर जरूरी है।</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">एक्सचेंज से अस्पष्ट प्रतिक्रिया</string>
+    <string name="alert_argument_reason_matched" formatted="false">मेल खाता है</string>
     <string name="alert_argument_reason_unknown" formatted="false">अज्ञात कारण</string>
     <string name="alert_argument_side_buy" formatted="false">खरीद</string>
     <string name="alert_argument_side_sell" formatted="false">बिक्री</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">कोई पुष्ट नहीं</string>
     <string name="alert_argument_halt_pending" formatted="false">लंबित</string>
     <string name="alert_argument_halt_unknown" formatted="false">अज्ञात</string>
+    <string name="alert_argument_halt_more_count">(+%1$s और)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">पहले रखा गया घटाने वाला ऑर्डर %1$s %2$s (%3$s) लाइव हॉल्ट के दौरान रद्द कर दिया गया (%4$s)।</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">पहले रखा गया घटाने वाला ऑर्डर %1$s %2$s reduce-only (%3$s) लाइव हॉल्ट के दौरान रद्द कर दिया गया (%4$s)।</string>
     <string name="alert_body_live_halt_protection_incomplete">रद्द किए गए सुरक्षात्मक ऑर्डर: %1$s। एक्सचेंज बैलेंस या अंतिम रद्दीकरण परिणाम अभी भी अज्ञात हैं। खुली पोज़िशन: %2$s।</string>

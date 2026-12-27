@@ -537,6 +537,7 @@
     <string name="device_rules_no_wallets" formatted="false">Wallets unavailable</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Wallet scope requires a selected operator.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Ambiguous exchange response</string>
+    <string name="alert_argument_reason_matched" formatted="false">matched</string>
     <string name="alert_argument_reason_unknown" formatted="false">Unknown reason</string>
     <string name="alert_argument_side_buy" formatted="false">BUY</string>
     <string name="alert_argument_side_sell" formatted="false">SELL</string>
@@ -632,6 +633,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">none confirmed</string>
     <string name="alert_argument_halt_pending" formatted="false">pending</string>
     <string name="alert_argument_halt_unknown" formatted="false">unknown</string>
+    <string name="alert_argument_halt_more_count">(+%1$s more)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Previously kept reducing order %1$s %2$s (%3$s) was cancelled during the live halt (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Previously kept reducing order %1$s %2$s reduce-only (%3$s) was cancelled during the live halt (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Cancelled protective orders: %1$s. Venue inventory or final cancel outcomes remain unknown. Open positions: %2$s.</string>

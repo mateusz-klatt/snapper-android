@@ -533,6 +533,7 @@
     <string name="device_rules_no_wallets" formatted="false">ウォレットを利用できません</string>
     <string name="device_rule_wallet_scope_help" formatted="false">ウォレット範囲を使用するには、オペレーターの選択が必要です。</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">取引所からの応答が曖昧</string>
+    <string name="alert_argument_reason_matched" formatted="false">一致</string>
     <string name="alert_argument_reason_unknown" formatted="false">理由不明</string>
     <string name="alert_argument_side_buy" formatted="false">買い</string>
     <string name="alert_argument_side_sell" formatted="false">売り</string>
@@ -628,6 +629,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">確認済みなし</string>
     <string name="alert_argument_halt_pending" formatted="false">保留中</string>
     <string name="alert_argument_halt_unknown" formatted="false">不明</string>
+    <string name="alert_argument_halt_more_count">(他 +%1$s 件)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">維持されていた縮小注文 %1$s %2$s（%3$s）はライブ停止中にキャンセルされました（%4$s）。</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">維持されていた縮小注文 %1$s %2$s reduce-only（%3$s）はライブ停止中にキャンセルされました（%4$s）。</string>
     <string name="alert_body_live_halt_protection_incomplete">キャンセル済みの保護注文: %1$s。取引所の残高または最終的なキャンセル結果は不明のままです。保有ポジション: %2$s。</string>
@@ -656,7 +658,7 @@
     <string name="alert_body_strategy_close_refused">%1$s は %2$s（%3$s）を決済できませんでした: %4$s。ポジションが未決済の可能性があります。</string>
     <string name="alert_body_strategy_stop_ended">%1$s プラン（%2$s / %3$s）はポジションを決済せずに終了しました: %4$s。ポジションを確認し、新しいストップを設定するか手動で決済してください。</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s プラン（%2$s / %3$s）はポジションを決済せずに終了しました。ポジションとプランのログを確認し、新しいストップを設定するか手動で決済してください。</string>
-    <string name="alert_body_strategy_stop_waiting">%1$s プラン（%2$s / %3$s）はまだポジションを決済できません: %4$s。価格がストップを超えている間、Snapper は再試行します。ポジションと制限を確認するか手動で決済してください。</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s プラン（%2$s / %3$s）はまだポジションを決済できません: %4$s。価格がストップ水準の外側にある間、Snapper は再試行します。ポジションと制限を確認するか手動で決済してください。</string>
     <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">ライブ停止中に維持された注文がキャンセルされました</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">ライブ停止保護の更新</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">ライブ口座の純資産が不明です</string>

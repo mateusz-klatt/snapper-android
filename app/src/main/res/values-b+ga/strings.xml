@@ -537,6 +537,7 @@
     <string name="device_rules_no_wallets" formatted="false">Níl sparáin ar fáil</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Teastaíonn oibreoir roghnaithe ó raon feidhme Sparáin.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Freagra débhríoch ón malartán</string>
+    <string name="alert_argument_reason_matched" formatted="false">comhoiriúnaithe</string>
     <string name="alert_argument_reason_unknown" formatted="false">Cúis anaithnid</string>
     <string name="alert_argument_side_buy" formatted="false">CEANNACH</string>
     <string name="alert_argument_side_sell" formatted="false">DÍOL</string>
@@ -632,6 +633,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">ceann ar bith deimhnithe</string>
     <string name="alert_argument_halt_pending" formatted="false">ar feitheamh</string>
     <string name="alert_argument_halt_unknown" formatted="false">anaithnid</string>
+    <string name="alert_argument_halt_more_count">(+%1$s eile)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Cuireadh an t-ordú laghdaithe %1$s %2$s (%3$s) a coinníodh roimhe seo ar ceal le linn an stoptha bheo (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Cuireadh an t-ordú laghdaithe %1$s %2$s reduce-only (%3$s) a coinníodh roimhe seo ar ceal le linn an stoptha bheo (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Orduithe cosanta curtha ar ceal: %1$s. Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: %2$s.</string>

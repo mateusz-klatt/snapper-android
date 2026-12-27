@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Hindi magagamit ang mga pitaka</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Nangangailangan ng napiling tagapagpatakbo ang saklaw ng pitaka.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Malabong tugon ng palitan</string>
+    <string name="alert_argument_reason_matched" formatted="false">tugma</string>
     <string name="alert_argument_reason_unknown" formatted="false">Hindi kilalang dahilan</string>
     <string name="alert_argument_side_buy" formatted="false">PAGBILI</string>
     <string name="alert_argument_side_sell" formatted="false">PAGBEBENTA</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">walang nakumpirma</string>
     <string name="alert_argument_halt_pending" formatted="false">nakabinbin</string>
     <string name="alert_argument_halt_unknown" formatted="false">hindi alam</string>
+    <string name="alert_argument_halt_more_count">(+%1$s pa)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Kinansela ang dating pinanatiling reducing order na %1$s %2$s (%3$s) sa panahon ng live halt (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Kinansela ang dating pinanatiling reducing order na %1$s %2$s reduce-only (%3$s) sa panahon ng live halt (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Mga kinanselang protective order: %1$s. Hindi pa rin alam ang imbentaryo sa exchange o ang pinal na resulta ng pagkansela. Mga bukas na posisyon: %2$s.</string>

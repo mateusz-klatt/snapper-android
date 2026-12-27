@@ -535,6 +535,7 @@
     <string name="device_rules_no_wallets" formatted="false">Novčanici nisu dostupni</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Opseg novčanika zahteva izabranog operatera.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Nejasan odgovor berze</string>
+    <string name="alert_argument_reason_matched" formatted="false">usklađeno</string>
     <string name="alert_argument_reason_unknown" formatted="false">Nepoznat razlog</string>
     <string name="alert_argument_side_buy" formatted="false">KUPOVINA</string>
     <string name="alert_argument_side_sell" formatted="false">PRODAJA</string>
@@ -630,6 +631,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">nijedan potvrđen</string>
     <string name="alert_argument_halt_pending" formatted="false">na čekanju</string>
     <string name="alert_argument_halt_unknown" formatted="false">nepoznato</string>
+    <string name="alert_argument_halt_more_count">(+%1$s više)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Prethodno zadržani reducirajući nalog %1$s %2$s (%3$s) otkazan je tokom zaustavljanja uživo (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Prethodno zadržani reducirajući nalog %1$s %2$s reduce-only (%3$s) otkazan je tokom zaustavljanja uživo (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Otkazani zaštitni nalozi: %1$s. Stanje na berzi ili konačni ishodi otkazivanja ostaju nepoznati. Otvorene pozicije: %2$s.</string>

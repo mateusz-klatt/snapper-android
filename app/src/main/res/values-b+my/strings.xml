@@ -533,6 +533,7 @@
     <string name="device_rules_no_wallets" formatted="false">ဝေါလက်များ မရရှိနိုင်ပါ</string>
     <string name="device_rule_wallet_scope_help" formatted="false">ဝေါလက်အကျုံးဝင်မှုအတွက် လုပ်ဆောင်သူ ရွေးထားရန် လိုအပ်သည်။</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">အိတ်ချိန်း၏ မရှင်းလင်းသော တုံ့ပြန်ချက်</string>
+    <string name="alert_argument_reason_matched" formatted="false">ကိုက်ညီသည်</string>
     <string name="alert_argument_reason_unknown" formatted="false">မသိရသော အကြောင်းရင်း</string>
     <string name="alert_argument_side_buy" formatted="false">ဝယ်</string>
     <string name="alert_argument_side_sell" formatted="false">ရောင်း</string>
@@ -628,6 +629,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">အတည်ပြုပြီး မရှိပါ</string>
     <string name="alert_argument_halt_pending" formatted="false">စောင့်ဆိုင်းဆဲ</string>
     <string name="alert_argument_halt_unknown" formatted="false">မသိရပါ</string>
+    <string name="alert_argument_halt_more_count">(နောက်ထပ် +%1$s)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">ယခင်ထိန်းသိမ်းထားသော လျှော့ချရေးအော်ဒါ %1$s %2$s (%3$s) ကို တိုက်ရိုက်ရပ်တန့်ချိန်အတွင်း ပယ်ဖျက်ခဲ့သည် (%4$s)။</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">ယခင်ထိန်းသိမ်းထားသော လျှော့ချရေးအော်ဒါ %1$s %2$s reduce-only (%3$s) ကို တိုက်ရိုက်ရပ်တန့်ချိန်အတွင်း ပယ်ဖျက်ခဲ့သည် (%4$s)။</string>
     <string name="alert_body_live_halt_protection_incomplete">ပယ်ဖျက်ပြီး အကာအကွယ်အော်ဒါများ: %1$s။ ပလက်ဖောင်းလက်ကျန် သို့မဟုတ် နောက်ဆုံးပယ်ဖျက်မှုရလဒ်များကို မသိရသေးပါ။ ဖွင့်ထားသော ပိုဇီရှင်များ: %2$s။</string>

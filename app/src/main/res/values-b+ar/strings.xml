@@ -538,6 +538,7 @@
     <string name="device_rules_no_wallets" formatted="false">المحافظ غير متاحة</string>
     <string name="device_rule_wallet_scope_help" formatted="false">يتطلب نطاق المحفظة اختيار مشغل.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">استجابة ملتبسة من البورصة</string>
+    <string name="alert_argument_reason_matched" formatted="false">متطابق</string>
     <string name="alert_argument_reason_unknown" formatted="false">سبب غير معروف</string>
     <string name="alert_argument_side_buy" formatted="false">شراء</string>
     <string name="alert_argument_side_sell" formatted="false">بيع</string>
@@ -633,6 +634,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">لا يوجد شيء مؤكد</string>
     <string name="alert_argument_halt_pending" formatted="false">قيد الانتظار</string>
     <string name="alert_argument_halt_unknown" formatted="false">غير معروف</string>
+    <string name="alert_argument_halt_more_count">(+%1$s أخرى)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">تم إلغاء أمر التقليص المحتفظ به سابقًا %1$s %2$s (%3$s) أثناء إيقاف التداول المباشر (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">تم إلغاء أمر التقليص المحتفظ به سابقًا %1$s %2$s reduce-only (%3$s) أثناء إيقاف التداول المباشر (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">أوامر الحماية الملغاة: %1$s. لا يزال رصيد المنصة أو النتائج النهائية للإلغاء غير معروفين. المراكز المفتوحة: %2$s.</string>
@@ -661,7 +663,7 @@
     <string name="alert_body_strategy_close_refused">تعذر على %1$s إغلاق %2$s على %3$s: %4$s. قد يظل المركز مفتوحًا.</string>
     <string name="alert_body_strategy_stop_ended">انتهت خطة %1$s الخاصة بـ %2$s على %3$s دون إغلاق المركز: %4$s. تحقق من المركز ثم عيّن إيقافًا جديدًا أو أغلقه يدويًا.</string>
     <string name="alert_body_strategy_stop_ended_durable">انتهت خطة %1$s الخاصة بـ %2$s على %3$s دون إغلاق المركز. تحقق من المركز وسجل الخطة ثم عيّن إيقافًا جديدًا أو أغلقه يدويًا.</string>
-    <string name="alert_body_strategy_stop_waiting">لا يمكن لخطة %1$s الخاصة بـ %2$s على %3$s إغلاق المركز بعد: %4$s. يعاود Snapper المحاولة طالما تجاوز السعر حد الإيقاف. تحقق من المركز والحدود أو أغلقه يدويًا.</string>
+    <string name="alert_body_strategy_stop_waiting">لا يمكن لخطة %1$s الخاصة بـ %2$s على %3$s إغلاق المركز بعد: %4$s. يعاود Snapper المحاولة طالما بقي السعر خارج حد الإيقاف. تحقق من المركز والحدود أو أغلقه يدويًا.</string>
     <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">تم إلغاء الأمر المحتفظ به أثناء إيقاف التداول المباشر</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">تحديث حماية إيقاف التداول المباشر</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">صافي قيمة الحساب المباشر غير معروف</string>

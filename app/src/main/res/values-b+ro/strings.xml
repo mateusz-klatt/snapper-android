@@ -535,6 +535,7 @@
     <string name="device_rules_no_wallets" formatted="false">Portofele indisponibile</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Domeniul Portofel necesită un operator selectat.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Răspuns ambiguu al bursei</string>
+    <string name="alert_argument_reason_matched" formatted="false">concordant</string>
     <string name="alert_argument_reason_unknown" formatted="false">Motiv necunoscut</string>
     <string name="alert_argument_side_buy" formatted="false">CUMPĂRARE</string>
     <string name="alert_argument_side_sell" formatted="false">VÂNZARE</string>
@@ -630,6 +631,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">niciunul confirmat</string>
     <string name="alert_argument_halt_pending" formatted="false">în așteptare</string>
     <string name="alert_argument_halt_unknown" formatted="false">necunoscut</string>
+    <string name="alert_argument_halt_more_count">(+%1$s în plus)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Ordinul de reducere păstrat anterior %1$s %2$s (%3$s) a fost anulat în timpul opririi live (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Ordinul de reducere păstrat anterior %1$s %2$s reduce-only (%3$s) a fost anulat în timpul opririi live (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Ordine de protecție anulate: %1$s. Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: %2$s.</string>

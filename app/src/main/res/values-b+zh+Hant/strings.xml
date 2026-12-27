@@ -533,6 +533,7 @@
     <string name="device_rules_no_wallets" formatted="false">錢包無法使用</string>
     <string name="device_rule_wallet_scope_help" formatted="false">錢包範圍需要先選擇操作員。</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">交易所回應含義不明確</string>
+    <string name="alert_argument_reason_matched" formatted="false">已匹配</string>
     <string name="alert_argument_reason_unknown" formatted="false">未知原因</string>
     <string name="alert_argument_side_buy" formatted="false">買入</string>
     <string name="alert_argument_side_sell" formatted="false">賣出</string>
@@ -628,6 +629,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">無已確認項</string>
     <string name="alert_argument_halt_pending" formatted="false">待處理</string>
     <string name="alert_argument_halt_unknown" formatted="false">未知</string>
+    <string name="alert_argument_halt_more_count">(另有 +%1$s 項)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">先前保留的減倉訂單 %1$s %2$s（%3$s）已在實盤停機期間取消（%4$s）。</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">先前保留的減倉訂單 %1$s %2$s reduce-only（%3$s）已在實盤停機期間取消（%4$s）。</string>
     <string name="alert_body_live_halt_protection_incomplete">已撤銷的保護性訂單：%1$s。交易所持倉或最終撤單結果仍未知。目前持倉：%2$s。</string>
@@ -656,7 +658,7 @@
     <string name="alert_body_strategy_close_refused">%1$s 無法平倉 %2$s（位於 %3$s）：%4$s。該持倉可能仍處於開啟狀態。</string>
     <string name="alert_body_strategy_stop_ended">%1$s 計畫（針對 %2$s，位於 %3$s）已結束但未平倉：%4$s。請檢查持倉，然後重新設定停損或手動平倉。</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s 計畫（針對 %2$s，位於 %3$s）已結束但未平倉。請檢查持倉與計畫日誌，然後重新設定停損或手動平倉。</string>
-    <string name="alert_body_strategy_stop_waiting">%1$s 計畫（針對 %2$s，位於 %3$s）暫無法平倉：%4$s。只要價格越過停損線，Snapper 會持續重試。請檢查持倉與限額，或手動平倉。</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s 計畫（針對 %2$s，位於 %3$s）暫無法平倉：%4$s。只要價格仍處於停損觸發區間，Snapper 會持續重試。請檢查持倉與限額，或手動平倉。</string>
     <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">實盤停機期間保留的訂單已取消</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">實盤停機保護更新</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">實盤帳戶淨值未知</string>

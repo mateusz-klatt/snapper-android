@@ -116,6 +116,10 @@ class AlertTextTest {
             R.string.alert_title_order_manual_check to "Sprawdź ręcznie",
             R.string.alert_body_order_manual_check to "%1\$s %2\$s %3\$s na %4\$s",
             R.string.alert_argument_side_buy to "KUPNO",
+            R.string.alert_argument_halt_more_count to "(+%1\$s więcej)",
+            R.string.alert_title_portfolio_drift_resolved to "Odchylenie ustąpiło",
+            R.string.alert_body_portfolio_drift_resolved_reason to "Odchylenie na %1\$s (%2\$s): %3\$s",
+            R.string.alert_argument_reason_matched to "zgodne",
         )
         assertEquals(
             AlertText("Handel na żywo zatrzymany", "Zatrzymano."),
@@ -158,6 +162,30 @@ class AlertTextTest {
                     titleLocKey = "alerts.title.order_manual_check",
                     bodyLocKey = "alerts.body.order_manual_check",
                     bodyLocArgs = listOf("BUY", "0.5", "BTC-EUR", "kraken"),
+                ),
+                resources::getValue,
+            ),
+        )
+        assertEquals(
+            AlertText("Aktualizacja ochrony", "Anulowane: BTC-EUR limit (o1) (+3 więcej) (w toku). Pozycje: (+2 więcej)."),
+            resolveAlertText(
+                source.copy(
+                    alertType = "live_halt_latched",
+                    titleLocKey = "alerts.title.live_halt_protection_update",
+                    bodyLocKey = "alerts.body.live_halt_protection_partial",
+                    bodyLocArgs = listOf("BTC-EUR limit (o1) (+3 more)", "pending", "(+2 more)"),
+                ),
+                resources::getValue,
+            ),
+        )
+        assertEquals(
+            AlertText("Odchylenie ustąpiło", "Odchylenie na Kraken (w-1): zgodne"),
+            resolveAlertText(
+                source.copy(
+                    alertType = "drift",
+                    titleLocKey = "alerts.title.portfolio_drift_resolved",
+                    bodyLocKey = "alerts.body.portfolio_drift_resolved_reason",
+                    bodyLocArgs = listOf("Kraken", "w-1", "matched"),
                 ),
                 resources::getValue,
             ),

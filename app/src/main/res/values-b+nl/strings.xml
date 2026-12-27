@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Wallets niet beschikbaar</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Voor walletbereik is een geselecteerde operator vereist.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Dubbelzinnig antwoord van de beurs</string>
+    <string name="alert_argument_reason_matched" formatted="false">overeenkomend</string>
     <string name="alert_argument_reason_unknown" formatted="false">Onbekende reden</string>
     <string name="alert_argument_side_buy" formatted="false">KOOP</string>
     <string name="alert_argument_side_sell" formatted="false">VERKOOP</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">geen bevestigd</string>
     <string name="alert_argument_halt_pending" formatted="false">in behandeling</string>
     <string name="alert_argument_halt_unknown" formatted="false">onbekend</string>
+    <string name="alert_argument_halt_more_count">(+%1$s meer)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Eerder behouden reducerende order %1$s %2$s (%3$s) is geannuleerd tijdens de live-stop (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Eerder behouden reducerende order %1$s %2$s reduce-only (%3$s) is geannuleerd tijdens de live-stop (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Geannuleerde beschermende orders: %1$s. Beursvoorraad of definitieve annuleringsuitkomsten blijven onbekend. Open posities: %2$s.</string>

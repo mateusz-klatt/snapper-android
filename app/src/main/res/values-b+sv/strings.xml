@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Plånböcker inte tillgängliga</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Plånbok kräver att en operatör har valts.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Tvetydigt svar från börsen</string>
+    <string name="alert_argument_reason_matched" formatted="false">matchad</string>
     <string name="alert_argument_reason_unknown" formatted="false">Okänd orsak</string>
     <string name="alert_argument_side_buy" formatted="false">KÖP</string>
     <string name="alert_argument_side_sell" formatted="false">FÖRSÄLJNING</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">inga bekräftade</string>
     <string name="alert_argument_halt_pending" formatted="false">väntande</string>
     <string name="alert_argument_halt_unknown" formatted="false">okänt</string>
+    <string name="alert_argument_halt_more_count">(+%1$s till)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Tidigare behållen reducerande order %1$s %2$s (%3$s) avbröts under livestoppet (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Tidigare behållen reducerande order %1$s %2$s reduce-only (%3$s) avbröts under livestoppet (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Avbrutna skyddsordrar: %1$s. Börsens saldo eller slutliga avbokningsresultat är fortfarande okända. Öppna positioner: %2$s.</string>

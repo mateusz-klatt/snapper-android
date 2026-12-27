@@ -17,6 +17,9 @@ private val reasonLabels = mapOf(
     "unknown reason" to R.string.alert_argument_reason_unknown,
     "ambiguous venue response" to R.string.alert_argument_reason_ambiguous,
 )
+private val driftReasonLabels = mapOf(
+    "matched" to R.string.alert_argument_reason_matched,
+)
 private val statusLabels = mapOf(
     "healthy" to R.string.alert_argument_status_healthy,
     "warning" to R.string.alert_argument_status_warning,
@@ -28,9 +31,11 @@ private val haltLabels = mapOf(
     "pending" to R.string.alert_argument_halt_pending,
     "unknown" to R.string.alert_argument_halt_unknown,
 )
+private val haltRemainderPattern = Regex("""^(?:([\s\S]*) )?\(\+(\d+) more\)$""")
 private val orderSide = mapOf(0 to sideLabels)
 private val orderSideAndReason = orderSide + (3 to reasonLabels)
 private val cancelReason = mapOf(2 to reasonLabels)
+private val driftResolvedReason = mapOf(2 to driftReasonLabels)
 private val haltSlotsZeroOne = mapOf(0 to haltLabels, 1 to haltLabels)
 private val haltSlotsOneTwo = mapOf(1 to haltLabels, 2 to haltLabels)
 
@@ -38,6 +43,7 @@ private data class AlertTemplate(
     val resource: Int,
     val argumentCount: Int = 0,
     val localizedArguments: Map<Int, Map<String, Int>> = emptyMap(),
+    val haltListSlots: Set<Int> = emptySet(),
 )
 
 private val titleTemplates = mapOf(
@@ -78,12 +84,12 @@ private val bodyTemplates = mapOf(
     "alerts.body.margin_warning" to AlertTemplate(R.string.alert_body_margin_warning, 4, orderSideAndReason),
     "alerts.body.critical_system_error" to AlertTemplate(R.string.alert_body_critical_system_error, 4, mapOf(2 to statusLabels)),
     "alerts.body.live_trading_stopped" to AlertTemplate(R.string.alert_body_live_trading_stopped),
-    "alerts.body.live_halt_protection_known" to AlertTemplate(R.string.alert_body_live_halt_protection_known, 2, haltSlotsZeroOne),
-    "alerts.body.live_halt_protection_known_kept" to AlertTemplate(R.string.alert_body_live_halt_protection_known_kept, 3, haltSlotsZeroOne),
-    "alerts.body.live_halt_protection_incomplete" to AlertTemplate(R.string.alert_body_live_halt_protection_incomplete, 2, haltSlotsZeroOne),
-    "alerts.body.live_halt_protection_incomplete_kept" to AlertTemplate(R.string.alert_body_live_halt_protection_incomplete_kept, 3, haltSlotsZeroOne),
-    "alerts.body.live_halt_protection_partial" to AlertTemplate(R.string.alert_body_live_halt_protection_partial, 3, haltSlotsOneTwo),
-    "alerts.body.live_halt_protection_partial_kept" to AlertTemplate(R.string.alert_body_live_halt_protection_partial_kept, 4, haltSlotsOneTwo),
+    "alerts.body.live_halt_protection_known" to AlertTemplate(R.string.alert_body_live_halt_protection_known, 2, haltSlotsZeroOne, setOf(0, 1)),
+    "alerts.body.live_halt_protection_known_kept" to AlertTemplate(R.string.alert_body_live_halt_protection_known_kept, 3, haltSlotsZeroOne, setOf(0, 1, 2)),
+    "alerts.body.live_halt_protection_incomplete" to AlertTemplate(R.string.alert_body_live_halt_protection_incomplete, 2, haltSlotsZeroOne, setOf(1)),
+    "alerts.body.live_halt_protection_incomplete_kept" to AlertTemplate(R.string.alert_body_live_halt_protection_incomplete_kept, 3, haltSlotsZeroOne, setOf(1, 2)),
+    "alerts.body.live_halt_protection_partial" to AlertTemplate(R.string.alert_body_live_halt_protection_partial, 3, haltSlotsOneTwo, setOf(0, 2)),
+    "alerts.body.live_halt_protection_partial_kept" to AlertTemplate(R.string.alert_body_live_halt_protection_partial_kept, 4, haltSlotsOneTwo, setOf(0, 2, 3)),
     "alerts.body.live_halt_kept_order_cancelled" to AlertTemplate(R.string.alert_body_live_halt_kept_order_cancelled, 4),
     "alerts.body.live_halt_kept_reduce_only_cancelled" to AlertTemplate(R.string.alert_body_live_halt_kept_reduce_only_cancelled, 4),
     "alerts.body.live_wallet_exits_held_back" to AlertTemplate(R.string.alert_body_live_wallet_exits_held_back, 3),
@@ -97,7 +103,7 @@ private val bodyTemplates = mapOf(
     "alerts.body.live_wallet_order_not_settled" to AlertTemplate(R.string.alert_body_live_wallet_order_not_settled, 2),
     "alerts.body.portfolio_drift_detected" to AlertTemplate(R.string.alert_body_portfolio_drift_detected, 3),
     "alerts.body.portfolio_drift_resolved" to AlertTemplate(R.string.alert_body_portfolio_drift_resolved, 2),
-    "alerts.body.portfolio_drift_resolved_reason" to AlertTemplate(R.string.alert_body_portfolio_drift_resolved_reason, 3),
+    "alerts.body.portfolio_drift_resolved_reason" to AlertTemplate(R.string.alert_body_portfolio_drift_resolved_reason, 3, driftResolvedReason),
     "alerts.body.strategy_close_refused" to AlertTemplate(R.string.alert_body_strategy_close_refused, 4),
     "alerts.body.strategy_close_pair_waiting" to AlertTemplate(R.string.alert_body_strategy_close_pair_waiting, 4),
     "alerts.body.strategy_close_pair_manual" to AlertTemplate(R.string.alert_body_strategy_close_pair_manual, 4),
@@ -111,12 +117,21 @@ internal fun resolveAlertText(alert: AlertDto, resource: (Int) -> String): Alert
     body = renderAlertField(alert.bodyLocKey?.let(bodyTemplates::get), alert.bodyLocArgs.orEmpty(), alert.body, resource),
 )
 
+private fun localizeHaltRemainder(value: String, resource: (Int) -> String): String {
+    val match = haltRemainderPattern.matchEntire(value) ?: return value
+    val prefix = match.groups[1]?.value
+    val count = match.groups[2]?.value ?: return value
+    val more = String.format(Locale.ROOT, resource(R.string.alert_argument_halt_more_count), count)
+    return if (prefix != null) "$prefix $more" else more
+}
+
 private fun renderAlertField(template: AlertTemplate?, arguments: List<String>, fallback: String, resource: (Int) -> String): String {
     if (template == null || arguments.size != template.argumentCount) return fallback
     val format = resource(template.resource)
     if (arguments.isEmpty()) return format
     val localized = arguments.mapIndexed { index, value ->
-        template.localizedArguments[index]?.get(value.lowercase(Locale.ROOT))?.let(resource) ?: value
+        val base = if (index in template.haltListSlots) localizeHaltRemainder(value, resource) else value
+        template.localizedArguments[index]?.get(base.lowercase(Locale.ROOT))?.let(resource) ?: base
     }
     return try {
         String.format(Locale.ROOT, format, *localized.toTypedArray())

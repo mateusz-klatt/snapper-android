@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Lommebøker utilgjengelige</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Lommebok-omfang krever en valgt operatør.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Tvetydig svar fra børsen</string>
+    <string name="alert_argument_reason_matched" formatted="false">samsvarende</string>
     <string name="alert_argument_reason_unknown" formatted="false">Ukjent årsak</string>
     <string name="alert_argument_side_buy" formatted="false">KJØP</string>
     <string name="alert_argument_side_sell" formatted="false">SALG</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">ingen bekreftet</string>
     <string name="alert_argument_halt_pending" formatted="false">venter</string>
     <string name="alert_argument_halt_unknown" formatted="false">ukjent</string>
+    <string name="alert_argument_halt_more_count">(+%1$s til)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Tidligere beholdt reduserende ordre %1$s %2$s (%3$s) ble kansellert under live-stoppen (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Tidligere beholdt reduserende ordre %1$s %2$s reduce-only (%3$s) ble kansellert under live-stoppen (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Kansellerte beskyttelsesordrer: %1$s. Børsbeholdning eller endelige kanselleringsresultater er fortsatt ukjente. Åpne posisjoner: %2$s.</string>

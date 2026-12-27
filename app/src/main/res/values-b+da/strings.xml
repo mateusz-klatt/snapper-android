@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Wallets ikke tilgængelige</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Wallet-område kræver en valgt operatør.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Tvetydigt svar fra børsen</string>
+    <string name="alert_argument_reason_matched" formatted="false">stemmende</string>
     <string name="alert_argument_reason_unknown" formatted="false">Ukendt årsag</string>
     <string name="alert_argument_side_buy" formatted="false">KØB</string>
     <string name="alert_argument_side_sell" formatted="false">SALG</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">ingen bekræftet</string>
     <string name="alert_argument_halt_pending" formatted="false">afventer</string>
     <string name="alert_argument_halt_unknown" formatted="false">ukendt</string>
+    <string name="alert_argument_halt_more_count">(+%1$s flere)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Tidligere beholdt reducerende ordre %1$s %2$s (%3$s) blev annulleret under live-stoppet (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Tidligere beholdt reducerende ordre %1$s %2$s reduce-only (%3$s) blev annulleret under live-stoppet (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Annullerede beskyttelsesordrer: %1$s. Børsbeholdning eller endelige annulleringsresultater er fortsat ukendte. Åbne positioner: %2$s.</string>

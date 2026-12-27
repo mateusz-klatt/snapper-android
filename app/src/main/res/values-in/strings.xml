@@ -533,6 +533,7 @@
     <string name="device_rules_no_wallets" formatted="false">Dompet tidak tersedia</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Cakupan dompet memerlukan operator yang dipilih.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Respons bursa ambigu</string>
+    <string name="alert_argument_reason_matched" formatted="false">cocok</string>
     <string name="alert_argument_reason_unknown" formatted="false">Alasan tidak diketahui</string>
     <string name="alert_argument_side_buy" formatted="false">BELI</string>
     <string name="alert_argument_side_sell" formatted="false">JUAL</string>
@@ -628,6 +629,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">tidak ada yang dikonfirmasi</string>
     <string name="alert_argument_halt_pending" formatted="false">tertunda</string>
     <string name="alert_argument_halt_unknown" formatted="false">tidak diketahui</string>
+    <string name="alert_argument_halt_more_count">(+%1$s lagi)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Pesanan pengurang yang sebelumnya dipertahankan %1$s %2$s (%3$s) dibatalkan selama penghentian live (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Pesanan pengurang yang sebelumnya dipertahankan %1$s %2$s reduce-only (%3$s) dibatalkan selama penghentian live (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Pesanan pelindung yang dibatalkan: %1$s. Saldo bursa atau hasil akhir pembatalan masih belum diketahui. Posisi terbuka: %2$s.</string>
@@ -656,7 +658,7 @@
     <string name="alert_body_strategy_close_refused">%1$s tidak dapat menutup %2$s di %3$s: %4$s. Posisi mungkin masih terbuka.</string>
     <string name="alert_body_strategy_stop_ended">Rencana %1$s untuk %2$s di %3$s telah berakhir tanpa menutup posisi: %4$s. Periksa posisi, lalu atur stop baru atau tutup secara manual.</string>
     <string name="alert_body_strategy_stop_ended_durable">Rencana %1$s untuk %2$s di %3$s telah berakhir tanpa menutup posisi. Periksa posisi dan log rencana, lalu atur stop baru atau tutup secara manual.</string>
-    <string name="alert_body_strategy_stop_waiting">Rencana %1$s untuk %2$s di %3$s belum dapat menutup posisi: %4$s. Snapper mencoba lagi selama harga melewati stop. Periksa posisi dan batasnya, atau tutup secara manual.</string>
+    <string name="alert_body_strategy_stop_waiting">Rencana %1$s untuk %2$s di %3$s belum dapat menutup posisi: %4$s. Snapper mencoba lagi selama harga berada melampaui batas stop. Periksa posisi dan batasnya, atau tutup secara manual.</string>
     <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Pesanan yang dipertahankan saat penghentian live dibatalkan</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Pembaruan perlindungan penghentian live</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Ekuitas akun live tidak diketahui</string>

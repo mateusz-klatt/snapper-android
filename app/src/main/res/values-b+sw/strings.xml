@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Pochi hazipatikani</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Wigo wa pochi unahitaji opereta aliyechaguliwa.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Jibu lisiloeleweka kutoka soko la ubadilishaji</string>
+    <string name="alert_argument_reason_matched" formatted="false">inalingana</string>
     <string name="alert_argument_reason_unknown" formatted="false">Sababu haijulikani</string>
     <string name="alert_argument_side_buy" formatted="false">UNUNUZI</string>
     <string name="alert_argument_side_sell" formatted="false">UUZAJI</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">hakuna iliyothibitishwa</string>
     <string name="alert_argument_halt_pending" formatted="false">inasubiri</string>
     <string name="alert_argument_halt_unknown" formatted="false">haijulikani</string>
+    <string name="alert_argument_halt_more_count">(+%1$s zaidi)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Agizo la kupunguza lililohifadhiwa awali %1$s %2$s (%3$s) limeghairiwa wakati wa kusimamishwa (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Agizo la kupunguza lililohifadhiwa awali %1$s %2$s reduce-only (%3$s) limeghairiwa wakati wa kusimamishwa (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Maagizo ya kinga yaliyoghairiwa: %1$s. Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: %2$s.</string>

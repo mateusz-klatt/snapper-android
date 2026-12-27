@@ -535,6 +535,7 @@
     <string name="device_rules_no_wallets" formatted="false">Maki nav pieejami</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Maka tvērumam ir nepieciešams izvēlēts operators.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Neviennozīmīga biržas atbilde</string>
+    <string name="alert_argument_reason_matched" formatted="false">sakrīt</string>
     <string name="alert_argument_reason_unknown" formatted="false">Nezināms iemesls</string>
     <string name="alert_argument_side_buy" formatted="false">PIRKŠANA</string>
     <string name="alert_argument_side_sell" formatted="false">PĀRDOŠANA</string>
@@ -630,6 +631,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">nav apstiprinātu</string>
     <string name="alert_argument_halt_pending" formatted="false">gaida</string>
     <string name="alert_argument_halt_unknown" formatted="false">nezināms</string>
+    <string name="alert_argument_halt_more_count">(vēl +%1$s)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Iepriekš paturētais samazinošais rīkojums %1$s %2$s (%3$s) tika atcelts apturēšanas laikā (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Iepriekš paturētais samazinošais rīkojums %1$s %2$s reduce-only (%3$s) tika atcelts apturēšanas laikā (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Atceltie aizsardzības rīkojumi: %1$s. Biržas atlikumi vai galīgie atcelšanas rezultāti joprojām nav zināmi. Atvērtās pozīcijas: %2$s.</string>

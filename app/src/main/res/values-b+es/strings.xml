@@ -535,6 +535,7 @@
     <string name="device_rules_no_wallets" formatted="false">Carteras no disponibles</string>
     <string name="device_rule_wallet_scope_help" formatted="false">El ámbito de cartera requiere un operador seleccionado.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Respuesta ambigua de la plataforma de intercambio</string>
+    <string name="alert_argument_reason_matched" formatted="false">coincidente</string>
     <string name="alert_argument_reason_unknown" formatted="false">Motivo desconocido</string>
     <string name="alert_argument_side_buy" formatted="false">COMPRA</string>
     <string name="alert_argument_side_sell" formatted="false">VENTA</string>
@@ -630,6 +631,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">ninguna confirmada</string>
     <string name="alert_argument_halt_pending" formatted="false">pendiente</string>
     <string name="alert_argument_halt_unknown" formatted="false">desconocido</string>
+    <string name="alert_argument_halt_more_count">(+%1$s más)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">La orden reductora conservada previamente %1$s %2$s (%3$s) fue cancelada durante la parada en vivo (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">La orden reductora conservada previamente %1$s %2$s reduce-only (%3$s) fue cancelada durante la parada en vivo (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Órdenes protectoras canceladas: %1$s. El inventario de la plataforma o los resultados finales de cancelación siguen siendo desconocidos. Posiciones abiertas: %2$s.</string>
@@ -658,7 +660,7 @@
     <string name="alert_body_strategy_close_refused">%1$s no pudo cerrar %2$s en %3$s: %4$s. La posición puede seguir abierta.</string>
     <string name="alert_body_strategy_stop_ended">El plan %1$s para %2$s en %3$s ha finalizado sin cerrar la posición: %4$s. Revise la posición y configure un nuevo stop o ciérrela manualmente.</string>
     <string name="alert_body_strategy_stop_ended_durable">El plan %1$s para %2$s en %3$s ha finalizado sin cerrar la posición. Revise la posición y el registro del plan, y configure un nuevo stop o ciérrela manualmente.</string>
-    <string name="alert_body_strategy_stop_waiting">El plan %1$s para %2$s en %3$s aún no puede cerrar la posición: %4$s. Snapper vuelve a intentarlo mientras el precio supere el stop. Revise la posición y los límites, o ciérrela manualmente.</string>
+    <string name="alert_body_strategy_stop_waiting">El plan %1$s para %2$s en %3$s aún no puede cerrar la posición: %4$s. Snapper vuelve a intentarlo mientras el precio permanezca más allá del stop. Revise la posición y los límites, o ciérrela manualmente.</string>
     <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Orden conservada en parada en vivo cancelada</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Actualización de protección tras parada en vivo</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Patrimonio de la cuenta en vivo desconocido</string>

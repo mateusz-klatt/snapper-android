@@ -536,6 +536,7 @@
     <string name="device_rules_no_wallets" formatted="false">Гаманці недоступні</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Область «Гаманець» вимагає вибраного оператора.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Неоднозначна відповідь біржі</string>
+    <string name="alert_argument_reason_matched" formatted="false">збігається</string>
     <string name="alert_argument_reason_unknown" formatted="false">Невідома причина</string>
     <string name="alert_argument_side_buy" formatted="false">КУПІВЛЯ</string>
     <string name="alert_argument_side_sell" formatted="false">ПРОДАЖ</string>
@@ -631,6 +632,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">немає підтверджених</string>
     <string name="alert_argument_halt_pending" formatted="false">очікується</string>
     <string name="alert_argument_halt_unknown" formatted="false">невідомо</string>
+    <string name="alert_argument_halt_more_count">(ще +%1$s)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Раніше збережений скорочувальний ордер %1$s %2$s (%3$s) було скасовано під час зупинки (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Раніше збережений скорочувальний ордер %1$s %2$s reduce-only (%3$s) було скасовано під час зупинки (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Скасовані захисні ордери: %1$s. Залишки на біржі або остаточні результати скасування залишаються невідомими. Відкриті позиції: %2$s.</string>

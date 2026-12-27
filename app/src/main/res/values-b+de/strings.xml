@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Wallets nicht verfügbar</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Der Wallet-Bereich erfordert einen ausgewählten Operator.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Mehrdeutige Antwort der Börse</string>
+    <string name="alert_argument_reason_matched" formatted="false">übereinstimmend</string>
     <string name="alert_argument_reason_unknown" formatted="false">Unbekannter Grund</string>
     <string name="alert_argument_side_buy" formatted="false">KAUF</string>
     <string name="alert_argument_side_sell" formatted="false">VERKAUF</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">keine bestätigt</string>
     <string name="alert_argument_halt_pending" formatted="false">ausstehend</string>
     <string name="alert_argument_halt_unknown" formatted="false">unbekannt</string>
+    <string name="alert_argument_halt_more_count">(+%1$s weitere)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Die zuvor beibehaltene reduzierende Order %1$s %2$s (%3$s) wurde während des Live-Stopps storniert (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Die zuvor beibehaltene reduzierende Order %1$s %2$s reduce-only (%3$s) wurde während des Live-Stopps storniert (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Stornierte Schutzorders: %1$s. Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: %2$s.</string>

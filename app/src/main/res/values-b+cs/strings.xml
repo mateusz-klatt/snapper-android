@@ -536,6 +536,7 @@
     <string name="device_rules_no_wallets" formatted="false">Peněženky nejsou dostupné</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Rozsah peněženky vyžaduje vybraného operátora.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Nejednoznačná odpověď burzy</string>
+    <string name="alert_argument_reason_matched" formatted="false">shodné</string>
     <string name="alert_argument_reason_unknown" formatted="false">Neznámý důvod</string>
     <string name="alert_argument_side_buy" formatted="false">NÁKUP</string>
     <string name="alert_argument_side_sell" formatted="false">PRODEJ</string>
@@ -631,6 +632,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">žádné potvrzené</string>
     <string name="alert_argument_halt_pending" formatted="false">čeká na vyřízení</string>
     <string name="alert_argument_halt_unknown" formatted="false">neznámé</string>
+    <string name="alert_argument_halt_more_count">(+%1$s dalších)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Dříve ponechaný redukční příkaz %1$s %2$s (%3$s) byl během zastavení obchodování zrušen (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Dříve ponechaný redukční příkaz %1$s %2$s reduce-only (%3$s) byl během zastavení obchodování zrušen (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Zrušené ochranné příkazy: %1$s. Stav na burze nebo konečné výsledky rušení zůstávají neznámé. Otevřené pozice: %2$s.</string>

@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Lompakot eivät ole saatavilla</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Lompakkokohde edellyttää valittua operaattoria.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Pörssin monitulkintainen vastaus</string>
+    <string name="alert_argument_reason_matched" formatted="false">täsmäävä</string>
     <string name="alert_argument_reason_unknown" formatted="false">Tuntematon syy</string>
     <string name="alert_argument_side_buy" formatted="false">OSTO</string>
     <string name="alert_argument_side_sell" formatted="false">MYYNTI</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">ei vahvistettuja</string>
     <string name="alert_argument_halt_pending" formatted="false">odottaa</string>
     <string name="alert_argument_halt_unknown" formatted="false">tuntematon</string>
+    <string name="alert_argument_halt_more_count">(+%1$s lisää)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Aiemmin säilytetty pienentävä toimeksianto %1$s %2$s (%3$s) peruutettiin live-pysäytyksen aikana (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Aiemmin säilytetty pienentävä toimeksianto %1$s %2$s reduce-only (%3$s) peruutettiin live-pysäytyksen aikana (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Peruutetut suojatoimeksiannot: %1$s. Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: %2$s.</string>

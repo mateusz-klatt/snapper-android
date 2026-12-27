@@ -533,6 +533,7 @@
     <string name="device_rules_no_wallets" formatted="false">钱包不可用</string>
     <string name="device_rule_wallet_scope_help" formatted="false">钱包范围需要先选择运营方。</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">交易所响应含义不明确</string>
+    <string name="alert_argument_reason_matched" formatted="false">已匹配</string>
     <string name="alert_argument_reason_unknown" formatted="false">未知原因</string>
     <string name="alert_argument_side_buy" formatted="false">买入</string>
     <string name="alert_argument_side_sell" formatted="false">卖出</string>
@@ -628,6 +629,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">无已确认项</string>
     <string name="alert_argument_halt_pending" formatted="false">待处理</string>
     <string name="alert_argument_halt_unknown" formatted="false">未知</string>
+    <string name="alert_argument_halt_more_count">(另有 +%1$s 项)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">此前保留的减仓订单 %1$s %2$s（%3$s）已在实盘停机期间取消（%4$s）。</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">此前保留的减仓订单 %1$s %2$s reduce-only（%3$s）已在实盘停机期间取消（%4$s）。</string>
     <string name="alert_body_live_halt_protection_incomplete">已撤销的保护性订单：%1$s。交易所持仓或最终撤单结果仍未知。当前持仓：%2$s。</string>
@@ -656,7 +658,7 @@
     <string name="alert_body_strategy_close_refused">%1$s 无法平仓 %2$s（位于 %3$s）：%4$s。该持仓可能仍处于开启状态。</string>
     <string name="alert_body_strategy_stop_ended">%1$s 计划（针对 %2$s，位于 %3$s）已结束但未平仓：%4$s。请检查持仓，然后重新设置止损或手动平仓。</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s 计划（针对 %2$s，位于 %3$s）已结束但未平仓。请检查持仓与计划日志，然后重新设置止损或手动平仓。</string>
-    <string name="alert_body_strategy_stop_waiting">%1$s 计划（针对 %2$s，位于 %3$s）暂无法平仓：%4$s。只要价格越过止损线，Snapper 会持续重试。请检查持仓和限额，或手动平仓。</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s 计划（针对 %2$s，位于 %3$s）暂无法平仓：%4$s。只要价格仍处于止损触发区间，Snapper 会持续重试。请检查持仓和限额，或手动平仓。</string>
     <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">实盘停机期间保留的订单已取消</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">实盘停机保护更新</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">实盘账户净值未知</string>

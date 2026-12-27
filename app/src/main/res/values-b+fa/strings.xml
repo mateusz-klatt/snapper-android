@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">کیف پول‌ها در دسترس نیستند</string>
     <string name="device_rule_wallet_scope_help" formatted="false">دامنه کیف پول به اپراتور انتخاب‌شده نیاز دارد.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">پاسخ مبهم صرافی</string>
+    <string name="alert_argument_reason_matched" formatted="false">منطبق</string>
     <string name="alert_argument_reason_unknown" formatted="false">دلیل نامشخص</string>
     <string name="alert_argument_side_buy" formatted="false">خرید</string>
     <string name="alert_argument_side_sell" formatted="false">فروش</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">مورد تأییدشده‌ای نیست</string>
     <string name="alert_argument_halt_pending" formatted="false">در انتظار</string>
     <string name="alert_argument_halt_unknown" formatted="false">نامشخص</string>
+    <string name="alert_argument_halt_more_count">(+%1$s مورد دیگر)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">سفارش کاهشی نگه‌داشته‌شده قبلی %1$s %2$s (%3$s) در جریان توقف زنده لغو شد (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">سفارش کاهشی نگه‌داشته‌شده قبلی %1$s %2$s reduce-only (%3$s) در جریان توقف زنده لغو شد (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">سفارش‌های حفاظتی لغوشده: %1$s. موجودی صرافی یا نتایج نهایی لغو همچنان نامشخص است. موقعیت‌های باز: %2$s.</string>

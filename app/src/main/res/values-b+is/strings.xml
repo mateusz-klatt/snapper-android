@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Veski ekki tiltæk</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Umfangið Veski krefst valins rekstraraðila.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Óljóst svar kauphallar</string>
+    <string name="alert_argument_reason_matched" formatted="false">samræmt</string>
     <string name="alert_argument_reason_unknown" formatted="false">Óþekkt ástæða</string>
     <string name="alert_argument_side_buy" formatted="false">KAUP</string>
     <string name="alert_argument_side_sell" formatted="false">SALA</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">ekkert staðfest</string>
     <string name="alert_argument_halt_pending" formatted="false">í bið</string>
     <string name="alert_argument_halt_unknown" formatted="false">óþekkt</string>
+    <string name="alert_argument_halt_more_count">(+%1$s í viðbót)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Minnkandi fyrirmæli %1$s %2$s (%3$s) sem áður voru varðveitt voru afturkölluð í stöðvun raunviðskipta (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Minnkandi fyrirmæli %1$s %2$s reduce-only (%3$s) sem áður voru varðveitt voru afturkölluð í stöðvun raunviðskipta (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">Afturkölluð verndarfyrirmæli: %1$s. Eignastaða hjá kauphöll eða endanlegar niðurstöður afturköllunar eru enn óþekktar. Opnar stöður: %2$s.</string>

@@ -535,6 +535,7 @@
     <string name="device_rules_no_wallets" formatted="false">ארנקים לא זמינים</string>
     <string name="device_rule_wallet_scope_help" formatted="false">טווח ארנק דורש אופרטור נבחר.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">תגובה דו-משמעית מהבורסה</string>
+    <string name="alert_argument_reason_matched" formatted="false">תואם</string>
     <string name="alert_argument_reason_unknown" formatted="false">סיבה לא ידועה</string>
     <string name="alert_argument_side_buy" formatted="false">קנייה</string>
     <string name="alert_argument_side_sell" formatted="false">מכירה</string>
@@ -630,6 +631,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">אין אישורים</string>
     <string name="alert_argument_halt_pending" formatted="false">בהמתנה</string>
     <string name="alert_argument_halt_unknown" formatted="false">לא ידוע</string>
+    <string name="alert_argument_halt_more_count">(+%1$s נוספים)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">פקודת הצמצום שנשמרה קודם %1$s %2$s (%3$s) בוטלה במהלך עצירת המסחר החי (%4$s).</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">פקודת הצמצום שנשמרה קודם %1$s %2$s reduce-only (%3$s) בוטלה במהלך עצירת המסחר החי (%4$s).</string>
     <string name="alert_body_live_halt_protection_incomplete">פקודות הגנה שבוטלו: %1$s. יתרת הבורסה או תוצאות הביטול הסופיות עדיין אינן ידועות. פוזיציות פתוחות: %2$s.</string>

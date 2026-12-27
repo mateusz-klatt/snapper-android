@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Դրամապանակները հասանելի չեն</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Դրամապանակի շրջանակի համար պետք է ընտրված օպերատոր։</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Բորսայի երկիմաստ պատասխան</string>
+    <string name="alert_argument_reason_matched" formatted="false">համընկել է</string>
     <string name="alert_argument_reason_unknown" formatted="false">Անհայտ պատճառ</string>
     <string name="alert_argument_side_buy" formatted="false">ԳՆՈՒՄ</string>
     <string name="alert_argument_side_sell" formatted="false">ՎԱՃԱՌՔ</string>
@@ -629,6 +630,7 @@
     <string name="alert_argument_halt_none_confirmed" formatted="false">հաստատված չկա</string>
     <string name="alert_argument_halt_pending" formatted="false">սպասման մեջ</string>
     <string name="alert_argument_halt_unknown" formatted="false">անհայտ</string>
+    <string name="alert_argument_halt_more_count">(ևս +%1$s)</string>
     <string name="alert_body_live_halt_kept_order_cancelled">Նախկինում պահպանված նվազեցնող պատվերը՝ %1$s %2$s (%3$s), չեղարկվել է կանգառի ընթացքում (%4$s)։</string>
     <string name="alert_body_live_halt_kept_reduce_only_cancelled">Նախկինում պահպանված նվազեցնող պատվերը՝ %1$s %2$s reduce-only (%3$s), չեղարկվել է կանգառի ընթացքում (%4$s)։</string>
     <string name="alert_body_live_halt_protection_incomplete">Չեղարկված պաշտպանիչ պատվերներ՝ %1$s։ Բորսայի մնացորդը կամ չեղարկման վերջնական արդյունքները մնում են անհայտ։ Բաց դիրքեր՝ %2$s։</string>
