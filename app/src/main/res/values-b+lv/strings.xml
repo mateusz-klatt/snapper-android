@@ -632,8 +632,8 @@
     <string name="alert_argument_halt_pending" formatted="false">gaida</string>
     <string name="alert_argument_halt_unknown" formatted="false">nezināms</string>
     <string name="alert_argument_halt_more_count">(vēl +%1$s)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Iepriekš paturētais samazinošais rīkojums %1$s %2$s (%3$s) tika atcelts apturēšanas laikā (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Iepriekš paturētais samazinošais rīkojums %1$s %2$s reduce-only (%3$s) tika atcelts apturēšanas laikā (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Apturēšana nolēma atcelt iepriekš paturēto samazinošo rīkojumu %1$s %2$s (%3$s): %4$s. Tas neapstiprina atcelšanu. Pirms aizsardzības aizstāšanas pārbaudiet rīkojumu biržā.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Apturēšana nolēma atcelt iepriekš paturēto samazinošo rīkojumu %1$s %2$s reduce-only (%3$s): %4$s. Tas neapstiprina atcelšanu. Pirms aizsardzības aizstāšanas pārbaudiet rīkojumu biržā.</string>
     <string name="alert_body_live_halt_protection_incomplete">Atceltie aizsardzības rīkojumi: %1$s. Biržas atlikumi vai galīgie atcelšanas rezultāti joprojām nav zināmi. Atvērtās pozīcijas: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Atceltie aizsardzības rīkojumi: %1$s. Biržas atlikumi vai galīgie atcelšanas rezultāti joprojām nav zināmi. Atvērtās pozīcijas: %2$s. Paturētie samazinošie rīkojumi: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Atceltie aizsardzības rīkojumi: %1$s. Atvērtās pozīcijas: %2$s.</string>
@@ -661,7 +661,7 @@
     <string name="alert_body_strategy_stop_ended">%1$s plāns instrumentam %2$s biržā %3$s ir beidzies, neaizverot pozīciju: %4$s. Pārbaudiet pozīciju, tad iestatiet jaunu stop vai aizveriet to manuāli.</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s plāns instrumentam %2$s biržā %3$s ir beidzies, neaizverot pozīciju. Pārbaudiet pozīciju un plāna žurnālu, tad iestatiet jaunu stop vai aizveriet to manuāli.</string>
     <string name="alert_body_strategy_stop_waiting">%1$s plāns instrumentam %2$s biržā %3$s vēl nevar aizvērt pozīciju: %4$s. Snapper mēģina vēlreiz, kamēr cena ir aiz stop līmeņa. Pārbaudiet pozīciju un limitus vai aizveriet to manuāli.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Apturēšanas laikā paturētais rīkojums atcelts</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Apturēšana vairs nepatur rīkojumu</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Tiešsaistes apturēšanas aizsardzības atjauninājums</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Tiešsaistes konta pašu kapitāls nav zināms</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Tiešsaistes konta līdzekļu kustībai nepieciešams apstiprinājums</string>

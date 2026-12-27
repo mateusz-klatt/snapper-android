@@ -632,8 +632,8 @@
     <string name="alert_argument_halt_pending" formatted="false">pendiente</string>
     <string name="alert_argument_halt_unknown" formatted="false">desconocido</string>
     <string name="alert_argument_halt_more_count">(+%1$s más)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">La orden reductora conservada previamente %1$s %2$s (%3$s) fue cancelada durante la parada en vivo (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">La orden reductora conservada previamente %1$s %2$s reduce-only (%3$s) fue cancelada durante la parada en vivo (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">La parada en vivo decidió cancelar la orden reductora conservada previamente %1$s %2$s (%3$s): %4$s. Esto no confirma la cancelación. Verifique la orden en la plataforma antes de reemplazar la protección.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">La parada en vivo decidió cancelar la orden reductora conservada previamente %1$s %2$s reduce-only (%3$s): %4$s. Esto no confirma la cancelación. Verifique la orden en la plataforma antes de reemplazar la protección.</string>
     <string name="alert_body_live_halt_protection_incomplete">Órdenes protectoras canceladas: %1$s. El inventario de la plataforma o los resultados finales de cancelación siguen siendo desconocidos. Posiciones abiertas: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Órdenes protectoras canceladas: %1$s. El inventario de la plataforma o los resultados finales de cancelación siguen siendo desconocidos. Posiciones abiertas: %2$s. Órdenes reductoras conservadas: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Órdenes protectoras canceladas: %1$s. Posiciones abiertas: %2$s.</string>
@@ -661,7 +661,7 @@
     <string name="alert_body_strategy_stop_ended">El plan %1$s para %2$s en %3$s ha finalizado sin cerrar la posición: %4$s. Revise la posición y configure un nuevo stop o ciérrela manualmente.</string>
     <string name="alert_body_strategy_stop_ended_durable">El plan %1$s para %2$s en %3$s ha finalizado sin cerrar la posición. Revise la posición y el registro del plan, y configure un nuevo stop o ciérrela manualmente.</string>
     <string name="alert_body_strategy_stop_waiting">El plan %1$s para %2$s en %3$s aún no puede cerrar la posición: %4$s. Snapper vuelve a intentarlo mientras el precio permanezca más allá del stop. Revise la posición y los límites, o ciérrela manualmente.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Orden conservada en parada en vivo cancelada</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">La parada en vivo ya no conserva una orden</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Actualización de protección tras parada en vivo</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Patrimonio de la cuenta en vivo desconocido</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Movimiento de fondos en cuenta en vivo requiere confirmación</string>

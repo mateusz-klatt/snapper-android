@@ -633,8 +633,8 @@
     <string name="alert_argument_halt_pending" formatted="false">laukiama</string>
     <string name="alert_argument_halt_unknown" formatted="false">nežinoma</string>
     <string name="alert_argument_halt_more_count">(dar +%1$s)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Anksčiau paliktas mažinantis pavedimas %1$s %2$s (%3$s) buvo atšauktas sustabdymo metu (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Anksčiau paliktas mažinantis pavedimas %1$s %2$s reduce-only (%3$s) buvo atšauktas sustabdymo metu (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Sustabdymas nusprendė atšaukti anksčiau paliktą mažinantį pavedimą %1$s %2$s (%3$s): %4$s. Tai nepatvirtina atšaukimo. Prieš pakeisdami apsaugą patikrinkite pavedimą biržoje.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Sustabdymas nusprendė atšaukti anksčiau paliktą mažinantį pavedimą %1$s %2$s reduce-only (%3$s): %4$s. Tai nepatvirtina atšaukimo. Prieš pakeisdami apsaugą patikrinkite pavedimą biržoje.</string>
     <string name="alert_body_live_halt_protection_incomplete">Atšaukti apsauginiai pavedimai: %1$s. Biržos likučiai arba galutiniai atšaukimo rezultatai lieka nežinomi. Atviros pozicijos: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Atšaukti apsauginiai pavedimai: %1$s. Biržos likučiai arba galutiniai atšaukimo rezultatai lieka nežinomi. Atviros pozicijos: %2$s. Palikti mažinantys pavedimai: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Atšaukti apsauginiai pavedimai: %1$s. Atviros pozicijos: %2$s.</string>
@@ -662,7 +662,7 @@
     <string name="alert_body_strategy_stop_ended">%1$s planas instrumentui %2$s biržoje %3$s baigėsi neuždaręs pozicijos: %4$s. Patikrinkite poziciją, tada nustatykite naują stop arba uždarykite rankiniu būdu.</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s planas instrumentui %2$s biržoje %3$s baigėsi neuždaręs pozicijos. Patikrinkite poziciją ir plano žurnalą, tada nustatykite naują stop arba uždarykite rankiniu būdu.</string>
     <string name="alert_body_strategy_stop_waiting">%1$s planas instrumentui %2$s biržoje %3$s dar negali uždaryti pozicijos: %4$s. Snapper bando dar kartą, kol kaina yra už stop ribos. Patikrinkite poziciją ir limitus arba uždarykite rankiniu būdu.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Paliktas sustabdymo pavedimas atšauktas</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Sustabdymas nebepalieka pavedimo</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Apsaugos atnaujinimas sustabdžius prekybą</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Tiesioginės sąskaitos nuosavas kapitalas nežinomas</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Tiesioginės sąskaitos lėšų judėjimą reikia patvirtinti</string>

@@ -633,8 +633,8 @@
     <string name="alert_argument_halt_pending" formatted="false">в ожидании</string>
     <string name="alert_argument_halt_unknown" formatted="false">неизвестно</string>
     <string name="alert_argument_halt_more_count">(ещё +%1$s)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Ранее сохранённый сокращающий ордер %1$s %2$s (%3$s) был отменён во время остановки (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Ранее сохранённый сокращающий ордер %1$s %2$s reduce-only (%3$s) был отменён во время остановки (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Остановка торговли решила отменить ранее сохранённый сокращающий ордер %1$s %2$s (%3$s): %4$s. Это не подтверждает отмену. Проверьте ордер на бирже перед заменой защиты.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Остановка торговли решила отменить ранее сохранённый сокращающий ордер %1$s %2$s reduce-only (%3$s): %4$s. Это не подтверждает отмену. Проверьте ордер на бирже перед заменой защиты.</string>
     <string name="alert_body_live_halt_protection_incomplete">Отменённые защитные ордера: %1$s. Баланс на бирже или окончательные результаты отмены остаются неизвестными. Открытые позиции: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Отменённые защитные ордера: %1$s. Баланс на бирже или окончательные результаты отмены остаются неизвестными. Открытые позиции: %2$s. Сохранённые сокращающие ордера: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Отменённые защитные ордера: %1$s. Открытые позиции: %2$s.</string>
@@ -662,7 +662,7 @@
     <string name="alert_body_strategy_stop_ended">План %1$s для %2$s на %3$s завершился без закрытия позиции: %4$s. Проверьте позицию, затем установите новый стоп или закройте её вручную.</string>
     <string name="alert_body_strategy_stop_ended_durable">План %1$s для %2$s на %3$s завершился без закрытия позиции. Проверьте позицию и журнал плана, затем установите новый стоп или закройте её вручную.</string>
     <string name="alert_body_strategy_stop_waiting">План %1$s для %2$s на %3$s пока не может закрыть позицию: %4$s. Snapper повторяет попытки, пока цена находится за уровнем стопа. Проверьте позицию и лимиты или закройте её вручную.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Сохранённый при остановке ордер отменён</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Остановка торговли больше не сохраняет ордер</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Обновление защиты при остановке торговли</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Капитал live-счёта неизвестен</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Движение средств на live-счёте требует подтверждения</string>

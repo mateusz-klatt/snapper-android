@@ -633,8 +633,8 @@
     <string name="alert_argument_halt_pending" formatted="false">w toku</string>
     <string name="alert_argument_halt_unknown" formatted="false">nieznane</string>
     <string name="alert_argument_halt_more_count">(+%1$s więcej)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Wcześniej zachowane zlecenie redukujące %1$s %2$s (%3$s) zostało anulowane podczas zatrzymania handlu (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Wcześniej zachowane zlecenie redukujące %1$s %2$s reduce-only (%3$s) zostało anulowane podczas zatrzymania handlu (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Zatrzymanie handlu zdecydowało o anulowaniu wcześniej zachowanego zlecenia redukującego %1$s %2$s (%3$s): %4$s. Nie potwierdza to anulowania. Sprawdź zlecenie na giełdzie przed zastąpieniem ochrony.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Zatrzymanie handlu zdecydowało o anulowaniu wcześniej zachowanego zlecenia redukującego %1$s %2$s reduce-only (%3$s): %4$s. Nie potwierdza to anulowania. Sprawdź zlecenie na giełdzie przed zastąpieniem ochrony.</string>
     <string name="alert_body_live_halt_protection_incomplete">Anulowane zlecenia ochronne: %1$s. Stan na giełdzie lub ostateczne wyniki anulowania pozostają nieznane. Otwarte pozycje: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Anulowane zlecenia ochronne: %1$s. Stan na giełdzie lub ostateczne wyniki anulowania pozostają nieznane. Otwarte pozycje: %2$s. Zachowane zlecenia redukujące: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Anulowane zlecenia ochronne: %1$s. Otwarte pozycje: %2$s.</string>
@@ -662,7 +662,7 @@
     <string name="alert_body_strategy_stop_ended">Plan %1$s dla %2$s na %3$s zakończył się bez zamknięcia pozycji: %4$s. Sprawdź pozycję, a następnie ustaw nowy stop albo zamknij ją ręcznie.</string>
     <string name="alert_body_strategy_stop_ended_durable">Plan %1$s dla %2$s na %3$s zakończył się bez zamknięcia pozycji. Sprawdź pozycję oraz log planu, a następnie ustaw nowy stop albo zamknij ją ręcznie.</string>
     <string name="alert_body_strategy_stop_waiting">Plan %1$s dla %2$s na %3$s nie może jeszcze zamknąć pozycji: %4$s. Snapper ponawia próby, dopóki cena pozostaje poza poziomem stop. Sprawdź pozycję oraz limity albo zamknij ją ręcznie.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Zachowane zlecenie z zatrzymania handlu anulowane</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Zatrzymanie handlu nie zachowuje już zlecenia</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Aktualizacja ochrony po zatrzymaniu handlu</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Nieznana wartość kapitału konta live</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Przepływ środków na koncie live wymaga potwierdzenia</string>

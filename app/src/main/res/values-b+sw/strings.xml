@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">inasubiri</string>
     <string name="alert_argument_halt_unknown" formatted="false">haijulikani</string>
     <string name="alert_argument_halt_more_count">(+%1$s zaidi)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Agizo la kupunguza lililohifadhiwa awali %1$s %2$s (%3$s) limeghairiwa wakati wa kusimamishwa (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Agizo la kupunguza lililohifadhiwa awali %1$s %2$s reduce-only (%3$s) limeghairiwa wakati wa kusimamishwa (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Kusimamishwa kwa biashara kumeamua kughairi agizo la kupunguza lililohifadhiwa awali %1$s %2$s (%3$s): %4$s. Hii haithibitishi kughairiwa. Angalia agizo kwenye soko kabla ya kubadilisha ulinzi.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Kusimamishwa kwa biashara kumeamua kughairi agizo la kupunguza lililohifadhiwa awali %1$s %2$s reduce-only (%3$s): %4$s. Hii haithibitishi kughairiwa. Angalia agizo kwenye soko kabla ya kubadilisha ulinzi.</string>
     <string name="alert_body_live_halt_protection_incomplete">Maagizo ya kinga yaliyoghairiwa: %1$s. Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Maagizo ya kinga yaliyoghairiwa: %1$s. Salio la soko au matokeo ya mwisho ya kughairi bado hayajulikani. Nafasi zilizo wazi: %2$s. Maagizo ya kupunguza yaliyohifadhiwa: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Maagizo ya kinga yaliyoghairiwa: %1$s. Nafasi zilizo wazi: %2$s.</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">Mpango wa %1$s kwa %2$s kwenye %3$s umemalizika bila kufunga nafasi: %4$s. Angalia nafasi, kisha weka stop mpya au ufunge kwa mkono.</string>
     <string name="alert_body_strategy_stop_ended_durable">Mpango wa %1$s kwa %2$s kwenye %3$s umemalizika bila kufunga nafasi. Angalia nafasi na kumbukumbu ya mpango, kisha weka stop mpya au ufunge kwa mkono.</string>
     <string name="alert_body_strategy_stop_waiting">Mpango wa %1$s kwa %2$s kwenye %3$s bado hauwezi kufunga nafasi: %4$s. Snapper inajaribu tena wakati bei iko nje ya stop. Angalia nafasi na vikomo, au ufunge kwa mkono.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Agizo lililohifadhiwa wakati wa kusimamishwa limeghairiwa</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Kusimamishwa hakuhifadhi tena agizo</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Sasisho la ulinzi wa kusimamisha biashara mubashara</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Mtaji wa akaunti ya moja kwa moja haujulikani</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Ufadhili wa akaunti ya moja kwa moja unahitaji uthibitisho</string>

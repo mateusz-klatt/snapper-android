@@ -630,8 +630,8 @@
     <string name="alert_argument_halt_pending" formatted="false">menunggu</string>
     <string name="alert_argument_halt_unknown" formatted="false">tidak diketahui</string>
     <string name="alert_argument_halt_more_count">(+%1$s lagi)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Pesanan pengurangan yang dikekalkan sebelum ini %1$s %2$s (%3$s) telah dibatalkan semasa hentian langsung (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Pesanan pengurangan yang dikekalkan sebelum ini %1$s %2$s reduce-only (%3$s) telah dibatalkan semasa hentian langsung (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Hentian langsung memutuskan untuk membatalkan pesanan pengurangan yang dikekalkan sebelum ini %1$s %2$s (%3$s): %4$s. Ini tidak mengesahkan pembatalan. Semak pesanan di bursa sebelum menggantikan perlindungan.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Hentian langsung memutuskan untuk membatalkan pesanan pengurangan yang dikekalkan sebelum ini %1$s %2$s reduce-only (%3$s): %4$s. Ini tidak mengesahkan pembatalan. Semak pesanan di bursa sebelum menggantikan perlindungan.</string>
     <string name="alert_body_live_halt_protection_incomplete">Pesanan perlindungan dibatalkan: %1$s. Inventori bursa atau keputusan akhir pembatalan masih tidak diketahui. Posisi terbuka: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Pesanan perlindungan dibatalkan: %1$s. Inventori bursa atau keputusan akhir pembatalan masih tidak diketahui. Posisi terbuka: %2$s. Pesanan pengurangan dikekalkan: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Pesanan perlindungan dibatalkan: %1$s. Posisi terbuka: %2$s.</string>
@@ -659,7 +659,7 @@
     <string name="alert_body_strategy_stop_ended">Pelan %1$s untuk %2$s pada %3$s telah tamat tanpa menutup posisi: %4$s. Semak posisi, kemudian tetapkan stop baharu atau tutup secara manual.</string>
     <string name="alert_body_strategy_stop_ended_durable">Pelan %1$s untuk %2$s pada %3$s telah tamat tanpa menutup posisi. Semak posisi dan log pelan, kemudian tetapkan stop baharu atau tutup secara manual.</string>
     <string name="alert_body_strategy_stop_waiting">Pelan %1$s untuk %2$s pada %3$s masih belum dapat menutup posisi: %4$s. Snapper mencuba lagi selagi harga berada melangkaui paras stop. Semak posisi dan had, atau tutup secara manual.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Pesanan dikekalkan semasa hentian langsung dibatalkan</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Hentian langsung tidak lagi mengekalkan pesanan</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Kemas kini perlindungan hentian langsung</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Ekuiti akaun langsung tidak diketahui</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Pembiayaan akaun langsung memerlukan pengesahan</string>

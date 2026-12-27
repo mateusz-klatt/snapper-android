@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">beklemede</string>
     <string name="alert_argument_halt_unknown" formatted="false">bilinmiyor</string>
     <string name="alert_argument_halt_more_count">(+%1$s daha)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Önceden korunan azaltıcı emir %1$s %2$s (%3$s) canlı durdurma sırasında iptal edildi (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Önceden korunan azaltıcı emir %1$s %2$s reduce-only (%3$s) canlı durdurma sırasında iptal edildi (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Canlı durdurma, önceden korunan azaltıcı emri %1$s %2$s (%3$s) iptal etmeye karar verdi: %4$s. Bu, iptalin gerçekleştiğini doğrulamaz. Korumayı değiştirmeden önce emri borsada kontrol edin.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Canlı durdurma, önceden korunan azaltıcı emri %1$s %2$s reduce-only (%3$s) iptal etmeye karar verdi: %4$s. Bu, iptalin gerçekleştiğini doğrulamaz. Korumayı değiştirmeden önce emri borsada kontrol edin.</string>
     <string name="alert_body_live_halt_protection_incomplete">İptal edilen koruyucu emirler: %1$s. Borsa bakiyesi veya nihai iptal sonuçları hâlâ bilinmiyor. Açık pozisyonlar: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">İptal edilen koruyucu emirler: %1$s. Borsa bakiyesi veya nihai iptal sonuçları hâlâ bilinmiyor. Açık pozisyonlar: %2$s. Korunan azaltıcı emirler: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">İptal edilen koruyucu emirler: %1$s. Açık pozisyonlar: %2$s.</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">%1$s planı (%2$s, %3$s) pozisyonu kapatmadan sona erdi: %4$s. Pozisyonu kontrol edin, ardından yeni bir stop belirleyin veya elle kapatın.</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s planı (%2$s, %3$s) pozisyonu kapatmadan sona erdi. Pozisyonu ve plan günlüğünü kontrol edin, ardından yeni bir stop belirleyin veya elle kapatın.</string>
     <string name="alert_body_strategy_stop_waiting">%1$s için %2$s (%3$s) üzerindeki pozisyon henüz kapatılamıyor: %4$s. Fiyat stop seviyesinin ötesindeyken Snapper yeniden dener. Pozisyonu ve limitleri kontrol edin veya elle kapatın.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Canlı durdurmada korunan emir iptal edildi</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Canlı durdurma artık bir emri korumuyor</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Canlı durdurma koruma güncellemesi</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Canlı hesap özsermayesi bilinmiyor</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Canlı hesap fon hareketi onay gerektiriyor</string>

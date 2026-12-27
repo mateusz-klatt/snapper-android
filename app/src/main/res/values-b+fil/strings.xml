@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">nakabinbin</string>
     <string name="alert_argument_halt_unknown" formatted="false">hindi alam</string>
     <string name="alert_argument_halt_more_count">(+%1$s pa)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Kinansela ang dating pinanatiling reducing order na %1$s %2$s (%3$s) sa panahon ng live halt (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Kinansela ang dating pinanatiling reducing order na %1$s %2$s reduce-only (%3$s) sa panahon ng live halt (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Nagpasya ang live halt na kanselahin ang dating pinanatiling reducing order na %1$s %2$s (%3$s): %4$s. Hindi nito kinukumpirma ang pagkansela. Suriin ang order sa exchange bago palitan ang proteksyon.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Nagpasya ang live halt na kanselahin ang dating pinanatiling reducing order na %1$s %2$s reduce-only (%3$s): %4$s. Hindi nito kinukumpirma ang pagkansela. Suriin ang order sa exchange bago palitan ang proteksyon.</string>
     <string name="alert_body_live_halt_protection_incomplete">Mga kinanselang protective order: %1$s. Hindi pa rin alam ang imbentaryo sa exchange o ang pinal na resulta ng pagkansela. Mga bukas na posisyon: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Mga kinanselang protective order: %1$s. Hindi pa rin alam ang imbentaryo sa exchange o ang pinal na resulta ng pagkansela. Mga bukas na posisyon: %2$s. Mga pinanatiling reducing order: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Mga kinanselang protective order: %1$s. Mga bukas na posisyon: %2$s.</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">Natapos ang %1$s plan para sa %2$s sa %3$s nang hindi naisasara ang posisyon: %4$s. Suriin ang posisyon, magtakda ng bagong stop o isara nang manu-mano.</string>
     <string name="alert_body_strategy_stop_ended_durable">Natapos ang %1$s plan para sa %2$s sa %3$s nang hindi naisasara ang posisyon. Suriin ang posisyon at log ng plan, magtakda ng bagong stop o isara nang manu-mano.</string>
     <string name="alert_body_strategy_stop_waiting">Hindi pa maisara ng %1$s plan para sa %2$s sa %3$s ang posisyon: %4$s. Susubok muli ang Snapper habang lampas ang presyo sa stop. Suriin ang posisyon at mga limitasyon, o isara nang manu-mano.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Kinansela ang pinanatiling order sa live halt</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Hindi na pinananatili ng live halt ang isang order</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Update sa proteksiyon ng live halt</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Hindi alam ang equity ng live account</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Kailangan ng kumpirmasyon sa pondo ng live account</string>

@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">लंबित</string>
     <string name="alert_argument_halt_unknown" formatted="false">अज्ञात</string>
     <string name="alert_argument_halt_more_count">(+%1$s और)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">पहले रखा गया घटाने वाला ऑर्डर %1$s %2$s (%3$s) लाइव हॉल्ट के दौरान रद्द कर दिया गया (%4$s)।</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">पहले रखा गया घटाने वाला ऑर्डर %1$s %2$s reduce-only (%3$s) लाइव हॉल्ट के दौरान रद्द कर दिया गया (%4$s)।</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">लाइव हॉल्ट ने पहले रखे गए घटाने वाले ऑर्डर %1$s %2$s (%3$s) को रद्द करने का निर्णय लिया: %4$s। यह रद्दीकरण की पुष्टि नहीं करता। सुरक्षा बदलने से पहले एक्सचेंज पर ऑर्डर की जाँच करें।</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">लाइव हॉल्ट ने पहले रखे गए घटाने वाले ऑर्डर %1$s %2$s reduce-only (%3$s) को रद्द करने का निर्णय लिया: %4$s। यह रद्दीकरण की पुष्टि नहीं करता। सुरक्षा बदलने से पहले एक्सचेंज पर ऑर्डर की जाँच करें।</string>
     <string name="alert_body_live_halt_protection_incomplete">रद्द किए गए सुरक्षात्मक ऑर्डर: %1$s। एक्सचेंज बैलेंस या अंतिम रद्दीकरण परिणाम अभी भी अज्ञात हैं। खुली पोज़िशन: %2$s।</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">रद्द किए गए सुरक्षात्मक ऑर्डर: %1$s। एक्सचेंज बैलेंस या अंतिम रद्दीकरण परिणाम अभी भी अज्ञात हैं। खुली पोज़िशन: %2$s। रखे गए घटाने वाले ऑर्डर: %3$s।</string>
     <string name="alert_body_live_halt_protection_known">रद्द किए गए सुरक्षात्मक ऑर्डर: %1$s। खुली पोज़िशन: %2$s।</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">%1$s योजना (%2$s के लिए, %3$s पर) पोज़िशन बंद किए बिना समाप्त हो गई है: %4$s। पोज़िशन जाँचें, फिर नया स्टॉप लगाएँ या स्वयं बंद करें।</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s योजना (%2$s के लिए, %3$s पर) पोज़िशन बंद किए बिना समाप्त हो गई है। पोज़िशन और प्लान लॉग जाँचें, फिर नया स्टॉप लगाएँ या स्वयं बंद करें।</string>
     <string name="alert_body_strategy_stop_waiting">%1$s योजना (%2$s के लिए, %3$s पर) अभी पोज़िशन क्लोज़ नहीं कर पा रही है: %4$s। कीमत स्टॉप के पार रहने तक Snapper पुनः प्रयास करता है। पोज़िशन और सीमाएँ जाँचें, या स्वयं बंद करें।</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">लाइव हॉल्ट में रखा गया ऑर्डर रद्द हुआ</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">लाइव हॉल्ट अब किसी ऑर्डर को बनाए नहीं रखता</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">लाइव हॉल्ट सुरक्षा अपडेट</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">लाइव खाते की इक्विटी अज्ञात है</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">लाइव खाते की फंडिंग की पुष्टि आवश्यक है</string>

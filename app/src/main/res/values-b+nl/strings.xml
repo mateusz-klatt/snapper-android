@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">in behandeling</string>
     <string name="alert_argument_halt_unknown" formatted="false">onbekend</string>
     <string name="alert_argument_halt_more_count">(+%1$s meer)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Eerder behouden reducerende order %1$s %2$s (%3$s) is geannuleerd tijdens de live-stop (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Eerder behouden reducerende order %1$s %2$s reduce-only (%3$s) is geannuleerd tijdens de live-stop (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">De live-stop heeft besloten de eerder behouden reducerende order %1$s %2$s (%3$s) te annuleren: %4$s. Dit bevestigt de annulering niet. Controleer de order op de beurs voordat u de bescherming vervangt.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">De live-stop heeft besloten de eerder behouden reducerende order %1$s %2$s reduce-only (%3$s) te annuleren: %4$s. Dit bevestigt de annulering niet. Controleer de order op de beurs voordat u de bescherming vervangt.</string>
     <string name="alert_body_live_halt_protection_incomplete">Geannuleerde beschermende orders: %1$s. Beursvoorraad of definitieve annuleringsuitkomsten blijven onbekend. Open posities: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Geannuleerde beschermende orders: %1$s. Beursvoorraad of definitieve annuleringsuitkomsten blijven onbekend. Open posities: %2$s. Behouden reducerende orders: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Geannuleerde beschermende orders: %1$s. Open posities: %2$s.</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">Het %1$s-plan voor %2$s op %3$s is beëindigd zonder de positie te sluiten: %4$s. Controleer de positie en stel een nieuwe stop in of sluit handmatig.</string>
     <string name="alert_body_strategy_stop_ended_durable">Het %1$s-plan voor %2$s op %3$s is beëindigd zonder de positie te sluiten. Controleer de positie en het planlogboek en stel een nieuwe stop in of sluit handmatig.</string>
     <string name="alert_body_strategy_stop_waiting">Het %1$s-plan voor %2$s op %3$s kan de positie nog niet sluiten: %4$s. Snapper probeert het opnieuw zolang de prijs voorbij de stop ligt. Controleer de positie en limieten, of sluit handmatig.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Behouden order tijdens live-stop geannuleerd</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Live-stop behoudt een order niet langer</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Beveiligingsupdate na live-handelsstop</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Eigen vermogen van live-account onbekend</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Fondsenbeweging op live-account vereist bevestiging</string>

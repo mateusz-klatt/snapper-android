@@ -630,8 +630,8 @@
     <string name="alert_argument_halt_pending" formatted="false">待處理</string>
     <string name="alert_argument_halt_unknown" formatted="false">未知</string>
     <string name="alert_argument_halt_more_count">(另有 +%1$s 項)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">先前保留的減倉訂單 %1$s %2$s（%3$s）已在實盤停機期間取消（%4$s）。</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">先前保留的減倉訂單 %1$s %2$s reduce-only（%3$s）已在實盤停機期間取消（%4$s）。</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">實盤停機已決定取消先前保留的減倉訂單 %1$s %2$s（%3$s）：%4$s。這並不確認訂單已取消。替換保護訂單前，請先前往交易所核查該訂單。</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">實盤停機已決定取消先前保留的減倉訂單 %1$s %2$s reduce-only（%3$s）：%4$s。這並不確認訂單已取消。替換保護訂單前，請先前往交易所核查該訂單。</string>
     <string name="alert_body_live_halt_protection_incomplete">已撤銷的保護性訂單：%1$s。交易所持倉或最終撤單結果仍未知。目前持倉：%2$s。</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">已撤銷的保護性訂單：%1$s。交易所持倉或最終撤單結果仍未知。目前持倉：%2$s。保留的減倉訂單：%3$s。</string>
     <string name="alert_body_live_halt_protection_known">已撤銷的保護性訂單：%1$s。目前持倉：%2$s。</string>
@@ -659,7 +659,7 @@
     <string name="alert_body_strategy_stop_ended">%1$s 計畫（針對 %2$s，位於 %3$s）已結束但未平倉：%4$s。請檢查持倉，然後重新設定停損或手動平倉。</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s 計畫（針對 %2$s，位於 %3$s）已結束但未平倉。請檢查持倉與計畫日誌，然後重新設定停損或手動平倉。</string>
     <string name="alert_body_strategy_stop_waiting">%1$s 計畫（針對 %2$s，位於 %3$s）暫無法平倉：%4$s。只要價格仍處於停損觸發區間，Snapper 會持續重試。請檢查持倉與限額，或手動平倉。</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">實盤停機期間保留的訂單已取消</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">實盤停機不再保留該訂單</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">實盤停機保護更新</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">實盤帳戶淨值未知</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">實盤帳戶資金變動需確認</string>

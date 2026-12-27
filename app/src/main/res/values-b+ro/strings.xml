@@ -632,8 +632,8 @@
     <string name="alert_argument_halt_pending" formatted="false">în așteptare</string>
     <string name="alert_argument_halt_unknown" formatted="false">necunoscut</string>
     <string name="alert_argument_halt_more_count">(+%1$s în plus)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Ordinul de reducere păstrat anterior %1$s %2$s (%3$s) a fost anulat în timpul opririi live (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Ordinul de reducere păstrat anterior %1$s %2$s reduce-only (%3$s) a fost anulat în timpul opririi live (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Oprirea live a decis anularea ordinului de reducere păstrat anterior %1$s %2$s (%3$s): %4$s. Aceasta nu confirmă anularea. Verificați ordinul la bursă înainte de a înlocui protecția.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Oprirea live a decis anularea ordinului de reducere păstrat anterior %1$s %2$s reduce-only (%3$s): %4$s. Aceasta nu confirmă anularea. Verificați ordinul la bursă înainte de a înlocui protecția.</string>
     <string name="alert_body_live_halt_protection_incomplete">Ordine de protecție anulate: %1$s. Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Ordine de protecție anulate: %1$s. Soldul de la bursă sau rezultatele finale ale anulării rămân necunoscute. Poziții deschise: %2$s. Ordine de reducere păstrate: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Ordine de protecție anulate: %1$s. Poziții deschise: %2$s.</string>
@@ -661,7 +661,7 @@
     <string name="alert_body_strategy_stop_ended">Planul %1$s pentru %2$s pe %3$s s-a încheiat fără a închide poziția: %4$s. Verificați poziția, apoi setați un nou stop sau închideți manual.</string>
     <string name="alert_body_strategy_stop_ended_durable">Planul %1$s pentru %2$s pe %3$s s-a încheiat fără a închide poziția. Verificați poziția și jurnalul planului, apoi setați un nou stop sau închideți manual.</string>
     <string name="alert_body_strategy_stop_waiting">Planul %1$s pentru %2$s pe %3$s nu poate închide încă poziția: %4$s. Snapper încearcă din nou cât timp prețul este dincolo de stop. Verificați poziția și limitele sau închideți manual.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Ordinul păstrat la oprirea live a fost anulat</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Oprirea live nu mai păstrează un ordin</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Actualizare protecție la oprirea live</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Capitalul contului live este necunoscut</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Mișcarea de fonduri din contul live necesită confirmare</string>

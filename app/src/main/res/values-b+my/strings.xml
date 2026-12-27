@@ -630,8 +630,8 @@
     <string name="alert_argument_halt_pending" formatted="false">စောင့်ဆိုင်းဆဲ</string>
     <string name="alert_argument_halt_unknown" formatted="false">မသိရပါ</string>
     <string name="alert_argument_halt_more_count">(နောက်ထပ် +%1$s)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">ယခင်ထိန်းသိမ်းထားသော လျှော့ချရေးအော်ဒါ %1$s %2$s (%3$s) ကို တိုက်ရိုက်ရပ်တန့်ချိန်အတွင်း ပယ်ဖျက်ခဲ့သည် (%4$s)။</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">ယခင်ထိန်းသိမ်းထားသော လျှော့ချရေးအော်ဒါ %1$s %2$s reduce-only (%3$s) ကို တိုက်ရိုက်ရပ်တန့်ချိန်အတွင်း ပယ်ဖျက်ခဲ့သည် (%4$s)။</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">တိုက်ရိုက်ရပ်တန့်မှုက ယခင်ထိန်းသိမ်းထားသော လျှော့ချရေးအော်ဒါ %1$s %2$s (%3$s) ကို ပယ်ဖျက်ရန် ဆုံးဖြတ်ခဲ့သည်: %4$s။ ဤသည်မှာ ပယ်ဖျက်ပြီးကြောင်း အတည်ပြုချက် မဟုတ်ပါ။ အကာအကွယ်အသစ် မထည့်သွင်းမီ ပလက်ဖောင်းတွင် အော်ဒါကို စစ်ဆေးပါ။</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">တိုက်ရိုက်ရပ်တန့်မှုက ယခင်ထိန်းသိမ်းထားသော လျှော့ချရေးအော်ဒါ %1$s %2$s reduce-only (%3$s) ကို ပယ်ဖျက်ရန် ဆုံးဖြတ်ခဲ့သည်: %4$s။ ဤသည်မှာ ပယ်ဖျက်ပြီးကြောင်း အတည်ပြုချက် မဟုတ်ပါ။ အကာအကွယ်အသစ် မထည့်သွင်းမီ ပလက်ဖောင်းတွင် အော်ဒါကို စစ်ဆေးပါ။</string>
     <string name="alert_body_live_halt_protection_incomplete">ပယ်ဖျက်ပြီး အကာအကွယ်အော်ဒါများ: %1$s။ ပလက်ဖောင်းလက်ကျန် သို့မဟုတ် နောက်ဆုံးပယ်ဖျက်မှုရလဒ်များကို မသိရသေးပါ။ ဖွင့်ထားသော ပိုဇီရှင်များ: %2$s။</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">ပယ်ဖျက်ပြီး အကာအကွယ်အော်ဒါများ: %1$s။ ပလက်ဖောင်းလက်ကျန် သို့မဟုတ် နောက်ဆုံးပယ်ဖျက်မှုရလဒ်များကို မသိရသေးပါ။ ဖွင့်ထားသော ပိုဇီရှင်များ: %2$s။ ဆက်ထိန်းထားသော လျှော့ချရေးအော်ဒါများ: %3$s။</string>
     <string name="alert_body_live_halt_protection_known">ပယ်ဖျက်ပြီး အကာအကွယ်အော်ဒါများ: %1$s။ ဖွင့်ထားသော ပိုဇီရှင်များ: %2$s။</string>
@@ -659,7 +659,7 @@
     <string name="alert_body_strategy_stop_ended">%1$s အစီအစဉ် (%2$s၊ %3$s ပေါ်) သည် ပိုဇီရှင်မပိတ်ဘဲ ပြီးဆုံးသွားပြီ: %4$s။ ပိုဇီရှင်ကို စစ်ဆေးပြီး stop အသစ်သတ်မှတ်ပါ သို့မဟုတ် ကိုယ်တိုင်ပိတ်ပါ။</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s အစီအစဉ် (%2$s၊ %3$s ပေါ်) သည် ပိုဇီရှင်မပိတ်ဘဲ ပြီးဆုံးသွားပြီ။ ပိုဇီရှင်နှင့် အစီအစဉ်မှတ်တမ်းကို စစ်ဆေးပြီး stop အသစ်သတ်မှတ်ပါ သို့မဟုတ် ကိုယ်တိုင်ပိတ်ပါ။</string>
     <string name="alert_body_strategy_stop_waiting">%1$s အစီအစဉ် (%2$s၊ %3$s ပေါ်) သည် ပိုဇီရှင်ကို မပိတ်နိုင်သေးပါ: %4$s။ စျေးနှုန်းသည် stop အလွန်တွင် ရှိနေသမျှ Snapper က ထပ်မံကြိုးစားမည်။ ပိုဇီရှင်နှင့် ကန့်သတ်ချက်များကို စစ်ဆေးပါ သို့မဟုတ် ကိုယ်တိုင်ပိတ်ပါ။</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">တိုက်ရိုက်ရပ်တန့်ချိန် ဆက်ထိန်းထားသော အော်ဒါ ပယ်ဖျက်ခံရသည်</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">တိုက်ရိုက်ရပ်တန့်မှုက အော်ဒါကို ဆက်မထိန်းထားတော့ပါ</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">တိုက်ရိုက်ရပ်တန့်မှု အကာအကွယ် အပ်ဒိတ်</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">တိုက်ရိုက်အကောင့် ပိုင်ဆိုင်မှုတန်ဖိုး မသိရပါ</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">တိုက်ရိုက်အကောင့် ငွေကြေးရွှေ့ပြောင်းမှု အတည်ပြုရန် လိုအပ်သည်</string>

@@ -632,8 +632,8 @@
     <string name="alert_argument_halt_pending" formatted="false">en attente</string>
     <string name="alert_argument_halt_unknown" formatted="false">inconnu</string>
     <string name="alert_argument_halt_more_count">(+%1$s de plus)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">L\'ordre de réduction précédemment conservé %1$s %2$s (%3$s) a été annulé pendant l\'arrêt en direct (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">L\'ordre de réduction précédemment conservé %1$s %2$s reduce-only (%3$s) a été annulé pendant l\'arrêt en direct (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">L\'arrêt en direct a décidé d\'annuler l\'ordre de réduction précédemment conservé %1$s %2$s (%3$s) : %4$s. Cela ne confirme pas l\'annulation. Vérifiez l\'ordre auprès de la plateforme avant de remplacer la protection.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">L\'arrêt en direct a décidé d\'annuler l\'ordre de réduction précédemment conservé %1$s %2$s reduce-only (%3$s) : %4$s. Cela ne confirme pas l\'annulation. Vérifiez l\'ordre auprès de la plateforme avant de remplacer la protection.</string>
     <string name="alert_body_live_halt_protection_incomplete">Ordres de protection annulés : %1$s. L\'inventaire de la plateforme ou les résultats finaux d\'annulation restent inconnus. Positions ouvertes : %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Ordres de protection annulés : %1$s. L\'inventaire de la plateforme ou les résultats finaux d\'annulation restent inconnus. Positions ouvertes : %2$s. Ordres de réduction conservés : %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Ordres de protection annulés : %1$s. Positions ouvertes : %2$s.</string>
@@ -661,7 +661,7 @@
     <string name="alert_body_strategy_stop_ended">Le plan %1$s pour %2$s sur %3$s s\'est terminé sans fermer la position : %4$s. Vérifiez la position, puis définissez un nouveau stop ou fermez-la manuellement.</string>
     <string name="alert_body_strategy_stop_ended_durable">Le plan %1$s pour %2$s sur %3$s s\'est terminé sans fermer la position. Vérifiez la position et le journal du plan, puis définissez un nouveau stop ou fermez-la manuellement.</string>
     <string name="alert_body_strategy_stop_waiting">Le plan %1$s pour %2$s sur %3$s ne peut pas encore fermer la position : %4$s. Snapper réessaie tant que le prix reste au-delà du stop. Vérifiez la position et les limites, ou fermez-la manuellement.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Ordre conservé pendant l\'arrêt en direct annulé</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">L\'arrêt en direct ne conserve plus un ordre</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Mise à jour de protection de l\'arrêt en direct</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Capitaux propres du compte en direct inconnus</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Mouvement de fonds du compte en direct à confirmer</string>

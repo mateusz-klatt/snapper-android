@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">ausstehend</string>
     <string name="alert_argument_halt_unknown" formatted="false">unbekannt</string>
     <string name="alert_argument_halt_more_count">(+%1$s weitere)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Die zuvor beibehaltene reduzierende Order %1$s %2$s (%3$s) wurde während des Live-Stopps storniert (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Die zuvor beibehaltene reduzierende Order %1$s %2$s reduce-only (%3$s) wurde während des Live-Stopps storniert (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Der Live-Stopp hat entschieden, die zuvor beibehaltene reduzierende Order %1$s %2$s (%3$s) zu stornieren: %4$s. Dies bestätigt die Stornierung nicht. Prüfen Sie die Order an der Börse, bevor Sie den Schutz ersetzen.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Der Live-Stopp hat entschieden, die zuvor beibehaltene reduzierende Order %1$s %2$s reduce-only (%3$s) zu stornieren: %4$s. Dies bestätigt die Stornierung nicht. Prüfen Sie die Order an der Börse, bevor Sie den Schutz ersetzen.</string>
     <string name="alert_body_live_halt_protection_incomplete">Stornierte Schutzorders: %1$s. Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Stornierte Schutzorders: %1$s. Börsenbestand oder endgültige Stornierungsergebnisse bleiben unbekannt. Offene Positionen: %2$s. Beibehaltene reduzierende Orders: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Stornierte Schutzorders: %1$s. Offene Positionen: %2$s.</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">Der %1$s-Plan für %2$s auf %3$s wurde beendet, ohne die Position zu schließen: %4$s. Prüfen Sie die Position und setzen Sie einen neuen Stop oder schließen Sie manuell.</string>
     <string name="alert_body_strategy_stop_ended_durable">Der %1$s-Plan für %2$s auf %3$s wurde beendet, ohne die Position zu schließen. Prüfen Sie die Position und das Plan-Log und setzen Sie einen neuen Stop oder schließen Sie manuell.</string>
     <string name="alert_body_strategy_stop_waiting">Der %1$s-Plan für %2$s auf %3$s kann die Position noch nicht schließen: %4$s. Snapper versucht es erneut, solange der Preis jenseits des Stops liegt. Prüfen Sie Position und Limits oder schließen Sie manuell.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Beibehaltene Live-Stopp-Order storniert</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Live-Stopp behält eine Order nicht mehr bei</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Schutzstatus nach Live-Handelsstopp</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Eigenkapital des Live-Kontos unbekannt</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Kontobewegung auf Live-Konto erfordert Bestätigung</string>

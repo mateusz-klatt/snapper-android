@@ -632,8 +632,8 @@
     <string name="alert_argument_halt_pending" formatted="false">na čekanju</string>
     <string name="alert_argument_halt_unknown" formatted="false">nepoznato</string>
     <string name="alert_argument_halt_more_count">(+%1$s više)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Prethodno zadržani reducirajući nalog %1$s %2$s (%3$s) otkazan je tijekom zaustavljanja uživo (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Prethodno zadržani reducirajući nalog %1$s %2$s reduce-only (%3$s) otkazan je tijekom zaustavljanja uživo (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Zaustavljanje uživo odlučilo je otkazati prethodno zadržani reducirajući nalog %1$s %2$s (%3$s): %4$s. Ovo ne potvrđuje otkazivanje. Provjerite nalog na burzi prije zamjene zaštite.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Zaustavljanje uživo odlučilo je otkazati prethodno zadržani reducirajući nalog %1$s %2$s reduce-only (%3$s): %4$s. Ovo ne potvrđuje otkazivanje. Provjerite nalog na burzi prije zamjene zaštite.</string>
     <string name="alert_body_live_halt_protection_incomplete">Otkazani zaštitni nalozi: %1$s. Stanje na burzi ili konačni ishodi otkazivanja ostaju nepoznati. Otvorene pozicije: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Otkazani zaštitni nalozi: %1$s. Stanje na burzi ili konačni ishodi otkazivanja ostaju nepoznati. Otvorene pozicije: %2$s. Zadržani reducirajući nalozi: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Otkazani zaštitni nalozi: %1$s. Otvorene pozicije: %2$s.</string>
@@ -661,7 +661,7 @@
     <string name="alert_body_strategy_stop_ended">Plan %1$s za %2$s na %3$s završio je bez zatvaranja pozicije: %4$s. Provjerite poziciju, a zatim postavite novi stop ili je zatvorite ručno.</string>
     <string name="alert_body_strategy_stop_ended_durable">Plan %1$s za %2$s na %3$s završio je bez zatvaranja pozicije. Provjerite poziciju i zapisnik plana, a zatim postavite novi stop ili je zatvorite ručno.</string>
     <string name="alert_body_strategy_stop_waiting">Plan %1$s za %2$s na %3$s još ne može zatvoriti poziciju: %4$s. Snapper pokušava ponovno dok je cijena izvan stop razine. Provjerite poziciju i ograničenja ili je zatvorite ručno.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Zadržani nalog pri zaustavljanju uživo otkazan</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Zaustavljanje uživo više ne zadržava nalog</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Ažuriranje zaštite pri zaustavljanju uživo</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Kapital računa uživo nepoznat</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Kretanje sredstava na računu uživo zahtijeva potvrdu</string>

@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">függőben</string>
     <string name="alert_argument_halt_unknown" formatted="false">ismeretlen</string>
     <string name="alert_argument_halt_more_count">(+%1$s további)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">A korábban megtartott %1$s %2$s (%3$s) csökkentő megbízás az élő leállítás során törölve lett (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">A korábban megtartott %1$s %2$s reduce-only (%3$s) csökkentő megbízás az élő leállítás során törölve lett (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Az élő leállítás úgy döntött, hogy törli a korábban megtartott %1$s %2$s (%3$s) csökkentő megbízást: %4$s. Ez nem erősíti meg a törlést. A védelem pótlása előtt ellenőrizze a megbízást a tőzsdén.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Az élő leállítás úgy döntött, hogy törli a korábban megtartott %1$s %2$s reduce-only (%3$s) csökkentő megbízást: %4$s. Ez nem erősíti meg a törlést. A védelem pótlása előtt ellenőrizze a megbízást a tőzsdén.</string>
     <string name="alert_body_live_halt_protection_incomplete">Törölt védelmi megbízások: %1$s. A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Törölt védelmi megbízások: %1$s. A tőzsdei készlet vagy a végleges törlési eredmények továbbra is ismeretlenek. Nyitott pozíciók: %2$s. Megtartott csökkentő megbízások: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Törölt védelmi megbízások: %1$s. Nyitott pozíciók: %2$s.</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">A(z) %1$s terv (%2$s itt: %3$s) a pozíció lezárása nélkül ért véget: %4$s. Ellenőrizze a pozíciót, majd állítson be új stopot vagy zárja le kézzel.</string>
     <string name="alert_body_strategy_stop_ended_durable">A(z) %1$s terv (%2$s itt: %3$s) a pozíció lezárása nélkül ért véget. Ellenőrizze a pozíciót és a tervnaplót, majd állítson be új stopot vagy zárja le kézzel.</string>
     <string name="alert_body_strategy_stop_waiting">A(z) %1$s terv (%2$s itt: %3$s) még nem tudja lezárni a pozíciót: %4$s. A Snapper újra próbálkozik, amíg az ár túl van a stopon. Ellenőrizze a pozíciót és a korlátokat, vagy zárja le kézzel.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Megtartott élő leállítási megbízás törölve</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Az élő leállítás már nem tart meg egy megbízást</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Élő leállítás védelmi frissítése</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Élő számla tőkéje ismeretlen</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Élő számla pénzmozgása megerősítést igényel</string>

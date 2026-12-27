@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">venter</string>
     <string name="alert_argument_halt_unknown" formatted="false">ukjent</string>
     <string name="alert_argument_halt_more_count">(+%1$s til)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Tidligere beholdt reduserende ordre %1$s %2$s (%3$s) ble kansellert under live-stoppen (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Tidligere beholdt reduserende ordre %1$s %2$s reduce-only (%3$s) ble kansellert under live-stoppen (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Live-stoppen besluttet å kansellere den tidligere beholdte reduserende ordren %1$s %2$s (%3$s): %4$s. Dette bekrefter ikke kanselleringen. Sjekk ordren på børsen før du erstatter beskyttelsen.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Live-stoppen besluttet å kansellere den tidligere beholdte reduserende ordren %1$s %2$s reduce-only (%3$s): %4$s. Dette bekrefter ikke kanselleringen. Sjekk ordren på børsen før du erstatter beskyttelsen.</string>
     <string name="alert_body_live_halt_protection_incomplete">Kansellerte beskyttelsesordrer: %1$s. Børsbeholdning eller endelige kanselleringsresultater er fortsatt ukjente. Åpne posisjoner: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Kansellerte beskyttelsesordrer: %1$s. Børsbeholdning eller endelige kanselleringsresultater er fortsatt ukjente. Åpne posisjoner: %2$s. Beholdte reduserende ordrer: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Kansellerte beskyttelsesordrer: %1$s. Åpne posisjoner: %2$s.</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">%1$s-planen for %2$s på %3$s er avsluttet uten å lukke posisjonen: %4$s. Sjekk posisjonen, og sett deretter en ny stop eller lukk den manuelt.</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s-planen for %2$s på %3$s er avsluttet uten å lukke posisjonen. Sjekk posisjonen og planloggen, og sett deretter en ny stop eller lukk den manuelt.</string>
     <string name="alert_body_strategy_stop_waiting">%1$s-planen for %2$s på %3$s kan ikke lukke posisjonen ennå: %4$s. Snapper prøver igjen mens prisen er forbi stoppen. Sjekk posisjonen og grensene, eller lukk den manuelt.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Beholdt ordre under live-stopp kansellert</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Live-stopp beholder ikke lenger en ordre</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Beskyttelsesoppdatering ved live-stopp</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Egenkapital på live-konto ukjent</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Innskudd eller uttak på live-konto krever bekreftelse</string>

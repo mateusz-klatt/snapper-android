@@ -633,8 +633,8 @@
     <string name="alert_argument_halt_pending" formatted="false">очікується</string>
     <string name="alert_argument_halt_unknown" formatted="false">невідомо</string>
     <string name="alert_argument_halt_more_count">(ще +%1$s)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Раніше збережений скорочувальний ордер %1$s %2$s (%3$s) було скасовано під час зупинки (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Раніше збережений скорочувальний ордер %1$s %2$s reduce-only (%3$s) було скасовано під час зупинки (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Зупинка торгівлі вирішила скасувати раніше збережений скорочувальний ордер %1$s %2$s (%3$s): %4$s. Це не підтверджує скасування. Перевірте ордер на біржі перед заміною захисту.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Зупинка торгівлі вирішила скасувати раніше збережений скорочувальний ордер %1$s %2$s reduce-only (%3$s): %4$s. Це не підтверджує скасування. Перевірте ордер на біржі перед заміною захисту.</string>
     <string name="alert_body_live_halt_protection_incomplete">Скасовані захисні ордери: %1$s. Залишки на біржі або остаточні результати скасування залишаються невідомими. Відкриті позиції: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Скасовані захисні ордери: %1$s. Залишки на біржі або остаточні результати скасування залишаються невідомими. Відкриті позиції: %2$s. Збережені скорочувальні ордери: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Скасовані захисні ордери: %1$s. Відкриті позиції: %2$s.</string>
@@ -662,7 +662,7 @@
     <string name="alert_body_strategy_stop_ended">План %1$s для %2$s на %3$s завершився без закриття позиції: %4$s. Перевірте позицію, після чого встановіть новий стоп або закрийте її вручну.</string>
     <string name="alert_body_strategy_stop_ended_durable">План %1$s для %2$s на %3$s завершився без закриття позиції. Перевірте позицію та журнал плану, після чого встановіть новий стоп або закрийте її вручну.</string>
     <string name="alert_body_strategy_stop_waiting">План %1$s для %2$s на %3$s ще не може закрити позицію: %4$s. Snapper повторює спроби, поки ціна перебуває за рівнем стопу. Перевірте позицію та ліміти або закрийте її вручну.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Збережений ордер під час зупинки скасовано</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Зупинка торгівлі більше не зберігає ордер</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Оновлення захисту після зупинки торгівлі</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Капітал live-рахунку невідомий</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Рух коштів на live-рахунку потребує підтвердження</string>

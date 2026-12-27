@@ -632,8 +632,8 @@
     <string name="alert_argument_halt_pending" formatted="false">בהמתנה</string>
     <string name="alert_argument_halt_unknown" formatted="false">לא ידוע</string>
     <string name="alert_argument_halt_more_count">(+%1$s נוספים)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">פקודת הצמצום שנשמרה קודם %1$s %2$s (%3$s) בוטלה במהלך עצירת המסחר החי (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">פקודת הצמצום שנשמרה קודם %1$s %2$s reduce-only (%3$s) בוטלה במהלך עצירת המסחר החי (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">עצירת המסחר החי החליטה לבטל את פקודת הצמצום שנשמרה קודם %1$s %2$s (%3$s): %4$s. אין בכך אישור לביטול. בדוק את הפקודה בבורסה לפני החלפת ההגנה.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">עצירת המסחר החי החליטה לבטל את פקודת הצמצום שנשמרה קודם %1$s %2$s reduce-only (%3$s): %4$s. אין בכך אישור לביטול. בדוק את הפקודה בבורסה לפני החלפת ההגנה.</string>
     <string name="alert_body_live_halt_protection_incomplete">פקודות הגנה שבוטלו: %1$s. יתרת הבורסה או תוצאות הביטול הסופיות עדיין אינן ידועות. פוזיציות פתוחות: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">פקודות הגנה שבוטלו: %1$s. יתרת הבורסה או תוצאות הביטול הסופיות עדיין אינן ידועות. פוזיציות פתוחות: %2$s. פקודות צמצום שנשמרו: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">פקודות הגנה שבוטלו: %1$s. פוזיציות פתוחות: %2$s.</string>
@@ -661,7 +661,7 @@
     <string name="alert_body_strategy_stop_ended">תוכנית %1$s עבור %2$s ב-%3$s הסתיימה ללא סגירת הפוזיציה: %4$s. בדוק את הפוזיציה, ולאחר מכן הגדר סטופ חדש או סגור ידנית.</string>
     <string name="alert_body_strategy_stop_ended_durable">תוכנית %1$s עבור %2$s ב-%3$s הסתיימה ללא סגירת הפוזיציה. בדוק את הפוזיציה ואת יומן התוכנית, ולאחר מכן הגדר סטופ חדש או סגור ידנית.</string>
     <string name="alert_body_strategy_stop_waiting">תוכנית %1$s עבור %2$s ב-%3$s עדיין אינה יכולה לסגור את הפוזיציה: %4$s. Snapper מנסה שוב כל עוד המחיר מעבר לסטופ. בדוק את הפוזיציה והמגבלות, או סגור ידנית.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">פקודה שנשמרה בעצירת המסחר בוטלה</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">עצירת המסחר אינה שומרת עוד על פקודה</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">עדכון הגנה בעצירת מסחר חי</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">שווי החשבון החי אינו ידוע</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">תנועת כספים בחשבון חי דורשת אישור</string>

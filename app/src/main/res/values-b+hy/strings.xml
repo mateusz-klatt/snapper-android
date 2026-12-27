@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">սպասման մեջ</string>
     <string name="alert_argument_halt_unknown" formatted="false">անհայտ</string>
     <string name="alert_argument_halt_more_count">(ևս +%1$s)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Նախկինում պահպանված նվազեցնող պատվերը՝ %1$s %2$s (%3$s), չեղարկվել է կանգառի ընթացքում (%4$s)։</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Նախկինում պահպանված նվազեցնող պատվերը՝ %1$s %2$s reduce-only (%3$s), չեղարկվել է կանգառի ընթացքում (%4$s)։</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Առևտրի կանգառը որոշել է չեղարկել նախկինում պահպանված նվազեցնող պատվերը՝ %1$s %2$s (%3$s)․ %4$s։ Սա չի հաստատում չեղարկումը։ Նախքան պաշտպանությունը փոխարինելը ստուգեք պատվերը բորսայում։</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Առևտրի կանգառը որոշել է չեղարկել նախկինում պահպանված նվազեցնող պատվերը՝ %1$s %2$s reduce-only (%3$s)․ %4$s։ Սա չի հաստատում չեղարկումը։ Նախքան պաշտպանությունը փոխարինելը ստուգեք պատվերը բորսայում։</string>
     <string name="alert_body_live_halt_protection_incomplete">Չեղարկված պաշտպանիչ պատվերներ՝ %1$s։ Բորսայի մնացորդը կամ չեղարկման վերջնական արդյունքները մնում են անհայտ։ Բաց դիրքեր՝ %2$s։</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Չեղարկված պաշտպանիչ պատվերներ՝ %1$s։ Բորսայի մնացորդը կամ չեղարկման վերջնական արդյունքները մնում են անհայտ։ Բաց դիրքեր՝ %2$s։ Պահպանված նվազեցնող պատվերներ՝ %3$s։</string>
     <string name="alert_body_live_halt_protection_known">Չեղարկված պաշտպանիչ պատվերներ՝ %1$s։ Բաց դիրքեր՝ %2$s։</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">%1$s պլանը (%2$s-ի համար, %3$s-ում) ավարտվել է առանց դիրքը փակելու՝ %4$s։ Ստուգեք դիրքը, ապա սահմանեք նոր ստոպ կամ փակեք ձեռքով։</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s պլանը (%2$s-ի համար, %3$s-ում) ավարտվել է առանց դիրքը փակելու։ Ստուգեք դիրքը և պլանի մատյանը, ապա սահմանեք նոր ստոպ կամ փակեք ձեռքով։</string>
     <string name="alert_body_strategy_stop_waiting">%1$s պլանը (%2$s-ի համար, %3$s-ում) դեռ չի կարող փակել դիրքը՝ %4$s։ Snapper-ը կրկին փորձում է, քանի դեռ գինը ստոպից այն կողմ է։ Ստուգեք դիրքն ու սահմանաչափերը կամ փակեք ձեռքով։</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Կանգառի ժամանակ պահպանված պատվերը չեղարկվել է</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Կանգառն այլևս չի պահպանում պատվերը</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Իրական առևտրի կանգառի պաշտպանության թարմացում</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Իրական հաշվի սեփական կապիտալն անհայտ է</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Իրական հաշվի միջոցների շարժը հաստատման կարիք ունի</string>

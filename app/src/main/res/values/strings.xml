@@ -634,8 +634,8 @@
     <string name="alert_argument_halt_pending" formatted="false">pending</string>
     <string name="alert_argument_halt_unknown" formatted="false">unknown</string>
     <string name="alert_argument_halt_more_count">(+%1$s more)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Previously kept reducing order %1$s %2$s (%3$s) was cancelled during the live halt (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Previously kept reducing order %1$s %2$s reduce-only (%3$s) was cancelled during the live halt (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">The live halt decided to cancel the previously kept reducing order %1$s %2$s (%3$s): %4$s. This does not confirm the cancellation. Check the order at the venue before replacing protection.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">The live halt decided to cancel the previously kept reducing order %1$s %2$s reduce-only (%3$s): %4$s. This does not confirm the cancellation. Check the order at the venue before replacing protection.</string>
     <string name="alert_body_live_halt_protection_incomplete">Cancelled protective orders: %1$s. Venue inventory or final cancel outcomes remain unknown. Open positions: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Cancelled protective orders: %1$s. Venue inventory or final cancel outcomes remain unknown. Open positions: %2$s. Kept reducing orders: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Cancelled protective orders: %1$s. Open positions: %2$s.</string>
@@ -663,7 +663,7 @@
     <string name="alert_body_strategy_stop_ended">The %1$s plan for %2$s on %3$s has ended without closing the position: %4$s. Check the position, then set a new stop or close it by hand.</string>
     <string name="alert_body_strategy_stop_ended_durable">The %1$s plan for %2$s on %3$s has ended without closing the position. Check the position and the plan log, then set a new stop or close it by hand.</string>
     <string name="alert_body_strategy_stop_waiting">The %1$s plan for %2$s on %3$s can\'t close the position yet: %4$s. Snapper tries again while the price is beyond the stop. Check the position and the limits, or close it by hand.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Kept live halt order cancelled</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Live halt no longer keeps an order</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Live halt protection update</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Live account equity unknown</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Live account funding needs confirmation</string>

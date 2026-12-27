@@ -630,8 +630,8 @@
     <string name="alert_argument_halt_pending" formatted="false">待处理</string>
     <string name="alert_argument_halt_unknown" formatted="false">未知</string>
     <string name="alert_argument_halt_more_count">(另有 +%1$s 项)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">此前保留的减仓订单 %1$s %2$s（%3$s）已在实盘停机期间取消（%4$s）。</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">此前保留的减仓订单 %1$s %2$s reduce-only（%3$s）已在实盘停机期间取消（%4$s）。</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">实盘停机已决定取消此前保留的减仓订单 %1$s %2$s（%3$s）：%4$s。这并不确认订单已取消。替换保护订单前，请先前往交易所核查该订单。</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">实盘停机已决定取消此前保留的减仓订单 %1$s %2$s reduce-only（%3$s）：%4$s。这并不确认订单已取消。替换保护订单前，请先前往交易所核查该订单。</string>
     <string name="alert_body_live_halt_protection_incomplete">已撤销的保护性订单：%1$s。交易所持仓或最终撤单结果仍未知。当前持仓：%2$s。</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">已撤销的保护性订单：%1$s。交易所持仓或最终撤单结果仍未知。当前持仓：%2$s。保留的减仓订单：%3$s。</string>
     <string name="alert_body_live_halt_protection_known">已撤销的保护性订单：%1$s。当前持仓：%2$s。</string>
@@ -659,7 +659,7 @@
     <string name="alert_body_strategy_stop_ended">%1$s 计划（针对 %2$s，位于 %3$s）已结束但未平仓：%4$s。请检查持仓，然后重新设置止损或手动平仓。</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s 计划（针对 %2$s，位于 %3$s）已结束但未平仓。请检查持仓与计划日志，然后重新设置止损或手动平仓。</string>
     <string name="alert_body_strategy_stop_waiting">%1$s 计划（针对 %2$s，位于 %3$s）暂无法平仓：%4$s。只要价格仍处于止损触发区间，Snapper 会持续重试。请检查持仓和限额，或手动平仓。</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">实盘停机期间保留的订单已取消</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">实盘停机不再保留该订单</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">实盘停机保护更新</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">实盘账户净值未知</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">实盘账户资金变动需确认</string>

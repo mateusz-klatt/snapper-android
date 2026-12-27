@@ -633,8 +633,8 @@
     <string name="alert_argument_halt_pending" formatted="false">čeká na vyřízení</string>
     <string name="alert_argument_halt_unknown" formatted="false">neznámé</string>
     <string name="alert_argument_halt_more_count">(+%1$s dalších)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Dříve ponechaný redukční příkaz %1$s %2$s (%3$s) byl během zastavení obchodování zrušen (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Dříve ponechaný redukční příkaz %1$s %2$s reduce-only (%3$s) byl během zastavení obchodování zrušen (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Zastavení obchodování rozhodlo o zrušení dříve ponechaného redukčního příkazu %1$s %2$s (%3$s): %4$s. Toto nepotvrzuje zrušení. Před nahrazením ochrany zkontrolujte příkaz na burze.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Zastavení obchodování rozhodlo o zrušení dříve ponechaného redukčního příkazu %1$s %2$s reduce-only (%3$s): %4$s. Toto nepotvrzuje zrušení. Před nahrazením ochrany zkontrolujte příkaz na burze.</string>
     <string name="alert_body_live_halt_protection_incomplete">Zrušené ochranné příkazy: %1$s. Stav na burze nebo konečné výsledky rušení zůstávají neznámé. Otevřené pozice: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Zrušené ochranné příkazy: %1$s. Stav na burze nebo konečné výsledky rušení zůstávají neznámé. Otevřené pozice: %2$s. Ponechané redukční příkazy: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Zrušené ochranné příkazy: %1$s. Otevřené pozice: %2$s.</string>
@@ -662,7 +662,7 @@
     <string name="alert_body_strategy_stop_ended">Plán %1$s pro %2$s na %3$s skončil bez uzavření pozice: %4$s. Zkontrolujte pozici a nastavte nový stop, nebo ji uzavřete ručně.</string>
     <string name="alert_body_strategy_stop_ended_durable">Plán %1$s pro %2$s na %3$s skončil bez uzavření pozice. Zkontrolujte pozici i protokol plánu a nastavte nový stop, nebo ji uzavřete ručně.</string>
     <string name="alert_body_strategy_stop_waiting">Plán %1$s pro %2$s na %3$s zatím nemůže pozici uzavřít: %4$s. Snapper to zkouší znovu, dokud je cena za úrovní stop. Zkontrolujte pozici a limity, nebo ji uzavřete ručně.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Ponechaný příkaz při zastavení obchodování zrušen</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Zastavení obchodování již příkaz neponechává</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Aktualizace ochrany při zastavení živého obchodování</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Kapitál živého účtu není znám</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Pohyb prostředků na živém účtu vyžaduje potvrzení</string>

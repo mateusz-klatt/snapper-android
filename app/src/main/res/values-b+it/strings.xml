@@ -632,8 +632,8 @@
     <string name="alert_argument_halt_pending" formatted="false">in attesa</string>
     <string name="alert_argument_halt_unknown" formatted="false">sconosciuto</string>
     <string name="alert_argument_halt_more_count">(+%1$s altri)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">L\'ordine di riduzione precedentemente mantenuto %1$s %2$s (%3$s) è stato annullato durante l\'arresto live (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">L\'ordine di riduzione precedentemente mantenuto %1$s %2$s reduce-only (%3$s) è stato annullato durante l\'arresto live (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">L\'arresto live ha deciso di annullare l\'ordine di riduzione precedentemente mantenuto %1$s %2$s (%3$s): %4$s. Questo non conferma l\'annullamento. Controlla l\'ordine sull\'exchange prima di sostituire la protezione.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">L\'arresto live ha deciso di annullare l\'ordine di riduzione precedentemente mantenuto %1$s %2$s reduce-only (%3$s): %4$s. Questo non conferma l\'annullamento. Controlla l\'ordine sull\'exchange prima di sostituire la protezione.</string>
     <string name="alert_body_live_halt_protection_incomplete">Ordini protettivi annullati: %1$s. L\'inventario della sede o gli esiti finali di annullamento restano sconosciuti. Posizioni aperte: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Ordini protettivi annullati: %1$s. L\'inventario della sede o gli esiti finali di annullamento restano sconosciuti. Posizioni aperte: %2$s. Ordini di riduzione mantenuti: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Ordini protettivi annullati: %1$s. Posizioni aperte: %2$s.</string>
@@ -661,7 +661,7 @@
     <string name="alert_body_strategy_stop_ended">Il piano %1$s per %2$s su %3$s è terminato senza chiudere la posizione: %4$s. Controlla la posizione, quindi imposta un nuovo stop o chiudila manualmente.</string>
     <string name="alert_body_strategy_stop_ended_durable">Il piano %1$s per %2$s su %3$s è terminato senza chiudere la posizione. Controlla la posizione e il log del piano, quindi imposta un nuovo stop o chiudila manualmente.</string>
     <string name="alert_body_strategy_stop_waiting">Il piano %1$s per %2$s su %3$s non può ancora chiudere la posizione: %4$s. Snapper riprova finché il prezzo rimane oltre lo stop. Controlla la posizione e i limiti, oppure chiudila manualmente.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Ordine mantenuto durante l\'arresto live annullato</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">L\'arresto live non mantiene più un ordine</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Aggiornamento protezione arresto live</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Patrimonio del conto live sconosciuto</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Movimento fondi del conto live da confermare</string>

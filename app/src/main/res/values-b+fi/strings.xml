@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">odottaa</string>
     <string name="alert_argument_halt_unknown" formatted="false">tuntematon</string>
     <string name="alert_argument_halt_more_count">(+%1$s lisää)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Aiemmin säilytetty pienentävä toimeksianto %1$s %2$s (%3$s) peruutettiin live-pysäytyksen aikana (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Aiemmin säilytetty pienentävä toimeksianto %1$s %2$s reduce-only (%3$s) peruutettiin live-pysäytyksen aikana (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Live-pysäytys päätti peruuttaa aiemmin säilytetyn pienentävän toimeksiannon %1$s %2$s (%3$s): %4$s. Tämä ei vahvista peruutusta. Tarkista toimeksianto pörssissä ennen suojauksen korvaamista.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Live-pysäytys päätti peruuttaa aiemmin säilytetyn pienentävän toimeksiannon %1$s %2$s reduce-only (%3$s): %4$s. Tämä ei vahvista peruutusta. Tarkista toimeksianto pörssissä ennen suojauksen korvaamista.</string>
     <string name="alert_body_live_halt_protection_incomplete">Peruutetut suojatoimeksiannot: %1$s. Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Peruutetut suojatoimeksiannot: %1$s. Pörssin saldo tai lopulliset peruutustulokset ovat yhä tuntemattomia. Avoimet positiot: %2$s. Säilytetyt pienentävät toimeksiannot: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Peruutetut suojatoimeksiannot: %1$s. Avoimet positiot: %2$s.</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">%1$s-suunnitelma kohteelle %2$s pörssissä %3$s päättyi sulkematta positiota: %4$s. Tarkista positio ja aseta uusi stop tai sulje se käsin.</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s-suunnitelma kohteelle %2$s pörssissä %3$s päättyi sulkematta positiota. Tarkista positio ja suunnitelmaloki ja aseta uusi stop tai sulje se käsin.</string>
     <string name="alert_body_strategy_stop_waiting">%1$s-suunnitelma kohteelle %2$s pörssissä %3$s ei voi vielä sulkea positiota: %4$s. Snapper yrittää uudelleen hinnan ollessa stop-tason ulkopuolella. Tarkista positio ja rajat tai sulje se käsin.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Live-pysäytyksessä säilytetty toimeksianto peruutettu</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Live-pysäytys ei enää säilytä toimeksiantoa</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Live-pysäytyksen suojauspäivitys</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Live-tilin oma pääoma tuntematon</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Live-tilin rahaliikenne vaatii vahvistuksen</string>

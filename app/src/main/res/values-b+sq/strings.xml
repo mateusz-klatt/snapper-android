@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">në pritje</string>
     <string name="alert_argument_halt_unknown" formatted="false">e panjohur</string>
     <string name="alert_argument_halt_more_count">(+%1$s të tjera)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Urdhri reduktues i mbajtur më parë %1$s %2$s (%3$s) u anulua gjatë ndalimit live (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Urdhri reduktues i mbajtur më parë %1$s %2$s reduce-only (%3$s) u anulua gjatë ndalimit live (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Ndalimi live vendosi të anulojë urdhrin reduktues të mbajtur më parë %1$s %2$s (%3$s): %4$s. Kjo nuk e konfirmon anulimin. Kontrolloni urdhrin në bursë para se të zëvendësoni mbrojtjen.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Ndalimi live vendosi të anulojë urdhrin reduktues të mbajtur më parë %1$s %2$s reduce-only (%3$s): %4$s. Kjo nuk e konfirmon anulimin. Kontrolloni urdhrin në bursë para se të zëvendësoni mbrojtjen.</string>
     <string name="alert_body_live_halt_protection_incomplete">Urdhrat mbrojtës të anuluar: %1$s. Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Urdhrat mbrojtës të anuluar: %1$s. Gjendja në bursë ose rezultatet përfundimtare të anulimit mbeten të panjohura. Pozicionet e hapura: %2$s. Urdhrat reduktues të mbajtur: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Urdhrat mbrojtës të anuluar: %1$s. Pozicionet e hapura: %2$s.</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">Plani %1$s për %2$s në %3$s ka përfunduar pa mbyllur pozicionin: %4$s. Kontrolloni pozicionin, pastaj vendosni një stop të ri ose mbylleni manualisht.</string>
     <string name="alert_body_strategy_stop_ended_durable">Plani %1$s për %2$s në %3$s ka përfunduar pa mbyllur pozicionin. Kontrolloni pozicionin dhe regjistrin e planit, pastaj vendosni një stop të ri ose mbylleni manualisht.</string>
     <string name="alert_body_strategy_stop_waiting">Plani %1$s për %2$s në %3$s nuk mund ta mbyllë ende pozicionin: %4$s. Snapper provon përsëri ndërsa çmimi është përtej stopit. Kontrolloni pozicionin dhe kufijtë, ose mbylleni manualisht.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Urdhri i mbajtur gjatë ndalimit live u anulua</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Ndalimi live nuk e mban më një urdhër</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Përditësim i mbrojtjes së ndalimit live</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Kapitali i llogarisë live i panjohur</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Lëvizja e fondeve në llogarinë live kërkon konfirmim</string>

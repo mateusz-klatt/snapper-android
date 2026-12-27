@@ -630,8 +630,8 @@
     <string name="alert_argument_halt_pending" formatted="false">รอดำเนินการ</string>
     <string name="alert_argument_halt_unknown" formatted="false">ไม่ทราบ</string>
     <string name="alert_argument_halt_more_count">(อีก +%1$s)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">คำสั่งลดสถานะที่คงไว้ก่อนหน้า %1$s %2$s (%3$s) ถูกยกเลิกระหว่างหยุดการซื้อขายจริง (%4$s)</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">คำสั่งลดสถานะที่คงไว้ก่อนหน้า %1$s %2$s reduce-only (%3$s) ถูกยกเลิกระหว่างหยุดการซื้อขายจริง (%4$s)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">การหยุดซื้อขายจริงตัดสินใจยกเลิกคำสั่งลดสถานะที่คงไว้ก่อนหน้า %1$s %2$s (%3$s): %4$s ข้อความนี้ไม่ได้ยืนยันว่าการยกเลิกสำเร็จแล้ว โปรดตรวจสอบคำสั่งที่ตลาดก่อนตั้งคำสั่งป้องกันใหม่</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">การหยุดซื้อขายจริงตัดสินใจยกเลิกคำสั่งลดสถานะที่คงไว้ก่อนหน้า %1$s %2$s reduce-only (%3$s): %4$s ข้อความนี้ไม่ได้ยืนยันว่าการยกเลิกสำเร็จแล้ว โปรดตรวจสอบคำสั่งที่ตลาดก่อนตั้งคำสั่งป้องกันใหม่</string>
     <string name="alert_body_live_halt_protection_incomplete">คำสั่งป้องกันที่ยกเลิกแล้ว: %1$s ยอดคงเหลือในตลาดหรือผลลัพธ์การยกเลิกขั้นสุดท้ายยังไม่ทราบ สถานะที่เปิดอยู่: %2$s</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">คำสั่งป้องกันที่ยกเลิกแล้ว: %1$s ยอดคงเหลือในตลาดหรือผลลัพธ์การยกเลิกขั้นสุดท้ายยังไม่ทราบ สถานะที่เปิดอยู่: %2$s คำสั่งลดสถานะที่คงไว้: %3$s</string>
     <string name="alert_body_live_halt_protection_known">คำสั่งป้องกันที่ยกเลิกแล้ว: %1$s สถานะที่เปิดอยู่: %2$s</string>
@@ -659,7 +659,7 @@
     <string name="alert_body_strategy_stop_ended">แผน %1$s สำหรับ %2$s บน %3$s สิ้นสุดลงโดยไม่ได้ปิดสถานะ: %4$s โปรดตรวจสอบสถานะ แล้วตั้งค่า Stop ใหม่หรือปิดด้วยตนเอง</string>
     <string name="alert_body_strategy_stop_ended_durable">แผน %1$s สำหรับ %2$s บน %3$s สิ้นสุดลงโดยไม่ได้ปิดสถานะ โปรดตรวจสอบสถานะและล็อกของแผน แล้วตั้งค่า Stop ใหม่หรือปิดด้วยตนเอง</string>
     <string name="alert_body_strategy_stop_waiting">แผน %1$s สำหรับ %2$s บน %3$s ยังไม่สามารถปิดสถานะได้: %4$s Snapper จะลองใหม่ตราบที่ราคายังอยู่นอกระดับ Stop โปรดตรวจสอบสถานะและวงเงิน หรือปิดด้วยตนเอง</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">คำสั่งที่คงไว้ระหว่างหยุดการซื้อขายถูกยกเลิกแล้ว</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">การหยุดซื้อขายจริงไม่คงคำสั่งไว้อีกต่อไป</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">อัปเดตการป้องกันหลังหยุดการซื้อขายจริง</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">ไม่ทราบมูลค่าสินทรัพย์สุทธิของบัญชีจริง</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">รายการเคลื่อนไหวเงินทุนบัญชีจริงต้องได้รับการยืนยัน</string>

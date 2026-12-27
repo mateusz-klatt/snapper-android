@@ -634,8 +634,8 @@
     <string name="alert_argument_halt_pending" formatted="false">ar feitheamh</string>
     <string name="alert_argument_halt_unknown" formatted="false">anaithnid</string>
     <string name="alert_argument_halt_more_count">(+%1$s eile)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Cuireadh an t-ordú laghdaithe %1$s %2$s (%3$s) a coinníodh roimhe seo ar ceal le linn an stoptha bheo (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Cuireadh an t-ordú laghdaithe %1$s %2$s reduce-only (%3$s) a coinníodh roimhe seo ar ceal le linn an stoptha bheo (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Chinn an stopadh beo an t-ordú laghdaithe %1$s %2$s (%3$s) a coinníodh roimhe seo a chur ar ceal: %4$s. Ní dheimhníonn sé seo an cealú. Seiceáil an t-ordú ag an ionad sula gcuirtear cosaint nua ina áit.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Chinn an stopadh beo an t-ordú laghdaithe %1$s %2$s reduce-only (%3$s) a coinníodh roimhe seo a chur ar ceal: %4$s. Ní dheimhníonn sé seo an cealú. Seiceáil an t-ordú ag an ionad sula gcuirtear cosaint nua ina áit.</string>
     <string name="alert_body_live_halt_protection_incomplete">Orduithe cosanta curtha ar ceal: %1$s. Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Orduithe cosanta curtha ar ceal: %1$s. Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: %2$s. Orduithe laghdaithe coinnithe: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Orduithe cosanta curtha ar ceal: %1$s. Suíomhanna oscailte: %2$s.</string>
@@ -663,7 +663,7 @@
     <string name="alert_body_strategy_stop_ended">Chríochnaigh an plean %1$s do %2$s ar %3$s gan an suíomh a dhúnadh: %4$s. Seiceáil an suíomh, ansin socraigh stop nua nó dún de láimh é.</string>
     <string name="alert_body_strategy_stop_ended_durable">Chríochnaigh an plean %1$s do %2$s ar %3$s gan an suíomh a dhúnadh. Seiceáil an suíomh agus loga an phlean, ansin socraigh stop nua nó dún de láimh é.</string>
     <string name="alert_body_strategy_stop_waiting">Ní féidir leis an bplean %1$s do %2$s ar %3$s an suíomh a dhúnadh fós: %4$s. Baineann Snapper triail eile as fad a bhíonn an praghas thar an stop. Seiceáil an suíomh agus na teorainneacha, nó dún de láimh é.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Ordú coinnithe le linn stoptha beo curtha ar ceal</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Ní choinníonn an stopadh beo ordú a thuilleadh</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Nuashonrú cosanta ar stopadh beo</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Cothromas cuntais bheo anaithnid</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Teastaíonn deimhniú maidir le maoiniú cuntais bheo</string>

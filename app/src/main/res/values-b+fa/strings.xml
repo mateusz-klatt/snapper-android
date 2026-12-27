@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">در انتظار</string>
     <string name="alert_argument_halt_unknown" formatted="false">نامشخص</string>
     <string name="alert_argument_halt_more_count">(+%1$s مورد دیگر)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">سفارش کاهشی نگه‌داشته‌شده قبلی %1$s %2$s (%3$s) در جریان توقف زنده لغو شد (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">سفارش کاهشی نگه‌داشته‌شده قبلی %1$s %2$s reduce-only (%3$s) در جریان توقف زنده لغو شد (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">توقف زنده تصمیم به لغو سفارش کاهشی نگه‌داشته‌شده قبلی %1$s %2$s (%3$s) گرفت: %4$s. این به معنای تأیید لغو نیست. پیش از جایگزینی حفاظت، سفارش را در صرافی بررسی کنید.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">توقف زنده تصمیم به لغو سفارش کاهشی نگه‌داشته‌شده قبلی %1$s %2$s reduce-only (%3$s) گرفت: %4$s. این به معنای تأیید لغو نیست. پیش از جایگزینی حفاظت، سفارش را در صرافی بررسی کنید.</string>
     <string name="alert_body_live_halt_protection_incomplete">سفارش‌های حفاظتی لغوشده: %1$s. موجودی صرافی یا نتایج نهایی لغو همچنان نامشخص است. موقعیت‌های باز: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">سفارش‌های حفاظتی لغوشده: %1$s. موجودی صرافی یا نتایج نهایی لغو همچنان نامشخص است. موقعیت‌های باز: %2$s. سفارش‌های کاهشی نگه‌داشته‌شده: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">سفارش‌های حفاظتی لغوشده: %1$s. موقعیت‌های باز: %2$s.</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">برنامه %1$s برای %2$s در %3$s بدون بستن موقعیت پایان یافت: %4$s. موقعیت را بررسی کنید، سپس استاپ جدیدی بگذارید یا دستی ببندید.</string>
     <string name="alert_body_strategy_stop_ended_durable">برنامه %1$s برای %2$s در %3$s بدون بستن موقعیت پایان یافت. موقعیت و گزارش برنامه را بررسی کنید، سپس استاپ جدیدی بگذارید یا دستی ببندید.</string>
     <string name="alert_body_strategy_stop_waiting">برنامه %1$s برای %2$s در %3$s هنوز نمی‌تواند موقعیت را ببندد: %4$s. تا زمانی که قیمت فراتر از استاپ باشد Snapper دوباره تلاش می‌کند. موقعیت و محدودیت‌ها را بررسی کنید یا دستی ببندید.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">سفارش نگه‌داشته در توقف زنده لغو شد</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">توقف زنده دیگر سفارشی را نگه نمی‌دارد</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">به‌روزرسانی حفاظتی توقف معاملات زنده</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">ارزش ویژه حساب زنده نامشخص است</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">تأمین مالی حساب زنده نیاز به تأیید دارد</string>

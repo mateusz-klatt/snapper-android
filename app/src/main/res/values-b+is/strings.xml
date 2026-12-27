@@ -631,8 +631,8 @@
     <string name="alert_argument_halt_pending" formatted="false">í bið</string>
     <string name="alert_argument_halt_unknown" formatted="false">óþekkt</string>
     <string name="alert_argument_halt_more_count">(+%1$s í viðbót)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Minnkandi fyrirmæli %1$s %2$s (%3$s) sem áður voru varðveitt voru afturkölluð í stöðvun raunviðskipta (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Minnkandi fyrirmæli %1$s %2$s reduce-only (%3$s) sem áður voru varðveitt voru afturkölluð í stöðvun raunviðskipta (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Stöðvun raunviðskipta ákvað að afturkalla minnkandi fyrirmælin %1$s %2$s (%3$s) sem áður voru varðveitt: %4$s. Þetta staðfestir ekki afturköllunina. Athugaðu fyrirmælin í kauphöllinni áður en vörn er endurnýjuð.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Stöðvun raunviðskipta ákvað að afturkalla minnkandi fyrirmælin %1$s %2$s reduce-only (%3$s) sem áður voru varðveitt: %4$s. Þetta staðfestir ekki afturköllunina. Athugaðu fyrirmælin í kauphöllinni áður en vörn er endurnýjuð.</string>
     <string name="alert_body_live_halt_protection_incomplete">Afturkölluð verndarfyrirmæli: %1$s. Eignastaða hjá kauphöll eða endanlegar niðurstöður afturköllunar eru enn óþekktar. Opnar stöður: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Afturkölluð verndarfyrirmæli: %1$s. Eignastaða hjá kauphöll eða endanlegar niðurstöður afturköllunar eru enn óþekktar. Opnar stöður: %2$s. Varðveitt minnkandi fyrirmæli: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Afturkölluð verndarfyrirmæli: %1$s. Opnar stöður: %2$s.</string>
@@ -660,7 +660,7 @@
     <string name="alert_body_strategy_stop_ended">%1$s-áætlunin fyrir %2$s á %3$s lauk án þess að loka stöðunni: %4$s. Athugaðu stöðuna og settu nýja stöðvun eða lokaðu henni handvirkt.</string>
     <string name="alert_body_strategy_stop_ended_durable">%1$s-áætlunin fyrir %2$s á %3$s lauk án þess að loka stöðunni. Athugaðu stöðuna og atburðaskrá áætlunarinnar og settu nýja stöðvun eða lokaðu henni handvirkt.</string>
     <string name="alert_body_strategy_stop_waiting">%1$s-áætlunin fyrir %2$s á %3$s getur ekki lokað stöðunni enn: %4$s. Snapper reynir aftur á meðan verðið er handan stöðvunarinnar. Athugaðu stöðuna og mörkin eða lokaðu henni handvirkt.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Varðveitt fyrirmæli í stöðvun raunviðskipta afturkölluð</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Stöðvun raunviðskipta varðveitir ekki lengur fyrirmæli</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Verndaruppfærsla við stöðvun raunviðskipta</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Eigið fé raunreiknings óþekkt</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Fjármagnshreyfing á raunreikningi þarfnast staðfestingar</string>

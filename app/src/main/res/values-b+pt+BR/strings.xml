@@ -632,8 +632,8 @@
     <string name="alert_argument_halt_pending" formatted="false">pendente</string>
     <string name="alert_argument_halt_unknown" formatted="false">desconhecido</string>
     <string name="alert_argument_halt_more_count">(+%1$s mais)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">A ordem redutora mantida anteriormente %1$s %2$s (%3$s) foi cancelada durante a parada ao vivo (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">A ordem redutora mantida anteriormente %1$s %2$s reduce-only (%3$s) foi cancelada durante a parada ao vivo (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">A parada ao vivo decidiu cancelar a ordem redutora mantida anteriormente %1$s %2$s (%3$s): %4$s. Isso não confirma o cancelamento. Verifique a ordem na corretora antes de substituir a proteção.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">A parada ao vivo decidiu cancelar a ordem redutora mantida anteriormente %1$s %2$s reduce-only (%3$s): %4$s. Isso não confirma o cancelamento. Verifique a ordem na corretora antes de substituir a proteção.</string>
     <string name="alert_body_live_halt_protection_incomplete">Ordens protetivas canceladas: %1$s. O saldo na corretora ou os resultados finais de cancelamento permanecem desconhecidos. Posições abertas: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Ordens protetivas canceladas: %1$s. O saldo na corretora ou os resultados finais de cancelamento permanecem desconhecidos. Posições abertas: %2$s. Ordens redutoras mantidas: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Ordens protetivas canceladas: %1$s. Posições abertas: %2$s.</string>
@@ -661,7 +661,7 @@
     <string name="alert_body_strategy_stop_ended">O plano %1$s para %2$s em %3$s terminou sem fechar a posição: %4$s. Verifique a posição e defina um novo stop ou feche manualmente.</string>
     <string name="alert_body_strategy_stop_ended_durable">O plano %1$s para %2$s em %3$s terminou sem fechar a posição. Verifique a posição e o log do plano, e defina um novo stop ou feche manualmente.</string>
     <string name="alert_body_strategy_stop_waiting">O plano %1$s para %2$s em %3$s ainda não pode fechar a posição: %4$s. O Snapper tenta novamente enquanto o preço estiver além do stop. Verifique a posição e os limites, ou feche manualmente.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Ordem mantida na parada ao vivo cancelada</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">A parada ao vivo não mantém mais uma ordem</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Atualização de proteção da parada ao vivo</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Patrimônio da conta ao vivo desconhecido</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Movimentação da conta ao vivo requer confirmação</string>

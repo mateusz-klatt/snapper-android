@@ -630,8 +630,8 @@
     <string name="alert_argument_halt_pending" formatted="false">đang chờ</string>
     <string name="alert_argument_halt_unknown" formatted="false">không rõ</string>
     <string name="alert_argument_halt_more_count">(+%1$s mục nữa)</string>
-    <string name="alert_body_live_halt_kept_order_cancelled">Lệnh giảm vị thế được giữ trước đó %1$s %2$s (%3$s) đã bị hủy trong khi dừng giao dịch (%4$s).</string>
-    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Lệnh giảm vị thế được giữ trước đó %1$s %2$s reduce-only (%3$s) đã bị hủy trong khi dừng giao dịch (%4$s).</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Dừng giao dịch đã quyết định hủy lệnh giảm vị thế được giữ trước đó %1$s %2$s (%3$s): %4$s. Điều này không xác nhận lệnh đã bị hủy. Hãy kiểm tra lệnh trên sàn trước khi đặt lại lệnh bảo vệ.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Dừng giao dịch đã quyết định hủy lệnh giảm vị thế được giữ trước đó %1$s %2$s reduce-only (%3$s): %4$s. Điều này không xác nhận lệnh đã bị hủy. Hãy kiểm tra lệnh trên sàn trước khi đặt lại lệnh bảo vệ.</string>
     <string name="alert_body_live_halt_protection_incomplete">Lệnh bảo vệ đã hủy: %1$s. Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: %2$s.</string>
     <string name="alert_body_live_halt_protection_incomplete_kept">Lệnh bảo vệ đã hủy: %1$s. Số dư trên sàn hoặc kết quả hủy cuối cùng vẫn chưa rõ. Vị thế đang mở: %2$s. Lệnh giảm vị thế được giữ lại: %3$s.</string>
     <string name="alert_body_live_halt_protection_known">Lệnh bảo vệ đã hủy: %1$s. Vị thế đang mở: %2$s.</string>
@@ -659,7 +659,7 @@
     <string name="alert_body_strategy_stop_ended">Kế hoạch %1$s cho %2$s trên %3$s đã kết thúc mà chưa đóng vị thế: %4$s. Hãy kiểm tra vị thế, đặt lệnh dừng mới hoặc đóng thủ công.</string>
     <string name="alert_body_strategy_stop_ended_durable">Kế hoạch %1$s cho %2$s trên %3$s đã kết thúc mà chưa đóng vị thế. Hãy kiểm tra vị thế và nhật ký kế hoạch, đặt lệnh dừng mới hoặc đóng thủ công.</string>
     <string name="alert_body_strategy_stop_waiting">Kế hoạch %1$s cho %2$s trên %3$s chưa thể đóng vị thế: %4$s. Snapper sẽ thử lại khi giá vẫn nằm ngoài ngưỡng dừng. Hãy kiểm tra vị thế và giới hạn, hoặc đóng thủ công.</string>
-    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Lệnh giữ lại khi dừng giao dịch đã bị hủy</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Dừng giao dịch không còn giữ lại lệnh</string>
     <string name="alert_title_live_halt_protection_update" formatted="false">Cập nhật bảo vệ khi dừng giao dịch trực tiếp</string>
     <string name="alert_title_live_loss_equity_unknown" formatted="false">Không rõ vốn chủ sở hữu tài khoản trực tiếp</string>
     <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Biến động vốn tài khoản trực tiếp cần xác nhận</string>
