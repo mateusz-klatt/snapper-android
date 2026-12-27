@@ -24,6 +24,7 @@ import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
 import ch.snapper.android.R
 import ch.snapper.android.data.OrderScope
+import ch.snapper.android.features.accountlanguage.AccountLanguageStatus
 import ch.snapper.android.features.records.OrderSegment
 
 private val NavSessionSaver = Saver<NavSession, List<String>>(save = { ArrayList(it.encode()) }, restore = NavSession::decode)
@@ -118,7 +119,8 @@ private fun AuthenticatedSession(state: AppUiState, actions: AppActions, nav: Sa
     } else {
         Column(Modifier.padding(32.dp).testTag("accountLanguage.preparing")) {
             CircularProgressIndicator()
-            Text(stringResource(R.string.account_language_syncing))
+            val saving = state.accountLanguage.status == AccountLanguageStatus.SYNCING
+            Text(stringResource(if (saving) R.string.account_language_syncing else R.string.loading))
         }
     }
 }

@@ -196,7 +196,12 @@ class SnapperViewModel(
         val epoch = sessionEpoch
         val binding = languageBinding()
         if (binding != null) {
-            AccountLanguageResolver.resolve(state.value.language, deviceLanguages())?.let(accountLanguage::choose)
+            // A write from the previous scope may still be in flight, so its result must land before the comparison.
+            accountLanguage.awaitSettled()
+            if (languageBinding() != binding) return false
+            val resolved = AccountLanguageResolver.resolve(state.value.language, deviceLanguages())
+            // Every wallet or permission change starts a new scope, but the language belongs to the user account.
+            if (resolved != null && resolved != client.user.value?.defaultLanguage) accountLanguage.choose(resolved)
             accountLanguage.awaitSettled()
             if (languageBinding() != binding) return false
         }

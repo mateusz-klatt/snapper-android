@@ -109,6 +109,45 @@ class AccountLanguageViewModelTest {
         } finally { store.clear(); Dispatchers.resetMain() }
     }
 
+    @Test fun languageAlreadyStoredOnTheAccountIsNotWrittenAgainOnRestoreOrWalletChange() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler)); val store = ViewModelStore()
+        try {
+            val client = LanguageSession().apply { user.value = requireNotNull(user.value).copy(defaultLanguage = "pl") }
+            val model = SnapperViewModel(LanguageSettings(), { client }, "https://example.test", false)
+            store.put("stored-language", model); advanceUntilIdle()
+            assertTrue(model.state.value.accountLanguageReady); assertEquals(1, client.snapshots)
+            client.user.value = requireNotNull(client.user.value).copy(activeWalletPublicId = "other"); advanceUntilIdle()
+            assertTrue(model.state.value.accountLanguageReady); assertEquals(2, client.snapshots)
+            assertEquals("other", model.state.value.snapshot?.user?.activeWalletPublicId)
+            assertTrue(client.languages.isEmpty())
+            assertEquals(AccountLanguageStatus.IDLE, model.state.value.accountLanguage.status)
+            model.selectLocale("fr"); advanceUntilIdle()
+            assertEquals(listOf("fr"), client.languages)
+            assertEquals(AccountLanguageStatus.ACCEPTED, model.state.value.accountLanguage.status)
+        } finally { store.clear(); Dispatchers.resetMain() }
+    }
+
+    @Test fun walletChangeComparesTheAccountLanguageOnlyAfterAnInFlightWriteLands() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler)); val store = ViewModelStore()
+        try {
+            val client = LanguageSession().apply {
+                user.value = requireNotNull(user.value).copy(defaultLanguage = "pl"); storesLanguage = true
+            }
+            val model = SnapperViewModel(LanguageSettings(), { client }, "https://example.test", false)
+            store.put("in-flight", model); advanceUntilIdle()
+            client.gate = CompletableDeferred()
+            model.selectLocale("fr"); runCurrent()
+            assertEquals(listOf("fr"), client.languages)
+            model.selectLocale("pl"); runCurrent()
+            client.user.value = requireNotNull(client.user.value).copy(activeWalletPublicId = "other"); runCurrent()
+            assertFalse(model.state.value.accountLanguageReady)
+            client.gate!!.complete(Unit); advanceUntilIdle()
+            assertEquals(listOf("fr", "pl"), client.languages)
+            assertEquals("pl", client.user.value?.defaultLanguage)
+            assertTrue(model.state.value.accountLanguageReady)
+        } finally { store.clear(); Dispatchers.resetMain() }
+    }
+
     @Test fun loginWaitsForAccountLanguageBeforeReadingAlerts() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler)); val store = ViewModelStore()
         try {
@@ -258,6 +297,7 @@ private class LanguageSession : SessionClient, AccountLanguageClient {
     val languages = mutableListOf<String>()
     var gate: CompletableDeferred<Unit>? = null
     var fail = false
+    var storesLanguage = false
     var normalizePrimaryOnce = false
     var walletFailure: Exception? = null
     var walletCalls = 0
@@ -276,6 +316,7 @@ private class LanguageSession : SessionClient, AccountLanguageClient {
         gate?.await()
         if (fail) throw AccountLanguageException(AccountLanguageFailureKind.UNKNOWN)
         backendLanguage = language
+        if (storesLanguage) user.value = requireNotNull(user.value).copy(defaultLanguage = language)
         return AccountLanguageReceipt(identity, language)
     }
     override suspend fun snapshot(): DashboardSnapshot {
