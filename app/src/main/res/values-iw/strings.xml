@@ -535,6 +535,7 @@
     <string name="device_rules_no_wallets" formatted="false">ארנקים לא זמינים</string>
     <string name="device_rule_wallet_scope_help" formatted="false">טווח ארנק דורש אופרטור נבחר.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">תגובה דו-משמעית מהבורסה</string>
+    <string name="alert_argument_reason_matched" formatted="false">תואם</string>
     <string name="alert_argument_reason_unknown" formatted="false">סיבה לא ידועה</string>
     <string name="alert_argument_side_buy" formatted="false">קנייה</string>
     <string name="alert_argument_side_sell" formatted="false">מכירה</string>
@@ -625,4 +626,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">דסקים נגישים</string>
     <string name="desk_attach_success_title">הצופה נוסף</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">המסחר החי הופסק</string>
+    <string name="alert_argument_halt_none" formatted="false">אין</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">אין אישורים</string>
+    <string name="alert_argument_halt_pending" formatted="false">בהמתנה</string>
+    <string name="alert_argument_halt_unknown" formatted="false">לא ידוע</string>
+    <string name="alert_argument_halt_more_count">(+%1$s נוספים)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">עצירת המסחר החי החליטה לבטל את פקודת הצמצום שנשמרה קודם %1$s %2$s (%3$s): %4$s. אין בכך אישור לביטול. בדוק את הפקודה בבורסה לפני החלפת ההגנה.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">עצירת המסחר החי החליטה לבטל את פקודת הצמצום שנשמרה קודם %1$s %2$s reduce-only (%3$s): %4$s. אין בכך אישור לביטול. בדוק את הפקודה בבורסה לפני החלפת ההגנה.</string>
+    <string name="alert_body_live_halt_protection_incomplete">פקודות הגנה שבוטלו: %1$s. יתרת הבורסה או תוצאות הביטול הסופיות עדיין אינן ידועות. פוזיציות פתוחות: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">פקודות הגנה שבוטלו: %1$s. יתרת הבורסה או תוצאות הביטול הסופיות עדיין אינן ידועות. פוזיציות פתוחות: %2$s. פקודות צמצום שנשמרו: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">פקודות הגנה שבוטלו: %1$s. פוזיציות פתוחות: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">פקודות הגנה שבוטלו: %1$s. פוזיציות פתוחות: %2$s. פקודות צמצום שנשמרו: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">פקודות הגנה שבוטלו: %1$s (תוצאות אחרות: %2$s). יתרת הבורסה או תוצאות הביטול הסופיות עדיין אינן ידועות. פוזיציות פתוחות: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">פקודות הגנה שבוטלו: %1$s (תוצאות אחרות: %2$s). יתרת הבורסה או תוצאות הביטול הסופיות עדיין אינן ידועות. פוזיציות פתוחות: %3$s. פקודות צמצום שנשמרו: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">לארנק %1$s אין דגימת שווי תקינה במשך 2 דקות. חשיפה חדשה חסומה. לאחר 15 דקות המסחר החי נעצר אם ייתכן שבחשבון קיימת חשיפה.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">רשומת היומן של Kraken %1$s (%2$s) העבירה %3$s %4$s. חשיפה חדשה חסומה עד שמנהל יאשר את הסכום ב-EUR. לאחר 15 דקות המסחר החי נעצר אם ייתכן שבחשבון קיימת חשיפה.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">עצירת המסחר החי ננעלה. פקודות חיות פעילות מבוטלות כעת. תוצאות הביטולים ההגנתיים ממתינות. הפוזיציות הפתוחות אינן ידועות.</string>
+    <string name="alert_body_live_wallet_credential_changed">הפעל מחדש את מבצע Kraken עבור הארנק %1$s לפני שיוכל לסחור או לסלק.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken דיווחה על ביצוע %1$s עבור פקודה %2$s, אך אירועי הביצוע מראים %3$s. הפקודה שומרת על מלוא ההקצאה, ויציאות מהנכס מעבר ליתרה ממתינות להתאמת הרשומה.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken דיווחה על ביצוע %1$s עבור פקודה %2$s, אך אירועי הביצוע מראים %3$s. המצטבר הרשום הוא %4$s. הפקודה שומרת על מלוא ההקצאה, ויציאות מהנכס מעבר ליתרה ממתינות להתאמת הרשומה.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">לפקודה %1$s יש סכום ביצוע סופי שאינו שמיש. הפקודה שומרת על מלוא ההקצאה, ויציאות מהנכס מעבר ליתרה ממתינות להתאמת הרשומה.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken קיבלה את הפקודה %1$s, אך Snapper לא הצליחה לשמור את מזהה הפקודה של Kraken.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken דיווחה לפני יותר מ-10 דקות שהפקודה %1$s (%2$s) בוצעה. היא עדיין צורכת קיבולת בארנק החי.</string>
+    <string name="alert_body_live_wallet_unsent_order">הפקודה %1$s מעולם לא נשלחה ל-Kraken, אך במשך יותר מ-10 דקות Snapper לא הצליחה לסיימה. חלקה בארנק נותר חסום. בדוק את יומן המבצע של Kraken והפעל אותו מחדש; אם זה לא עוזר, שחרר באמצעות live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">ביטול %1$s (%2$s) במצב לא ידוע: %3$s — אימות מול הבורסה ממתין, אל תניח שהפקודה בוטלה</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: הפקודה קיימת ב-%4$s, אך הרשומה של Snapper סותרת אותה ולכן Snapper אינה מנהלת אותה. בדוק את הפקודה בבורסה.</string>
+    <string name="alert_body_portfolio_drift_detected">זוהתה סטייה בתיק ב-%1$s עבור הארנק %2$s לאחר %3$s אי-התאמות מלאות רצופות</string>
+    <string name="alert_body_portfolio_drift_resolved">הסטייה בתיק נפתרה ב-%1$s עבור הארנק %2$s: ההתאמה תקינה</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">הסטייה בתיק נפתרה ב-%1$s עבור הארנק %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s הפסיקה לנסות לסגור רגל אחת של צמד שנשבר, %2$s ב-%3$s: %4$s. הרגל פתוחה וללא גידור. מפעיל חייב לסגור אותה.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s עדיין אינה יכולה לסגור רגל אחת של צמד שנשבר, %2$s ב-%3$s: %4$s. הרגל פתוחה וללא גידור. Snapper ממשיכה לנסות.</string>
+    <string name="alert_body_strategy_close_refused">%1$s לא הצליחה לסגור את %2$s ב-%3$s: %4$s. ייתכן שהפוזיציה עדיין פתוחה.</string>
+    <string name="alert_body_strategy_stop_ended">תוכנית %1$s עבור %2$s ב-%3$s הסתיימה ללא סגירת הפוזיציה: %4$s. בדוק את הפוזיציה, ולאחר מכן הגדר סטופ חדש או סגור ידנית.</string>
+    <string name="alert_body_strategy_stop_ended_durable">תוכנית %1$s עבור %2$s ב-%3$s הסתיימה ללא סגירת הפוזיציה. בדוק את הפוזיציה ואת יומן התוכנית, ולאחר מכן הגדר סטופ חדש או סגור ידנית.</string>
+    <string name="alert_body_strategy_stop_waiting">תוכנית %1$s עבור %2$s ב-%3$s עדיין אינה יכולה לסגור את הפוזיציה: %4$s. Snapper מנסה שוב כל עוד המחיר מעבר לסטופ. בדוק את הפוזיציה והמגבלות, או סגור ידנית.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">עצירת המסחר אינה שומרת עוד על פקודה</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">עדכון הגנה בעצירת מסחר חי</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">שווי החשבון החי אינו ידוע</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">תנועת כספים בחשבון חי דורשת אישור</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">המסחר החי הופסק</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">פרטי האימות של ארנק Kraken השתנו</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">יציאות מארנק חי מעוכבות</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">לא ניתן היה לשמור את מזהה הפקודה של Kraken</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">פקודת הארנק החי טרם סולקה</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">פקודת Kraken שלא נשלחה עדיין חוסמת נפח בארנק</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">מצב ביטול הפקודה אינו ידוע</string>
+    <string name="alert_title_order_manual_check" formatted="false">הפקודה דורשת בדיקה ידנית</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">זוהתה סטייה בתיק</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">הסטייה בתיק נפתרה</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">סגירת האסטרטגיה נדחתה</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">פקודת הסטופ הסתיימה</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">פקודת סטופ ממתינה</string>
 </resources>

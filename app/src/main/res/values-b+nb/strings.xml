@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Lommebøker utilgjengelige</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Lommebok-omfang krever en valgt operatør.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Tvetydig svar fra børsen</string>
+    <string name="alert_argument_reason_matched" formatted="false">samsvarende</string>
     <string name="alert_argument_reason_unknown" formatted="false">Ukjent årsak</string>
     <string name="alert_argument_side_buy" formatted="false">KJØP</string>
     <string name="alert_argument_side_sell" formatted="false">SALG</string>
@@ -624,4 +625,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Tilgjengelige desker</string>
     <string name="desk_attach_success_title">Observatør lagt til</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Livehandel stoppet</string>
+    <string name="alert_argument_halt_none" formatted="false">ingen</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">ingen bekreftet</string>
+    <string name="alert_argument_halt_pending" formatted="false">venter</string>
+    <string name="alert_argument_halt_unknown" formatted="false">ukjent</string>
+    <string name="alert_argument_halt_more_count">(+%1$s til)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Live-stoppen besluttet å kansellere den tidligere beholdte reduserende ordren %1$s %2$s (%3$s): %4$s. Dette bekrefter ikke kanselleringen. Sjekk ordren på børsen før du erstatter beskyttelsen.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Live-stoppen besluttet å kansellere den tidligere beholdte reduserende ordren %1$s %2$s reduce-only (%3$s): %4$s. Dette bekrefter ikke kanselleringen. Sjekk ordren på børsen før du erstatter beskyttelsen.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Kansellerte beskyttelsesordrer: %1$s. Børsbeholdning eller endelige kanselleringsresultater er fortsatt ukjente. Åpne posisjoner: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Kansellerte beskyttelsesordrer: %1$s. Børsbeholdning eller endelige kanselleringsresultater er fortsatt ukjente. Åpne posisjoner: %2$s. Beholdte reduserende ordrer: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Kansellerte beskyttelsesordrer: %1$s. Åpne posisjoner: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Kansellerte beskyttelsesordrer: %1$s. Åpne posisjoner: %2$s. Beholdte reduserende ordrer: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Kansellerte beskyttelsesordrer: %1$s (andre utfall: %2$s). Børsbeholdning eller endelige kanselleringsresultater er fortsatt ukjente. Åpne posisjoner: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Kansellerte beskyttelsesordrer: %1$s (andre utfall: %2$s). Børsbeholdning eller endelige kanselleringsresultater er fortsatt ukjente. Åpne posisjoner: %3$s. Beholdte reduserende ordrer: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Lommebok %1$s har ingen gyldig egenkapitalmåling på 2 minutter. Ny eksponering er blokkert. Etter 15 minutter stopper livehandel hvis kontoen kan ha eksponering.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken-hovedbokføring %1$s (%2$s) flyttet %3$s %4$s. Ny eksponering er blokkert til en administrator bekrefter EUR-beløpet. Etter 15 minutter stopper livehandel hvis kontoen kan ha eksponering.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Live-stoppen ble låst. Aktive live-ordrer kanselleres. Resultater av beskyttelseskanselleringer venter. Åpne posisjoner er ukjente.</string>
+    <string name="alert_body_live_wallet_credential_changed">Start Kraken-eksekutøren på nytt for lommebok %1$s før den kan handle eller gjøre opp.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken rapporterte %1$s utført for ordre %2$s, men utførelseshendelsene viser %3$s. Den beholder hele reservasjonen, og utganger i aktivumet større enn resten venter til posten er avstemt.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken rapporterte %1$s utført for ordre %2$s, men utførelseshendelsene viser %3$s. Registrert akkumulert volum er %4$s. Den beholder hele reservasjonen, og utganger større enn resten venter på avstemming.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Ordre %1$s har en ubrukelig endelig utførelsestotal. Den beholder hele reservasjonen, og utganger større enn resten venter til posten er avstemt.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken godtok ordre %1$s, men Snapper kunne ikke lagre dens Kraken-ordre-ID.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken rapporterte %1$s-ordre %2$s som utført for mer enn 10 minutter siden. Den bruker fortsatt kapasitet i live-lommeboken.</string>
+    <string name="alert_body_live_wallet_unsent_order">Ordre %1$s ble aldri sendt til Kraken, men på over 10 minutter klarte ikke Snapper å avslutte den. Dens andel av lommeboken forblir blokkert. Sjekk Kraken-eksekutørloggen og start eksekutøren på nytt. Hvis det ikke hjelper, frigjør ordren med live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Kansellering %1$s (%2$s) status ukjent: %3$s — verifisering hos børsen venter, ikke anta at ordren er kansellert</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s har denne ordren, men Snappers egen oppføring motsier den, så Snapper håndterer den ikke. Sjekk ordren på børsen.</string>
+    <string name="alert_body_portfolio_drift_detected">Porteføljeavvik oppdaget på %1$s for lommebok %2$s etter %3$s påfølgende fullstendige avvik</string>
+    <string name="alert_body_portfolio_drift_resolved">Porteføljeavvik løst på %1$s for lommebok %2$s: avstemming samsvarer</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Porteføljeavvik løst på %1$s for lommebok %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s sluttet å prøve å lukke ett ben i et brutt par, %2$s på %3$s: %4$s. Benet er åpent og usikret. En operatør må lukke det.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s kan ennå ikke lukke ett ben i et brutt par, %2$s på %3$s: %4$s. Benet er åpent og usikret. Snapper prøver fortsatt.</string>
+    <string name="alert_body_strategy_close_refused">%1$s kunne ikke lukke %2$s på %3$s: %4$s. Posisjonen kan fortsatt være åpen.</string>
+    <string name="alert_body_strategy_stop_ended">%1$s-planen for %2$s på %3$s er avsluttet uten å lukke posisjonen: %4$s. Sjekk posisjonen, og sett deretter en ny stop eller lukk den manuelt.</string>
+    <string name="alert_body_strategy_stop_ended_durable">%1$s-planen for %2$s på %3$s er avsluttet uten å lukke posisjonen. Sjekk posisjonen og planloggen, og sett deretter en ny stop eller lukk den manuelt.</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s-planen for %2$s på %3$s kan ikke lukke posisjonen ennå: %4$s. Snapper prøver igjen mens prisen er forbi stoppen. Sjekk posisjonen og grensene, eller lukk den manuelt.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Live-stopp beholder ikke lenger en ordre</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Beskyttelsesoppdatering ved live-stopp</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Egenkapital på live-konto ukjent</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Innskudd eller uttak på live-konto krever bekreftelse</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Livehandel stoppet</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Legitimasjon for Kraken-lommebok endret</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Utganger fra live-lommebok holdt tilbake</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Kunne ikke lagre Kraken-ordre-ID</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Ordre i live-lommebok ikke gjort opp</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Usendt Kraken-ordre blokkerer fortsatt plass i lommeboken</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Kanselleringsstatus for ordre ukjent</string>
+    <string name="alert_title_order_manual_check" formatted="false">Ordren krever manuell sjekk</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Porteføljeavvik oppdaget</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Porteføljeavvik løst</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Strategilukking avvist</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop avsluttet</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop venter</string>
 </resources>

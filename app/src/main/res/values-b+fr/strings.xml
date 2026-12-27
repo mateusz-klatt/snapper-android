@@ -535,6 +535,7 @@
     <string name="device_rules_no_wallets" formatted="false">Portefeuilles indisponibles</string>
     <string name="device_rule_wallet_scope_help" formatted="false">La portée Portefeuille nécessite la sélection d\'un opérateur.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Réponse ambiguë de la plateforme d’échange</string>
+    <string name="alert_argument_reason_matched" formatted="false">concordant</string>
     <string name="alert_argument_reason_unknown" formatted="false">Raison inconnue</string>
     <string name="alert_argument_side_buy" formatted="false">ACHAT</string>
     <string name="alert_argument_side_sell" formatted="false">VENTE</string>
@@ -625,4 +626,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Desks accessibles</string>
     <string name="desk_attach_success_title">Observateur ajouté</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Trading en direct arrêté</string>
+    <string name="alert_argument_halt_none" formatted="false">aucune</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">aucun confirmé</string>
+    <string name="alert_argument_halt_pending" formatted="false">en attente</string>
+    <string name="alert_argument_halt_unknown" formatted="false">inconnu</string>
+    <string name="alert_argument_halt_more_count">(+%1$s de plus)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">L\'arrêt en direct a décidé d\'annuler l\'ordre de réduction précédemment conservé %1$s %2$s (%3$s) : %4$s. Cela ne confirme pas l\'annulation. Vérifiez l\'ordre auprès de la plateforme avant de remplacer la protection.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">L\'arrêt en direct a décidé d\'annuler l\'ordre de réduction précédemment conservé %1$s %2$s reduce-only (%3$s) : %4$s. Cela ne confirme pas l\'annulation. Vérifiez l\'ordre auprès de la plateforme avant de remplacer la protection.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Ordres de protection annulés : %1$s. L\'inventaire de la plateforme ou les résultats finaux d\'annulation restent inconnus. Positions ouvertes : %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Ordres de protection annulés : %1$s. L\'inventaire de la plateforme ou les résultats finaux d\'annulation restent inconnus. Positions ouvertes : %2$s. Ordres de réduction conservés : %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Ordres de protection annulés : %1$s. Positions ouvertes : %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Ordres de protection annulés : %1$s. Positions ouvertes : %2$s. Ordres de réduction conservés : %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Ordres de protection annulés : %1$s (autres résultats : %2$s). L\'inventaire de la plateforme ou les résultats finaux d\'annulation restent inconnus. Positions ouvertes : %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Ordres de protection annulés : %1$s (autres résultats : %2$s). L\'inventaire de la plateforme ou les résultats finaux d\'annulation restent inconnus. Positions ouvertes : %3$s. Ordres de réduction conservés : %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Le portefeuille %1$s n\'a aucun relevé valide de capitaux propres depuis 2 minutes. Toute nouvelle exposition est bloquée. Après 15 minutes, le trading en direct s\'arrête si le compte peut détenir une exposition.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">L\'écriture du grand livre Kraken %1$s (%2$s) a déplacé %3$s %4$s. Toute nouvelle exposition est bloquée jusqu\'à ce qu\'un administrateur confirme son montant en EUR. Après 15 minutes, le trading en direct s\'arrête si le compte peut détenir une exposition.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">L\'arrêt en direct a été verrouillé. Les ordres actifs en direct sont en cours d\'annulation. Les résultats des annulations de protection sont en attente. Les positions ouvertes sont inconnues.</string>
+    <string name="alert_body_live_wallet_credential_changed">Redémarrez l\'exécuteur Kraken pour le portefeuille %1$s avant qu\'il puisse trader ou régler des ordres.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken a signalé %1$s exécuté pour l\'ordre %2$s, mais ses événements d\'exécution indiquent %3$s. La réservation complète est maintenue et les sorties dépassant le reste attendent le rapprochement.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken a signalé %1$s exécuté pour l\'ordre %2$s, mais ses événements d\'exécution indiquent %3$s. Le cumul enregistré est %4$s. La réservation complète est maintenue et les sorties dépassant le reste attendent le rapprochement.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">L\'ordre %1$s présente un total d\'exécution final inutilisable. La réservation complète est maintenue et les sorties dépassant le reste attendent le rapprochement.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken a accepté l\'ordre %1$s, mais Snapper n\'a pas pu enregistrer son identifiant d\'ordre Kraken.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken a signalé l\'ordre %1$s %2$s comme exécuté il y a plus de 10 minutes. Il utilise encore la capacité du portefeuille en direct.</string>
+    <string name="alert_body_live_wallet_unsent_order">L\'ordre %1$s n\'a jamais été envoyé à Kraken, mais depuis plus de 10 minutes Snapper n\'a pas pu y mettre fin. Sa part du portefeuille reste bloquée. Consultez le journal de l\'exécuteur Kraken pour cet ordre et redémarrez l\'exécuteur. Si cela ne suffit pas, libérez l\'ordre avec live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Annulation %1$s (%2$s) état inconnu : %3$s — vérification auprès de la plateforme en attente, ne supposez pas que l\'ordre est annulé</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s : %4$s détient cet ordre, mais l\'enregistrement interne de Snapper le contredit ; Snapper ne le gère donc pas. Vérifiez l\'ordre sur la plateforme.</string>
+    <string name="alert_body_portfolio_drift_detected">Écart de portefeuille détecté sur %1$s pour le portefeuille %2$s après %3$s divergences complètes consécutives</string>
+    <string name="alert_body_portfolio_drift_resolved">Écart de portefeuille résolu sur %1$s pour le portefeuille %2$s : rapprochement conforme</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Écart de portefeuille résolu sur %1$s pour le portefeuille %2$s : %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s a cessé d\'essayer de fermer une jambe d\'une paire rompue, %2$s sur %3$s : %4$s. La jambe est ouverte et non couverte. Un opérateur doit la fermer.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s ne peut pas encore fermer une jambe d\'une paire rompue, %2$s sur %3$s : %4$s. La jambe est ouverte et non couverte. Snapper continue d\'essayer.</string>
+    <string name="alert_body_strategy_close_refused">%1$s n\'a pas pu fermer %2$s sur %3$s : %4$s. La position est peut-être encore ouverte.</string>
+    <string name="alert_body_strategy_stop_ended">Le plan %1$s pour %2$s sur %3$s s\'est terminé sans fermer la position : %4$s. Vérifiez la position, puis définissez un nouveau stop ou fermez-la manuellement.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Le plan %1$s pour %2$s sur %3$s s\'est terminé sans fermer la position. Vérifiez la position et le journal du plan, puis définissez un nouveau stop ou fermez-la manuellement.</string>
+    <string name="alert_body_strategy_stop_waiting">Le plan %1$s pour %2$s sur %3$s ne peut pas encore fermer la position : %4$s. Snapper réessaie tant que le prix reste au-delà du stop. Vérifiez la position et les limites, ou fermez-la manuellement.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">L\'arrêt en direct ne conserve plus un ordre</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Mise à jour de protection de l\'arrêt en direct</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Capitaux propres du compte en direct inconnus</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Mouvement de fonds du compte en direct à confirmer</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Trading en direct arrêté</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Identifiants du portefeuille Kraken modifiés</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Sorties du portefeuille en direct retenues</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Impossible d\'enregistrer l\'identifiant d\'ordre Kraken</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Ordre du portefeuille en direct non réglé</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Un ordre Kraken non envoyé bloque encore la capacité du portefeuille</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">État d\'annulation de l\'ordre inconnu</string>
+    <string name="alert_title_order_manual_check" formatted="false">L\'ordre nécessite une vérification manuelle</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Écart de portefeuille détecté</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Écart de portefeuille résolu</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Fermeture de position de stratégie refusée</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop terminé</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop en attente</string>
 </resources>

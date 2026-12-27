@@ -535,6 +535,7 @@
     <string name="device_rules_no_wallets" formatted="false">Maki nav pieejami</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Maka tvērumam ir nepieciešams izvēlēts operators.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Neviennozīmīga biržas atbilde</string>
+    <string name="alert_argument_reason_matched" formatted="false">sakrīt</string>
     <string name="alert_argument_reason_unknown" formatted="false">Nezināms iemesls</string>
     <string name="alert_argument_side_buy" formatted="false">PIRKŠANA</string>
     <string name="alert_argument_side_sell" formatted="false">PĀRDOŠANA</string>
@@ -625,4 +626,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Pieejamās tirdzniecības nodaļas</string>
     <string name="desk_attach_success_title">Skatītājs pievienots</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Tiešsaistes tirdzniecība apturēta</string>
+    <string name="alert_argument_halt_none" formatted="false">nav</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">nav apstiprinātu</string>
+    <string name="alert_argument_halt_pending" formatted="false">gaida</string>
+    <string name="alert_argument_halt_unknown" formatted="false">nezināms</string>
+    <string name="alert_argument_halt_more_count">(vēl +%1$s)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Apturēšana nolēma atcelt iepriekš paturēto samazinošo rīkojumu %1$s %2$s (%3$s): %4$s. Tas neapstiprina atcelšanu. Pirms aizsardzības aizstāšanas pārbaudiet rīkojumu biržā.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Apturēšana nolēma atcelt iepriekš paturēto samazinošo rīkojumu %1$s %2$s reduce-only (%3$s): %4$s. Tas neapstiprina atcelšanu. Pirms aizsardzības aizstāšanas pārbaudiet rīkojumu biržā.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Atceltie aizsardzības rīkojumi: %1$s. Biržas atlikumi vai galīgie atcelšanas rezultāti joprojām nav zināmi. Atvērtās pozīcijas: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Atceltie aizsardzības rīkojumi: %1$s. Biržas atlikumi vai galīgie atcelšanas rezultāti joprojām nav zināmi. Atvērtās pozīcijas: %2$s. Paturētie samazinošie rīkojumi: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Atceltie aizsardzības rīkojumi: %1$s. Atvērtās pozīcijas: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Atceltie aizsardzības rīkojumi: %1$s. Atvērtās pozīcijas: %2$s. Paturētie samazinošie rīkojumi: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Atceltie aizsardzības rīkojumi: %1$s (pārējie rezultāti: %2$s). Biržas atlikumi vai galīgie atcelšanas rezultāti joprojām nav zināmi. Atvērtās pozīcijas: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Atceltie aizsardzības rīkojumi: %1$s (pārējie rezultāti: %2$s). Biržas atlikumi vai galīgie atcelšanas rezultāti joprojām nav zināmi. Atvērtās pozīcijas: %3$s. Paturētie samazinošie rīkojumi: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Makam %1$s 2 minūtes nav derīga pašu kapitāla mērījuma. Jauna ekspozīcija ir bloķēta. Pēc 15 minūtēm tiešsaistes tirdzniecība apstājas, ja kontā var būt ekspozīcija.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken virsgrāmatas ieraksts %1$s (%2$s) pārvietoja %3$s %4$s. Jauna ekspozīcija ir bloķēta, līdz administrators apstiprina EUR summu. Pēc 15 minūtēm tiešsaistes tirdzniecība apstājas, ja kontā var būt ekspozīcija.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Tiešsaistes apturēšana ir fiksēta. Aktīvie tiešsaistes rīkojumi tiek atcelti. Aizsardzības atcelšanas rezultāti gaida. Atvērtās pozīcijas nav zināmas.</string>
+    <string name="alert_body_live_wallet_credential_changed">Pārstartējiet Kraken izpildītāju makam %1$s, pirms tas var tirgoties vai veikt norēķinus.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken ziņoja par izpildītu %1$s rīkojumam %2$s, bet izpildes notikumi rāda %3$s. Pilna rezervācija tiek saglabāta, un šī aktīva izejas virs atlikuma gaida ieraksta saskaņošanu.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken ziņoja par izpildītu %1$s rīkojumam %2$s, bet izpildes notikumi rāda %3$s. Reģistrētā kopsumma ir %4$s. Pilna rezervācija tiek saglabāta, un izejas virs atlikuma gaida ieraksta saskaņošanu.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Rīkojumam %1$s ir nederīga gala izpildes kopsumma. Pilna rezervācija tiek saglabāta, un izejas virs atlikuma gaida ieraksta saskaņošanu.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken pieņēma rīkojumu %1$s, bet Snapper nevarēja saglabāt tā Kraken rīkojuma ID.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken ziņoja, ka %1$s rīkojums %2$s ir izpildīts pirms vairāk nekā 10 minūtēm. Tas joprojām izmanto tiešsaistes maka limitu.</string>
+    <string name="alert_body_live_wallet_unsent_order">Rīkojums %1$s nekad netika nosūtīts uz Kraken, bet vairāk nekā 10 minūtes Snapper nevarēja to pabeigt. Tā maka limita daļa paliek bloķēta. Pārbaudiet Kraken izpildītāja žurnālu un pārstartējiet izpildītāju. Ja tas nepalīdz, atbrīvojiet rīkojumu ar live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Atcelšana %1$s (%2$s) statuss nezināms: %3$s — gaida biržas pārbaudi, nepieņemiet, ka rīkojums ir atcelts</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: biržā %4$s ir šis rīkojums, bet Snapper paša ieraksts ir pretrunā ar to, tāpēc Snapper to nepārvalda. Pārbaudiet rīkojumu biržā.</string>
+    <string name="alert_body_portfolio_drift_detected">Konstatēta portfeļa novirze biržā %1$s makam %2$s pēc %3$s secīgām pilnām neatbilstībām</string>
+    <string name="alert_body_portfolio_drift_resolved">Portfeļa novirze novērsta biržā %1$s makam %2$s: saskaņošana sakrīt</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Portfeļa novirze novērsta biržā %1$s makam %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s pārtrauca mēģināt aizvērt vienu izjukuša pāra pusi, %2$s biržā %3$s: %4$s. Pozīcija ir atvērta un nehedžēta. Operatoram tā jāaizver.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s vēl nevar aizvērt vienu izjukuša pāra pusi, %2$s biržā %3$s: %4$s. Pozīcija ir atvērta un nehedžēta. Snapper turpina mēģināt.</string>
+    <string name="alert_body_strategy_close_refused">%1$s nevarēja aizvērt %2$s biržā %3$s: %4$s. Pozīcija joprojām var būt atvērta.</string>
+    <string name="alert_body_strategy_stop_ended">%1$s plāns instrumentam %2$s biržā %3$s ir beidzies, neaizverot pozīciju: %4$s. Pārbaudiet pozīciju, tad iestatiet jaunu stop vai aizveriet to manuāli.</string>
+    <string name="alert_body_strategy_stop_ended_durable">%1$s plāns instrumentam %2$s biržā %3$s ir beidzies, neaizverot pozīciju. Pārbaudiet pozīciju un plāna žurnālu, tad iestatiet jaunu stop vai aizveriet to manuāli.</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s plāns instrumentam %2$s biržā %3$s vēl nevar aizvērt pozīciju: %4$s. Snapper mēģina vēlreiz, kamēr cena ir aiz stop līmeņa. Pārbaudiet pozīciju un limitus vai aizveriet to manuāli.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Apturēšana vairs nepatur rīkojumu</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Tiešsaistes apturēšanas aizsardzības atjauninājums</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Tiešsaistes konta pašu kapitāls nav zināms</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Tiešsaistes konta līdzekļu kustībai nepieciešams apstiprinājums</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Tiešsaistes tirdzniecība apturēta</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Kraken maka akreditācijas dati mainīti</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Tiešsaistes maka izejas aizturētas</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Neizdevās saglabāt Kraken rīkojuma ID</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Tiešsaistes maka rīkojums nav norēķināts</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Nenosūtīts Kraken rīkojums joprojām bloķē maka limitu</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Rīkojuma atcelšanas statuss nav zināms</string>
+    <string name="alert_title_order_manual_check" formatted="false">Rīkojumam nepieciešama manuāla pārbaude</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Konstatēta portfeļa novirze</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Portfeļa novirze novērsta</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Stratēģijas aizvēršana atteikta</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop beidzies</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop gaida</string>
 </resources>

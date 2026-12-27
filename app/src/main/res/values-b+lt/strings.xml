@@ -536,6 +536,7 @@
     <string name="device_rules_no_wallets" formatted="false">Piniginės nepasiekiamos</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Piniginės taikymo sričiai reikia pasirinkti operatorių.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Dviprasmiškas biržos atsakas</string>
+    <string name="alert_argument_reason_matched" formatted="false">sutampa</string>
     <string name="alert_argument_reason_unknown" formatted="false">Nežinoma priežastis</string>
     <string name="alert_argument_side_buy" formatted="false">PIRKIMAS</string>
     <string name="alert_argument_side_sell" formatted="false">PARDAVIMAS</string>
@@ -626,4 +627,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Pasiekiami prekybos skyriai</string>
     <string name="desk_attach_success_title">Stebėtojas pridėtas</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Tiesioginė prekyba sustabdyta</string>
+    <string name="alert_argument_halt_none" formatted="false">nėra</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">nėra patvirtintų</string>
+    <string name="alert_argument_halt_pending" formatted="false">laukiama</string>
+    <string name="alert_argument_halt_unknown" formatted="false">nežinoma</string>
+    <string name="alert_argument_halt_more_count">(dar +%1$s)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Sustabdymas nusprendė atšaukti anksčiau paliktą mažinantį pavedimą %1$s %2$s (%3$s): %4$s. Tai nepatvirtina atšaukimo. Prieš pakeisdami apsaugą patikrinkite pavedimą biržoje.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Sustabdymas nusprendė atšaukti anksčiau paliktą mažinantį pavedimą %1$s %2$s reduce-only (%3$s): %4$s. Tai nepatvirtina atšaukimo. Prieš pakeisdami apsaugą patikrinkite pavedimą biržoje.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Atšaukti apsauginiai pavedimai: %1$s. Biržos likučiai arba galutiniai atšaukimo rezultatai lieka nežinomi. Atviros pozicijos: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Atšaukti apsauginiai pavedimai: %1$s. Biržos likučiai arba galutiniai atšaukimo rezultatai lieka nežinomi. Atviros pozicijos: %2$s. Palikti mažinantys pavedimai: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Atšaukti apsauginiai pavedimai: %1$s. Atviros pozicijos: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Atšaukti apsauginiai pavedimai: %1$s. Atviros pozicijos: %2$s. Palikti mažinantys pavedimai: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Atšaukti apsauginiai pavedimai: %1$s (kiti rezultatai: %2$s). Biržos likučiai arba galutiniai atšaukimo rezultatai lieka nežinomi. Atviros pozicijos: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Atšaukti apsauginiai pavedimai: %1$s (kiti rezultatai: %2$s). Biržos likučiai arba galutiniai atšaukimo rezultatai lieka nežinomi. Atviros pozicijos: %3$s. Palikti mažinantys pavedimai: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Piniginė %1$s jau 2 minutes neturi tinkamo nuosavo kapitalo matavimo. Nauja pozicija blokuojama. Po 15 minučių tiesioginė prekyba sustabdoma, jei sąskaitoje gali būti rizikos.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken apskaitos įrašas %1$s (%2$s) perkėlė %3$s %4$s. Nauja pozicija blokuojama, kol administratorius nepatvirtins EUR sumos. Po 15 minučių tiesioginė prekyba sustabdoma, jei sąskaitoje gali būti rizikos.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Tiesioginės prekybos sustabdymas užfiksuotas. Aktyvūs tiesioginiai pavedimai atšaukiami. Apsauginių atšaukimų rezultatai laukiami. Atviros pozicijos nežinomos.</string>
+    <string name="alert_body_live_wallet_credential_changed">Iš naujo paleiskite Kraken vykdytoją piniginei %1$s, kad jis galėtų prekiauti ar atsiskaityti.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken pranešė apie įvykdytą %1$s pagal pavedimą %2$s, tačiau vykdymo įvykiai rodo %3$s. Pilnas rezervas išlieka, o likutį viršijantys šio turto išėjimai laukia įrašo suderinimo.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken pranešė apie įvykdytą %1$s pagal pavedimą %2$s, tačiau vykdymo įvykiai rodo %3$s. Įrašyta sukaupta suma yra %4$s. Pilnas rezervas išlieka, o likutį viršijantys išėjimai laukia suderinimo.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Pavedimas %1$s turi netinkamą galutinę įvykdymo sumą. Pilnas rezervas išlieka, o likutį viršijantys išėjimai laukia įrašo suderinimo.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken priėmė pavedimą %1$s, tačiau Snapper negalėjo išsaugoti jo Kraken pavedimo ID.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken pranešė, kad %1$s pavedimas %2$s įvykdytas prieš daugiau nei 10 minučių. Jis vis dar naudoja tiesioginės piniginės limitą.</string>
+    <string name="alert_body_live_wallet_unsent_order">Pavedimas %1$s niekada nebuvo išsiųstas į Kraken, bet ilgiau nei 10 minučių Snapper negalėjo jo užbaigti. Jo piniginės limito dalis lieka užblokuota. Patikrinkite Kraken vykdytojo žurnalą ir paleiskite vykdytoją iš naujo. Jei tai nepadeda, atlaisvinkite pavedimą su live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Atšaukimas %1$s (%2$s) būsena nežinoma: %3$s — laukiama biržos patvirtinimo, nemanykite, kad pavedimas atšauktas</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s turi šį pavedimą, tačiau paties Snapper įrašas jam prieštarauja, todėl Snapper jo nevaldo. Patikrinkite pavedimą biržoje.</string>
+    <string name="alert_body_portfolio_drift_detected">Aptiktas portfelio nuokrypis biržoje %1$s piniginei %2$s po %3$s iš eilės pilnų neatitikimų</string>
+    <string name="alert_body_portfolio_drift_resolved">Portfelio nuokrypis pašalintas biržoje %1$s piniginei %2$s: suderinimas sutapo</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Portfelio nuokrypis pašalintas biržoje %1$s piniginei %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s nustojo bandyti uždaryti vieną nutrūkusios poros dalį, %2$s biržoje %3$s: %4$s. Dalis atvira ir neapdrausta. Ją privalo uždaryti operatorius.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s dar negali uždaryti vienos nutrūkusios poros dalies, %2$s biržoje %3$s: %4$s. Dalis atvira ir neapdrausta. Snapper vis dar bando.</string>
+    <string name="alert_body_strategy_close_refused">%1$s negalėjo uždaryti %2$s biržoje %3$s: %4$s. Pozicija vis dar gali būti atvira.</string>
+    <string name="alert_body_strategy_stop_ended">%1$s planas instrumentui %2$s biržoje %3$s baigėsi neuždaręs pozicijos: %4$s. Patikrinkite poziciją, tada nustatykite naują stop arba uždarykite rankiniu būdu.</string>
+    <string name="alert_body_strategy_stop_ended_durable">%1$s planas instrumentui %2$s biržoje %3$s baigėsi neuždaręs pozicijos. Patikrinkite poziciją ir plano žurnalą, tada nustatykite naują stop arba uždarykite rankiniu būdu.</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s planas instrumentui %2$s biržoje %3$s dar negali uždaryti pozicijos: %4$s. Snapper bando dar kartą, kol kaina yra už stop ribos. Patikrinkite poziciją ir limitus arba uždarykite rankiniu būdu.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Sustabdymas nebepalieka pavedimo</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Apsaugos atnaujinimas sustabdžius prekybą</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Tiesioginės sąskaitos nuosavas kapitalas nežinomas</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Tiesioginės sąskaitos lėšų judėjimą reikia patvirtinti</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Tiesioginė prekyba sustabdyta</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Pakeisti Kraken piniginės prisijungimo duomenys</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Išėjimai iš tiesioginės piniginės sulaikyti</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Nepavyko išsaugoti Kraken pavedimo ID</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Tiesioginės piniginės pavedimas neatsiskaitytas</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Neišsiųstas Kraken pavedimas vis dar blokuoja piniginės limitą</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Pavedimo atšaukimo būsena nežinoma</string>
+    <string name="alert_title_order_manual_check" formatted="false">Pavedimą reikia patikrinti rankiniu būdu</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Aptiktas portfelio nuokrypis</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Portfelio nuokrypis pašalintas</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Strategijos uždarymas atmestas</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop baigėsi</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop laukia</string>
 </resources>

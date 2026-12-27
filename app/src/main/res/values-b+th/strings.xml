@@ -533,6 +533,7 @@
     <string name="device_rules_no_wallets" formatted="false">กระเป๋าเงินไม่พร้อมใช้งาน</string>
     <string name="device_rule_wallet_scope_help" formatted="false">ขอบเขตกระเป๋าเงินต้องเลือกโอเปอเรเตอร์ก่อน</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">การตอบกลับจากตลาดซื้อขายไม่ชัดเจน</string>
+    <string name="alert_argument_reason_matched" formatted="false">ตรงกัน</string>
     <string name="alert_argument_reason_unknown" formatted="false">ไม่ทราบสาเหตุ</string>
     <string name="alert_argument_side_buy" formatted="false">ซื้อ</string>
     <string name="alert_argument_side_sell" formatted="false">ขาย</string>
@@ -623,4 +624,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">โต๊ะซื้อขายที่เข้าถึงได้</string>
     <string name="desk_attach_success_title">เพิ่มผู้ดูแล้ว</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">หยุดการซื้อขายจริงแล้ว</string>
+    <string name="alert_argument_halt_none" formatted="false">ไม่มี</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">ไม่มีรายการที่ยืนยันแล้ว</string>
+    <string name="alert_argument_halt_pending" formatted="false">รอดำเนินการ</string>
+    <string name="alert_argument_halt_unknown" formatted="false">ไม่ทราบ</string>
+    <string name="alert_argument_halt_more_count">(อีก +%1$s)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">การหยุดซื้อขายจริงตัดสินใจยกเลิกคำสั่งลดสถานะที่คงไว้ก่อนหน้า %1$s %2$s (%3$s): %4$s ข้อความนี้ไม่ได้ยืนยันว่าการยกเลิกสำเร็จแล้ว โปรดตรวจสอบคำสั่งที่ตลาดก่อนตั้งคำสั่งป้องกันใหม่</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">การหยุดซื้อขายจริงตัดสินใจยกเลิกคำสั่งลดสถานะที่คงไว้ก่อนหน้า %1$s %2$s reduce-only (%3$s): %4$s ข้อความนี้ไม่ได้ยืนยันว่าการยกเลิกสำเร็จแล้ว โปรดตรวจสอบคำสั่งที่ตลาดก่อนตั้งคำสั่งป้องกันใหม่</string>
+    <string name="alert_body_live_halt_protection_incomplete">คำสั่งป้องกันที่ยกเลิกแล้ว: %1$s ยอดคงเหลือในตลาดหรือผลลัพธ์การยกเลิกขั้นสุดท้ายยังไม่ทราบ สถานะที่เปิดอยู่: %2$s</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">คำสั่งป้องกันที่ยกเลิกแล้ว: %1$s ยอดคงเหลือในตลาดหรือผลลัพธ์การยกเลิกขั้นสุดท้ายยังไม่ทราบ สถานะที่เปิดอยู่: %2$s คำสั่งลดสถานะที่คงไว้: %3$s</string>
+    <string name="alert_body_live_halt_protection_known">คำสั่งป้องกันที่ยกเลิกแล้ว: %1$s สถานะที่เปิดอยู่: %2$s</string>
+    <string name="alert_body_live_halt_protection_known_kept">คำสั่งป้องกันที่ยกเลิกแล้ว: %1$s สถานะที่เปิดอยู่: %2$s คำสั่งลดสถานะที่คงไว้: %3$s</string>
+    <string name="alert_body_live_halt_protection_partial">คำสั่งป้องกันที่ยกเลิกแล้ว: %1$s (ผลลัพธ์อื่น: %2$s) ยอดคงเหลือในตลาดหรือผลลัพธ์การยกเลิกขั้นสุดท้ายยังไม่ทราบ สถานะที่เปิดอยู่: %3$s</string>
+    <string name="alert_body_live_halt_protection_partial_kept">คำสั่งป้องกันที่ยกเลิกแล้ว: %1$s (ผลลัพธ์อื่น: %2$s) ยอดคงเหลือในตลาดหรือผลลัพธ์การยกเลิกขั้นสุดท้ายยังไม่ทราบ สถานะที่เปิดอยู่: %3$s คำสั่งลดสถานะที่คงไว้: %4$s</string>
+    <string name="alert_body_live_loss_equity_unknown">กระเป๋าเงิน %1$s ไม่มีข้อมูลมูลค่าสินทรัพย์สุทธิที่ถูกต้องเป็นเวลา 2 นาที ระบบบล็อกการเปิดความเสี่ยงใหม่ และจะหยุดการซื้อขายจริงหลังครบ 15 นาทีหากบัญชีอาจมีสถานะคงค้าง</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">รายการบัญชีแยกประเภท Kraken %1$s (%2$s) เคลื่อนย้าย %3$s %4$s ระบบบล็อกความเสี่ยงใหม่จนกว่าผู้ดูแลจะยืนยันมูลค่า EUR และจะหยุดการซื้อขายจริงหลังครบ 15 นาทีหากบัญชีอาจมีสถานะคงค้าง</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">ล็อกการหยุดซื้อขายจริงแล้ว กำลังยกเลิกคำสั่งซื้อขายจริงที่เปิดอยู่ ผลลัพธ์การยกเลิกเพื่อป้องกันยังรอดำเนินการ ยังไม่ทราบสถานะที่เปิดอยู่</string>
+    <string name="alert_body_live_wallet_credential_changed">รีสตาร์ทตัวดำเนินการ Kraken สำหรับกระเป๋าเงิน %1$s ก่อนจึงจะสามารถซื้อขายหรือชำระราคาได้</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken รายงานยอดจับคู่ %1$s สำหรับคำสั่ง %2$s แต่เหตุการณ์การจับคู่แสดง %3$s ระบบจะคงสิทธิ์เต็มจำนวนและการปิดสถานะที่เกินส่วนที่เหลือจะรอจนกว่าจะกระทบยอดเสร็จ</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken รายงานยอดจับคู่ %1$s สำหรับคำสั่ง %2$s แต่เหตุการณ์การจับคู่แสดง %3$s ยอดสะสมที่บันทึกไว้คือ %4$s ระบบจะคงสิทธิ์เต็มจำนวนและการปิดสถานะที่เกินส่วนที่เหลือจะรอจนกว่าจะกระทบยอดเสร็จ</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">คำสั่ง %1$s มียอดรวมการจับคู่สุดท้ายที่ไม่สามารถใช้งานได้ ระบบจะคงสิทธิ์เต็มจำนวนและการปิดสถานะที่เกินส่วนที่เหลือจะรอจนกว่าจะกระทบยอดเสร็จ</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken ยอมรับคำสั่ง %1$s แล้ว แต่ Snapper ไม่สามารถบันทึกรหัสคำสั่งของ Kraken ได้</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken รายงานว่าคำสั่ง %1$s รหัส %2$s จับคู่แล้วเมื่อกว่า 10 นาทีก่อน แต่ยังคงใช้วงเงินกระเป๋าเงินจริงอยู่</string>
+    <string name="alert_body_live_wallet_unsent_order">คำสั่ง %1$s ไม่เคยถูกส่งไปยัง Kraken แต่ผ่านไปกว่า 10 นาทีแล้ว Snapper ยังไม่สามารถปิดคำสั่งได้ วงเงินส่วนนี้ยังคงถูกล็อก โปรดตรวจสอบล็อกของตัวดำเนินการ Kraken และรีสตาร์ท หากไม่สำเร็จให้ปลดล็อกด้วย live-wallet-release</string>
+    <string name="alert_body_order_cancel_unknown">การยกเลิก %1$s (%2$s) ไม่ทราบสถานะ: %3$s — รอการยืนยันจากตลาด อย่าเพิ่งสรุปว่าคำสั่งถูกยกเลิกแล้ว</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s มีคำสั่งนี้อยู่ แต่ขัดแย้งกับบันทึกของ Snapper เอง ระบบจึงไม่จัดการคำสั่งนี้ โปรดตรวจสอบคำสั่งที่ตลาดโดยตรง</string>
+    <string name="alert_body_portfolio_drift_detected">ตรวจพบความคลาดเคลื่อนของพอร์ตโฟลิโอบน %1$s สำหรับกระเป๋าเงิน %2$s หลังจากข้อมูลไม่ตรงกันทั้งหมดติดต่อกัน %3$s ครั้ง</string>
+    <string name="alert_body_portfolio_drift_resolved">ความคลาดเคลื่อนของพอร์ตโฟลิโอบน %1$s สำหรับกระเป๋าเงิน %2$s ได้รับการแก้ไขแล้ว: ยอดตรงกัน</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">ความคลาดเคลื่อนของพอร์ตโฟลิโอบน %1$s สำหรับกระเป๋าเงิน %2$s ได้รับการแก้ไขแล้ว: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s หยุดพยายามปิดขาหนึ่งของคู่ที่หลุดแล้ว %2$s บน %3$s: %4$s สถานะยังเปิดอยู่โดยไม่มีการป้องกันความเสี่ยง ผู้ดูแลต้องปิดสถานะด้วยตนเอง</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s ยังไม่สามารถปิดขาหนึ่งของคู่ที่หลุดได้ %2$s บน %3$s: %4$s สถานะยังเปิดอยู่โดยไม่มีการป้องกันความเสี่ยง และ Snapper กำลังพยายามต่อไป</string>
+    <string name="alert_body_strategy_close_refused">%1$s ไม่สามารถปิดสถานะ %2$s บน %3$s ได้: %4$s สถานะอาจยังเปิดอยู่</string>
+    <string name="alert_body_strategy_stop_ended">แผน %1$s สำหรับ %2$s บน %3$s สิ้นสุดลงโดยไม่ได้ปิดสถานะ: %4$s โปรดตรวจสอบสถานะ แล้วตั้งค่า Stop ใหม่หรือปิดด้วยตนเอง</string>
+    <string name="alert_body_strategy_stop_ended_durable">แผน %1$s สำหรับ %2$s บน %3$s สิ้นสุดลงโดยไม่ได้ปิดสถานะ โปรดตรวจสอบสถานะและล็อกของแผน แล้วตั้งค่า Stop ใหม่หรือปิดด้วยตนเอง</string>
+    <string name="alert_body_strategy_stop_waiting">แผน %1$s สำหรับ %2$s บน %3$s ยังไม่สามารถปิดสถานะได้: %4$s Snapper จะลองใหม่ตราบที่ราคายังอยู่นอกระดับ Stop โปรดตรวจสอบสถานะและวงเงิน หรือปิดด้วยตนเอง</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">การหยุดซื้อขายจริงไม่คงคำสั่งไว้อีกต่อไป</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">อัปเดตการป้องกันหลังหยุดการซื้อขายจริง</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">ไม่ทราบมูลค่าสินทรัพย์สุทธิของบัญชีจริง</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">รายการเคลื่อนไหวเงินทุนบัญชีจริงต้องได้รับการยืนยัน</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">หยุดการซื้อขายจริงแล้ว</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">ข้อมูลรับรองกระเป๋าเงิน Kraken เปลี่ยนแปลง</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">ระงับการปิดสถานะของกระเป๋าเงินจริงชั่วคราว</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">ไม่สามารถบันทึกรหัสคำสั่ง Kraken ได้</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">คำสั่งของกระเป๋าเงินจริงยังไม่ได้ชำระราคา</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">คำสั่ง Kraken ที่ยังไม่ได้ส่งยังคงกันวงเงินกระเป๋าอยู่</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">ไม่ทราบสถานะการยกเลิกคำสั่ง</string>
+    <string name="alert_title_order_manual_check" formatted="false">คำสั่งต้องได้รับการตรวจสอบด้วยตนเอง</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">ตรวจพบความคลาดเคลื่อนของพอร์ตโฟลิโอ</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">ความคลาดเคลื่อนของพอร์ตโฟลิโอได้รับการแก้ไขแล้ว</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">การปิดสถานะของกลยุทธ์ถูกปฏิเสธ</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">คำสั่ง Stop สิ้นสุดแล้ว</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">คำสั่ง Stop กำลังรอ</string>
 </resources>

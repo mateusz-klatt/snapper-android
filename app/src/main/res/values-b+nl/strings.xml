@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Wallets niet beschikbaar</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Voor walletbereik is een geselecteerde operator vereist.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Dubbelzinnig antwoord van de beurs</string>
+    <string name="alert_argument_reason_matched" formatted="false">overeenkomend</string>
     <string name="alert_argument_reason_unknown" formatted="false">Onbekende reden</string>
     <string name="alert_argument_side_buy" formatted="false">KOOP</string>
     <string name="alert_argument_side_sell" formatted="false">VERKOOP</string>
@@ -624,4 +625,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Toegankelijke desks</string>
     <string name="desk_attach_success_title">Viewer toegevoegd</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Live handelen gestopt</string>
+    <string name="alert_argument_halt_none" formatted="false">geen</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">geen bevestigd</string>
+    <string name="alert_argument_halt_pending" formatted="false">in behandeling</string>
+    <string name="alert_argument_halt_unknown" formatted="false">onbekend</string>
+    <string name="alert_argument_halt_more_count">(+%1$s meer)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">De live-stop heeft besloten de eerder behouden reducerende order %1$s %2$s (%3$s) te annuleren: %4$s. Dit bevestigt de annulering niet. Controleer de order op de beurs voordat u de bescherming vervangt.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">De live-stop heeft besloten de eerder behouden reducerende order %1$s %2$s reduce-only (%3$s) te annuleren: %4$s. Dit bevestigt de annulering niet. Controleer de order op de beurs voordat u de bescherming vervangt.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Geannuleerde beschermende orders: %1$s. Beursvoorraad of definitieve annuleringsuitkomsten blijven onbekend. Open posities: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Geannuleerde beschermende orders: %1$s. Beursvoorraad of definitieve annuleringsuitkomsten blijven onbekend. Open posities: %2$s. Behouden reducerende orders: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Geannuleerde beschermende orders: %1$s. Open posities: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Geannuleerde beschermende orders: %1$s. Open posities: %2$s. Behouden reducerende orders: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Geannuleerde beschermende orders: %1$s (overige uitkomsten: %2$s). Beursvoorraad of definitieve annuleringsuitkomsten blijven onbekend. Open posities: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Geannuleerde beschermende orders: %1$s (overige uitkomsten: %2$s). Beursvoorraad of definitieve annuleringsuitkomsten blijven onbekend. Open posities: %3$s. Behouden reducerende orders: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Wallet %1$s heeft al 2 minuten geen geldige vermogensmeting. Nieuwe blootstelling is geblokkeerd. Na 15 minuten stopt live handelen als het account blootstelling kan hebben.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken-grootboekregel %1$s (%2$s) verplaatste %3$s %4$s. Nieuwe blootstelling is geblokkeerd totdat een beheerder het EUR-bedrag bevestigt. Na 15 minuten stopt live handelen als het account blootstelling kan hebben.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">De live-handelsstop is vergrendeld. Actieve live-orders worden geannuleerd. Uitkomsten van beschermende annuleringen zijn in behandeling. Open posities zijn onbekend.</string>
+    <string name="alert_body_live_wallet_credential_changed">Herstart de Kraken-executor voor wallet %1$s voordat deze kan handelen of afwikkelen.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken meldde %1$s uitgevoerd voor order %2$s, maar de uitvoeringsgebeurtenissen tonen %3$s. De volledige reservering blijft staan en grotere uitstappen van dit activum wachten op afstemming.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken meldde %1$s uitgevoerd voor order %2$s, maar de uitvoeringsgebeurtenissen tonen %3$s. Het geregistreerde cumulatief is %4$s. De volledige reservering blijft staan en grotere uitstappen van dit activum wachten op afstemming.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Order %1$s heeft een onbruikbaar eindtotaal van uitvoering. De volledige reservering blijft staan en grotere uitstappen van dit activum wachten op afstemming.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken heeft order %1$s geaccepteerd, maar Snapper kon het Kraken-order-ID niet opslaan.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken meldde %1$s-order %2$s meer dan 10 minuten geleden als uitgevoerd. Deze gebruikt nog steeds live-walletcapaciteit.</string>
+    <string name="alert_body_live_wallet_unsent_order">Order %1$s is nooit naar Kraken verzonden, maar Snapper kon deze al meer dan 10 minuten niet beëindigen. Het gereserveerde deel van de wallet blijft geblokkeerd. Controleer het Kraken-executorlogboek en herstart de executor. Als dat niet helpt, geef de order vrij met live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Annulering %1$s (%2$s) status onbekend: %3$s — beursverificatie in behandeling, ga er niet vanuit dat de order is geannuleerd</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s heeft deze order, maar de eigen registratie van Snapper spreekt deze tegen, dus Snapper beheert deze niet. Controleer de order op de beurs.</string>
+    <string name="alert_body_portfolio_drift_detected">Portefeuilleafwijking gedetecteerd op %1$s voor wallet %2$s na %3$s opeenvolgende volledige verschillen</string>
+    <string name="alert_body_portfolio_drift_resolved">Portefeuilleafwijking opgelost op %1$s voor wallet %2$s: afstemming komt overeen</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Portefeuilleafwijking opgelost op %1$s voor wallet %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s is gestopt met proberen één poot van een verbroken paar te sluiten, %2$s op %3$s: %4$s. De poot staat open en is niet afgedekt. Een operator moet deze sluiten.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s kan één poot van een verbroken paar nog niet sluiten, %2$s op %3$s: %4$s. De poot staat open en is niet afgedekt. Snapper blijft het proberen.</string>
+    <string name="alert_body_strategy_close_refused">%1$s kon %2$s op %3$s niet sluiten: %4$s. De positie is mogelijk nog open.</string>
+    <string name="alert_body_strategy_stop_ended">Het %1$s-plan voor %2$s op %3$s is beëindigd zonder de positie te sluiten: %4$s. Controleer de positie en stel een nieuwe stop in of sluit handmatig.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Het %1$s-plan voor %2$s op %3$s is beëindigd zonder de positie te sluiten. Controleer de positie en het planlogboek en stel een nieuwe stop in of sluit handmatig.</string>
+    <string name="alert_body_strategy_stop_waiting">Het %1$s-plan voor %2$s op %3$s kan de positie nog niet sluiten: %4$s. Snapper probeert het opnieuw zolang de prijs voorbij de stop ligt. Controleer de positie en limieten, of sluit handmatig.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Live-stop behoudt een order niet langer</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Beveiligingsupdate na live-handelsstop</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Eigen vermogen van live-account onbekend</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Fondsenbeweging op live-account vereist bevestiging</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Live handelen gestopt</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Inloggegevens van Kraken-wallet gewijzigd</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Uitstappen uit live-wallet tegengehouden</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Kraken-order-ID kon niet worden opgeslagen</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Order van live-wallet niet afgewikkeld</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Niet-verzonden Kraken-order blokkeert nog steeds walletruimte</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Annuleringsstatus van order onbekend</string>
+    <string name="alert_title_order_manual_check" formatted="false">Order vereist handmatige controle</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Portefeuilleafwijking gedetecteerd</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Portefeuilleafwijking opgelost</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Sluiten door strategie geweigerd</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop beëindigd</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop wacht</string>
 </resources>

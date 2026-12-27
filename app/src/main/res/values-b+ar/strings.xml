@@ -538,6 +538,7 @@
     <string name="device_rules_no_wallets" formatted="false">المحافظ غير متاحة</string>
     <string name="device_rule_wallet_scope_help" formatted="false">يتطلب نطاق المحفظة اختيار مشغل.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">استجابة ملتبسة من البورصة</string>
+    <string name="alert_argument_reason_matched" formatted="false">متطابق</string>
     <string name="alert_argument_reason_unknown" formatted="false">سبب غير معروف</string>
     <string name="alert_argument_side_buy" formatted="false">شراء</string>
     <string name="alert_argument_side_sell" formatted="false">بيع</string>
@@ -628,4 +629,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">المكاتب المتاحة</string>
     <string name="desk_attach_success_title">تمت إضافة العارض</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">تم إيقاف التداول المباشر</string>
+    <string name="alert_argument_halt_none" formatted="false">لا يوجد</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">لا يوجد شيء مؤكد</string>
+    <string name="alert_argument_halt_pending" formatted="false">قيد الانتظار</string>
+    <string name="alert_argument_halt_unknown" formatted="false">غير معروف</string>
+    <string name="alert_argument_halt_more_count">(+%1$s أخرى)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">قرر إيقاف التداول المباشر إلغاء أمر التقليص المحتفظ به سابقًا %1$s %2$s (%3$s): %4$s. هذا لا يؤكد الإلغاء. تحقق من الأمر لدى المنصة قبل استبدال الحماية.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">قرر إيقاف التداول المباشر إلغاء أمر التقليص المحتفظ به سابقًا %1$s %2$s reduce-only (%3$s): %4$s. هذا لا يؤكد الإلغاء. تحقق من الأمر لدى المنصة قبل استبدال الحماية.</string>
+    <string name="alert_body_live_halt_protection_incomplete">أوامر الحماية الملغاة: %1$s. لا يزال رصيد المنصة أو النتائج النهائية للإلغاء غير معروفين. المراكز المفتوحة: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">أوامر الحماية الملغاة: %1$s. لا يزال رصيد المنصة أو النتائج النهائية للإلغاء غير معروفين. المراكز المفتوحة: %2$s. أوامر التقليص المحتفظ بها: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">أوامر الحماية الملغاة: %1$s. المراكز المفتوحة: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">أوامر الحماية الملغاة: %1$s. المراكز المفتوحة: %2$s. أوامر التقليص المحتفظ بها: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">أوامر الحماية الملغاة: %1$s (النتائج الأخرى: %2$s). لا يزال رصيد المنصة أو النتائج النهائية للإلغاء غير معروفين. المراكز المفتوحة: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">أوامر الحماية الملغاة: %1$s (النتائج الأخرى: %2$s). لا يزال رصيد المنصة أو النتائج النهائية للإلغاء غير معروفين. المراكز المفتوحة: %3$s. أوامر التقليص المحتفظ بها: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">لا توجد عينة صافي قيمة صالحة للمحفظة %1$s منذ دقيقتين. تم حظر أي تعرض جديد. بعد 15 دقيقة يتوقف التداول المباشر إذا كان الحساب قد يحمل تعرضًا.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">حرّك قيد دفتر Kraken رقم %1$s (%2$s) مبلغ %3$s %4$s. تم حظر أي تعرض جديد حتى يؤكد المسؤول قيمته باليورو. بعد 15 دقيقة يتوقف التداول المباشر إذا كان الحساب قد يحمل تعرضًا.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">تم قفل إيقاف التداول المباشر. يجري إلغاء الأوامر المباشرة النشطة. نتائج الإلغاء الوقائي قيد الانتظار. المراكز المفتوحة غير معروفة.</string>
+    <string name="alert_body_live_wallet_credential_changed">أعد تشغيل منفّذ Kraken للمحفظة %1$s قبل أن يتمكن من التداول أو التسوية.</string>
+    <string name="alert_body_live_wallet_exits_held_back">أبلغت Kraken عن تنفيذ %1$s للأمر %2$s، لكن أحداث التنفيذ تُظهر %3$s. يحتفظ الأمر بحجزه الكامل وتنتظر عمليات الخروج الأكبر من المتبقي حتى تسوية السجل.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">أبلغت Kraken عن تنفيذ %1$s للأمر %2$s، لكن أحداث التنفيذ تُظهر %3$s. الإجمالي التراكمي المسجل هو %4$s. يحتفظ الأمر بحجزه الكامل وتنتظر عمليات الخروج الأكبر من المتبقي حتى تسوية السجل.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">يحتوي الأمر %1$s على إجمالي تنفيذ نهائي غير صالح للاستخدام. يحتفظ بحجزه الكامل وتنتظر عمليات الخروج الأكبر من المتبقي حتى تسوية السجل.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">قبلت Kraken الأمر %1$s، لكن تعذر على Snapper حفظ معرّف أمر Kraken الخاص به.</string>
+    <string name="alert_body_live_wallet_order_not_settled">أبلغت Kraken عن تنفيذ أمر %1$s رقم %2$s منذ أكثر من 10 دقائق، ولا يزال يستهلك سعة المحفظة المباشرة.</string>
+    <string name="alert_body_live_wallet_unsent_order">لم يُرسل الأمر %1$s إلى Kraken أبدًا، لكن لأكثر من 10 دقائق تعذر على Snapper إنهاؤه. تظل حصته من المحفظة محجوزة. راجع سجل منفّذ Kraken لهذا الأمر وأعد تشغيله، وإذا لم ينجح ذلك فحرّر الأمر باستخدام live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">إلغاء %1$s (%2$s) حالته غير معروفة: %3$s — التحقق لدى المنصة معلق؛ لا تفترض أن الأمر قد أُلغي</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: لدى %4$s هذا الأمر، لكن سجل Snapper الداخلي يتعارض معه لذا لا يديره Snapper. تحقق من الأمر مباشرة في المنصة.</string>
+    <string name="alert_body_portfolio_drift_detected">تم اكتشاف انحراف في المحفظة على %1$s للمحفظة %2$s بعد %3$s حالات عدم تطابق كاملة متتالية</string>
+    <string name="alert_body_portfolio_drift_resolved">تمت معالجة انحراف المحفظة على %1$s للمحفظة %2$s: تطابقت التسوية</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">تمت معالجة انحراف المحفظة على %1$s للمحفظة %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">توقفت %1$s عن محاولة إغلاق أحد طرفي الزوج المنكسر، %2$s على %3$s: %4$s. الطرف مفتوح وغير محوط ويجب على المشغّل إغلاقه.</string>
+    <string name="alert_body_strategy_close_pair_waiting">لا يمكن لـ %1$s إغلاق أحد طرفي الزوج المنكسر بعد، %2$s على %3$s: %4$s. الطرف مفتوح وغير محوط، ولا يزال Snapper يحاول.</string>
+    <string name="alert_body_strategy_close_refused">تعذر على %1$s إغلاق %2$s على %3$s: %4$s. قد يظل المركز مفتوحًا.</string>
+    <string name="alert_body_strategy_stop_ended">انتهت خطة %1$s الخاصة بـ %2$s على %3$s دون إغلاق المركز: %4$s. تحقق من المركز ثم عيّن إيقافًا جديدًا أو أغلقه يدويًا.</string>
+    <string name="alert_body_strategy_stop_ended_durable">انتهت خطة %1$s الخاصة بـ %2$s على %3$s دون إغلاق المركز. تحقق من المركز وسجل الخطة ثم عيّن إيقافًا جديدًا أو أغلقه يدويًا.</string>
+    <string name="alert_body_strategy_stop_waiting">لا يمكن لخطة %1$s الخاصة بـ %2$s على %3$s إغلاق المركز بعد: %4$s. يعاود Snapper المحاولة طالما بقي السعر خارج حد الإيقاف. تحقق من المركز والحدود أو أغلقه يدويًا.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">إيقاف التداول المباشر لم يعد يحتفظ بأمر</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">تحديث حماية إيقاف التداول المباشر</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">صافي قيمة الحساب المباشر غير معروف</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">تمويل الحساب المباشر يحتاج إلى تأكيد</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">تم إيقاف التداول المباشر</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">تغيرت بيانات اعتماد محفظة Kraken</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">تم تعليق عمليات الخروج من المحفظة المباشرة</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">تعذر حفظ معرّف أمر Kraken</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">لم تتم تسوية أمر المحفظة المباشرة</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">أمر Kraken غير المرسل لا يزال يحجز سعة المحفظة</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">حالة إلغاء الأمر غير معروفة</string>
+    <string name="alert_title_order_manual_check" formatted="false">يحتاج الأمر إلى فحص يدوي</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">تم اكتشاف انحراف في المحفظة</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">تمت معالجة انحراف المحفظة</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">رُفض إغلاق مركز الاستراتيجية</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">انتهى أمر الإيقاف</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">أمر الإيقاف قيد الانتظار</string>
 </resources>

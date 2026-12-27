@@ -535,6 +535,7 @@
     <string name="device_rules_no_wallets" formatted="false">Carteras no disponibles</string>
     <string name="device_rule_wallet_scope_help" formatted="false">El ámbito de cartera requiere un operador seleccionado.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Respuesta ambigua de la plataforma de intercambio</string>
+    <string name="alert_argument_reason_matched" formatted="false">coincidente</string>
     <string name="alert_argument_reason_unknown" formatted="false">Motivo desconocido</string>
     <string name="alert_argument_side_buy" formatted="false">COMPRA</string>
     <string name="alert_argument_side_sell" formatted="false">VENTA</string>
@@ -625,4 +626,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Mesas accesibles</string>
     <string name="desk_attach_success_title">Observador añadido</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Operativa en vivo detenida</string>
+    <string name="alert_argument_halt_none" formatted="false">ninguna</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">ninguna confirmada</string>
+    <string name="alert_argument_halt_pending" formatted="false">pendiente</string>
+    <string name="alert_argument_halt_unknown" formatted="false">desconocido</string>
+    <string name="alert_argument_halt_more_count">(+%1$s más)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">La parada en vivo decidió cancelar la orden reductora conservada previamente %1$s %2$s (%3$s): %4$s. Esto no confirma la cancelación. Verifique la orden en la plataforma antes de reemplazar la protección.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">La parada en vivo decidió cancelar la orden reductora conservada previamente %1$s %2$s reduce-only (%3$s): %4$s. Esto no confirma la cancelación. Verifique la orden en la plataforma antes de reemplazar la protección.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Órdenes protectoras canceladas: %1$s. El inventario de la plataforma o los resultados finales de cancelación siguen siendo desconocidos. Posiciones abiertas: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Órdenes protectoras canceladas: %1$s. El inventario de la plataforma o los resultados finales de cancelación siguen siendo desconocidos. Posiciones abiertas: %2$s. Órdenes reductoras conservadas: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Órdenes protectoras canceladas: %1$s. Posiciones abiertas: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Órdenes protectoras canceladas: %1$s. Posiciones abiertas: %2$s. Órdenes reductoras conservadas: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Órdenes protectoras canceladas: %1$s (otros resultados: %2$s). El inventario de la plataforma o los resultados finales de cancelación siguen siendo desconocidos. Posiciones abiertas: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Órdenes protectoras canceladas: %1$s (otros resultados: %2$s). El inventario de la plataforma o los resultados finales de cancelación siguen siendo desconocidos. Posiciones abiertas: %3$s. Órdenes reductoras conservadas: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">La billetera %1$s no tiene una muestra válida de patrimonio durante 2 minutos. La nueva exposición está bloqueada. Tras 15 minutos se detiene la operativa en vivo si la cuenta puede mantener exposición.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">El asiento contable de Kraken %1$s (%2$s) movió %3$s %4$s. La nueva exposición está bloqueada hasta que un administrador confirme su importe en EUR. Tras 15 minutos se detiene la operativa en vivo si la cuenta puede mantener exposición.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Se activó el bloqueo de parada en vivo. Las órdenes activas en vivo se están cancelando. Los resultados de cancelación protectora están pendientes. Las posiciones abiertas se desconocen.</string>
+    <string name="alert_body_live_wallet_credential_changed">Reinicie el ejecutor de Kraken para la billetera %1$s antes de que pueda operar o liquidar.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken informó %1$s ejecutado para la orden %2$s, pero sus eventos de ejecución muestran %3$s. Conserva su reserva total y las salidas del activo mayores que el resto esperan hasta conciliar el registro.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken informó %1$s ejecutado para la orden %2$s, pero sus eventos de ejecución muestran %3$s. El acumulado registrado es %4$s. Conserva su reserva total y las salidas del activo mayores que el resto esperan hasta conciliar el registro.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">La orden %1$s tiene un total de ejecución final inutilizable. Conserva su reserva total y las salidas del activo mayores que el resto esperan hasta conciliar el registro.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken aceptó la orden %1$s, pero Snapper no pudo guardar su ID de orden de Kraken.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken informó la orden %1$s %2$s como ejecutada hace más de 10 minutos. Todavía ocupa capacidad de la billetera en vivo.</string>
+    <string name="alert_body_live_wallet_unsent_order">La orden %1$s nunca se envió a Kraken, pero durante más de 10 minutos Snapper no pudo finalizarla. Su parte de la billetera sigue bloqueada. Revise el registro del ejecutor de Kraken y reinícielo. Si eso no ayuda, libere la orden con live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Cancelación de %1$s (%2$s) estado desconocido: %3$s — verificación de la plataforma pendiente, no asuma que la orden está cancelada</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s tiene esta orden, pero el registro propio de Snapper la contradice, por lo que Snapper no la gestiona. Revise la orden en el exchange.</string>
+    <string name="alert_body_portfolio_drift_detected">Desviación de cartera detectada en %1$s para la billetera %2$s tras %3$s discrepancias completas consecutivas</string>
+    <string name="alert_body_portfolio_drift_resolved">Desviación de cartera resuelta en %1$s para la billetera %2$s: conciliación coincidente</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Desviación de cartera resuelta en %1$s para la billetera %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s dejó de intentar cerrar una pata de un par roto, %2$s en %3$s: %4$s. La pata sigue abierta y sin cobertura. Un operador debe cerrarla.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s aún no puede cerrar una pata de un par roto, %2$s en %3$s: %4$s. La pata sigue abierta y sin cobertura. Snapper sigue intentándolo.</string>
+    <string name="alert_body_strategy_close_refused">%1$s no pudo cerrar %2$s en %3$s: %4$s. La posición puede seguir abierta.</string>
+    <string name="alert_body_strategy_stop_ended">El plan %1$s para %2$s en %3$s ha finalizado sin cerrar la posición: %4$s. Revise la posición y configure un nuevo stop o ciérrela manualmente.</string>
+    <string name="alert_body_strategy_stop_ended_durable">El plan %1$s para %2$s en %3$s ha finalizado sin cerrar la posición. Revise la posición y el registro del plan, y configure un nuevo stop o ciérrela manualmente.</string>
+    <string name="alert_body_strategy_stop_waiting">El plan %1$s para %2$s en %3$s aún no puede cerrar la posición: %4$s. Snapper vuelve a intentarlo mientras el precio permanezca más allá del stop. Revise la posición y los límites, o ciérrela manualmente.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">La parada en vivo ya no conserva una orden</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Actualización de protección tras parada en vivo</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Patrimonio de la cuenta en vivo desconocido</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Movimiento de fondos en cuenta en vivo requiere confirmación</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Operativa en vivo detenida</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Credenciales de la billetera Kraken modificadas</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Salidas de la billetera en vivo retenidas</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">No se pudo guardar el ID de orden de Kraken</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Orden de billetera en vivo sin liquidar</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Orden de Kraken no enviada sigue bloqueando capacidad de la billetera</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Estado de cancelación de la orden desconocido</string>
+    <string name="alert_title_order_manual_check" formatted="false">La orden requiere revisión manual</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Desviación de cartera detectada</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Desviación de cartera resuelta</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Cierre de estrategia rechazado</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop finalizado</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop en espera</string>
 </resources>

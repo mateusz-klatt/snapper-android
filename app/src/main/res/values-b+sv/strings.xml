@@ -534,6 +534,7 @@
     <string name="device_rules_no_wallets" formatted="false">Plånböcker inte tillgängliga</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Plånbok kräver att en operatör har valts.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Tvetydigt svar från börsen</string>
+    <string name="alert_argument_reason_matched" formatted="false">matchad</string>
     <string name="alert_argument_reason_unknown" formatted="false">Okänd orsak</string>
     <string name="alert_argument_side_buy" formatted="false">KÖP</string>
     <string name="alert_argument_side_sell" formatted="false">FÖRSÄLJNING</string>
@@ -624,4 +625,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Tillgängliga deskar</string>
     <string name="desk_attach_success_title">Läsare tillagd</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Livehandel stoppad</string>
+    <string name="alert_argument_halt_none" formatted="false">inga</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">inga bekräftade</string>
+    <string name="alert_argument_halt_pending" formatted="false">väntande</string>
+    <string name="alert_argument_halt_unknown" formatted="false">okänt</string>
+    <string name="alert_argument_halt_more_count">(+%1$s till)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Livestoppet beslutade att avbryta den tidigare behållna reducerande ordern %1$s %2$s (%3$s): %4$s. Detta bekräftar inte avbokningen. Kontrollera ordern på börsen innan du ersätter skyddet.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Livestoppet beslutade att avbryta den tidigare behållna reducerande ordern %1$s %2$s reduce-only (%3$s): %4$s. Detta bekräftar inte avbokningen. Kontrollera ordern på börsen innan du ersätter skyddet.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Avbrutna skyddsordrar: %1$s. Börsens saldo eller slutliga avbokningsresultat är fortfarande okända. Öppna positioner: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Avbrutna skyddsordrar: %1$s. Börsens saldo eller slutliga avbokningsresultat är fortfarande okända. Öppna positioner: %2$s. Behållna reducerande ordrar: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Avbrutna skyddsordrar: %1$s. Öppna positioner: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Avbrutna skyddsordrar: %1$s. Öppna positioner: %2$s. Behållna reducerande ordrar: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Avbrutna skyddsordrar: %1$s (övriga resultat: %2$s). Börsens saldo eller slutliga avbokningsresultat är fortfarande okända. Öppna positioner: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Avbrutna skyddsordrar: %1$s (övriga resultat: %2$s). Börsens saldo eller slutliga avbokningsresultat är fortfarande okända. Öppna positioner: %3$s. Behållna reducerande ordrar: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Plånbok %1$s saknar giltigt kapitalvärde i 2 minuter. Ny exponering är blockerad. Efter 15 minuter stoppas livehandeln om kontot kan ha exponering.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Kraken-reskontrapost %1$s (%2$s) flyttade %3$s %4$s. Ny exponering är blockerad tills en administratör bekräftar EUR-beloppet. Efter 15 minuter stoppas livehandeln om kontot kan ha exponering.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Livestoppet har spärrats. Aktiva liveordrar avbryts. Resultaten av skyddsavbokningar väntar. Öppna positioner är okända.</string>
+    <string name="alert_body_live_wallet_credential_changed">Starta om Kraken-exekutorn för plånbok %1$s innan den kan handla eller avräkna.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken rapporterade %1$s utfört för order %2$s, men utförandehändelserna visar %3$s. Hela reserveringen behålls och större utgångar i tillgången väntar tills posten har stämts av.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken rapporterade %1$s utfört för order %2$s, men utförandehändelserna visar %3$s. Den registrerade summan är %4$s. Hela reserveringen behålls och större utgångar i tillgången väntar tills posten har stämts av.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Order %1$s har en oanvändbar slutlig utförandesumma. Hela reserveringen behålls och större utgångar i tillgången väntar tills posten har stämts av.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken accepterade order %1$s, men Snapper kunde inte spara dess Kraken-order-ID.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken rapporterade %1$s-order %2$s som utförd för mer än 10 minuter sedan. Den använder fortfarande kapacitet i liveplånboken.</string>
+    <string name="alert_body_live_wallet_unsent_order">Order %1$s skickades aldrig till Kraken, men under mer än 10 minuter kunde Snapper inte avsluta den. Dess andel av plånboken förblir blockerad. Kontrollera Kraken-exekutorns logg och starta om exekutorn. Om det inte hjälper, frigör ordern med live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Avbokning %1$s (%2$s) status okänd: %3$s — verifiering hos handelsplatsen väntar, anta inte att ordern är avbruten</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s har denna order, men Snappers egen post motsäger den, så Snapper hanterar den inte. Kontrollera ordern på börsen.</string>
+    <string name="alert_body_portfolio_drift_detected">Portföljavvikelse upptäckt på %1$s för plånbok %2$s efter %3$s fullständiga avvikelser i rad</string>
+    <string name="alert_body_portfolio_drift_resolved">Portföljavvikelse åtgärdad på %1$s för plånbok %2$s: avstämning stämmer</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Portföljavvikelse åtgärdad på %1$s för plånbok %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s slutade försöka stänga ett ben i ett brutet par, %2$s på %3$s: %4$s. Benet är öppet och osäkrat. En operatör måste stänga det.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s kan ännu inte stänga ett ben i ett brutet par, %2$s på %3$s: %4$s. Benet är öppet och osäkrat. Snapper försöker fortfarande.</string>
+    <string name="alert_body_strategy_close_refused">%1$s kunde inte stänga %2$s på %3$s: %4$s. Positionen kan fortfarande vara öppen.</string>
+    <string name="alert_body_strategy_stop_ended">%1$s-planen för %2$s på %3$s har avslutats utan att stänga positionen: %4$s. Kontrollera positionen och sätt sedan ett nytt stop eller stäng den manuellt.</string>
+    <string name="alert_body_strategy_stop_ended_durable">%1$s-planen för %2$s på %3$s har avslutats utan att stänga positionen. Kontrollera positionen och planloggen, och sätt sedan ett nytt stop eller stäng den manuellt.</string>
+    <string name="alert_body_strategy_stop_waiting">%1$s-planen för %2$s på %3$s kan inte stänga positionen ännu: %4$s. Snapper försöker igen så länge priset är bortom stoppet. Kontrollera positionen och gränserna, eller stäng den manuellt.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Livestoppet behåller inte längre en order</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Skyddsuppdatering vid stoppad livehandel</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Livekontots kapital okänt</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Kapitalrörelse på livekonto kräver bekräftelse</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Livehandel stoppad</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Autentiseringsuppgifter för Kraken-plånbok ändrade</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Utgångar från liveplånbok återhållna</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Kraken-order-ID kunde inte sparas</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Order i liveplånbok ej avräknad</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Oskickad Kraken-order blockerar fortfarande plånboksutrymme</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Orderns avbokningsstatus okänd</string>
+    <string name="alert_title_order_manual_check" formatted="false">Ordern kräver manuell kontroll</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Portföljavvikelse upptäckt</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Portföljavvikelse åtgärdad</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Stängning från strategi nekad</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop avslutad</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop väntar</string>
 </resources>

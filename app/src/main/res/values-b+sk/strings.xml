@@ -536,6 +536,7 @@
     <string name="device_rules_no_wallets" formatted="false">Peňaženky nie sú dostupné</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Rozsah peňaženky vyžaduje vybraného operátora.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Nejednoznačná odpoveď burzy</string>
+    <string name="alert_argument_reason_matched" formatted="false">zhodné</string>
     <string name="alert_argument_reason_unknown" formatted="false">Neznámy dôvod</string>
     <string name="alert_argument_side_buy" formatted="false">NÁKUP</string>
     <string name="alert_argument_side_sell" formatted="false">PREDAJ</string>
@@ -626,4 +627,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Dostupné desky</string>
     <string name="desk_attach_success_title">Pozorovateľ pridaný</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Živé obchodovanie zastavené</string>
+    <string name="alert_argument_halt_none" formatted="false">žiadne</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">žiadne potvrdené</string>
+    <string name="alert_argument_halt_pending" formatted="false">čaká na vybavenie</string>
+    <string name="alert_argument_halt_unknown" formatted="false">neznáme</string>
+    <string name="alert_argument_halt_more_count">(+%1$s ďalších)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Zastavenie obchodovania rozhodlo o zrušení predtým ponechaného redukčného príkazu %1$s %2$s (%3$s): %4$s. Toto nepotvrdzuje zrušenie. Pred nahradením ochrany skontrolujte príkaz na burze.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Zastavenie obchodovania rozhodlo o zrušení predtým ponechaného redukčného príkazu %1$s %2$s reduce-only (%3$s): %4$s. Toto nepotvrdzuje zrušenie. Pred nahradením ochrany skontrolujte príkaz na burze.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Zrušené ochranné príkazy: %1$s. Stav na burze alebo konečné výsledky rušenia zostávajú neznáme. Otvorené pozície: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Zrušené ochranné príkazy: %1$s. Stav na burze alebo konečné výsledky rušenia zostávajú neznáme. Otvorené pozície: %2$s. Ponechané redukčné príkazy: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Zrušené ochranné príkazy: %1$s. Otvorené pozície: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Zrušené ochranné príkazy: %1$s. Otvorené pozície: %2$s. Ponechané redukčné príkazy: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Zrušené ochranné príkazy: %1$s (ostatné výsledky: %2$s). Stav na burze alebo konečné výsledky rušenia zostávajú neznáme. Otvorené pozície: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Zrušené ochranné príkazy: %1$s (ostatné výsledky: %2$s). Stav na burze alebo konečné výsledky rušenia zostávajú neznáme. Otvorené pozície: %3$s. Ponechané redukčné príkazy: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Peňaženka %1$s nemá 2 minúty platnú vzorku kapitálu. Nová expozícia je zablokovaná. Po 15 minútach sa živé obchodovanie zastaví, ak účet môže držať expozíciu.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Položka účtovnej knihy Kraken %1$s (%2$s) presunula %3$s %4$s. Nová expozícia je zablokovaná, kým správca nepotvrdí sumu v EUR. Po 15 minútach sa živé obchodovanie zastaví, ak účet môže držať expozíciu.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Zastavenie živého obchodovania bolo uzamknuté. Aktívne živé príkazy sa rušia. Výsledky ochranného rušenia čakajú na vybavenie. Otvorené pozície sú neznáme.</string>
+    <string name="alert_body_live_wallet_credential_changed">Pred ďalším obchodovaním alebo vysporiadaním reštartujte exekútor Kraken pre peňaženku %1$s.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken oznámil vykonanie %1$s pri príkaze %2$s, ale udalosti plnenia ukazujú %3$s. Príkaz si ponecháva plnú rezerváciu a väčšie výstupy tohto aktíva čakajú na zosúladenie záznamu.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken oznámil vykonanie %1$s pri príkaze %2$s, ale udalosti plnenia ukazujú %3$s. Zaznamenaný kumulatívny objem je %4$s. Príkaz si ponecháva plnú rezerváciu a väčšie výstupy tohto aktíva čakajú na zosúladenie.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Príkaz %1$s má nepoužiteľný konečný súčet plnenia. Ponecháva si plnú rezerváciu a väčšie výstupy tohto aktíva čakajú na zosúladenie záznamu.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken prijal príkaz %1$s, ale Snapper nedokázal uložiť jeho ID príkazu Kraken.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken oznámil príkaz %1$s %2$s ako splnený pred viac ako 10 minútami. Stále využíva kapacitu živej peňaženky.</string>
+    <string name="alert_body_live_wallet_unsent_order">Príkaz %1$s nebol nikdy odoslaný na Kraken, ale viac ako 10 minút ho Snapper nedokázal ukončiť. Jeho podiel v peňaženke zostáva zablokovaný. Skontrolujte protokol exekútora Kraken a reštartujte ho. Ak to nepomôže, uvoľnite príkaz pomocou live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Zrušenie %1$s (%2$s) stav neznámy: %3$s — čaká sa na overenie na burze, nepredpokladajte, že je príkaz zrušený</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s má tento príkaz, ale vlastný záznam Snapperu mu odporuje, takže ho Snapper nespravuje. Skontrolujte príkaz na burze.</string>
+    <string name="alert_body_portfolio_drift_detected">Zistená odchýlka portfólia na %1$s pre peňaženku %2$s po %3$s po sebe idúcich úplných nezhodách</string>
+    <string name="alert_body_portfolio_drift_resolved">Odchýlka portfólia vyriešená na %1$s pre peňaženku %2$s: zosúladenie súhlasí</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Odchýlka portfólia vyriešená na %1$s pre peňaženku %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s sa prestala pokúšať uzavrieť jednu nohu rozpadnutého páru, %2$s na %3$s: %4$s. Noha je otvorená a nezaistená. Musí ju uzavrieť operátor.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s zatiaľ nemôže uzavrieť jednu nohu rozpadnutého páru, %2$s na %3$s: %4$s. Noha je otvorená a nezaistená. Snapper to stále skúša.</string>
+    <string name="alert_body_strategy_close_refused">%1$s nemohla uzavrieť %2$s na %3$s: %4$s. Pozícia môže byť stále otvorená.</string>
+    <string name="alert_body_strategy_stop_ended">Plán %1$s pre %2$s na %3$s sa skončil bez uzavretia pozície: %4$s. Skontrolujte pozíciu a nastavte nový stop, alebo ju uzavrite ručne.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Plán %1$s pre %2$s na %3$s sa skončil bez uzavretia pozície. Skontrolujte pozíciu aj protokol plánu a nastavte nový stop, alebo ju uzavrite ručne.</string>
+    <string name="alert_body_strategy_stop_waiting">Plán %1$s pre %2$s na %3$s zatiaľ nemôže pozíciu uzavrieť: %4$s. Snapper to skúša znova, kým je cena za úrovňou stop. Skontrolujte pozíciu a limity, alebo ju uzavrite ručne.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Zastavenie obchodovania už príkaz neponecháva</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Aktualizácia ochrany pri zastavení živého obchodovania</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Kapitál živého účtu je neznámy</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Pohyb prostriedkov na živom účte vyžaduje potvrdenie</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Živé obchodovanie zastavené</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Prihlasovacie údaje peňaženky Kraken zmenené</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Výstupy zo živej peňaženky pozdržané</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">ID príkazu Kraken sa nepodarilo uložiť</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Príkaz živej peňaženky nebol vysporiadaný</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Neodoslaný príkaz Kraken stále blokuje kapacitu peňaženky</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Stav zrušenia príkazu je neznámy</string>
+    <string name="alert_title_order_manual_check" formatted="false">Príkaz vyžaduje ručnú kontrolu</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Zistená odchýlka portfólia</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Odchýlka portfólia vyriešená</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Uzavretie pozície stratégiou odmietnuté</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop ukončený</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop čaká</string>
 </resources>

@@ -533,6 +533,7 @@
     <string name="device_rules_no_wallets" formatted="false">Dompet tidak tersedia</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Cakupan dompet memerlukan operator yang dipilih.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Respons bursa ambigu</string>
+    <string name="alert_argument_reason_matched" formatted="false">cocok</string>
     <string name="alert_argument_reason_unknown" formatted="false">Alasan tidak diketahui</string>
     <string name="alert_argument_side_buy" formatted="false">BELI</string>
     <string name="alert_argument_side_sell" formatted="false">JUAL</string>
@@ -623,4 +624,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Desk yang dapat diakses</string>
     <string name="desk_attach_success_title">Pengamat ditambahkan</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Perdagangan live dihentikan</string>
+    <string name="alert_argument_halt_none" formatted="false">tidak ada</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">tidak ada yang dikonfirmasi</string>
+    <string name="alert_argument_halt_pending" formatted="false">tertunda</string>
+    <string name="alert_argument_halt_unknown" formatted="false">tidak diketahui</string>
+    <string name="alert_argument_halt_more_count">(+%1$s lagi)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Penghentian live memutuskan untuk membatalkan pesanan pengurang yang sebelumnya dipertahankan %1$s %2$s (%3$s): %4$s. Ini tidak mengonfirmasi pembatalan. Periksa pesanan di bursa sebelum mengganti perlindungan.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Penghentian live memutuskan untuk membatalkan pesanan pengurang yang sebelumnya dipertahankan %1$s %2$s reduce-only (%3$s): %4$s. Ini tidak mengonfirmasi pembatalan. Periksa pesanan di bursa sebelum mengganti perlindungan.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Pesanan pelindung yang dibatalkan: %1$s. Saldo bursa atau hasil akhir pembatalan masih belum diketahui. Posisi terbuka: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Pesanan pelindung yang dibatalkan: %1$s. Saldo bursa atau hasil akhir pembatalan masih belum diketahui. Posisi terbuka: %2$s. Pesanan pengurang yang dipertahankan: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Pesanan pelindung yang dibatalkan: %1$s. Posisi terbuka: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Pesanan pelindung yang dibatalkan: %1$s. Posisi terbuka: %2$s. Pesanan pengurang yang dipertahankan: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Pesanan pelindung yang dibatalkan: %1$s (hasil lainnya: %2$s). Saldo bursa atau hasil akhir pembatalan masih belum diketahui. Posisi terbuka: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Pesanan pelindung yang dibatalkan: %1$s (hasil lainnya: %2$s). Saldo bursa atau hasil akhir pembatalan masih belum diketahui. Posisi terbuka: %3$s. Pesanan pengurang yang dipertahankan: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Dompet %1$s tidak memiliki sampel ekuitas yang valid selama 2 menit. Eksposur baru diblokir. Setelah 15 menit perdagangan live berhenti jika akun mungkin memiliki eksposur.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Entri buku besar Kraken %1$s (%2$s) memindahkan %3$s %4$s. Eksposur baru diblokir hingga admin mengonfirmasi nilai EUR-nya. Setelah 15 menit perdagangan live berhenti jika akun mungkin memiliki eksposur.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Penghentian live telah dikunci. Pesanan live yang aktif sedang dibatalkan. Hasil pembatalan pelindung masih tertunda. Posisi terbuka belum diketahui.</string>
+    <string name="alert_body_live_wallet_credential_changed">Mulai ulang eksekutor Kraken untuk dompet %1$s sebelum dapat berdagang atau menyelesaikan pesanan.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken melaporkan %1$s tereksekusi untuk pesanan %2$s, tetapi peristiwa eksekusinya menunjukkan %3$s. Klaim penuh tetap ditahan dan penutupan aset melebihi sisa menunggu rekonsiliasi catatan.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken melaporkan %1$s tereksekusi untuk pesanan %2$s, tetapi peristiwa eksekusinya menunjukkan %3$s. Kumulatif tercatat adalah %4$s. Klaim penuh tetap ditahan dan penutupan aset melebihi sisa menunggu rekonsiliasi.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Pesanan %1$s memiliki total eksekusi akhir yang tidak valid. Klaim penuh tetap ditahan dan penutupan aset melebihi sisa menunggu rekonsiliasi catatan.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken menerima pesanan %1$s, tetapi Snapper tidak dapat menyimpan ID pesanan Kraken-nya.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken melaporkan pesanan %1$s %2$s telah terpenuhi lebih dari 10 menit lalu. Pesanan ini masih menggunakan kapasitas dompet live.</string>
+    <string name="alert_body_live_wallet_unsent_order">Pesanan %1$s tidak pernah dikirim ke Kraken, tetapi selama lebih dari 10 menit Snapper tidak dapat mengakhirinya. Bagian kapasitas dompetnya tetap tertahan. Periksa log eksekutor Kraken dan mulai ulang eksekutor. Jika tidak membantu, bebaskan pesanan dengan live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Pembatalan %1$s (%2$s) status tidak diketahui: %3$s — verifikasi bursa tertunda, jangan berasumsi pesanan telah dibatalkan</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s memiliki pesanan ini, tetapi catatan Snapper sendiri bertentangan dengannya sehingga Snapper tidak mengelolanya. Periksa pesanan di bursa.</string>
+    <string name="alert_body_portfolio_drift_detected">Penyimpangan portofolio terdeteksi di %1$s untuk dompet %2$s setelah %3$s ketidakcocokan penuh berturut-turut</string>
+    <string name="alert_body_portfolio_drift_resolved">Penyimpangan portofolio teratasi di %1$s untuk dompet %2$s: rekonsiliasi cocok</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Penyimpangan portofolio teratasi di %1$s untuk dompet %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s berhenti mencoba menutup salah satu sisi pasangan yang terputus, %2$s di %3$s: %4$s. Posisi terbuka tanpa lindung nilai. Operator harus menutupnya.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s belum dapat menutup salah satu sisi pasangan yang terputus, %2$s di %3$s: %4$s. Posisi terbuka tanpa lindung nilai. Snapper masih mencoba.</string>
+    <string name="alert_body_strategy_close_refused">%1$s tidak dapat menutup %2$s di %3$s: %4$s. Posisi mungkin masih terbuka.</string>
+    <string name="alert_body_strategy_stop_ended">Rencana %1$s untuk %2$s di %3$s telah berakhir tanpa menutup posisi: %4$s. Periksa posisi, lalu atur stop baru atau tutup secara manual.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Rencana %1$s untuk %2$s di %3$s telah berakhir tanpa menutup posisi. Periksa posisi dan log rencana, lalu atur stop baru atau tutup secara manual.</string>
+    <string name="alert_body_strategy_stop_waiting">Rencana %1$s untuk %2$s di %3$s belum dapat menutup posisi: %4$s. Snapper mencoba lagi selama harga berada melampaui batas stop. Periksa posisi dan batasnya, atau tutup secara manual.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Penghentian live tidak lagi mempertahankan pesanan</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Pembaruan perlindungan penghentian live</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Ekuitas akun live tidak diketahui</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Pendanaan akun live memerlukan konfirmasi</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Perdagangan live dihentikan</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Kredensial dompet Kraken berubah</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Penutupan dompet live ditahan</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">ID pesanan Kraken tidak dapat disimpan</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Pesanan dompet live belum diselesaikan</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Pesanan Kraken yang belum terkirim masih menahan kapasitas dompet</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Status pembatalan pesanan tidak diketahui</string>
+    <string name="alert_title_order_manual_check" formatted="false">Pesanan memerlukan pemeriksaan manual</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Penyimpangan portofolio terdeteksi</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Penyimpangan portofolio teratasi</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Penutupan strategi ditolak</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop berakhir</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop menunggu</string>
 </resources>

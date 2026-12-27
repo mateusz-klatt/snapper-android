@@ -535,6 +535,7 @@
     <string name="device_rules_no_wallets" formatted="false">Novčanici nisu dostupni</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Opseg novčanika zahtijeva odabranog operatora.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Dvosmislen odgovor burze</string>
+    <string name="alert_argument_reason_matched" formatted="false">usklađeno</string>
     <string name="alert_argument_reason_unknown" formatted="false">Nepoznat razlog</string>
     <string name="alert_argument_side_buy" formatted="false">KUPNJA</string>
     <string name="alert_argument_side_sell" formatted="false">PRODAJA</string>
@@ -625,4 +626,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Dostupni deskovi</string>
     <string name="desk_attach_success_title">Promatrač je dodan</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Trgovanje uživo zaustavljeno</string>
+    <string name="alert_argument_halt_none" formatted="false">nema</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">nijedan potvrđen</string>
+    <string name="alert_argument_halt_pending" formatted="false">na čekanju</string>
+    <string name="alert_argument_halt_unknown" formatted="false">nepoznato</string>
+    <string name="alert_argument_halt_more_count">(+%1$s više)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Zaustavljanje uživo odlučilo je otkazati prethodno zadržani reducirajući nalog %1$s %2$s (%3$s): %4$s. Ovo ne potvrđuje otkazivanje. Provjerite nalog na burzi prije zamjene zaštite.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Zaustavljanje uživo odlučilo je otkazati prethodno zadržani reducirajući nalog %1$s %2$s reduce-only (%3$s): %4$s. Ovo ne potvrđuje otkazivanje. Provjerite nalog na burzi prije zamjene zaštite.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Otkazani zaštitni nalozi: %1$s. Stanje na burzi ili konačni ishodi otkazivanja ostaju nepoznati. Otvorene pozicije: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Otkazani zaštitni nalozi: %1$s. Stanje na burzi ili konačni ishodi otkazivanja ostaju nepoznati. Otvorene pozicije: %2$s. Zadržani reducirajući nalozi: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Otkazani zaštitni nalozi: %1$s. Otvorene pozicije: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Otkazani zaštitni nalozi: %1$s. Otvorene pozicije: %2$s. Zadržani reducirajući nalozi: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Otkazani zaštitni nalozi: %1$s (ostali ishodi: %2$s). Stanje na burzi ili konačni ishodi otkazivanja ostaju nepoznati. Otvorene pozicije: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Otkazani zaštitni nalozi: %1$s (ostali ishodi: %2$s). Stanje na burzi ili konačni ishodi otkazivanja ostaju nepoznati. Otvorene pozicije: %3$s. Zadržani reducirajući nalozi: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Novčanik %1$s nema valjani uzorak kapitala 2 minute. Nova izloženost je blokirana. Nakon 15 minuta trgovanje uživo se zaustavlja ako račun može imati izloženost.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Stavka glavne knjige Kraken %1$s (%2$s) premjestila je %3$s %4$s. Nova izloženost je blokirana dok administrator ne potvrdi iznos u EUR. Nakon 15 minuta trgovanje uživo se zaustavlja ako račun može imati izloženost.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Zaustavljanje trgovanja uživo je zaključano. Aktivni nalozi uživo se otkazuju. Ishodi zaštitnog otkazivanja su na čekanju. Otvorene pozicije su nepoznate.</string>
+    <string name="alert_body_live_wallet_credential_changed">Ponovno pokrenite Kraken izvršitelj za novčanik %1$s prije nego što može trgovati ili namirivati.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken je prijavio izvršeno %1$s za nalog %2$s, ali događaji izvršenja pokazuju %3$s. Zadržava punu rezervaciju, a izlazi te imovine veći od ostatka čekaju usklađivanje zapisa.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken je prijavio izvršeno %1$s za nalog %2$s, ali događaji izvršenja pokazuju %3$s. Zabilježeni kumulativ iznosi %4$s. Zadržava punu rezervaciju, a izlazi te imovine veći od ostatka čekaju usklađivanje zapisa.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Nalog %1$s ima neupotrebljiv konačni zbroj izvršenja. Zadržava punu rezervaciju, a izlazi te imovine veći od ostatka čekaju usklađivanje zapisa.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken je prihvatio nalog %1$s, ali Snapper nije mogao spremiti njegov ID Kraken naloga.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken je prijavio %1$s nalog %2$s kao izvršen prije više od 10 minuta. I dalje koristi kapacitet novčanika uživo.</string>
+    <string name="alert_body_live_wallet_unsent_order">Nalog %1$s nikada nije poslan Krakenu, ali Snapper ga više od 10 minuta nije mogao završiti. Njegov udio u novčaniku ostaje blokiran. Provjerite zapisnik Kraken izvršitelja i ponovno ga pokrenite. Ako to ne pomogne, oslobodite nalog pomoću live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Otkazivanje %1$s (%2$s) status nepoznat: %3$s — provjera na burzi je u tijeku, ne pretpostavljajte da je nalog otkazan</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: %4$s ima ovaj nalog, ali Snapperov vlastiti zapis mu proturječi pa Snapper njime ne upravlja. Provjerite nalog na burzi.</string>
+    <string name="alert_body_portfolio_drift_detected">Otkriveno odstupanje portfelja na %1$s za novčanik %2$s nakon %3$s uzastopnih potpunih nepodudaranja</string>
+    <string name="alert_body_portfolio_drift_resolved">Odstupanje portfelja riješeno na %1$s za novčanik %2$s: usklađivanje se podudara</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Odstupanje portfelja riješeno na %1$s za novčanik %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s je prestala pokušavati zatvoriti jednu nogu prekinutog para, %2$s na %3$s: %4$s. Noga je otvorena i nezaštićena. Operater je mora zatvoriti.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s još ne može zatvoriti jednu nogu prekinutog para, %2$s na %3$s: %4$s. Noga je otvorena i nezaštićena. Snapper i dalje pokušava.</string>
+    <string name="alert_body_strategy_close_refused">%1$s nije mogla zatvoriti %2$s na %3$s: %4$s. Pozicija je možda još uvijek otvorena.</string>
+    <string name="alert_body_strategy_stop_ended">Plan %1$s za %2$s na %3$s završio je bez zatvaranja pozicije: %4$s. Provjerite poziciju, a zatim postavite novi stop ili je zatvorite ručno.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Plan %1$s za %2$s na %3$s završio je bez zatvaranja pozicije. Provjerite poziciju i zapisnik plana, a zatim postavite novi stop ili je zatvorite ručno.</string>
+    <string name="alert_body_strategy_stop_waiting">Plan %1$s za %2$s na %3$s još ne može zatvoriti poziciju: %4$s. Snapper pokušava ponovno dok je cijena izvan stop razine. Provjerite poziciju i ograničenja ili je zatvorite ručno.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Zaustavljanje uživo više ne zadržava nalog</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Ažuriranje zaštite pri zaustavljanju uživo</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Kapital računa uživo nepoznat</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Kretanje sredstava na računu uživo zahtijeva potvrdu</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Trgovanje uživo zaustavljeno</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Vjerodajnice Kraken novčanika promijenjene</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Izlazi iz novčanika uživo zadržani</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">ID Kraken naloga nije moguće spremiti</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Nalog novčanika uživo nije namiren</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Neposlani Kraken nalog i dalje blokira kapacitet novčanika</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Status otkazivanja naloga nepoznat</string>
+    <string name="alert_title_order_manual_check" formatted="false">Nalog zahtijeva ručnu provjeru</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Otkriveno odstupanje portfelja</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Odstupanje portfelja riješeno</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Zatvaranje strategije odbijeno</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop završen</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop na čekanju</string>
 </resources>

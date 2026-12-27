@@ -537,6 +537,7 @@
     <string name="device_rules_no_wallets" formatted="false">Níl sparáin ar fáil</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Teastaíonn oibreoir roghnaithe ó raon feidhme Sparáin.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Freagra débhríoch ón malartán</string>
+    <string name="alert_argument_reason_matched" formatted="false">comhoiriúnaithe</string>
     <string name="alert_argument_reason_unknown" formatted="false">Cúis anaithnid</string>
     <string name="alert_argument_side_buy" formatted="false">CEANNACH</string>
     <string name="alert_argument_side_sell" formatted="false">DÍOL</string>
@@ -627,4 +628,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Deasca inrochtana</string>
     <string name="desk_attach_success_title">Cuireadh an breathnóir leis</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Trádáil bheo stoptha</string>
+    <string name="alert_argument_halt_none" formatted="false">ceann ar bith</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">ceann ar bith deimhnithe</string>
+    <string name="alert_argument_halt_pending" formatted="false">ar feitheamh</string>
+    <string name="alert_argument_halt_unknown" formatted="false">anaithnid</string>
+    <string name="alert_argument_halt_more_count">(+%1$s eile)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Chinn an stopadh beo an t-ordú laghdaithe %1$s %2$s (%3$s) a coinníodh roimhe seo a chur ar ceal: %4$s. Ní dheimhníonn sé seo an cealú. Seiceáil an t-ordú ag an ionad sula gcuirtear cosaint nua ina áit.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Chinn an stopadh beo an t-ordú laghdaithe %1$s %2$s reduce-only (%3$s) a coinníodh roimhe seo a chur ar ceal: %4$s. Ní dheimhníonn sé seo an cealú. Seiceáil an t-ordú ag an ionad sula gcuirtear cosaint nua ina áit.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Orduithe cosanta curtha ar ceal: %1$s. Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Orduithe cosanta curtha ar ceal: %1$s. Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: %2$s. Orduithe laghdaithe coinnithe: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Orduithe cosanta curtha ar ceal: %1$s. Suíomhanna oscailte: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Orduithe cosanta curtha ar ceal: %1$s. Suíomhanna oscailte: %2$s. Orduithe laghdaithe coinnithe: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Orduithe cosanta curtha ar ceal: %1$s (torthaí eile %2$s). Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Orduithe cosanta curtha ar ceal: %1$s (torthaí eile %2$s). Tá fardal an ionaid nó torthaí deiridh cealaithe fós anaithnid. Suíomhanna oscailte: %3$s. Orduithe laghdaithe coinnithe: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Níl aon sampla bailí cothromais ag sparán %1$s le 2 nóiméad. Tá nochtadh nua bactha. Tar éis 15 nóiméad stopann trádáil bheo má d\'fhéadfadh nochtadh a bheith ag an gcuntas.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Bhog iontráil mhórleabhair Kraken %1$s (%2$s) %3$s %4$s. Tá nochtadh nua bactha go dtí go ndeimhníonn riarthóir a luach EUR. Tar éis 15 nóiméad stopann trádáil bheo má d\'fhéadfadh nochtadh a bheith ag an gcuntas.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Glasáladh an stopadh beo. Tá orduithe beo atá ag obair á gcur ar ceal. Tá torthaí cealaithe cosanta ar feitheamh. Níl a fhios cad iad na suíomhanna oscailte.</string>
+    <string name="alert_body_live_wallet_credential_changed">Atosaigh feidhmitheoir Kraken don sparán %1$s sula bhféadfaidh sé trádáil nó socrú.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Thuairiscigh Kraken %1$s curtha i gcrích d\'ordú %2$s, ach taispeánann a imeachtaí líonta %3$s. Coinníonn sé a éileamh iomlán, agus fanann scoir dá shócmhainn is mó ná an chuid eile go dtí go réitítear an taifead.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Thuairiscigh Kraken %1$s curtha i gcrích d\'ordú %2$s, ach taispeánann a imeachtaí líonta %3$s. Is é %4$s an carnach taifeadta. Coinníonn sé a éileamh iomlán, agus fanann scoir dá shócmhainn is mó ná an chuid eile go dtí go réitítear an taifead.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Tá iomlán forghníomhaithe críochnaitheach neamh-inúsáidte ag ordú %1$s. Coinníonn sé a éileamh iomlán, agus fanann scoir dá shócmhainn is mó ná an chuid eile go dtí go réitítear an taifead.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Ghlac Kraken le hordú %1$s, ach níorbh fhéidir le Snapper a ID ordaithe Kraken a stóráil.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Thuairiscigh Kraken gur líonadh ordú %1$s %2$s breis agus 10 nóiméad ó shin. Tá acmhainn sparáin bheo fós á húsáid aige.</string>
+    <string name="alert_body_live_wallet_unsent_order">Níor seoladh ordú %1$s chuig Kraken riamh, ach le breis agus 10 nóiméad níorbh fhéidir le Snapper críoch a chur leis. Fanann a sciar den sparán bactha. Seiceáil loga feidhmitheora Kraken don ordú seo agus atosaigh an feidhmitheoir. Mura gcabhraíonn sin, saor an t-ordú le live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Cealú %1$s (%2$s) stádas anaithnid: %3$s — fíorú an ionaid ar feitheamh, ná glac leis go bhfuil an t-ordú curtha ar ceal</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: tá an t-ordú seo ag %4$s, ach tá taifead Snapper féin ag teacht salach air, mar sin ní bhainistíonn Snapper é. Seiceáil an t-ordú ag an malartán.</string>
+    <string name="alert_body_portfolio_drift_detected">Sreabhadh punainne braite ar %1$s do sparán %2$s tar éis %3$s neamhréir iomlán as a chéile</string>
+    <string name="alert_body_portfolio_drift_resolved">Sreabhadh punainne réitithe ar %1$s do sparán %2$s: bhí an réiteach ag teacht lena chéile</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Sreabhadh punainne réitithe ar %1$s do sparán %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">Stop %1$s ag iarraidh cos amháin de phéire briste a dhúnadh, %2$s ar %3$s: %4$s. Tá an chos oscailte agus gan fálú. Caithfidh oibreoir í a dhúnadh.</string>
+    <string name="alert_body_strategy_close_pair_waiting">Ní féidir le %1$s cos amháin de phéire briste a dhúnadh fós, %2$s ar %3$s: %4$s. Tá an chos oscailte agus gan fálú. Tá Snapper fós ag iarraidh.</string>
+    <string name="alert_body_strategy_close_refused">Níorbh fhéidir le %1$s %2$s ar %3$s a dhúnadh: %4$s. D\'fhéadfadh an suíomh a bheith fós oscailte.</string>
+    <string name="alert_body_strategy_stop_ended">Chríochnaigh an plean %1$s do %2$s ar %3$s gan an suíomh a dhúnadh: %4$s. Seiceáil an suíomh, ansin socraigh stop nua nó dún de láimh é.</string>
+    <string name="alert_body_strategy_stop_ended_durable">Chríochnaigh an plean %1$s do %2$s ar %3$s gan an suíomh a dhúnadh. Seiceáil an suíomh agus loga an phlean, ansin socraigh stop nua nó dún de láimh é.</string>
+    <string name="alert_body_strategy_stop_waiting">Ní féidir leis an bplean %1$s do %2$s ar %3$s an suíomh a dhúnadh fós: %4$s. Baineann Snapper triail eile as fad a bhíonn an praghas thar an stop. Seiceáil an suíomh agus na teorainneacha, nó dún de láimh é.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Ní choinníonn an stopadh beo ordú a thuilleadh</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Nuashonrú cosanta ar stopadh beo</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Cothromas cuntais bheo anaithnid</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Teastaíonn deimhniú maidir le maoiniú cuntais bheo</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Trádáil bheo stoptha</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Athraíodh dintiúr sparáin Kraken</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Scoir sparáin bheo coinnithe siar</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Níorbh fhéidir ID ordaithe Kraken a stóráil</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Ordú sparáin bheo gan socrú</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Tá spás sparáin fós bactha ag ordú Kraken nár seoladh</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Stádas cealaithe ordaithe anaithnid</string>
+    <string name="alert_title_order_manual_check" formatted="false">Teastaíonn seiceáil láimhe ar an ordú</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Sreabhadh punainne braite</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Sreabhadh punainne réitithe</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Diúltaíodh dúnadh straitéise</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Stop críochnaithe</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Stop ag fanacht</string>
 </resources>

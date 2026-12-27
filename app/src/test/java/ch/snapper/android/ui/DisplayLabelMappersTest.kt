@@ -62,6 +62,7 @@ class DisplayLabelMappersTest {
             "critical_system_error" to R.string.records_alert_type_critical_system_error,
             "order_unknown" to R.string.records_alert_type_order_unknown,
             "drift" to R.string.records_alert_type_drift,
+            "live_halt_latched" to R.string.records_alert_type_live_halt_latched,
         ), ::alertTypeLabelRes)
     }
 

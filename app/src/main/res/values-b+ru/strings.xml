@@ -536,6 +536,7 @@
     <string name="device_rules_no_wallets" formatted="false">Кошельки недоступны</string>
     <string name="device_rule_wallet_scope_help" formatted="false">Для области «Кошелёк» нужно выбрать оператора.</string>
     <string name="alert_argument_reason_ambiguous" formatted="false">Неоднозначный ответ биржи</string>
+    <string name="alert_argument_reason_matched" formatted="false">совпадает</string>
     <string name="alert_argument_reason_unknown" formatted="false">Неизвестная причина</string>
     <string name="alert_argument_side_buy" formatted="false">ПОКУПКА</string>
     <string name="alert_argument_side_sell" formatted="false">ПРОДАЖА</string>
@@ -626,4 +627,56 @@
     <string name="order_cancel_unknown_cleared">A cancellation whose outcome was unknown was cleared when the account, wallet or session changed. Check Orders.</string>
     <string name="desk_section_accessible">Доступные торговые группы</string>
     <string name="desk_attach_success_title">Наблюдатель добавлен</string>
+    <string name="records_alert_type_live_halt_latched" formatted="false">Торговля в реальном времени остановлена</string>
+    <string name="alert_argument_halt_none" formatted="false">нет</string>
+    <string name="alert_argument_halt_none_confirmed" formatted="false">нет подтверждённых</string>
+    <string name="alert_argument_halt_pending" formatted="false">в ожидании</string>
+    <string name="alert_argument_halt_unknown" formatted="false">неизвестно</string>
+    <string name="alert_argument_halt_more_count">(ещё +%1$s)</string>
+    <string name="alert_body_live_halt_kept_order_cancelled">Остановка торговли решила отменить ранее сохранённый сокращающий ордер %1$s %2$s (%3$s): %4$s. Это не подтверждает отмену. Проверьте ордер на бирже перед заменой защиты.</string>
+    <string name="alert_body_live_halt_kept_reduce_only_cancelled">Остановка торговли решила отменить ранее сохранённый сокращающий ордер %1$s %2$s reduce-only (%3$s): %4$s. Это не подтверждает отмену. Проверьте ордер на бирже перед заменой защиты.</string>
+    <string name="alert_body_live_halt_protection_incomplete">Отменённые защитные ордера: %1$s. Баланс на бирже или окончательные результаты отмены остаются неизвестными. Открытые позиции: %2$s.</string>
+    <string name="alert_body_live_halt_protection_incomplete_kept">Отменённые защитные ордера: %1$s. Баланс на бирже или окончательные результаты отмены остаются неизвестными. Открытые позиции: %2$s. Сохранённые сокращающие ордера: %3$s.</string>
+    <string name="alert_body_live_halt_protection_known">Отменённые защитные ордера: %1$s. Открытые позиции: %2$s.</string>
+    <string name="alert_body_live_halt_protection_known_kept">Отменённые защитные ордера: %1$s. Открытые позиции: %2$s. Сохранённые сокращающие ордера: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial">Отменённые защитные ордера: %1$s (остальные результаты: %2$s). Баланс на бирже или окончательные результаты отмены остаются неизвестными. Открытые позиции: %3$s.</string>
+    <string name="alert_body_live_halt_protection_partial_kept">Отменённые защитные ордера: %1$s (остальные результаты: %2$s). Баланс на бирже или окончательные результаты отмены остаются неизвестными. Открытые позиции: %3$s. Сохранённые сокращающие ордера: %4$s.</string>
+    <string name="alert_body_live_loss_equity_unknown">Для кошелька %1$s нет достоверного замера капитала в течение 2 минут. Новая экспозиция заблокирована. Через 15 минут live-торговля остановится, если на счёте может быть позиция.</string>
+    <string name="alert_body_live_loss_funding_unconfirmed">Запись реестра Kraken %1$s (%2$s) переместила %3$s %4$s. Новая экспозиция заблокирована, пока администратор не подтвердит сумму в EUR. Через 15 минут live-торговля остановится, если на счёте может быть позиция.</string>
+    <string name="alert_body_live_trading_stopped" formatted="false">Остановка live-торговли зафиксирована. Активные live-ордера отменяются. Результаты защитной отмены ожидаются. Открытые позиции неизвестны.</string>
+    <string name="alert_body_live_wallet_credential_changed">Перезапустите исполнитель Kraken для кошелька %1$s, прежде чем он сможет торговать или проводить расчёты.</string>
+    <string name="alert_body_live_wallet_exits_held_back">Kraken сообщил об исполнении %1$s по ордеру %2$s, но события исполнения показывают %3$s. Полный резерв сохраняется, а выходы по активу сверх остатка ждут сверки записи.</string>
+    <string name="alert_body_live_wallet_exits_held_back_stated">Kraken сообщил об исполнении %1$s по ордеру %2$s, но события исполнения показывают %3$s. Записанный накопленный объём равен %4$s. Полный резерв сохраняется, а выходы сверх остатка ждут сверки.</string>
+    <string name="alert_body_live_wallet_exits_held_back_unusable">Ордер %1$s имеет непригодный итоговый объём исполнения. Полный резерв сохраняется, а выходы по активу сверх остатка ждут сверки записи.</string>
+    <string name="alert_body_live_wallet_order_id_unstored">Kraken принял ордер %1$s, но Snapper не смог сохранить его ID ордера Kraken.</string>
+    <string name="alert_body_live_wallet_order_not_settled">Kraken сообщил об исполнении ордера %1$s %2$s более 10 минут назад. Он всё ещё занимает лимит live-кошелька.</string>
+    <string name="alert_body_live_wallet_unsent_order">Ордер %1$s так и не был отправлен в Kraken, но более 10 минут Snapper не мог его завершить. Его доля лимита кошелька остаётся заблокированной. Проверьте журнал исполнителя Kraken и перезапустите его. Если это не поможет, освободите ордер командой live-wallet-release.</string>
+    <string name="alert_body_order_cancel_unknown">Отмена %1$s (%2$s) — статус неизвестен: %3$s — ожидается проверка биржи; не считайте ордер отменённым</string>
+    <string name="alert_body_order_manual_check">%1$s %2$s %3$s: на %4$s есть этот ордер, но собственная запись Snapper противоречит ему, поэтому Snapper им не управляет. Проверьте ордер на бирже.</string>
+    <string name="alert_body_portfolio_drift_detected">Обнаружено расхождение портфеля на %1$s для кошелька %2$s после %3$s последовательных полных несовпадений</string>
+    <string name="alert_body_portfolio_drift_resolved">Расхождение портфеля устранено на %1$s для кошелька %2$s: сверка совпала</string>
+    <string name="alert_body_portfolio_drift_resolved_reason">Расхождение портфеля устранено на %1$s для кошелька %2$s: %3$s</string>
+    <string name="alert_body_strategy_close_pair_manual">%1$s прекратила попытки закрыть одну ногу разорванной пары, %2$s на %3$s: %4$s. Нога открыта и не захеджирована. Её должен закрыть оператор.</string>
+    <string name="alert_body_strategy_close_pair_waiting">%1$s пока не может закрыть одну ногу разорванной пары, %2$s на %3$s: %4$s. Нога открыта и не захеджирована. Snapper продолжает попытки.</string>
+    <string name="alert_body_strategy_close_refused">%1$s не смогла закрыть %2$s на %3$s: %4$s. Позиция может оставаться открытой.</string>
+    <string name="alert_body_strategy_stop_ended">План %1$s для %2$s на %3$s завершился без закрытия позиции: %4$s. Проверьте позицию, затем установите новый стоп или закройте её вручную.</string>
+    <string name="alert_body_strategy_stop_ended_durable">План %1$s для %2$s на %3$s завершился без закрытия позиции. Проверьте позицию и журнал плана, затем установите новый стоп или закройте её вручную.</string>
+    <string name="alert_body_strategy_stop_waiting">План %1$s для %2$s на %3$s пока не может закрыть позицию: %4$s. Snapper повторяет попытки, пока цена находится за уровнем стопа. Проверьте позицию и лимиты или закройте её вручную.</string>
+    <string name="alert_title_live_halt_kept_order_cancelled" formatted="false">Остановка торговли больше не сохраняет ордер</string>
+    <string name="alert_title_live_halt_protection_update" formatted="false">Обновление защиты при остановке торговли</string>
+    <string name="alert_title_live_loss_equity_unknown" formatted="false">Капитал live-счёта неизвестен</string>
+    <string name="alert_title_live_loss_funding_unconfirmed" formatted="false">Движение средств на live-счёте требует подтверждения</string>
+    <string name="alert_title_live_trading_stopped" formatted="false">Торговля в реальном времени остановлена</string>
+    <string name="alert_title_live_wallet_credential_changed" formatted="false">Учётные данные кошелька Kraken изменены</string>
+    <string name="alert_title_live_wallet_exits_held_back" formatted="false">Выходы из live-кошелька приостановлены</string>
+    <string name="alert_title_live_wallet_order_id_unstored" formatted="false">Не удалось сохранить ID ордера Kraken</string>
+    <string name="alert_title_live_wallet_order_not_settled" formatted="false">Ордер live-кошелька не рассчитан</string>
+    <string name="alert_title_live_wallet_unsent_order" formatted="false">Неотправленный ордер Kraken всё ещё блокирует лимит кошелька</string>
+    <string name="alert_title_order_cancel_unknown" formatted="false">Статус отмены ордера неизвестен</string>
+    <string name="alert_title_order_manual_check" formatted="false">Ордер требует ручной проверки</string>
+    <string name="alert_title_portfolio_drift_detected" formatted="false">Обнаружено расхождение портфеля</string>
+    <string name="alert_title_portfolio_drift_resolved" formatted="false">Расхождение портфеля устранено</string>
+    <string name="alert_title_strategy_close_refused" formatted="false">Закрытие позиции стратегией отклонено</string>
+    <string name="alert_title_strategy_stop_ended" formatted="false">Стоп завершён</string>
+    <string name="alert_title_strategy_stop_waiting" formatted="false">Стоп ожидает</string>
 </resources>

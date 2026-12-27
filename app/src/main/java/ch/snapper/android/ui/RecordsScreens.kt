@@ -284,5 +284,6 @@ internal fun alertTypeLabelRes(value: String): Int? = when (value) {
     "critical_system_error" -> R.string.records_alert_type_critical_system_error
     "order_unknown" -> R.string.records_alert_type_order_unknown
     "drift" -> R.string.records_alert_type_drift
+    "live_halt_latched" -> R.string.records_alert_type_live_halt_latched
     else -> null
 }
