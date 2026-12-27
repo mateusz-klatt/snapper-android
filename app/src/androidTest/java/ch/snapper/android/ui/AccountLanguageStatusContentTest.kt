@@ -3,10 +3,13 @@ package ch.snapper.android.ui
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.test.junit4.v2.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.test.platform.app.InstrumentationRegistry
 import ch.snapper.android.AppActions
 import ch.snapper.android.AppUiState
+import ch.snapper.android.R
 import ch.snapper.android.data.AccountLanguageFailureKind
 import ch.snapper.android.data.UserDto
 import ch.snapper.android.features.accountlanguage.AccountLanguageState
@@ -37,6 +40,20 @@ class AccountLanguageStatusContentTest : ComposeUiTest() {
         }
         compose.onNodeWithTag("nav.back").assertDoesNotExist()
         compose.runOnIdle { assertEquals(1, catalogReads) }
+    }
+
+    @Test fun preparingScreenMentionsSavingOnlyWhileTheLanguageIsBeingSaved() {
+        val resources = InstrumentationRegistry.getInstrumentation().targetContext.resources
+        val user = UserDto("viewer", "viewer", "viewer-id")
+        val state = mutableStateOf(AppUiState(user = user, isRestoring = false, accountLanguageReady = false))
+        val actions = AppActions({ _, _ -> }, {}, {}, {}, {}, {}, {}, { _, _, _ -> })
+        compose.setContent { SnapperTheme { SnapperApp(state.value, actions) } }
+        compose.onNodeWithText(resources.getString(R.string.loading)).assertExists()
+        compose.onNodeWithText(resources.getString(R.string.account_language_syncing)).assertDoesNotExist()
+        compose.runOnIdle {
+            state.value = state.value.copy(accountLanguage = AccountLanguageState("fr", status = AccountLanguageStatus.SYNCING))
+        }
+        compose.onNodeWithText(resources.getString(R.string.account_language_syncing)).assertExists()
     }
 
     @Test fun failedSyncPreservesLocalChoiceAndRetriesOnlyOnExplicitTap() {
