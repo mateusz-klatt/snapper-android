@@ -104,6 +104,13 @@ class MainActivity : ComponentActivity() {
         super.onStop()
     }
 
+    /**
+     * Asks for the device credential or a strong biometric, which makes the saved session's key usable again.
+     *
+     * The result is only a hint to try the decryption once more. Android Keystore decides: it refuses the private key
+     * unless the user really authenticated within the key's window, so a wrong `true` opens nothing. The prompt gets no
+     * `CryptoObject`, because that needs a key with one authentication per use, and then every cold start would ask.
+     */
     @RequiresApi(Build.VERSION_CODES.R)
     private suspend fun authenticateSavedSession(title: String): Boolean = suspendCancellableCoroutine { result ->
         val authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG or
