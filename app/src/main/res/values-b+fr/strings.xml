@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Nom d\'utilisateur</string>
     <string name="password" formatted="false">Mot de passe</string>
     <string name="sign_in" formatted="false">Se connecter</string>
-    <string name="session_retention_notice" formatted="false">Pour rester connecté, vous devez disposer d’Android 11 ou ultérieur, d’un verrouillage sécurisé de l’écran et vous être authentifié par code PIN, schéma, mot de passe ou biométrie forte au cours des 5 dernières minutes. Sinon, reconnectez-vous après le redémarrage de l’application.</string>
+    <string name="session_retention_notice" formatted="false">Pour rester connecté, vous devez disposer d’Android 11 ou ultérieur, d’un verrouillage sécurisé de l’écran et vous être authentifié par code PIN, schéma, mot de passe ou biométrie forte au cours des 5 dernières minutes.</string>
     <string name="subtitle" formatted="false">Plateforme de trading</string>
     <string name="backend" formatted="false">URL de backend personnalisée</string>
     <string name="language" formatted="false">Langue</string>

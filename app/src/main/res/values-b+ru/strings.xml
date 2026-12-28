@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Имя пользователя</string>
     <string name="password" formatted="false">Пароль</string>
     <string name="sign_in" formatted="false">Войти</string>
-    <string name="session_retention_notice" formatted="false">Для сохранения входа нужны Android 11+, безопасная блокировка экрана и подтверждение личности с помощью PIN-кода, графического ключа, пароля или надёжной биометрии за последние 5 минут. Иначе после перезапуска приложения потребуется войти снова.</string>
+    <string name="session_retention_notice" formatted="false">Для сохранения входа нужны Android 11+, безопасная блокировка экрана и подтверждение личности с помощью PIN-кода, графического ключа, пароля или надёжной биометрии за последние 5 минут.</string>
     <string name="subtitle" formatted="false">Торговая платформа</string>
     <string name="backend" formatted="false">Свой URL бэкенда</string>
     <string name="language" formatted="false">Язык</string>

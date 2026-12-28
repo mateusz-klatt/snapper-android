@@ -4,7 +4,7 @@
     <string name="username" formatted="false">用户名</string>
     <string name="password" formatted="false">密码</string>
     <string name="sign_in" formatted="false">登录</string>
-    <string name="session_retention_notice" formatted="false">保持登录状态需要 Android 11 或更高版本、安全的屏幕锁定，以及在过去 5 分钟内通过 PIN、图案、密码或强生物识别进行的身份验证。否则，请在应用重启后重新登录。</string>
+    <string name="session_retention_notice" formatted="false">保持登录状态需要 Android 11 或更高版本、安全的屏幕锁定，以及在过去 5 分钟内通过 PIN、图案、密码或强生物识别进行的身份验证。</string>
     <string name="subtitle" formatted="false">交易平台</string>
     <string name="backend" formatted="false">自定义后端 URL</string>
     <string name="language" formatted="false">语言</string>

@@ -64,9 +64,8 @@ data class AppUiState(
     val isLoading: Boolean = false,
     val isRestoring: Boolean = true,
     /**
-     * The saved session could not be checked (network or service failure) but is not known to be gone. The shell keeps
-     * the restoring view and the restored navigation, offers a retry, and shows the login only when this is dismissed
-     * or the session turns out to be expired (#46).
+     * The saved session still needs device authentication or a response from the server. The shell keeps the restoring
+     * view and its navigation until the restore succeeds, the user dismisses it, or the session expires.
      */
     val restorePending: Boolean = false,
     val error: UiError? = null,
@@ -97,6 +96,8 @@ data class AppUiState(
      * order action, reset or sign-out overwrites it; shown at shell level until dismissed.
      */
     val cancelCleared: Boolean = false,
+    /** A restore request waiting on the system to confirm the user's identity. */
+    val savedSessionUnlockRequest: Long? = null,
 )
 
 data class AppActions(

@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Օգտանուն</string>
     <string name="password" formatted="false">Գաղտնաբառ</string>
     <string name="sign_in" formatted="false">Մուտք գործել</string>
-    <string name="session_retention_notice" formatted="false">Մուտք գործած մնալու համար անհրաժեշտ են Android 11 կամ ավելի նոր տարբերակ, էկրանի անվտանգ կողպում և վերջին 5 րոպեում PIN-ով, գծապատկերով, գաղտնաբառով կամ ուժեղ կենսաչափական միջոցով նույնականացում։ Հակառակ դեպքում հավելվածը վերագործարկելուց հետո կրկին մուտք գործեք։</string>
+    <string name="session_retention_notice" formatted="false">Մուտք գործած մնալու համար անհրաժեշտ են Android 11 կամ ավելի նոր տարբերակ, էկրանի անվտանգ կողպում և վերջին 5 րոպեում PIN-ով, գծապատկերով, գաղտնաբառով կամ ուժեղ կենսաչափական միջոցով նույնականացում։</string>
     <string name="subtitle" formatted="false">Թրեյդինգի հարթակ</string>
     <string name="backend" formatted="false">Սեփական սերվերային մասի URL</string>
     <string name="language" formatted="false">Լեզու</string>

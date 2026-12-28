@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Notandanafn</string>
     <string name="password" formatted="false">Lykilorð</string>
     <string name="sign_in" formatted="false">Skrá inn</string>
-    <string name="session_retention_notice" formatted="false">Til að haldast innskráð(ur) þarf Android 11 eða nýrra, örugga skjálæsingu og auðkenningu með PIN-númeri, mynstri, lykilorði eða sterkum lífkennum á síðustu 5 mínútum. Annars þarf að skrá sig inn aftur eftir að appið er endurræst.</string>
+    <string name="session_retention_notice" formatted="false">Til að haldast innskráð(ur) þarf Android 11 eða nýrra, örugga skjálæsingu og auðkenningu með PIN-númeri, mynstri, lykilorði eða sterkum lífkennum á síðustu 5 mínútum.</string>
     <string name="subtitle" formatted="false">Viðskiptavettvangur</string>
     <string name="backend" formatted="false">Sérsniðið backend-URL</string>
     <string name="language" formatted="false">Tungumál</string>

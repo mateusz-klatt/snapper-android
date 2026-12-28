@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Nome de usuário</string>
     <string name="password" formatted="false">Senha</string>
     <string name="sign_in" formatted="false">Entrar</string>
-    <string name="session_retention_notice" formatted="false">Para manter a sessão iniciada, é necessário Android 11 ou superior, um bloqueio de tela seguro e autenticação por PIN, padrão, senha ou biometria forte nos últimos 5 minutos. Caso contrário, entre novamente após reiniciar o aplicativo.</string>
+    <string name="session_retention_notice" formatted="false">Para manter a sessão iniciada, é necessário Android 11 ou superior, um bloqueio de tela seguro e autenticação por PIN, padrão, senha ou biometria forte nos últimos 5 minutos.</string>
     <string name="subtitle" formatted="false">Plataforma de trading</string>
     <string name="backend" formatted="false">URL de backend personalizada</string>
     <string name="language" formatted="false">Idioma</string>

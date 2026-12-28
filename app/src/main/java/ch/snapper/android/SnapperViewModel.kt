@@ -7,6 +7,7 @@ import androidx.annotation.VisibleForTesting
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ch.snapper.android.data.OriginPolicy
+import ch.snapper.android.data.SavedSessionLockedException
 import ch.snapper.android.data.SessionClient
 import ch.snapper.android.data.SessionExpiredException
 import ch.snapper.android.data.UserDto
@@ -311,12 +312,22 @@ class SnapperViewModel(
      * Restores the saved session. Only an expired or missing session ends at the login; a failure that leaves the session
      * unknown keeps [AppUiState.restorePending] set, so the shell keeps the restored stack and offers a retry (#46).
      */
-    private suspend fun restoreSession(request: Long) {
+    private suspend fun restoreSession(request: Long, allowUnlockPrompt: Boolean = true) {
         val client = currentSession()
         val user = try {
             client.restore()
         } catch (error: CancellationException) {
             throw error
+        } catch (_: SavedSessionLockedException) {
+            if (request == revision && session === client) {
+                mutableState.update {
+                    it.copy(
+                        restorePending = allowUnlockPrompt,
+                        savedSessionUnlockRequest = request.takeIf { allowUnlockPrompt },
+                    )
+                }
+            }
+            return
         } catch (error: Exception) {
             val pending = error !is SessionExpiredException && !(error is HttpException && error.code() == 401)
             if (request == revision && session === client) mutableState.update { it.copy(restorePending = pending) }
@@ -330,8 +341,17 @@ class SnapperViewModel(
     }
 
     private fun retryRestore() {
-        if (state.value.isLoading || !state.value.restorePending) return
+        if (state.value.isLoading || !state.value.restorePending || state.value.savedSessionUnlockRequest != null) return
         runOperation { request -> restoreSession(request) }
+    }
+
+    internal fun completeSavedSessionUnlock(request: Long, authenticated: Boolean) {
+        if (request != revision || state.value.savedSessionUnlockRequest != request) return
+        if (!authenticated) {
+            clearError()
+            return
+        }
+        runOperation { next -> restoreSession(next, allowUnlockPrompt = false) }
     }
 
     /**
@@ -342,7 +362,10 @@ class SnapperViewModel(
         if (!state.value.restorePending) return mutableState.update { it.copy(error = null) }
         revision++
         operation?.cancel()
-        mutableState.update { it.copy(error = null, restorePending = false, isLoading = false, isRestoring = false) }
+        mutableState.update {
+            it.copy(error = null, restorePending = false, isLoading = false, isRestoring = false,
+                savedSessionUnlockRequest = null)
+        }
     }
 
     fun onForeground() {
@@ -353,7 +376,9 @@ class SnapperViewModel(
         features.setForeground(true)
         live.setForeground(true)
         updateHomeTicker()
-        if ((state.value.user != null || state.value.restorePending) && !state.value.isLoading && !state.value.isRestoring) refresh()
+        val current = state.value
+        if ((current.user != null || current.restorePending) && !current.isLoading && !current.isRestoring &&
+            current.savedSessionUnlockRequest == null) refresh()
     }
 
     fun onBackground() {
@@ -724,7 +749,7 @@ class SnapperViewModel(
         sessionObserver?.cancel()
         mutableState.update {
             it.copy(user = null, snapshot = null, market = MarketState(), home = HomeState(now = clock.instant()), error = null,
-                restorePending = false, sessionGeneration = sessionEpoch)
+                restorePending = false, sessionGeneration = sessionEpoch, savedSessionUnlockRequest = null)
         }
         updateHomeTicker()
     }
@@ -1409,7 +1434,7 @@ class SnapperViewModel(
     private fun runOperation(isLogin: Boolean = false, action: suspend (Long) -> Unit) {
         operation?.cancel()
         val request = ++revision
-        mutableState.update { it.copy(isLoading = true, error = null) }
+        mutableState.update { it.copy(isLoading = true, error = null, savedSessionUnlockRequest = null) }
         operation = viewModelScope.launch {
             try {
                 action(request)

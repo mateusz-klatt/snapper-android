@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Benutzername</string>
     <string name="password" formatted="false">Passwort</string>
     <string name="sign_in" formatted="false">Anmelden</string>
-    <string name="session_retention_notice" formatted="false">Um angemeldet zu bleiben, sind Android 11+, eine sichere Displaysperre und eine Authentifizierung per PIN, Muster, Passwort oder starker Biometrie innerhalb der letzten 5 Minuten erforderlich. Andernfalls musst du dich nach einem Neustart der App erneut anmelden.</string>
+    <string name="session_retention_notice" formatted="false">Um angemeldet zu bleiben, sind Android 11+, eine sichere Displaysperre und eine Authentifizierung per PIN, Muster, Passwort oder starker Biometrie innerhalb der letzten 5 Minuten erforderlich.</string>
     <string name="subtitle" formatted="false">Trading-Plattform</string>
     <string name="backend" formatted="false">Eigene Backend-URL</string>
     <string name="language" formatted="false">Sprache</string>

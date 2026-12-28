@@ -4,7 +4,7 @@
     <string name="username" formatted="false">사용자 이름</string>
     <string name="password" formatted="false">비밀번호</string>
     <string name="sign_in" formatted="false">로그인</string>
-    <string name="session_retention_notice" formatted="false">로그인 상태를 유지하려면 Android 11 이상, 보안 화면 잠금, 최근 5분 이내의 PIN, 패턴, 비밀번호 또는 강력한 생체 인식 인증이 필요합니다. 그렇지 않으면 앱을 다시 시작한 후 다시 로그인해야 합니다.</string>
+    <string name="session_retention_notice" formatted="false">로그인 상태를 유지하려면 Android 11 이상, 보안 화면 잠금, 최근 5분 이내의 PIN, 패턴, 비밀번호 또는 강력한 생체 인식 인증이 필요합니다.</string>
     <string name="subtitle" formatted="false">트레이딩 플랫폼</string>
     <string name="backend" formatted="false">사용자 지정 백엔드 URL</string>
     <string name="language" formatted="false">언어</string>

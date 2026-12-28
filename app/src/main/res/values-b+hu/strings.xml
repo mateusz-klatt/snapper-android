@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Felhasználónév</string>
     <string name="password" formatted="false">Jelszó</string>
     <string name="sign_in" formatted="false">Bejelentkezés</string>
-    <string name="session_retention_notice" formatted="false">A bejelentkezés megőrzéséhez Android 11 vagy újabb rendszer, biztonságos képernyőzár, valamint az elmúlt 5 percben PIN-kóddal, mintával, jelszóval vagy erős biometrikus módszerrel végzett hitelesítés szükséges. Egyébként az alkalmazás újraindítása után jelentkezzen be újra.</string>
+    <string name="session_retention_notice" formatted="false">A bejelentkezés megőrzéséhez Android 11 vagy újabb rendszer, biztonságos képernyőzár, valamint az elmúlt 5 percben PIN-kóddal, mintával, jelszóval vagy erős biometrikus módszerrel végzett hitelesítés szükséges.</string>
     <string name="subtitle" formatted="false">Kereskedési platform</string>
     <string name="backend" formatted="false">Egyéni backend URL</string>
     <string name="language" formatted="false">Nyelv</string>

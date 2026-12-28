@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Ainm úsáideora</string>
     <string name="password" formatted="false">Pasfhocal</string>
     <string name="sign_in" formatted="false">Sínigh isteach</string>
-    <string name="session_retention_notice" formatted="false">Chun fanacht sínithe isteach, teastaíonn Android 11 nó níos nuaí, glas slán scáileáin agus fíordheimhniú le PIN, patrún, pasfhocal nó bithmhéadracht láidir le 5 nóiméad anuas. Seachas sin, sínigh isteach arís tar éis don aip atosú.</string>
+    <string name="session_retention_notice" formatted="false">Chun fanacht sínithe isteach, teastaíonn Android 11 nó níos nuaí, glas slán scáileáin agus fíordheimhniú le PIN, patrún, pasfhocal nó bithmhéadracht láidir le 5 nóiméad anuas.</string>
     <string name="subtitle" formatted="false">Ardán trádála</string>
     <string name="backend" formatted="false">URL backend saincheaptha</string>
     <string name="language" formatted="false">Teanga</string>

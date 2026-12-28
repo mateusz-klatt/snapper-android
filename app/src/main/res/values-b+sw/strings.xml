@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Jina la mtumiaji</string>
     <string name="password" formatted="false">Nenosiri</string>
     <string name="sign_in" formatted="false">Ingia</string>
-    <string name="session_retention_notice" formatted="false">Ili ubaki umeingia, unahitaji Android 11 au mpya zaidi, kufuli salama la skrini, na uthibitishaji kwa PIN, mchoro, nenosiri au biometriki imara ndani ya dakika 5 zilizopita. Vinginevyo, ingia tena baada ya programu kuwashwa upya.</string>
+    <string name="session_retention_notice" formatted="false">Ili ubaki umeingia, unahitaji Android 11 au mpya zaidi, kufuli salama la skrini, na uthibitishaji kwa PIN, mchoro, nenosiri au biometriki imara ndani ya dakika 5 zilizopita.</string>
     <string name="subtitle" formatted="false">Jukwaa la biashara ya masoko</string>
     <string name="backend" formatted="false">URL maalum ya seva</string>
     <string name="language" formatted="false">Lugha</string>

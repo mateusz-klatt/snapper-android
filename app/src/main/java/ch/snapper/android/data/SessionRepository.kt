@@ -14,6 +14,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicLong
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -21,6 +22,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.SerializationException
 import kotlinx.serialization.json.jsonObject
@@ -151,7 +153,12 @@ class SessionRepository private constructor(
 
     override suspend fun restore(): UserDto? = operation.withLock {
         val generation = cookies.generation()
-        ensureCurrent(generation)
+        withContext(Dispatchers.IO) {
+            synchronized(stateLock) {
+                ensureCurrent(generation)
+                cookies.loadSavedCookies()
+            }
+        }
         if (!cookies.hasAuthentication()) return@withLock null
         try {
             val result = authorized(generation) { api.me().payload }

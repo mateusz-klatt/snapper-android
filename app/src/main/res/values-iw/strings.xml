@@ -4,7 +4,7 @@
     <string name="username" formatted="false">שם משתמש</string>
     <string name="password" formatted="false">סיסמה</string>
     <string name="sign_in" formatted="false">כניסה</string>
-    <string name="session_retention_notice" formatted="false">כדי להישאר מחוברים נדרשים Android 11 ומעלה, נעילת מסך מאובטחת ואימות באמצעות PIN, תבנית, סיסמה או זיהוי ביומטרי חזק במהלך 5 הדקות האחרונות. אחרת, יש להיכנס שוב לאחר הפעלה מחדש של האפליקציה.</string>
+    <string name="session_retention_notice" formatted="false">כדי להישאר מחוברים נדרשים Android 11 ומעלה, נעילת מסך מאובטחת ואימות באמצעות PIN, תבנית, סיסמה או זיהוי ביומטרי חזק במהלך 5 הדקות האחרונות.</string>
     <string name="subtitle" formatted="false">פלטפורמת מסחר</string>
     <string name="backend" formatted="false">URL בקאנד מותאם</string>
     <string name="language" formatted="false">שפה</string>

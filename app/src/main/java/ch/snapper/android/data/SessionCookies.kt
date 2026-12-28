@@ -4,16 +4,22 @@ import android.app.KeyguardManager
 import android.content.Context
 import android.os.Build
 import android.security.keystore.KeyGenParameterSpec
+import android.security.keystore.KeyPermanentlyInvalidatedException
 import android.security.keystore.KeyProperties
+import android.security.keystore.UserNotAuthenticatedException
 import androidx.annotation.ChecksSdkIntAtLeast
 import androidx.annotation.RequiresApi
 import java.io.File
 import java.io.IOException
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
 import java.security.GeneralSecurityException
 import java.security.KeyStore
-import java.security.ProviderException
 import java.security.MessageDigest
+import java.security.ProviderException
+import javax.crypto.BadPaddingException
 import javax.crypto.Cipher
+import javax.crypto.IllegalBlockSizeException
 import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
@@ -41,6 +47,8 @@ internal interface CookieEncryption {
     fun clear()
 }
 
+internal class SavedSessionLockedException : IOException("Device authentication is required to restore the saved session")
+
 private fun eraseCookieFile(file: File) {
     if (file.exists() && !file.delete()) {
         file.writeBytes(byteArrayOf())
@@ -53,7 +61,7 @@ internal class AndroidCookieEncryption(private val context: Context, private val
     init {
         keyStore().deleteEntry("snapper.session.cookies")
         context.noBackupFilesDir.listFiles()?.filter {
-            it.name.startsWith("session-") && !it.name.startsWith("session-v2-")
+            it.name.startsWith("session-") && !it.name.startsWith("session-v2-") && !it.name.startsWith("session-v3-")
         }?.forEach(::eraseCookieFile)
     }
 
@@ -86,33 +94,54 @@ internal class AndroidCookieEncryption(private val context: Context, private val
     override fun decrypt(ciphertext: ByteArray): ByteArray? {
         if (!available()) return null
         require(ciphertext.size > 12)
+        val savedKey = keyStore().getKey(alias, null) as? SecretKey ?: return null
         val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-        cipher.init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, ciphertext.copyOfRange(0, 12)))
+        cipher.init(Cipher.DECRYPT_MODE, savedKey, GCMParameterSpec(128, ciphertext.copyOfRange(0, 12)))
         return cipher.doFinal(ciphertext.copyOfRange(12, ciphertext.size))
     }
 
     override fun clear() { keyStore().deleteEntry(alias) }
 }
 
-internal class EncryptedCookieStorage(private val file: File, private val encryption: CookieEncryption) : CookieStorage {
+internal class EncryptedCookieStorage(
+    private val file: File,
+    private val encryption: CookieEncryption,
+    private val legacy: EncryptedCookieStorage? = null,
+) : CookieStorage {
     constructor(context: Context, origin: HttpUrl) : this(context, originDigest(origin))
     private constructor(context: Context, originKey: String) : this(
-        File(context.noBackupFilesDir, "session-v2-$originKey.bin"),
-        AndroidCookieEncryption(context, "snapper.session.cookies.v2.$originKey"),
+        File(context.noBackupFilesDir, "session-v3-$originKey.bin"),
+        AndroidSessionEnvelopeEncryption(context, "snapper.session.cookies.v3.$originKey"),
+        EncryptedCookieStorage(
+            File(context.noBackupFilesDir, "session-v2-$originKey.bin"),
+            AndroidCookieEncryption(context, "snapper.session.cookies.v2.$originKey"),
+        ),
     )
 
     private fun discard() {
-        encryption.clear()
-        eraseCookieFile(file)
-        eraseCookieFile(File(file.parentFile, "${file.name}.tmp"))
+        try {
+            encryption.clear()
+            eraseCookieFile(file)
+            eraseCookieFile(File(file.parentFile, "${file.name}.tmp"))
+        } finally {
+            legacy?.discard()
+        }
     }
 
     override fun read(): List<String> {
-        if (!file.exists()) return emptyList()
+        if (!file.exists()) return legacy?.read().orEmpty()
         val result = try {
             encryption.decrypt(file.readBytes())?.let { Json.decodeFromString<List<String>>(it.decodeToString()) }
-        } catch (_: Exception) {
-            null
+        } catch (error: Exception) {
+            if (error !is GeneralSecurityException && error !is ProviderException && error !is IllegalArgumentException) throw error
+            val causes = generateSequence<Throwable>(error) { it.cause }.toList()
+            when {
+                causes.any { it is UserNotAuthenticatedException } -> throw SavedSessionLockedException()
+                causes.any { it is KeyPermanentlyInvalidatedException } -> null
+                error is BadPaddingException || error is IllegalArgumentException -> null
+                error is IllegalBlockSizeException && error.cause == null -> null
+                else -> throw error
+            }
         }
         if (result == null) discard()
         return result.orEmpty()
@@ -125,10 +154,10 @@ internal class EncryptedCookieStorage(private val file: File, private val encryp
         }
         val ciphertext = try {
             encryption.encrypt(Json.encodeToString(cookies).encodeToByteArray())
-        } catch (_: GeneralSecurityException) {
-            null
-        } catch (_: ProviderException) {
-            null
+        } catch (error: GeneralSecurityException) {
+            throw IOException("Could not encrypt the saved session", error)
+        } catch (error: ProviderException) {
+            throw IOException("Could not encrypt the saved session", error)
         }
         if (ciphertext == null) {
             discard()
@@ -136,7 +165,8 @@ internal class EncryptedCookieStorage(private val file: File, private val encryp
         }
         val temporary = File(file.parentFile, "${file.name}.tmp")
         temporary.writeBytes(ciphertext)
-        check(temporary.renameTo(file)) { "Could not save session" }
+        Files.move(temporary.toPath(), file.toPath(), StandardCopyOption.ATOMIC_MOVE, StandardCopyOption.REPLACE_EXISTING)
+        legacy?.let { if (it.file.exists()) it.discard() }
     }
 
     companion object {
@@ -149,11 +179,22 @@ internal class SessionCookies(private val origin: HttpUrl, private val storage: 
     private var epoch = 0L
     private var blocked = false
     private var persistSession = true
-    private var cookies = storage.read().mapNotNull { Cookie.parse(origin, it) }
+    private var loaded = false
+    private var cookies = emptyList<Cookie>()
+    private var saved = emptyList<String>()
+
+    @Synchronized fun loadSavedCookies() {
+        if (loaded || blocked) return
+        cookies = storage.read().mapNotNull { Cookie.parse(origin, it) }
+        saved = cookies.filter { it.persistent }.map(Cookie::toString)
+        loaded = true
+    }
 
     private fun clearVolatileCookies() {
         epoch += 1
         cookies = emptyList()
+        saved = emptyList()
+        loaded = true
     }
 
     @Synchronized fun invalidate(): Long {
@@ -182,13 +223,16 @@ internal class SessionCookies(private val origin: HttpUrl, private val storage: 
         it.expiresAt > System.currentTimeMillis() && it.matches(url)
     }
     @Synchronized private fun save(generation: Long, responseCookies: List<Cookie>) {
-        if (blocked || epoch != generation) return
+        if (blocked || epoch != generation || !loaded) return
         responseCookies.forEach { cookie ->
             cookies = cookies.filterNot { it.name == cookie.name && it.domain == cookie.domain && it.path == cookie.path } + cookie
         }
         cookies = cookies.filter { it.expiresAt > System.currentTimeMillis() }
+        val persistent = if (persistSession) cookies.filter { it.persistent }.map(Cookie::toString) else emptyList()
+        if (persistent == saved) return
         try {
-            storage.write(if (persistSession) cookies.filter { it.persistent }.map(Cookie::toString) else emptyList())
+            storage.write(persistent)
+            saved = persistent
         } catch (error: Exception) {
             throw IOException("Could not persist session", error)
         }

@@ -4,7 +4,7 @@
     <string name="username" formatted="false">اسم المستخدم</string>
     <string name="password" formatted="false">كلمة المرور</string>
     <string name="sign_in" formatted="false">تسجيل الدخول</string>
-    <string name="session_retention_notice" formatted="false">يتطلب البقاء مسجّل الدخول Android 11 أو أحدث، وقفل شاشة آمنًا، والمصادقة برمز PIN أو النمط أو كلمة المرور أو بيانات حيوية قوية خلال آخر 5 دقائق. وإلا، فسجّل الدخول مجددًا بعد إعادة تشغيل التطبيق.</string>
+    <string name="session_retention_notice" formatted="false">يتطلب البقاء مسجّل الدخول Android 11 أو أحدث، وقفل شاشة آمنًا، والمصادقة برمز PIN أو النمط أو كلمة المرور أو بيانات حيوية قوية خلال آخر 5 دقائق.</string>
     <string name="subtitle" formatted="false">منصة تداول</string>
     <string name="backend" formatted="false">رابط خادم خلفي مخصص</string>
     <string name="language" formatted="false">اللغة</string>

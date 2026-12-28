@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Nume de utilizator</string>
     <string name="password" formatted="false">Parolă</string>
     <string name="sign_in" formatted="false">Autentificare</string>
-    <string name="session_retention_notice" formatted="false">Pentru a rămâne conectat, ai nevoie de Android 11+, de blocarea securizată a ecranului și de autentificare cu PIN, model, parolă sau date biometrice puternice în ultimele 5 minute. În caz contrar, conectează-te din nou după repornirea aplicației.</string>
+    <string name="session_retention_notice" formatted="false">Pentru a rămâne conectat, ai nevoie de Android 11+, de blocarea securizată a ecranului și de autentificare cu PIN, model, parolă sau date biometrice puternice în ultimele 5 minute.</string>
     <string name="subtitle" formatted="false">Platformă de tranzacționare</string>
     <string name="backend" formatted="false">URL pentru backend personalizat</string>
     <string name="language" formatted="false">Limbă</string>

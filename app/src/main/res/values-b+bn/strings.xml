@@ -4,7 +4,7 @@
     <string name="username" formatted="false">ব্যবহারকারীর নাম</string>
     <string name="password" formatted="false">পাসওয়ার্ড</string>
     <string name="sign_in" formatted="false">সাইন ইন</string>
-    <string name="session_retention_notice" formatted="false">সাইন ইন অবস্থায় থাকতে Android 11 বা তার পরের সংস্করণ, নিরাপদ স্ক্রিন লক এবং গত 5 মিনিটের মধ্যে PIN, প্যাটার্ন, পাসওয়ার্ড বা শক্তিশালী বায়োমেট্রিক দিয়ে পরিচয় যাচাই করা প্রয়োজন। অন্যথায় অ্যাপ পুনরায় চালু হলে আবার সাইন ইন করুন।</string>
+    <string name="session_retention_notice" formatted="false">সাইন ইন অবস্থায় থাকতে Android 11 বা তার পরের সংস্করণ, নিরাপদ স্ক্রিন লক এবং গত 5 মিনিটের মধ্যে PIN, প্যাটার্ন, পাসওয়ার্ড বা শক্তিশালী বায়োমেট্রিক দিয়ে পরিচয় যাচাই করা প্রয়োজন।</string>
     <string name="subtitle" formatted="false">ট্রেডিং প্ল্যাটফর্ম</string>
     <string name="backend" formatted="false">কাস্টম ব্যাকএন্ড URL</string>
     <string name="language" formatted="false">ভাষা</string>

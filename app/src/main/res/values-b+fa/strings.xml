@@ -4,7 +4,7 @@
     <string name="username" formatted="false">نام کاربری</string>
     <string name="password" formatted="false">رمز عبور</string>
     <string name="sign_in" formatted="false">ورود</string>
-    <string name="session_retention_notice" formatted="false">برای وارد ماندن، Android 11 یا جدیدتر، قفل صفحهٔ امن و احراز هویت با PIN، الگو، گذرواژه یا زیست‌سنجی قوی در 5 دقیقهٔ گذشته لازم است. در غیر این صورت، پس از راه‌اندازی مجدد برنامه دوباره وارد شوید.</string>
+    <string name="session_retention_notice" formatted="false">برای وارد ماندن، Android 11 یا جدیدتر، قفل صفحهٔ امن و احراز هویت با PIN، الگو، گذرواژه یا زیست‌سنجی قوی در 5 دقیقهٔ گذشته لازم است.</string>
     <string name="subtitle" formatted="false">سامانه معاملاتی</string>
     <string name="backend" formatted="false">نشانی بک‌اند سفارشی</string>
     <string name="language" formatted="false">زبان</string>

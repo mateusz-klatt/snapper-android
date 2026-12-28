@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Kullanıcı adı</string>
     <string name="password" formatted="false">Parola</string>
     <string name="sign_in" formatted="false">Giriş yap</string>
-    <string name="session_retention_notice" formatted="false">Oturumun açık kalması için Android 11 veya üzeri, güvenli ekran kilidi ve son 5 dakika içinde PIN, desen, parola veya güçlü biyometri ile kimlik doğrulama gerekir. Aksi hâlde uygulama yeniden başlatıldıktan sonra tekrar giriş yapın.</string>
+    <string name="session_retention_notice" formatted="false">Oturumun açık kalması için Android 11 veya üzeri, güvenli ekran kilidi ve son 5 dakika içinde PIN, desen, parola veya güçlü biyometri ile kimlik doğrulama gerekir.</string>
     <string name="subtitle" formatted="false">Alım satım platformu</string>
     <string name="backend" formatted="false">Özel sunucu URL\'si</string>
     <string name="language" formatted="false">Dil</string>

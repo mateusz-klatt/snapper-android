@@ -4,7 +4,7 @@
     <string name="username" formatted="false">အသုံးပြုသူအမည်</string>
     <string name="password" formatted="false">စကားဝှက်</string>
     <string name="sign_in" formatted="false">ဝင်ရောက်ပါ</string>
-    <string name="session_retention_notice" formatted="false">ဝင်ရောက်ထားသည့် အခြေအနေကို ဆက်ထိန်းရန် Android 11 နှင့်အထက်၊ လုံခြုံသော စခရင်လော့ခ်နှင့် လွန်ခဲ့သော 5 မိနစ်အတွင်း PIN၊ ပုံစံ၊ စကားဝှက် သို့မဟုတ် အားကောင်းသော ဇီဝအချက်အလက်ဖြင့် အတည်ပြုထားမှု လိုအပ်သည်။ မဟုတ်ပါက အက်ပ်ပြန်စပြီးနောက် ပြန်လည်ဝင်ရောက်ပါ။</string>
+    <string name="session_retention_notice" formatted="false">ဝင်ရောက်ထားသည့် အခြေအနေကို ဆက်ထိန်းရန် Android 11 နှင့်အထက်၊ လုံခြုံသော စခရင်လော့ခ်နှင့် လွန်ခဲ့သော 5 မိနစ်အတွင်း PIN၊ ပုံစံ၊ စကားဝှက် သို့မဟုတ် အားကောင်းသော ဇီဝအချက်အလက်ဖြင့် အတည်ပြုထားမှု လိုအပ်သည်။</string>
     <string name="subtitle" formatted="false">ကုန်သွယ်ရေး ပလက်ဖောင်း</string>
     <string name="backend" formatted="false">စိတ်ကြိုက် ဆာဗာ URL</string>
     <string name="language" formatted="false">ဘာသာစကား</string>

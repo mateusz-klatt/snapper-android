@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Emër përdoruesi</string>
     <string name="password" formatted="false">Fjalëkalim</string>
     <string name="sign_in" formatted="false">Hyr</string>
-    <string name="session_retention_notice" formatted="false">Për të qëndruar i identifikuar nevojitet Android 11+, kyçje e sigurt e ekranit dhe vërtetim me PIN, model, fjalëkalim ose biometrikë të fortë gjatë 5 minutave të fundit. Përndryshe, identifikohu përsëri pas rinisjes së aplikacionit.</string>
+    <string name="session_retention_notice" formatted="false">Për të qëndruar i identifikuar nevojitet Android 11+, kyçje e sigurt e ekranit dhe vërtetim me PIN, model, fjalëkalim ose biometrikë të fortë gjatë 5 minutave të fundit.</string>
     <string name="subtitle" formatted="false">Platformë tregtimi</string>
     <string name="backend" formatted="false">URL backend-i i personalizuar</string>
     <string name="language" formatted="false">Gjuha</string>

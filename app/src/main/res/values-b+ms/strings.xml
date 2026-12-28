@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Nama pengguna</string>
     <string name="password" formatted="false">Kata laluan</string>
     <string name="sign_in" formatted="false">Log Masuk</string>
-    <string name="session_retention_notice" formatted="false">Untuk kekal log masuk, Android 11 ke atas, kunci skrin yang selamat dan pengesahan dengan PIN, corak, kata laluan atau biometrik kukuh dalam 5 minit terakhir diperlukan. Jika tidak, log masuk semula selepas aplikasi dimulakan semula.</string>
+    <string name="session_retention_notice" formatted="false">Untuk kekal log masuk, Android 11 ke atas, kunci skrin yang selamat dan pengesahan dengan PIN, corak, kata laluan atau biometrik kukuh dalam 5 minit terakhir diperlukan.</string>
     <string name="subtitle" formatted="false">Platform Dagangan</string>
     <string name="backend" formatted="false">URL backend tersuai</string>
     <string name="language" formatted="false">Bahasa</string>

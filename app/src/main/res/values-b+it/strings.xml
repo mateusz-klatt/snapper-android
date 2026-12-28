@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Nome utente</string>
     <string name="password" formatted="false">Password</string>
     <string name="sign_in" formatted="false">Accedi</string>
-    <string name="session_retention_notice" formatted="false">Per rimanere connesso servono Android 11 o successivo, un blocco schermo sicuro e un’autenticazione tramite PIN, sequenza, password o biometria forte negli ultimi 5 minuti. In caso contrario, accedi di nuovo dopo il riavvio dell’app.</string>
+    <string name="session_retention_notice" formatted="false">Per rimanere connesso servono Android 11 o successivo, un blocco schermo sicuro e un’autenticazione tramite PIN, sequenza, password o biometria forte negli ultimi 5 minuti.</string>
     <string name="subtitle" formatted="false">Piattaforma di trading</string>
     <string name="backend" formatted="false">URL backend personalizzato</string>
     <string name="language" formatted="false">Lingua</string>

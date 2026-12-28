@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Lietotājvārds</string>
     <string name="password" formatted="false">Parole</string>
     <string name="sign_in" formatted="false">Pieteikties</string>
-    <string name="session_retention_notice" formatted="false">Lai paliktu pierakstīts, nepieciešama Android 11 vai jaunāka versija, droša ekrāna bloķēšana un autentifikācija ar PIN, zīmējumu, paroli vai spēcīgu biometriju pēdējo 5 minūšu laikā. Citādi pēc lietotnes restartēšanas pierakstieties vēlreiz.</string>
+    <string name="session_retention_notice" formatted="false">Lai paliktu pierakstīts, nepieciešama Android 11 vai jaunāka versija, droša ekrāna bloķēšana un autentifikācija ar PIN, zīmējumu, paroli vai spēcīgu biometriju pēdējo 5 minūšu laikā.</string>
     <string name="subtitle" formatted="false">Tirdzniecības platforma</string>
     <string name="backend" formatted="false">Pielāgots servera URL</string>
     <string name="language" formatted="false">Valoda</string>
