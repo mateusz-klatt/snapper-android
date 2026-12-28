@@ -15,9 +15,12 @@ import ch.snapper.android.data.OriginPolicy
 import ch.snapper.android.data.SavedSessionLockedException
 import ch.snapper.android.ui.DeviceUnlockRule
 import ch.snapper.android.ui.pinKeyCodes
+import java.io.File
 import java.security.KeyPairGenerator
 import java.security.KeyStore
 import org.junit.After
+import org.junit.Assert.assertArrayEquals
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
@@ -31,8 +34,8 @@ import org.junit.Test
  * Opens the app on a saved session whose key is locked, and answers the system prompt.
  *
  * The app's key stays usable for 300 seconds after an authentication. These tests replace it with one that locks again
- * after [WINDOW_SECONDS], so a locked session needs no five-minute wait. They pass with and without a server behind the
- * default debug address.
+ * after [WINDOW_SECONDS], so a locked session needs no five-minute wait. No server may answer at the default debug
+ * address. Without a known test PIN they are skipped and touch nothing the app has saved.
  */
 @SdkSuppress(minSdkVersion = 30)
 class SavedSessionUnlockTest {
@@ -40,28 +43,37 @@ class SavedSessionUnlockTest {
 
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val context = instrumentation.targetContext
-    private val storage = EncryptedCookieStorage(context, OriginPolicy.validate(BuildConfig.DEFAULT_BACKEND_URL, true))
     private val pin = InstrumentationRegistry.getArguments().getString("snapperTestDevicePin")
+    private lateinit var storage: EncryptedCookieStorage
+    private lateinit var savedFile: File
+    private lateinit var savedBytes: ByteArray
 
     @Before fun saveLockedSession() {
         assumeTrue("Needs a disposable device with a known PIN", pin != null)
+        storage = EncryptedCookieStorage(context, OriginPolicy.validate(BuildConfig.DEFAULT_BACKEND_URL, true))
         storage.write(emptyList())
         val otherKeys = aliases()
+        val otherFiles = files()
         storage.write(COOKIES)
         replaceKey((aliases() - otherKeys).single())
         storage.write(COOKIES)
+        savedFile = (files() - otherFiles).single()
+        savedBytes = savedFile.readBytes()
         SystemClock.sleep((WINDOW_SECONDS + 1) * 1_000L)
     }
 
-    @After fun forgetSession() = storage.write(emptyList())
+    @After fun forgetSession() {
+        if (::storage.isInitialized) storage.write(emptyList())
+    }
 
     @Test fun theDevicePinUnlocksTheSavedSession() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             awaitPrompt()
             assertTrue(scenario.state().restorePending)
             enterPin(scenario)
+            assertEquals(COOKIES, storage.read())
             await("the restore to end") { !scenario.state().isLoading }
-            assertTrue("The key refused the session after the PIN", scenario.state().restorePending || !isSaved())
+            assertTrue("The app did not load the session", scenario.state().restorePending)
         }
     }
 
@@ -74,10 +86,7 @@ class SavedSessionUnlockTest {
         }
     }
 
-    /**
-     * Android Keystore guards the session, not the prompt: a success that never happened opens nothing. Loaded cookies
-     * would show, because the request they start either leaves the restore pending or ends with the saved file removed.
-     */
+    /** Android Keystore guards the session, not the prompt: a success that never happened opens nothing. */
     @Test fun aClaimedSuccessWithoutThePinLeavesTheSessionLocked() {
         ActivityScenario.launch(MainActivity::class.java).use { scenario ->
             awaitPrompt()
@@ -88,6 +97,7 @@ class SavedSessionUnlockTest {
             }
             await("the restore to end") { !scenario.state().isLoading }
             assertLoginWithSavedSession(scenario.state())
+            assertThrows(SavedSessionLockedException::class.java) { storage.read() }
         }
     }
 
@@ -96,7 +106,7 @@ class SavedSessionUnlockTest {
         assertFalse(state.restorePending)
         assertFalse(state.isRestoring)
         assertNull(state.user)
-        assertTrue(isSaved())
+        assertArrayEquals(savedBytes, savedFile.readBytes())
     }
 
     private fun aliases(): Set<String> =
@@ -116,8 +126,7 @@ class SavedSessionUnlockTest {
             .apply { initialize(parameters) }.generateKeyPair()
     }
 
-    private fun isSaved(): Boolean =
-        context.noBackupFilesDir.listFiles().orEmpty().any { it.name.startsWith("session-v3-") }
+    private fun files(): Set<File> = context.noBackupFilesDir.listFiles().orEmpty().toSet()
 
     private fun ActivityScenario<MainActivity>.state(): AppUiState {
         lateinit var current: AppUiState
