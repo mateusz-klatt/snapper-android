@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -68,12 +69,12 @@ class MainActivity : ComponentActivity() {
             val state by model.state.collectAsStateWithLifecycle()
             LocalizedContent(state.language) {
                 val request = state.savedSessionUnlockRequest
-                val context = LocalContext.current
+                val title = stringResource(R.string.sign_in)
                 LaunchedEffect(request) {
                     if (request == null) return@LaunchedEffect
                     lifecycle.currentStateFlow.first { it.isAtLeast(Lifecycle.State.RESUMED) }
                     val authenticated = Build.VERSION.SDK_INT >= Build.VERSION_CODES.R &&
-                        authenticateSavedSession(context.getString(R.string.sign_in))
+                        authenticateSavedSession(title)
                     model.completeSavedSessionUnlock(request, authenticated)
                 }
                 CompositionLocalProvider(
