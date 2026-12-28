@@ -151,9 +151,13 @@ internal class SessionCookies(private val origin: HttpUrl, private val storage: 
     private var persistSession = true
     private var cookies = storage.read().mapNotNull { Cookie.parse(origin, it) }
 
-    @Synchronized fun invalidate(): Long {
+    private fun clearVolatileCookies() {
         epoch += 1
         cookies = emptyList()
+    }
+
+    @Synchronized fun invalidate(): Long {
+        clearVolatileCookies()
         storage.write(emptyList())
         return epoch
     }
@@ -161,9 +165,9 @@ internal class SessionCookies(private val origin: HttpUrl, private val storage: 
         persistSession = enabled
         if (!enabled) storage.write(emptyList())
     }
-    @Synchronized fun pause() {
+    @Synchronized fun pause(forgetSavedSession: Boolean = true) {
         blocked = true
-        invalidate()
+        if (forgetSavedSession) invalidate() else clearVolatileCookies()
     }
     @Synchronized fun resume() { blocked = false }
     @Synchronized fun generation(): Long = epoch

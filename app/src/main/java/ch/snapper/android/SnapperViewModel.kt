@@ -741,7 +741,7 @@ class SnapperViewModel(
         } catch (_: HttpException) {
             // Server rejection must not preserve local credentials.
         } finally {
-            old?.close()
+            old?.closeAndForgetSession()
         }
     }
 

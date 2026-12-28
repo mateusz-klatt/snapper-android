@@ -94,8 +94,8 @@ class SessionRepositoryTest {
             candidate.close()
         }
     }
-    @Test fun closeCancelsAuthenticatedRequestEvenWhenCredentialRemovalFails() = runBlocking {
-        assertPendingRequestCancelledAfterRemovalFailure { it.close() }
+    @Test fun closeAndForgetCancelsAuthenticatedRequestEvenWhenCredentialRemovalFails() = runBlocking {
+        assertPendingRequestCancelledAfterRemovalFailure { it.closeAndForgetSession() }
     }
     @Test fun logoutCancelsAuthenticatedRequestEvenWhenCredentialRemovalFails() = runBlocking {
         assertPendingRequestCancelledAfterRemovalFailure { it.logout() }
@@ -147,10 +147,48 @@ class SessionRepositoryTest {
         assertEquals("refresh_token=rotated", server.takeRequest().getHeader("Cookie"))
         assertTrue(storage.read().isEmpty())
     }
-    @Test fun rememberedSessionPersistsServerPersistentCookies() = runBlocking {
-        server.enqueue(auth().addHeader("Set-Cookie", "refresh_token=remembered; Path=/; Max-Age=3600"))
+    @Test fun rememberedSessionRestoresAfterClosingTheClient() = runBlocking {
+        server.enqueue(auth().addHeader("Set-Cookie", "refresh_token=remembered; Path=/api/auth; Max-Age=3600"))
         repository.login("reader", "password", rememberMe = true)
+        assertEquals("/api/auth/login", server.takeRequest().path)
+        repository.close()
+        assertNull(repository.user.value)
         assertTrue(storage.read().single().startsWith("refresh_token=remembered;"))
+
+        val reopened = SessionRepository.create(server.url("/").toString(), true, storage) { it == server.hostName }
+        try {
+            server.enqueue(MockResponse().setResponseCode(401))
+            server.enqueue(auth()
+                .addHeader("Set-Cookie", "refresh_token=rotated; Path=/api/auth; Max-Age=3600")
+                .addHeader("Set-Cookie", "access_token=renewed; Path=/; HttpOnly"))
+            server.enqueue(response(profile))
+
+            assertEquals("reader", reopened.restore()?.username)
+            val first = server.takeRequest()
+            assertEquals("/api/auth/me", first.path)
+            assertEquals("refresh_token=remembered", first.getHeader("Cookie"))
+            val refresh = server.takeRequest()
+            assertEquals("/api/auth/refresh", refresh.path)
+            assertEquals("refresh_token=remembered", refresh.getHeader("Cookie"))
+            val retry = server.takeRequest()
+            assertEquals("/api/auth/me", retry.path)
+            assertTrue(retry.getHeader("Cookie").orEmpty().contains("access_token=renewed"))
+            assertTrue(storage.read().single().startsWith("refresh_token=rotated;"))
+        } finally {
+            reopened.close()
+        }
+    }
+    @Test fun closingAndForgettingPreventsRestoringTheOldSession() = runBlocking {
+        repository.closeAndForgetSession()
+        assertTrue(storage.read().isEmpty())
+
+        val reopened = SessionRepository.create(server.url("/").toString(), true, storage) { it == server.hostName }
+        try {
+            assertNull(reopened.restore())
+            assertEquals(0, server.requestCount)
+        } finally {
+            reopened.close()
+        }
     }
     @Test fun retries401OnlyOnceAndExpiresTerminalFailure() = runBlocking {
         server.enqueue(response(profile))
@@ -220,7 +258,8 @@ class SessionRepositoryTest {
     }
     @Test fun walletRotationUsesMatchingCsrfAndLogoutRevokesCapturedCookies() = runBlocking {
         server.enqueue(auth().addHeader("Set-Cookie", "session=secret; Path=/api/auth; HttpOnly")
-            .addHeader("Set-Cookie", "csrf_token=csrf; Path=/api/auth"))
+            .addHeader("Set-Cookie", "csrf_token=csrf; Path=/api/auth")
+            .addHeader("Set-Cookie", "refresh_token=remembered; Path=/api/auth; Max-Age=3600"))
         repository.login("reader", "password")
         server.takeRequest()
         server.enqueue(auth())
@@ -243,6 +282,16 @@ class SessionRepositoryTest {
         assertEquals("csrf", logout.getHeader("X-CSRF-Token"))
         assertTrue(storage.read().isEmpty())
         assertNull(repository.user.value)
+
+        repository.close()
+        val requests = server.requestCount
+        val reopened = SessionRepository.create(server.url("/").toString(), true, storage) { it == server.hostName }
+        try {
+            assertNull(reopened.restore())
+            assertEquals(requests, server.requestCount)
+        } finally {
+            reopened.close()
+        }
     }
     @Test fun conditionalWalletSelectionSendsWhenAccountAndEmptyWalletStillMatch() = runBlocking {
         server.enqueue(response(profile))
@@ -324,6 +373,22 @@ class SessionRepositoryTest {
         assertTrue(pending.await().isFailure)
         assertNull(repository.user.value)
         assertTrue(storage.read().isEmpty())
+    }
+    @Test fun closeCancelsAnInFlightRestoreWithoutReplacingTheSavedCookie() = runBlocking {
+        val gated = GatedDispatcher().also { server.dispatcher = it }
+        val gate = MeGate().also { gated.gate = it }
+        gated.queue.add(response(profile).addHeader("Set-Cookie", "refresh_token=late; Path=/; Max-Age=3600"))
+        val pending = async { runCatching { repository.restore() } }
+        try {
+            withContext(Dispatchers.IO) { assertTrue(gate.arrived.await(5, TimeUnit.SECONDS)) }
+            repository.close()
+        } finally {
+            gate.release.countDown()
+        }
+
+        assertTrue(withTimeout(2_000) { pending.await() }.isFailure)
+        assertNull(repository.user.value)
+        assertTrue(storage.read().single().startsWith("refresh_token=saved;"))
     }
     @Test fun redirectIsNotFollowedWithCredentials() = runBlocking {
         server.enqueue(MockResponse().setResponseCode(302).setHeader("Location", "https://example.com"))
