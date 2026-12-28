@@ -75,7 +75,11 @@ interface SessionClient {
         dispatched()
         return cancelOrder(scope, order)
     }
+    /** Dispose of the client without forgetting a saved session. */
     fun close()
+
+    /** Dispose of the client and clear any saved credentials, even when logout could not complete. */
+    fun closeAndForgetSession() = close()
 }
 
 /** Serializes cookie rotation and scoped reads so a snapshot belongs to one wallet. */
@@ -930,12 +934,16 @@ class SessionRepository private constructor(
         }
     }
 
-    override fun close() {
+    override fun close() = dispose(forgetSavedSession = false)
+
+    override fun closeAndForgetSession() = dispose(forgetSavedSession = true)
+
+    private fun dispose(forgetSavedSession: Boolean) {
         try {
             synchronized(stateLock) {
                 closed.set(true)
                 mutableUser.value = null
-                cookies.pause()
+                cookies.pause(forgetSavedSession)
             }
         } finally {
             liveSockets.cancelAll()
