@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Användarnamn</string>
     <string name="password" formatted="false">Lösenord</string>
     <string name="sign_in" formatted="false">Logga in</string>
-    <string name="session_retention_notice" formatted="false">För att förbli inloggad behöver du Android 11 eller senare, ett säkert skärmlås och autentisering med PIN-kod, mönster, lösenord eller stark biometri under de senaste 5 minuterna. Annars måste du logga in igen när appen startas om.</string>
+    <string name="session_retention_notice" formatted="false">För att förbli inloggad behöver du Android 11 eller senare, ett säkert skärmlås och autentisering med PIN-kod, mönster, lösenord eller stark biometri under de senaste 5 minuterna.</string>
     <string name="subtitle" formatted="false">Handelsplattform</string>
     <string name="backend" formatted="false">Anpassad backend-URL</string>
     <string name="language" formatted="false">Språk</string>

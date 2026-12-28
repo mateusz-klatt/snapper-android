@@ -4,7 +4,7 @@
     <string name="username" formatted="false">ชื่อผู้ใช้</string>
     <string name="password" formatted="false">รหัสผ่าน</string>
     <string name="sign_in" formatted="false">เข้าสู่ระบบ</string>
-    <string name="session_retention_notice" formatted="false">การคงสถานะเข้าสู่ระบบต้องใช้ Android 11 ขึ้นไป การล็อกหน้าจอที่ปลอดภัย และการยืนยันตัวตนด้วย PIN รูปแบบ รหัสผ่าน หรือชีวมิติระดับสูงภายใน 5 นาทีที่ผ่านมา มิฉะนั้น โปรดเข้าสู่ระบบอีกครั้งหลังจากเริ่มแอปใหม่</string>
+    <string name="session_retention_notice" formatted="false">การคงสถานะเข้าสู่ระบบต้องใช้ Android 11 ขึ้นไป การล็อกหน้าจอที่ปลอดภัย และการยืนยันตัวตนด้วย PIN รูปแบบ รหัสผ่าน หรือชีวมิติระดับสูงภายใน 5 นาทีที่ผ่านมา</string>
     <string name="subtitle" formatted="false">แพลตฟอร์มเทรด</string>
     <string name="backend" formatted="false">URL แบ็กเอนด์กำหนดเอง</string>
     <string name="language" formatted="false">ภาษา</string>

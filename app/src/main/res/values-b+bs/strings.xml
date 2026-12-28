@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Korisničko ime</string>
     <string name="password" formatted="false">Lozinka</string>
     <string name="sign_in" formatted="false">Prijavi se</string>
-    <string name="session_retention_notice" formatted="false">Da biste ostali prijavljeni, potreban je Android 11+, sigurno zaključavanje ekrana i potvrda identiteta PIN-om, uzorkom, lozinkom ili jakom biometrijom u posljednjih 5 minuta. U suprotnom se ponovo prijavite nakon ponovnog pokretanja aplikacije.</string>
+    <string name="session_retention_notice" formatted="false">Da biste ostali prijavljeni, potreban je Android 11+, sigurno zaključavanje ekrana i potvrda identiteta PIN-om, uzorkom, lozinkom ili jakom biometrijom u posljednjih 5 minuta.</string>
     <string name="subtitle" formatted="false">Platforma za trgovanje</string>
     <string name="backend" formatted="false">Prilagođeni URL backenda</string>
     <string name="language" formatted="false">Jezik</string>

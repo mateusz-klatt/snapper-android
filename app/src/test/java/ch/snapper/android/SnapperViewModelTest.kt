@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModelStore
 import ch.snapper.android.data.CandleDto
 import ch.snapper.android.data.DashboardSnapshot
 import ch.snapper.android.data.OrderDto
+import ch.snapper.android.data.SavedSessionLockedException
 import ch.snapper.android.data.SessionClient
 import ch.snapper.android.data.SessionExpiredException
 import ch.snapper.android.data.UserDto
@@ -281,6 +282,64 @@ class SnapperViewModelTest {
         second.actions.clearError()
         assertFalse(second.state.value.restorePending)
         assertEquals(ShellPhase.LOGIN, shellPhase(second.state.value))
+    }
+
+    @Test
+    fun lockedSessionWaitsForDeviceAuthenticationBeforeRestoring() = runTest(dispatcher) {
+        client.restoredUser = profile()
+        client.restoreFailure = SavedSessionLockedException()
+        val model = model()
+        advanceUntilIdle()
+
+        val request = checkNotNull(model.state.value.savedSessionUnlockRequest)
+        assertNull(model.state.value.error)
+        assertEquals(ShellPhase.RESTORING, shellPhase(model.state.value))
+        model.onForeground()
+        model.refresh()
+        advanceUntilIdle()
+        assertEquals(request, model.state.value.savedSessionUnlockRequest)
+        assertNull(model.state.value.user)
+
+        model.completeSavedSessionUnlock(request, authenticated = true)
+        advanceUntilIdle()
+        assertNull(model.state.value.savedSessionUnlockRequest)
+        assertEquals(profile(), model.state.value.user)
+        assertEquals(ShellPhase.SESSION, shellPhase(model.state.value))
+    }
+
+    @Test
+    fun cancellingDeviceAuthenticationKeepsTheSessionAndIgnoresALateResult() = runTest(dispatcher) {
+        client.restoredUser = profile()
+        client.restoreFailure = SavedSessionLockedException()
+        val model = model()
+        advanceUntilIdle()
+
+        val request = checkNotNull(model.state.value.savedSessionUnlockRequest)
+        model.completeSavedSessionUnlock(request, authenticated = false)
+        model.completeSavedSessionUnlock(request, authenticated = true)
+        advanceUntilIdle()
+
+        assertNull(model.state.value.savedSessionUnlockRequest)
+        assertNull(model.state.value.user)
+        assertFalse(client.closed)
+        assertEquals(0, client.logoutCalls)
+        assertEquals(ShellPhase.LOGIN, shellPhase(model.state.value))
+    }
+
+    @Test
+    fun invalidDeviceAuthenticationDoesNotPromptAgainAutomatically() = runTest(dispatcher) {
+        client.restoreFailure = SavedSessionLockedException()
+        val model = model()
+        advanceUntilIdle()
+
+        val request = checkNotNull(model.state.value.savedSessionUnlockRequest)
+        client.restoreFailure = SavedSessionLockedException()
+        model.completeSavedSessionUnlock(request, authenticated = true)
+        advanceUntilIdle()
+
+        assertNull(model.state.value.savedSessionUnlockRequest)
+        assertFalse(model.state.value.restorePending)
+        assertEquals(ShellPhase.LOGIN, shellPhase(model.state.value))
     }
 
     @Test

@@ -5,6 +5,7 @@ import java.util.concurrent.CopyOnWriteArrayList
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.LinkedBlockingQueue
 import java.util.concurrent.TimeUnit
+import java.util.concurrent.atomic.AtomicInteger
 import kotlinx.coroutines.CoroutineStart
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.async
@@ -174,6 +175,37 @@ class SessionRepositoryTest {
             assertEquals("/api/auth/me", retry.path)
             assertTrue(retry.getHeader("Cookie").orEmpty().contains("access_token=renewed"))
             assertTrue(storage.read().single().startsWith("refresh_token=rotated;"))
+        } finally {
+            reopened.close()
+        }
+    }
+
+    @Test fun temporarilyLockedSessionCanRestoreWithTheSameClientWithoutRewritingCookies() = runBlocking {
+        var locked = true
+        val writes = AtomicInteger()
+        val gatedStorage = object : CookieStorage by storage {
+            override fun read(): List<String> {
+                if (locked) throw SavedSessionLockedException()
+                return storage.read()
+            }
+
+            override fun write(cookies: List<String>) {
+                writes.incrementAndGet()
+                storage.write(cookies)
+            }
+        }
+        val reopened = SessionRepository.create(server.url("/").toString(), true, gatedStorage) { it == server.hostName }
+        try {
+            assertTrue(runCatching { reopened.restore() }.exceptionOrNull() is SavedSessionLockedException)
+            assertNull(reopened.user.value)
+            assertEquals(0, server.requestCount)
+            assertEquals(0, writes.get())
+
+            locked = false
+            server.enqueue(response(profile))
+            assertEquals("reader", reopened.restore()?.username)
+            assertEquals("refresh_token=saved", server.takeRequest().getHeader("Cookie"))
+            assertEquals(0, writes.get())
         } finally {
             reopened.close()
         }

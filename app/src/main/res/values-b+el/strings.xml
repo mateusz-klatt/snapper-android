@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Όνομα χρήστη</string>
     <string name="password" formatted="false">Κωδικός πρόσβασης</string>
     <string name="sign_in" formatted="false">Σύνδεση</string>
-    <string name="session_retention_notice" formatted="false">Για να παραμείνετε συνδεδεμένοι, απαιτούνται Android 11+, ασφαλές κλείδωμα οθόνης και έλεγχος ταυτότητας με PIN, μοτίβο, κωδικό πρόσβασης ή ισχυρά βιομετρικά στοιχεία εντός των τελευταίων 5 λεπτών. Διαφορετικά, συνδεθείτε ξανά μετά την επανεκκίνηση της εφαρμογής.</string>
+    <string name="session_retention_notice" formatted="false">Για να παραμείνετε συνδεδεμένοι, απαιτούνται Android 11+, ασφαλές κλείδωμα οθόνης και έλεγχος ταυτότητας με PIN, μοτίβο, κωδικό πρόσβασης ή ισχυρά βιομετρικά στοιχεία εντός των τελευταίων 5 λεπτών.</string>
     <string name="subtitle" formatted="false">Πλατφόρμα συναλλαγών</string>
     <string name="backend" formatted="false">Προσαρμοσμένη διεύθυνση URL διακομιστή</string>
     <string name="language" formatted="false">Γλώσσα</string>

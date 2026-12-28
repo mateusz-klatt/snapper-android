@@ -4,7 +4,7 @@
     <string name="username" formatted="false">ユーザー名</string>
     <string name="password" formatted="false">パスワード</string>
     <string name="sign_in" formatted="false">サインイン</string>
-    <string name="session_retention_notice" formatted="false">サインイン状態を維持するには、Android 11 以降、安全な画面ロック、および過去 5 分以内の PIN、パターン、パスワードまたは強力な生体認証による認証が必要です。それ以外の場合は、アプリの再起動後に再度サインインしてください。</string>
+    <string name="session_retention_notice" formatted="false">サインイン状態を維持するには、Android 11 以降、安全な画面ロック、および過去 5 分以内の PIN、パターン、パスワードまたは強力な生体認証による認証が必要です。</string>
     <string name="subtitle" formatted="false">取引プラットフォーム</string>
     <string name="backend" formatted="false">カスタムバックエンドURL</string>
     <string name="language" formatted="false">言語</string>

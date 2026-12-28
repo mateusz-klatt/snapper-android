@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Gebruikersnaam</string>
     <string name="password" formatted="false">Wachtwoord</string>
     <string name="sign_in" formatted="false">Inloggen</string>
-    <string name="session_retention_notice" formatted="false">Om aangemeld te blijven, heb je Android 11 of hoger, een veilige schermvergrendeling en authenticatie met je pincode, patroon, wachtwoord of sterke biometrie in de afgelopen 5 minuten nodig. Meld je anders opnieuw aan nadat de app opnieuw is gestart.</string>
+    <string name="session_retention_notice" formatted="false">Om aangemeld te blijven, heb je Android 11 of hoger, een veilige schermvergrendeling en authenticatie met je pincode, patroon, wachtwoord of sterke biometrie in de afgelopen 5 minuten nodig.</string>
     <string name="subtitle" formatted="false">Trading-platform</string>
     <string name="backend" formatted="false">Aangepaste backend-URL</string>
     <string name="language" formatted="false">Taal</string>

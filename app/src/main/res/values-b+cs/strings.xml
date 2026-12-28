@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Uživatelské jméno</string>
     <string name="password" formatted="false">Heslo</string>
     <string name="sign_in" formatted="false">Přihlásit se</string>
-    <string name="session_retention_notice" formatted="false">Pro zachování přihlášení je vyžadován Android 11+, zabezpečený zámek obrazovky a ověření pomocí PINu, gesta, hesla nebo silné biometrie během posledních 5 minut. Jinak se po restartování aplikace znovu přihlaste.</string>
+    <string name="session_retention_notice" formatted="false">Pro zachování přihlášení je vyžadován Android 11+, zabezpečený zámek obrazovky a ověření pomocí PINu, gesta, hesla nebo silné biometrie během posledních 5 minut.</string>
     <string name="subtitle" formatted="false">Obchodní platforma</string>
     <string name="backend" formatted="false">Vlastní URL backendu</string>
     <string name="language" formatted="false">Jazyk</string>

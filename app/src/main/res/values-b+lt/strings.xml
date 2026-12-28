@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Naudotojo vardas</string>
     <string name="password" formatted="false">Slaptažodis</string>
     <string name="sign_in" formatted="false">Prisijungti</string>
-    <string name="session_retention_notice" formatted="false">Norint likti prisijungus, reikia Android 11 ar naujesnės versijos, saugaus ekrano užrakto ir per pastarąsias 5 minutes patvirtintos tapatybės PIN kodu, šablonu, slaptažodžiu arba patikima biometrine priemone. Kitu atveju paleidę programą iš naujo prisijunkite dar kartą.</string>
+    <string name="session_retention_notice" formatted="false">Norint likti prisijungus, reikia Android 11 ar naujesnės versijos, saugaus ekrano užrakto ir per pastarąsias 5 minutes patvirtintos tapatybės PIN kodu, šablonu, slaptažodžiu arba patikima biometrine priemone.</string>
     <string name="subtitle" formatted="false">Prekybos platforma</string>
     <string name="backend" formatted="false">Tinkinto serverio URL</string>
     <string name="language" formatted="false">Kalba</string>

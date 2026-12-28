@@ -4,7 +4,7 @@
     <string name="username" formatted="false">用戶名稱</string>
     <string name="password" formatted="false">密碼</string>
     <string name="sign_in" formatted="false">登入</string>
-    <string name="session_retention_notice" formatted="false">保持登入狀態需要 Android 11 或更新版本、安全的螢幕鎖定，以及在過去 5 分鐘內透過 PIN、圖案、密碼或強式生物辨識進行的驗證。否則，請在應用程式重新啟動後再次登入。</string>
+    <string name="session_retention_notice" formatted="false">保持登入狀態需要 Android 11 或更新版本、安全的螢幕鎖定，以及在過去 5 分鐘內透過 PIN、圖案、密碼或強式生物辨識進行的驗證。</string>
     <string name="subtitle" formatted="false">交易平臺</string>
     <string name="backend" formatted="false">自訂後端 URL</string>
     <string name="language" formatted="false">語言</string>

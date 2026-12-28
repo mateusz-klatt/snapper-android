@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Brukernavn</string>
     <string name="password" formatted="false">Passord</string>
     <string name="sign_in" formatted="false">Logg inn</string>
-    <string name="session_retention_notice" formatted="false">For å forbli innlogget trenger du Android 11 eller nyere, en sikker skjermlås og autentisering med PIN-kode, mønster, passord eller sterk biometri i løpet av de siste 5 minuttene. Ellers må du logge inn igjen etter at appen starter på nytt.</string>
+    <string name="session_retention_notice" formatted="false">For å forbli innlogget trenger du Android 11 eller nyere, en sikker skjermlås og autentisering med PIN-kode, mønster, passord eller sterk biometri i løpet av de siste 5 minuttene.</string>
     <string name="subtitle" formatted="false">Tradingplattform</string>
     <string name="backend" formatted="false">Egendefinert backend-URL</string>
     <string name="language" formatted="false">Språk</string>

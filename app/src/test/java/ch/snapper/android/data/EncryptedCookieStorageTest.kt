@@ -20,18 +20,20 @@ class EncryptedCookieStorageTest {
     private class TestEncryption : CookieEncryption {
         private var key = KeyGenerator.getInstance("AES").apply { init(128) }.generateKey()
         var available = true
-        var expired = false
+        var locked = false
+        var failWrite = false
         var cleared = false
         override fun encrypt(plaintext: ByteArray): ByteArray? {
             if (!available) return null
-            if (expired) throw GeneralSecurityException("Device authentication expired")
+            if (failWrite) throw GeneralSecurityException("Encryption is unavailable")
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
             cipher.init(Cipher.ENCRYPT_MODE, key)
             return cipher.iv + cipher.doFinal(plaintext)
         }
         override fun decrypt(ciphertext: ByteArray): ByteArray? {
             if (!available) return null
-            if (expired) throw GeneralSecurityException("Device authentication expired")
+            if (locked) throw SavedSessionLockedException()
+            require(ciphertext.size > 12)
             val cipher = Cipher.getInstance("AES/GCM/NoPadding")
             cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(128, ciphertext.copyOfRange(0, 12)))
             return cipher.doFinal(ciphertext.copyOfRange(12, ciphertext.size))
@@ -59,16 +61,58 @@ class EncryptedCookieStorageTest {
         assertFalse(file.exists())
     }
 
-    @Test fun expiredAuthenticationOnWriteErasesPreviousSessionWithoutRejectingLogin() {
+    @Test fun rotationPersistsWhileLockedAndUnlockRestoresTheNewestSession() {
         val file = File(directory.root, "session.bin")
         val encryption = TestEncryption()
         val storage = EncryptedCookieStorage(file, encryption)
         storage.write(listOf("refresh_token=old"))
-        encryption.expired = true
+        encryption.locked = true
         storage.write(listOf("refresh_token=new"))
-        assertTrue(encryption.cleared)
+        val saved = file.readBytes().toList()
+        assertThrows(SavedSessionLockedException::class.java) { storage.read() }
+        assertFalse(encryption.cleared)
+        assertEquals(saved, file.readBytes().toList())
+        encryption.locked = false
+        assertEquals(listOf("refresh_token=new"), storage.read())
+    }
+
+    @Test fun legacySessionSurvivesALockedReadAndFailedReplacement() {
+        val legacyFile = File(directory.root, "v2.bin")
+        val legacyEncryption = TestEncryption()
+        val legacy = EncryptedCookieStorage(legacyFile, legacyEncryption)
+        val encryption = TestEncryption()
+        val file = File(directory.root, "v3.bin")
+        val storage = EncryptedCookieStorage(file, encryption, legacy)
+        legacy.write(listOf("refresh_token=old"))
+
+        legacyEncryption.locked = true
+        assertThrows(SavedSessionLockedException::class.java) { storage.read() }
+        legacyEncryption.locked = false
+        assertEquals(listOf("refresh_token=old"), storage.read())
+        encryption.failWrite = true
+        assertThrows(IOException::class.java) { storage.write(listOf("refresh_token=new")) }
         assertFalse(file.exists())
-        assertTrue(storage.read().isEmpty())
+        assertEquals(listOf("refresh_token=old"), storage.read())
+
+        encryption.failWrite = false
+        storage.write(listOf("refresh_token=new"))
+        assertEquals(listOf("refresh_token=new"), storage.read())
+        assertTrue(legacyEncryption.cleared)
+        assertFalse(legacyFile.exists())
+    }
+
+    @Test fun logoutRevokesV2EvenBeforeMigrating() {
+        val legacyFile = File(directory.root, "v2.bin")
+        val legacyEncryption = TestEncryption()
+        val legacy = EncryptedCookieStorage(legacyFile, legacyEncryption)
+        val storage = EncryptedCookieStorage(File(directory.root, "v3.bin"), TestEncryption(), legacy)
+        legacy.write(listOf("refresh_token=old"))
+        legacyEncryption.locked = true
+
+        storage.write(emptyList())
+
+        assertTrue(legacyEncryption.cleared)
+        assertFalse(legacyFile.exists())
     }
 
     @Test fun unavailableAuthenticationDoesNotCreatePersistentCredentials() {
@@ -81,18 +125,13 @@ class EncryptedCookieStorageTest {
         assertTrue(encryption.cleared)
     }
 
-    @Test fun corruptOrExpiredSessionIsErasedAndCanBeReplaced() {
+    @Test fun corruptSessionIsErasedAndCanBeReplaced() {
         val file = File(directory.root, "session.bin")
         val encryption = TestEncryption()
         val storage = EncryptedCookieStorage(file, encryption)
         file.writeBytes(byteArrayOf(1, 2, 3))
         assertTrue(storage.read().isEmpty())
         assertFalse(file.exists())
-        storage.write(listOf("refresh_token=old"))
-        encryption.expired = true
-        assertTrue(storage.read().isEmpty())
-        assertFalse(file.exists())
-        encryption.expired = false
         storage.write(listOf("refresh_token=new"))
         assertEquals(listOf("refresh_token=new"), storage.read())
     }

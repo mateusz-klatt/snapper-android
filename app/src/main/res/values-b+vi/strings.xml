@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Tên đăng nhập</string>
     <string name="password" formatted="false">Mật khẩu</string>
     <string name="sign_in" formatted="false">Đăng nhập</string>
-    <string name="session_retention_notice" formatted="false">Để duy trì đăng nhập, cần Android 11 trở lên, khóa màn hình an toàn và xác thực bằng mã PIN, hình mở khóa, mật khẩu hoặc sinh trắc học mạnh trong 5 phút qua. Nếu không, hãy đăng nhập lại sau khi ứng dụng khởi động lại.</string>
+    <string name="session_retention_notice" formatted="false">Để duy trì đăng nhập, cần Android 11 trở lên, khóa màn hình an toàn và xác thực bằng mã PIN, hình mở khóa, mật khẩu hoặc sinh trắc học mạnh trong 5 phút qua.</string>
     <string name="subtitle" formatted="false">Nền tảng giao dịch</string>
     <string name="backend" formatted="false">URL backend tùy chỉnh</string>
     <string name="language" formatted="false">Ngôn ngữ</string>

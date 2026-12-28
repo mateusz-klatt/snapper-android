@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Pangalan ng gumagamit</string>
     <string name="password" formatted="false">Password</string>
     <string name="sign_in" formatted="false">Mag-login</string>
-    <string name="session_retention_notice" formatted="false">Para manatiling naka-login, kailangan ang Android 11 pataas, ligtas na screen lock, at pagpapatunay gamit ang PIN, pattern, password o malakas na biometrics sa nakaraang 5 minuto. Kung hindi, mag-login muli pagkatapos mag-restart ang app.</string>
+    <string name="session_retention_notice" formatted="false">Para manatiling naka-login, kailangan ang Android 11 pataas, ligtas na screen lock, at pagpapatunay gamit ang PIN, pattern, password o malakas na biometrics sa nakaraang 5 minuto.</string>
     <string name="subtitle" formatted="false">Plataporma ng pangangalakal</string>
     <string name="backend" formatted="false">URL ng sariling server</string>
     <string name="language" formatted="false">Wika</string>

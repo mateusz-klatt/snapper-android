@@ -4,7 +4,7 @@
     <string name="username" formatted="false">Nama pengguna</string>
     <string name="password" formatted="false">Kata sandi</string>
     <string name="sign_in" formatted="false">Masuk</string>
-    <string name="session_retention_notice" formatted="false">Agar tetap masuk, diperlukan Android 11 ke atas, kunci layar yang aman, dan autentikasi dengan PIN, pola, kata sandi, atau biometrik kuat dalam 5 menit terakhir. Jika tidak, masuk lagi setelah aplikasi dimulai ulang.</string>
+    <string name="session_retention_notice" formatted="false">Agar tetap masuk, diperlukan Android 11 ke atas, kunci layar yang aman, dan autentikasi dengan PIN, pola, kata sandi, atau biometrik kuat dalam 5 menit terakhir.</string>
     <string name="subtitle" formatted="false">Platform Trading</string>
     <string name="backend" formatted="false">URL backend kustom</string>
     <string name="language" formatted="false">Bahasa</string>
