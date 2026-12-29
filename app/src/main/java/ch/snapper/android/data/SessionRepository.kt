@@ -455,7 +455,18 @@ class SessionRepository private constructor(
     override fun bindPush(identity: PushIdentity): PushBinding {
         val generation = cookies.generation()
         val bound = object : PushClient {
-            override suspend fun pushConfiguration(): PushConfigurationInfo = pushRead(identity, generation) { api.pushConfiguration().payload }
+            private var previewConfigurationId: String? = null
+
+            override suspend fun pushConfiguration(): PushConfigurationInfo = pushRead(identity, generation) {
+                previewConfigurationId = null
+                val response = api.pushConfiguration()
+                if (!response.isSuccessful) throw HttpException(response)
+                val info = requireNotNull(response.body()).payload.withPreviewCapability(
+                    origin.isHttps, response.headers().values(ANDROID_PREVIEW_HEADER),
+                )
+                previewConfigurationId = info.configuration?.configurationId?.takeIf { info.previewSupported }
+                info
+            }
             override suspend fun pushRegistrationState(configurationId: String, installationId: String): PushRegistrationState =
                 pushRead(identity, generation) { api.pushRegistrationState(configurationId, installationId).payload }
             override suspend fun pushInventory(): List<PushRegistration> = pushRead(identity, generation) { api.pushInventory().payload }
@@ -474,10 +485,23 @@ class SessionRepository private constructor(
                 }
             }
             override suspend fun pushAlert(alertId: String): AlertDto = pushRead(identity, generation, "read:notifications") { api.pushAlert(alertId).payload }
-            override suspend fun registerPush(command: PushRegistrationCommand): PushRegistration = operation.withLock {
+            override suspend fun registerPush(command: PushRegistrationCommand): PushRegistration = register(command, null)
+            override suspend fun registerPushWithPreview(command: PushRegistrationCommand, previewKey: String): PushRegistration =
+                register(command, previewKey)
+
+            private suspend fun register(command: PushRegistrationCommand, previewKey: String?): PushRegistration = operation.withLock {
+                if (previewKey != null) {
+                    if (!origin.isHttps || previewConfigurationId != command.configurationId || !previewKey.isCanonicalAndroidPreviewKey()) {
+                        throw PushRejectedException()
+                    }
+                    requirePushIdentity(identity, generation, "read:notifications")
+                }
                 pushPreflight(identity, generation, MANAGE_SELF_ACCOUNT_PERMISSION)
                 require(command.expectedUserPublicId == identity.actor.publicId)
-                dispatchPush(identity, generation) { mutationApi.registerPush(envelope("register_android_device_command", command)).payload }
+                if (previewKey != null) requirePushIdentity(identity, generation, "read:notifications")
+                dispatchPush(identity, generation) {
+                    mutationApi.registerPush(envelope("register_android_device_command", command), previewKey).payload
+                }
             }
             override suspend fun revokePush(registrationId: String) = operation.withLock {
                 pushPreflight(identity, generation, MANAGE_SELF_ACCOUNT_PERMISSION)

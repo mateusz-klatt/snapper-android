@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools">
     <string name="privacy_policy">Privacy policy</string>
     <string name="username">Username</string>
     <string name="password">Password</string>
@@ -396,6 +396,12 @@
     <string name="push_title">Snapper updates</string>
     <string name="push_generic">Open Snapper to view updates</string>
     <string name="push_privacy">Notifications show only a generic invitation. Open the app and sign in to view authorized details. Enabling push sends an installation identifier to Google and your configured backend.</string>
+    <!-- Preview settings use English fallback outside the reviewed Polish translation. -->
+    <string name="push_preview_privacy" tools:ignore="MissingTranslation">Notifications are generic by default. You can enable encrypted alert previews on this device. Secure lock screens show a generic notification.</string>
+    <string name="push_preview_enable" tools:ignore="MissingTranslation">Show alert previews</string>
+    <string name="push_preview_disable" tools:ignore="MissingTranslation">Hide alert previews</string>
+    <string name="push_preview_finish_disable" tools:ignore="MissingTranslation">Finish turning off alert previews</string>
+    <string name="push_preview_change_failed" tools:ignore="MissingTranslation">Could not update alert previews. Try again.</string>
     <string name="push_enable">Enable notifications</string>
     <string name="push_disable">Disable notifications</string>
     <string name="push_check">Check registration status</string>

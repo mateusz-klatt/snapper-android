@@ -12,6 +12,109 @@ class PushDeliveryTest {
     private fun payload() = mapOf("type" to "snapper_alert_hint", "schema_version" to "1", "configuration_id" to CONFIG_ID,
         "binding_id" to bindingId, "registration_public_id" to REG_ID, "alert_public_id" to ALERT_ID,
         "expires_at" to Instant.ofEpochMilli(2000).toString())
+    private fun previewPayload() = payload() + mapOf(
+        "schema_version" to "2",
+        // Generated with Python AESGCM using key 0..31, nonce 0..11 and the wire identity above.
+        "preview" to "AAECAwQFBgcICQoLPCCicrGJpzm3Y83n1IodA-qzp06CHj4QUR2K8nwHZZAtMsyTy7gwolb0DS475UkCzmtAyA-EgafGR49H2a5g6tf5ae1Iu6KO",
+    )
+
+    private class PreviewKeys(private val bindingId: String, private val available: Boolean = true) : PushPreviewKeys {
+        var dropped = false
+        override fun create(bindingId: String): String? = error("Delivery must not provision keys")
+        override fun read(bindingId: String): ByteArray? = if (available && !dropped && bindingId == this.bindingId) ByteArray(32) { it.toByte() } else null
+        override fun drop(bindingId: String) { if (bindingId == this.bindingId) dropped = true }
+    }
+
+    private class PreviewNotices : PushNotice {
+        val generic = mutableListOf<PushHint>()
+        val privatePreviews = mutableListOf<Pair<PushHint, PushPreview>>()
+        var cancelled = 0
+        override fun allowed() = true
+        override fun show(hint: PushHint) { generic += hint }
+        override fun showPreview(hint: PushHint, preview: PushPreview) { privatePreviews += hint to preview }
+        override fun cancelAll() { cancelled++ }
+    }
+
+    @Test fun coldProcessDecryptsPythonPreviewAndKeepsTheTapHintOpaque() {
+        val store = MemoryPushStore().apply { accepted = accepted().copy(previewSubscribed = true) }
+        val notices = PreviewNotices()
+        val delivery = PushDelivery(store, notices, previewKeys = PreviewKeys(bindingId)) { 1000 }
+        delivery.receive(previewPayload(), "123")
+        delivery.receive(previewPayload(), "123")
+        val (hint, preview) = notices.privatePreviews.single()
+        assertEquals(PushHint.parse(payload(), 1000), hint)
+        assertEquals("Zlecenie zrealizowane", preview.title)
+        assertEquals("Próba: 2 EUR", preview.body)
+        assertTrue(notices.generic.isEmpty())
+    }
+
+    @Test fun badAuthenticationUnsupportedSizeMissingKeyAndNoOptInKeepGenericDelivery() {
+        val payload = previewPayload()
+        data class Case(val wire: Map<String, String>, val subscribed: Boolean = true, val key: Boolean = true)
+        val cases = listOf(
+            Case(payload + ("alert_public_id" to "00000000-0000-4000-8000-000000000006")),
+            Case(payload + ("expires_at" to "1970-01-01T00:00:03Z")),
+            Case(payload + ("preview" to "z".repeat(4097))),
+            Case(payload, key = false),
+            Case(payload, subscribed = false),
+        )
+        cases.forEach { case ->
+            val store = MemoryPushStore().apply { accepted = accepted().copy(previewSubscribed = case.subscribed) }
+            val notices = PreviewNotices()
+            val delivery = PushDelivery(store, notices, previewKeys = PreviewKeys(bindingId, case.key)) { 1000 }
+            delivery.receive(case.wire, "123")
+            assertEquals(case.wire["alert_public_id"], notices.generic.single().alertId)
+            assertTrue(notices.privatePreviews.isEmpty())
+            assertNotNull(delivery.binding())
+        }
+    }
+
+    @Test fun optOutDropsTheKeyAndCancelsPreviouslyVisibleContent() {
+        val store = MemoryPushStore().apply { accepted = accepted().copy(previewSubscribed = true) }
+        val keys = PreviewKeys(bindingId)
+        val notices = PreviewNotices()
+        val delivery = PushDelivery(store, notices, previewKeys = keys) { 1000 }
+        delivery.dropPreviewKey(ALERT_ID)
+        assertEquals(0, notices.cancelled)
+        delivery.dropPreviewKey(bindingId)
+        assertTrue(keys.dropped)
+        assertEquals(1, notices.cancelled)
+        delivery.receive(previewPayload(), "123")
+        assertEquals(ALERT_ID, notices.generic.single().alertId)
+        assertTrue(notices.privatePreviews.isEmpty())
+    }
+
+    @Test fun optOutWithAnUndeletableKeyInvalidatesTheBinding() {
+        val store = MemoryPushStore().apply { accepted = accepted().copy(previewSubscribed = true) }
+        val keys = object : PushPreviewKeys by PreviewKeys(bindingId) {
+            override fun drop(bindingId: String) = error("Storage unavailable")
+        }
+        val notices = PreviewNotices()
+        val guard = MemoryPushDeliveryGuard()
+        val delivery = PushDelivery(store, notices, guard, keys) { 1000 }
+        delivery.dropPreviewKey(bindingId)
+        delivery.receive(previewPayload(), "123")
+        assertNull(delivery.binding())
+        assertNull(store.accepted)
+        assertTrue(guard.blocked())
+        assertEquals(1, notices.cancelled)
+        assertTrue(notices.privatePreviews.isEmpty())
+    }
+
+    @Test fun aHintThatExpiresDuringKeyAccessDoesNotPostPrivateOrGenericText() {
+        val store = MemoryPushStore().apply { accepted = accepted().copy(previewSubscribed = true) }
+        var clock = 1000L
+        val keys = object : PushPreviewKeys by PreviewKeys(bindingId) {
+            override fun read(bindingId: String): ByteArray {
+                clock = 2000L
+                return ByteArray(32) { it.toByte() }
+            }
+        }
+        val notices = PreviewNotices()
+        PushDelivery(store, notices, previewKeys = keys) { clock }.receive(previewPayload(), "123")
+        assertTrue(notices.privatePreviews.isEmpty())
+        assertTrue(notices.generic.isEmpty())
+    }
 
     @Test fun storageAndNotificationFaultsDoNotEscapeServiceAndBlockFurtherDelivery() {
         listOf("read", "write", "notification").forEach { fault ->

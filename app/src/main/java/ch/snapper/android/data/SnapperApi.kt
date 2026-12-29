@@ -17,9 +17,12 @@ import retrofit2.http.Path
 const val ORDERS_PAGE_LIMIT = 100
 
 internal interface SnapperApi {
-    @GET("api/devices/android/config") suspend fun pushConfiguration(): Envelope<PushConfigurationInfo>
+    @GET("api/devices/android/config") suspend fun pushConfiguration(): Response<Envelope<PushConfigurationInfo>>
     @GET("api/devices/android/registration-state") suspend fun pushRegistrationState(@Query("configuration_id") configurationId: String, @Query("installation_id") installationId: String): Envelope<PushRegistrationState>
-    @POST("api/devices/android") suspend fun registerPush(@Body request: Envelope<PushRegistrationCommand>): Envelope<PushRegistration>
+    @POST("api/devices/android") suspend fun registerPush(
+        @Body request: Envelope<PushRegistrationCommand>,
+        @Header(ANDROID_PREVIEW_KEY_HEADER) previewKey: String? = null,
+    ): Envelope<PushRegistration>
     @GET("api/devices/android") suspend fun pushInventory(): Envelope<List<PushRegistration>>
     @GET("api/devices/{registration}/prefs") suspend fun pushPreferences(@Path("registration") registration: String): Envelope<List<PushPreference>>
     @PATCH("api/devices/{registration}/prefs")

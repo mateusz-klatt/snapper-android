@@ -5,12 +5,15 @@ import kotlinx.coroutines.withTimeout
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
 import org.junit.Test
+import retrofit2.Retrofit
+import retrofit2.converter.kotlinx.serialization.asConverterFactory
 import java.util.concurrent.TimeUnit
 
 class PushRepositoryTest {
@@ -37,12 +40,54 @@ class PushRepositoryTest {
         assertEquals("/api/auth/me", server.takeRequest().path)
         assertEquals("/api/devices/android/config", server.takeRequest().path)
     }
+
+    @Test fun previewCapabilityRequiresAnExactHeaderAndSecureConfiguredOrigin() {
+        val configured = PushConfigurationInfo("configured", PushConfiguration(
+            "config", "fcm_fid", "test.app", "project", "application", "public", "sender",
+        ))
+        assertTrue(configured.withPreviewCapability(true, listOf("2")).previewSupported)
+        assertFalse(configured.withPreviewCapability(false, listOf("2")).previewSupported)
+        assertFalse(configured.withPreviewCapability(true, emptyList()).previewSupported)
+        assertFalse(configured.withPreviewCapability(true, listOf("1")).previewSupported)
+        assertFalse(configured.withPreviewCapability(true, listOf("2", "2")).previewSupported)
+        assertFalse(configured.copy(availability = "unavailable").withPreviewCapability(true, listOf("2")).previewSupported)
+        assertFalse(configured.copy(configuration = null).withPreviewCapability(true, listOf("2")).previewSupported)
+    }
+
+    @Test fun cleartextOriginNeverPostsPreviewKeyEvenWhenServerAdvertisesIt() = runBlocking {
+        val input = command()
+        server.enqueue(response(profile))
+        server.enqueue(response("""{"availability":"configured","configuration":{"configuration_id":"${input.configurationId}","protocol":"fcm_fid","package_name":"test.app","project_id":"project","application_id":"application","api_key":"public","messaging_sender_id":"sender"}}""")
+            .addHeader(ANDROID_PREVIEW_HEADER, "2"))
+        assertFalse(bound.pushConfiguration().previewSupported)
+        assertRequests("/api/auth/me", "/api/devices/android/config")
+        assertTrue(runCatching { bound.registerPushWithPreview(input, "A".repeat(43)) }.exceptionOrNull() is PushRejectedException)
+        assertRequests()
+    }
+
+    @Test fun previewKeyAppearsOnlyInTheRegistrationHeaderOfTheWireApi() = runBlocking {
+        val api = Retrofit.Builder().baseUrl(server.url("/"))
+            .addConverterFactory(Json.asConverterFactory("application/json".toMediaType()))
+            .build().create(SnapperApi::class.java)
+        val syntheticKey = "A".repeat(43)
+        server.enqueue(response(registration))
+        api.registerPush(Envelope(command(), type = "register_android_device_command"), syntheticKey)
+        val posted = requireNotNull(server.takeRequest(1, TimeUnit.SECONDS))
+        assertEquals("/api/devices/android", posted.path)
+        assertEquals(syntheticKey, posted.getHeader(ANDROID_PREVIEW_KEY_HEADER))
+        val body = posted.body.readUtf8()
+        assertFalse(body.contains(syntheticKey))
+        val payload = Json.parseToJsonElement(body).jsonObject.getValue("payload").jsonObject
+        assertFalse(payload.keys.any { it.contains("preview") })
+    }
+
     @Test fun registrationPostsExactPreparedRevisionWithCsrfAndDoesNotReplayFiveHundred() = runBlocking {
         server.enqueue(response(profile)); server.enqueue(MockResponse().setResponseCode(503))
         assertTrue(runCatching { bound.registerPush(command()) }.exceptionOrNull() is PushUncertainException)
         assertEquals("GET", server.takeRequest().method)
         val posted = server.takeRequest(); assertEquals("POST", posted.method)
         assertEquals("synthetic-csrf", posted.getHeader("X-CSRF-Token"))
+        assertNull(posted.getHeader(ANDROID_PREVIEW_KEY_HEADER))
         val body = posted.body.readUtf8(); assertTrue(body.contains("\"protocol\":\"fcm_fid\"")); assertTrue(body.contains("register_android_device_command")); assertTrue(body.contains("\"expected_revision\":\"" + "a".repeat(64) + "\""))
         System.getenv("SNAPPER_PUSH_WIRE_RECEIPT")?.let { java.io.File(it).writeText(body) }
         assertNull(server.takeRequest(100, TimeUnit.MILLISECONDS))

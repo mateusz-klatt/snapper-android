@@ -75,12 +75,27 @@ internal class AndroidPushNotice(private val context: Context) : PushNotice {
     private val manager = context.getSystemService(NotificationManager::class.java)
     override fun allowed(): Boolean = manager.areNotificationsEnabled() &&
         (Build.VERSION.SDK_INT < 33 || context.checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) == PackageManager.PERMISSION_GRANTED)
-    override fun show(hint: PushHint) {
+    override fun show(hint: PushHint) = post { notification(hint) }
+    override fun showPreview(hint: PushHint, preview: PushPreview) = post { notification(hint, preview) }
+    private fun post(render: () -> Notification) {
         if (!allowed()) return
         manager.createNotificationChannel(NotificationChannel(CHANNEL, context.getString(R.string.push_title), NotificationManager.IMPORTANCE_DEFAULT))
-        manager.notify("snapper-update", 1, notification(hint))
+        manager.notify("snapper-update", 1, render())
     }
-    internal fun notification(hint: PushHint): Notification {
+    internal fun notification(hint: PushHint): Notification = builder(hint)
+        .setContentTitle(context.getString(R.string.push_title))
+        .setContentText(context.getString(R.string.push_generic))
+        .setVisibility(Notification.VISIBILITY_PUBLIC).build()
+
+    internal fun notification(hint: PushHint, preview: PushPreview): Notification = builder(hint)
+        .setContentTitle(preview.title)
+        .setContentText(preview.body)
+        .setStyle(Notification.BigTextStyle().bigText(preview.body))
+        .setVisibility(Notification.VISIBILITY_PRIVATE)
+        .setTimeoutAfter((hint.expiresAt - System.currentTimeMillis()).coerceAtLeast(1L))
+        .setPublicVersion(notification(hint)).build()
+
+    private fun builder(hint: PushHint): Notification.Builder {
         val intent = Intent(context, MainActivity::class.java).apply {
             action = "ch.snapper.android.OPEN_UPDATE"
             data = "snapper-push:${hint.registrationId}:${hint.alertId}".toUri()
@@ -90,9 +105,7 @@ internal class AndroidPushNotice(private val context: Context) : PushNotice {
         val pending = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
         return Notification.Builder(context, CHANNEL)
             .setSmallIcon(R.drawable.ic_launcher_monochrome)
-            .setContentTitle(context.getString(R.string.push_title))
-            .setContentText(context.getString(R.string.push_generic))
-            .setVisibility(Notification.VISIBILITY_PUBLIC).setAutoCancel(true).setContentIntent(pending).build()
+            .setAutoCancel(true).setContentIntent(pending)
     }
     override fun cancelAll() { manager.cancel("snapper-update", 1) }
     companion object {
@@ -137,10 +150,18 @@ internal class ReleasedFirebaseRuntime(private val context: Context) : FirebaseR
 class AndroidPushPlatform internal constructor(
     private val store: AndroidPushStore, private val notice: PushNotice,
     private val guard: PushDeliveryGuard, private val runtime: FirebaseRuntime,
+    private val previewKeys: PushPreviewKeys = NoPushPreviewKeys,
 ) : PushPlatform {
     constructor(context: Context) : this(AndroidPushStore(context), AndroidPushNotice(context),
-        AndroidPushDeliveryGuard(context), ReleasedFirebaseRuntime(context))
-    override val delivery = PushDelivery(store, notice, guard)
+        AndroidPushDeliveryGuard(context), ReleasedFirebaseRuntime(context), AndroidPushPreviewKeys(context))
+    override val delivery = PushDelivery(store, notice, guard, previewKeys)
+    override fun createPreviewKey(bindingId: String): String? = previewKeys.create(bindingId)
+    override fun hasPreviewKey(bindingId: String): Boolean {
+        val key = previewKeys.read(bindingId) ?: return false
+        key.fill(0)
+        return true
+    }
+    override fun dropPreviewKey(bindingId: String) = delivery.dropPreviewKey(bindingId)
     override val installationId: String get() = store.installationId
     private var configured: PushConfiguration? = null
     private val sdkOperations = Mutex()

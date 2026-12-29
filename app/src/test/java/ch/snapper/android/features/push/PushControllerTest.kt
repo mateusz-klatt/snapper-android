@@ -16,6 +16,7 @@ internal const val REG_ID = "00000000-0000-4000-8000-000000000003"
 internal const val ALERT_ID = "00000000-0000-4000-8000-000000000004"
 internal val configuration = PushConfiguration(CONFIG_ID, "fcm_fid", "test.app", "project", "1:123:android:abc", "public-key", "123")
 internal val identity = PushIdentity("https://example.test/", 1, OrderScope("user", "viewer", null, setOf("read:notifications")))
+private val testPreviewKey = "A".repeat(43)
 internal class MemoryPushStore : PushStore {
     override val installationId = INSTALL_ID
     override var pendingRegistrations = emptyList<PendingPushBinding>()
@@ -43,6 +44,13 @@ internal class FakePlatform(val store: MemoryPushStore = MemoryPushStore()) : Pu
     var gate: CompletableDeferred<Unit>? = null
     var restart = false
     var fid = "fid-value"
+    val previewBindings = mutableSetOf<String>()
+    override fun createPreviewKey(bindingId: String): String {
+        previewBindings += bindingId
+        return testPreviewKey
+    }
+    override fun hasPreviewKey(bindingId: String) = bindingId in previewBindings
+    override fun dropPreviewKey(bindingId: String) { previewBindings -= bindingId }
     override fun permissionGranted() = notice.permission
     override suspend fun register(configuration: PushConfiguration): String {
         registrations++; lease++
@@ -68,14 +76,25 @@ internal class FakePushClient : PushClient {
     var transform: (PushRegistration) -> PushRegistration = { it }
     var config = configuration
     var command: PushRegistrationCommand? = null
+    var previewSupported = false
+    val previewHeaders = mutableListOf<String>()
+    var differentCurrentBinding = false
     var gate: CompletableDeferred<Unit>? = null
     var rows = emptyList<PushRegistration>()
     var preferenceRows = emptyList<PushPreference>()
     var ruleWrites = 0
     var loseRuleReceipt = false
     var ruleGate: CompletableDeferred<Unit>? = null
-    override suspend fun pushConfiguration() = PushConfigurationInfo(if (unavailable) "unavailable" else "configured", if (unavailable) null else config)
-    override suspend fun pushRegistrationState(configurationId: String, installationId: String): PushRegistrationState { reads++; withContext(NonCancellable) { prepareGate?.await() }; return PushRegistrationState("opaque-revision") }
+    override suspend fun pushConfiguration() = PushConfigurationInfo(if (unavailable) "unavailable" else "configured", if (unavailable) null else config, previewSupported)
+    override suspend fun pushRegistrationState(configurationId: String, installationId: String): PushRegistrationState {
+        reads++
+        withContext(NonCancellable) { prepareGate?.await() }
+        return PushRegistrationState("opaque-revision", if (differentCurrentBinding) "other-binding" else rows.singleOrNull()?.bindingId)
+    }
+    override suspend fun registerPushWithPreview(command: PushRegistrationCommand, previewKey: String): PushRegistration {
+        previewHeaders += previewKey
+        return registerPush(command)
+    }
     override suspend fun registerPush(command: PushRegistrationCommand): PushRegistration {
         posts++; this.command = command
         withContext(NonCancellable) { gate?.await() }
@@ -117,6 +136,123 @@ internal class FakePushClient : PushClient {
 
 @OptIn(kotlinx.coroutines.ExperimentalCoroutinesApi::class)
 class PushControllerTest {
+    private val previewOwner = identity.copy(actor = identity.actor.copy(
+        effectivePermissions = identity.actor.effectivePermissions + "manage:self_account",
+    ))
+
+    @Test
+    fun previewIsOptInAndReplacesTheActiveBindingWithoutReregisteringFirebase() = runTest {
+        val client = FakePushClient().apply { previewSupported = true }
+        val platform = FakePlatform()
+        val controller = PushController(backgroundScope, { PushBinding(previewOwner, client) }, platform, "test.app", "1")
+        controller.refresh(); runCurrent()
+        controller.actions.setPreview(true); runCurrent()
+        assertEquals(0, client.posts)
+        controller.enable(); runCurrent()
+        assertTrue(controller.state.value.previewSupported)
+        assertFalse(controller.state.value.previewEnabled)
+        val generic = requireNotNull(platform.delivery.binding())
+        assertTrue(client.previewHeaders.isEmpty())
+        controller.actions.setPreview(true); runCurrent()
+        val detailed = requireNotNull(platform.delivery.binding())
+        assertNotEquals(generic.registration.bindingId, detailed.registration.bindingId)
+        assertEquals(generic.firebaseInstallationId, detailed.firebaseInstallationId)
+        assertEquals(listOf(testPreviewKey), client.previewHeaders)
+        assertEquals(1, platform.registrations)
+        assertTrue(detailed.previewSubscribed)
+        assertTrue(controller.state.value.previewEnabled)
+        controller.actions.setPreview(false); runCurrent()
+        val retired = requireNotNull(platform.delivery.binding())
+        assertNotEquals(detailed.registration.bindingId, retired.registration.bindingId)
+        assertEquals(generic.firebaseInstallationId, retired.firebaseInstallationId)
+        assertEquals(3, client.posts)
+        assertFalse(retired.previewSubscribed)
+        assertFalse(controller.state.value.previewEnabled)
+        assertTrue(platform.previewBindings.isEmpty())
+        assertEquals(1, client.previewHeaders.size)
+    }
+
+    @Test
+    fun unsupportedAndCleartextBackendsKeepTheGenericRegistration() = runTest {
+        for ((owner, advertised) in listOf(previewOwner to false, previewOwner.copy(backend = "http://example.test/") to true)) {
+            val client = FakePushClient().apply { previewSupported = advertised }
+            val platform = FakePlatform()
+            val controller = PushController(backgroundScope, { PushBinding(owner, client) }, platform, "test.app", "1")
+            controller.refresh(); runCurrent(); controller.enable(); runCurrent()
+            controller.actions.setPreview(true); runCurrent()
+            assertFalse(controller.state.value.previewSupported)
+            assertEquals(1, client.posts)
+            assertTrue(client.previewHeaders.isEmpty())
+            assertTrue(platform.previewBindings.isEmpty())
+        }
+    }
+
+    @Test
+    fun failedOptInKeepsTheOldReceiptAndDropsTheNewKey() = runTest {
+        val client = FakePushClient().apply { previewSupported = true }
+        val platform = FakePlatform()
+        val controller = PushController(backgroundScope, { PushBinding(previewOwner, client) }, platform, "test.app", "1")
+        controller.refresh(); runCurrent(); controller.enable(); runCurrent()
+        val old = platform.delivery.binding()
+        client.differentCurrentBinding = true
+        controller.actions.setPreview(true); runCurrent()
+        assertEquals(1, client.posts)
+        assertEquals(old, platform.delivery.binding())
+        assertTrue(platform.previewBindings.isEmpty())
+        client.differentCurrentBinding = false
+        client.rejected = true
+        controller.actions.setPreview(true); runCurrent()
+        assertEquals(2, client.posts)
+        assertEquals(old, platform.delivery.binding())
+        assertTrue(platform.previewBindings.isEmpty())
+        assertTrue(platform.store.pendingRegistrations.isEmpty())
+        assertTrue(controller.state.value.previewChangeFailed)
+    }
+
+    @Test
+    fun optOutDropsTheKeyBeforePostingAndCanRetryARejectedReplacement() = runTest {
+        val client = FakePushClient().apply { previewSupported = true }
+        val platform = FakePlatform()
+        val controller = PushController(backgroundScope, { PushBinding(previewOwner, client) }, platform, "test.app", "1")
+        controller.refresh(); runCurrent(); controller.enable(); runCurrent()
+        controller.actions.setPreview(true); runCurrent()
+        val detailed = requireNotNull(platform.delivery.binding())
+        client.gate = CompletableDeferred()
+        client.rejected = true
+        controller.actions.setPreview(false); runCurrent()
+        assertFalse(platform.hasPreviewKey(detailed.registration.bindingId))
+        assertFalse(controller.state.value.previewEnabled)
+        assertTrue(controller.state.value.previewRetirementPending)
+        client.gate?.complete(Unit); runCurrent()
+        assertEquals(PushStatus.ACCEPTED, controller.state.value.status)
+        assertTrue(controller.state.value.previewChangeFailed)
+        client.rejected = false
+        controller.actions.setPreview(false); runCurrent()
+        assertFalse(controller.state.value.previewRetirementPending)
+        assertFalse(requireNotNull(platform.delivery.binding()).previewSubscribed)
+    }
+
+    @Test
+    fun coldRefreshAdoptsAnExactConfirmedPreviewReplacementWithoutReposting() = runTest {
+        val client = FakePushClient().apply { previewSupported = true }
+        val platform = FakePlatform()
+        val controller = PushController(backgroundScope, { PushBinding(previewOwner, client) }, platform, "test.app", "1")
+        controller.refresh(); runCurrent(); controller.enable(); runCurrent()
+        val old = requireNotNull(platform.delivery.binding())
+        client.unknown = true
+        controller.actions.setPreview(true); runCurrent()
+        val pending = platform.store.pendingRegistrations.single()
+        assertEquals(old.registration.bindingId, pending.previousBindingId)
+        assertTrue(pending.previewSubscribed)
+        assertEquals(old, platform.delivery.binding())
+        val cold = PushController(backgroundScope, { PushBinding(previewOwner, client) }, platform, "test.app", "1")
+        cold.refresh(); runCurrent()
+        assertEquals(2, client.posts)
+        assertEquals(pending.command.bindingId, platform.delivery.binding()?.registration?.bindingId)
+        assertTrue(cold.state.value.previewEnabled)
+        assertTrue(platform.store.pendingRegistrations.isEmpty())
+    }
+
     @Test
     fun ambiguousDeviceRuleWriteRequiresAReadAndPreservesOtherScopes() = runTest {
         val manager = identity.copy(actor = identity.actor.copy(

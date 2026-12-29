@@ -10,6 +10,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
+import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 
 interface PushPlatform {
     val installationId: String
@@ -18,6 +19,9 @@ interface PushPlatform {
     val lease: Long
     suspend fun unregister(expectedLease: Long)
     val delivery: PushDelivery
+    fun createPreviewKey(bindingId: String): String? = null
+    fun hasPreviewKey(bindingId: String): Boolean = false
+    fun dropPreviewKey(bindingId: String) = Unit
 }
 class PushRestartRequiredException : Exception()
 enum class PushStatus { OFF, LOADING, UNAVAILABLE, PERMISSION_REQUIRED, READY, REGISTERING, ACCEPTED, REJECTED, UNCERTAIN, RESTART_REQUIRED, CLEANUP_PENDING }
@@ -31,6 +35,10 @@ data class PushState(
     val opened: PushOpened? = null,
     val preferenceDeviceId: String? = null,
     val preferenceStatus: PushPreferenceStatus = PushPreferenceStatus.LOADING,
+    val previewSupported: Boolean = false,
+    val previewEnabled: Boolean = false,
+    val previewRetirementPending: Boolean = false,
+    val previewChangeFailed: Boolean = false,
 )
 /**
  * The alert a notification tap opened, read with the authority of one signed-in actor ([actorPublicId] acting through
@@ -49,6 +57,7 @@ data class PushActions(
     val reconcile: () -> Unit = {}, val alertRouted: (String) -> Unit = {},
     val savePreference: (String, String?, DevicePushRule) -> Boolean = { _, _, _ -> false },
     val removePreference: (String, String) -> Boolean = { _, _ -> false },
+    val setPreview: (Boolean) -> Unit = {},
 )
 /** Durable notification authority. Request bindings still carry the selected wallet and login epoch. */
 fun PushIdentity.scopeDigest(): String = digest(includeWallet = false)
@@ -75,7 +84,13 @@ class PushController(
     private val packageName: String, private val version: String,
     private val canCreateScope: (String?, String?) -> Boolean = { desk, wallet -> desk == null && wallet == null },
 ) {
-    private data class Intent(val owner: PushBinding, val configuration: PushConfiguration, val command: PushRegistrationCommand)
+    private data class Intent(
+        val owner: PushBinding,
+        val configuration: PushConfiguration,
+        val command: PushRegistrationCommand,
+        val previousBindingId: String? = null,
+        val previewSubscribed: Boolean = false,
+    )
     private var intent: Intent? = null
     private var revision = 0L
     private var alertRequest = 0L
@@ -92,6 +107,7 @@ class PushController(
                 if (accepted == null && state.value.status == PushStatus.ACCEPTED) {
                     mutable.value = state.value.copy(
                         status = PushStatus.READY, preferences = emptyList(), preferenceDeviceId = null, opened = null,
+                        previewEnabled = false, previewRetirementPending = false, previewChangeFailed = false,
                     )
                 } else if (accepted == null && state.value.opened != null) {
                     clearOpened()
@@ -104,6 +120,7 @@ class PushController(
         alertRouted = ::alertRouted,
         savePreference = ::savePreference,
         removePreference = ::removePreference,
+        setPreview = ::setPreview,
     )
     private fun current(owner: PushBinding, request: Long): Boolean = request == revision && binding()?.let {
         it.identity == owner.identity && it.client === owner.client
@@ -129,6 +146,7 @@ class PushController(
 
     private fun resetRequests() {
         revision++
+        intent?.let(::discardPreviewKey)
         intent = null
         reconcileAfterScopeChange = false
         refreshWhenIdle = false
@@ -199,7 +217,12 @@ class PushController(
         val saved = platform.delivery.binding()
         if (saved != null && saved.configuration != configuration) platform.delivery.invalidate()
         verifyDeliveryOwner(owner)
-        mutable.value = state.value.copy(status = PushStatus.READY, configuration = configuration)
+        mutable.value = state.value.copy(
+            status = PushStatus.READY,
+            configuration = configuration,
+            previewSupported = info.previewSupported && previewAuthorized(owner),
+            previewChangeFailed = false,
+        )
         refreshInventory(owner, request)
     }
 
@@ -207,15 +230,54 @@ class PushController(
         val inventory = owner.client.pushInventory()
         if (!current(owner, request)) return
         val active = platform.delivery.binding()
+        if (active != null && recoverPreviewReplacement(owner, active, inventory)) return
         if (active != null && inventory.none { it == active.registration }) platform.delivery.invalidate()
         mutable.value = state.value.copy(inventory = inventory, status = if (platform.delivery.binding() != null) PushStatus.ACCEPTED else PushStatus.READY)
         val accepted = platform.delivery.binding()
+        updatePreviewState(accepted)
         if (accepted == null) {
             mutable.value = state.value.copy(preferences = emptyList(), preferenceDeviceId = null)
             return
         }
         refreshPreferences(owner, request, accepted)
     }
+
+    private suspend fun recoverPreviewReplacement(
+        owner: PushBinding, active: AcceptedPushBinding, inventory: List<PushRegistration>,
+    ): Boolean {
+        if (!matchesInstalledReceipt(active) || active.scopeDigest != owner.identity.scopeDigest()) return false
+        val pending = platform.delivery.pendingRegistrations().lastOrNull {
+            it.previousBindingId == active.registration.bindingId && it.backend == owner.identity.backend &&
+                it.scopeDigest == owner.identity.scopeDigest() && it.configuration == active.configuration &&
+                it.command.expectedUserPublicId == owner.identity.actor.publicId &&
+                it.command.firebaseInstallationId == active.firebaseInstallationId
+        } ?: return false
+        val captured = Intent(owner, pending.configuration, pending.command, pending.previousBindingId, pending.previewSubscribed)
+        val receipt = inventory.firstOrNull { it.bindingId == pending.command.bindingId }
+        intent = captured
+        updatePreviewState(active)
+        mutable.value = state.value.copy(status = PushStatus.UNCERTAIN, inventory = inventory)
+        if (receipt != null) {
+            try {
+                accept(captured, receipt)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // Leave the journal for a fresh authorized read or explicit cleanup.
+            }
+        }
+        return true
+    }
+
+    private fun updatePreviewState(accepted: AcceptedPushBinding?) {
+        val subscribed = accepted?.previewSubscribed == true
+        val enabled = subscribed && runCatching { platform.hasPreviewKey(requireNotNull(accepted).registration.bindingId) }.getOrDefault(false)
+        mutable.value = state.value.copy(previewEnabled = enabled, previewRetirementPending = subscribed && !enabled)
+    }
+
+    private fun previewAuthorized(owner: PushBinding): Boolean = owner.identity.backend.toHttpUrlOrNull()?.isHttps == true &&
+        "read:notifications" in owner.identity.actor.effectivePermissions &&
+        "manage:self_account" in owner.identity.actor.effectivePermissions
 
     private fun currentDevice(owner: PushBinding, request: Long, accepted: AcceptedPushBinding): Boolean =
         current(owner, request) && platform.delivery.binding() == accepted
@@ -313,53 +375,152 @@ class PushController(
 
     fun enable() {
         if (busy || cleanupsInFlight > 0 || intent != null) return
+        if (platform.delivery.binding()?.previewSubscribed == true) return
         val owner = binding() ?: return
         val config = state.value.configuration ?: return
         if (!platform.permissionGranted()) { mutable.value = state.value.copy(status = PushStatus.PERMISSION_REQUIRED); return }
+        startRegistration(owner, config)
+    }
+
+    private fun setPreview(enabled: Boolean) {
+        val display = state.value
+        if (busy || cleanupsInFlight > 0 || intent != null || display.status != PushStatus.ACCEPTED) return
+        val owner = binding() ?: return
+        val active = platform.delivery.binding() ?: return
+        if (!matchesInstalledReceipt(active) || active.scopeDigest != owner.identity.scopeDigest() || display.configuration != active.configuration) return
+        if (enabled) {
+            if (!previewAuthorized(owner) || !display.previewSupported || display.previewEnabled || !platform.permissionGranted()) return
+        } else if (!active.previewSubscribed) return
+        startRegistration(owner, active.configuration, active, enabled)
+    }
+
+    private fun startRegistration(
+        owner: PushBinding, config: PushConfiguration, previous: AcceptedPushBinding? = null, preview: Boolean = false,
+    ) {
         val request = revision
         busy = true
-        mutable.value = state.value.copy(status = PushStatus.REGISTERING)
+        mutable.value = state.value.copy(status = PushStatus.REGISTERING, previewChangeFailed = false)
         scope.launch {
             try {
-                register(owner, request, config)
+                if (previous != null) {
+                    if (!currentDevice(owner, request, previous)) return@launch
+                    if (!preparePreviewChange(owner, request, previous, preview)) return@launch
+                }
+                register(owner, request, config, previous, preview)
             } catch (error: Exception) {
-                registrationFailed(owner, request, error)
+                registrationFailed(owner, request, error, previous)
             } finally { finishRequest() }
         }
     }
 
-    private fun registrationFailed(owner: PushBinding, request: Long, error: Exception) {
+    private suspend fun preparePreviewChange(
+        owner: PushBinding, request: Long, previous: AcceptedPushBinding, preview: Boolean,
+    ): Boolean {
+        if (!preview) {
+            try {
+                platform.dropPreviewKey(previous.registration.bindingId)
+                check(!platform.hasPreviewKey(previous.registration.bindingId))
+            } catch (error: Exception) {
+                platform.delivery.invalidate()
+                throw error
+            } finally {
+                if (current(owner, request)) updatePreviewState(platform.delivery.binding())
+            }
+            return true
+        }
+        val info = owner.client.pushConfiguration()
+        if (!currentDevice(owner, request, previous)) return false
+        if (info.previewSupported && info.configuration == previous.configuration && info.availability == "configured") return true
+        mutable.value = state.value.copy(status = PushStatus.ACCEPTED, previewSupported = false, previewChangeFailed = true)
+        return false
+    }
+
+    private fun registrationFailed(owner: PushBinding, request: Long, error: Exception, previous: AcceptedPushBinding?) {
         if (!current(owner, request)) return
         val status = when (error) {
             is PushRestartRequiredException -> PushStatus.RESTART_REQUIRED
             is PushRejectedException -> clearRejectedIntent()
             else -> if (intent != null) PushStatus.UNCERTAIN else PushStatus.REJECTED
         }
-        mutable.value = state.value.copy(status = status)
+        val active = platform.delivery.binding()
+        val keptPrior = previous != null && previous == active && status == PushStatus.REJECTED
+        updatePreviewState(active)
+        mutable.value = state.value.copy(
+            status = if (keptPrior) PushStatus.ACCEPTED else status,
+            previewChangeFailed = keptPrior,
+        )
     }
 
     private fun clearRejectedIntent(): PushStatus {
-        val cleared = runCatching { intent?.let { platform.delivery.resolved(it.command.bindingId) } }.isSuccess
+        val cleared = runCatching {
+            intent?.let {
+                discardPreviewKey(it)
+                platform.delivery.resolved(it.command.bindingId)
+            }
+        }.isSuccess
         intent = null
         return if (cleared) PushStatus.REJECTED else PushStatus.CLEANUP_PENDING
     }
 
-    private suspend fun register(owner: PushBinding, request: Long, config: PushConfiguration) {
-        val fid = sdkMutex.withLock { platform.register(config) }
+    private fun discardPreviewKey(captured: Intent) {
+        if (captured.previewSubscribed) runCatching { platform.dropPreviewKey(captured.command.bindingId) }
+    }
+
+    private suspend fun register(
+        owner: PushBinding, request: Long, config: PushConfiguration, previous: AcceptedPushBinding?, preview: Boolean,
+    ) {
+        val fid = previous?.firebaseInstallationId ?: sdkMutex.withLock { platform.register(config) }
         if (!current(owner, request)) return
-        if (!platform.permissionGranted()) { mutable.value = state.value.copy(status = PushStatus.PERMISSION_REQUIRED); return }
+        if ((previous == null || preview) && !platform.permissionGranted()) {
+            mutable.value = state.value.copy(status = PushStatus.PERMISSION_REQUIRED)
+            return
+        }
         require(fid.isNotBlank() && fid.length <= 256 && fid.all { it.code in 33..126 })
         val prepared = owner.client.pushRegistrationState(config.configurationId, platform.installationId)
         if (!current(owner, request)) return
+        if (preview && !platform.permissionGranted()) {
+            mutable.value = state.value.copy(status = PushStatus.PERMISSION_REQUIRED)
+            return
+        }
+        if (previous != null && (!currentDevice(owner, request, previous) || prepared.currentBindingId != previous.registration.bindingId)) {
+            throw PushRejectedException()
+        }
         val command = PushRegistrationCommand(protocol = "fcm_fid", configurationId = config.configurationId, packageName = packageName,
             installationId = platform.installationId, bindingId = UUID.randomUUID().toString(), expectedRevision = prepared.revision,
             firebaseInstallationId = fid, expectedUserPublicId = owner.identity.actor.publicId, appVersion = version)
-        val captured = Intent(owner, config, command)
-        platform.delivery.dispatched(PendingPushBinding(owner.identity.backend, owner.identity.scopeDigest(), config, command))
+        val captured = Intent(owner, config, command, previous?.registration?.bindingId, preview)
+        dispatchRegistration(captured, request)
+    }
+
+    private suspend fun dispatchRegistration(captured: Intent, request: Long) {
+        val owner = captured.owner
+        val command = captured.command
+        val key = try {
+            val created = if (captured.previewSubscribed) {
+                platform.createPreviewKey(command.bindingId)?.takeIf(String::isCanonicalAndroidPreviewKey)
+                    ?: throw PushRejectedException()
+            } else null
+            platform.delivery.dispatched(PendingPushBinding(
+                owner.identity.backend, owner.identity.scopeDigest(), captured.configuration, command,
+                captured.previousBindingId, captured.previewSubscribed,
+            ))
+            created
+        } catch (error: Exception) {
+            discardPreviewKey(captured)
+            throw error
+        }
         intent = captured
-        val receipt = owner.client.registerPush(command)
-        if (current(owner, request)) accept(captured, receipt)
-        else platform.delivery.queueCleanup(acceptedBinding(captured, receipt))
+        try {
+            val receipt = if (key == null) owner.client.registerPush(command) else owner.client.registerPushWithPreview(command, key)
+            if (current(owner, request)) accept(captured, receipt)
+            else {
+                discardPreviewKey(captured)
+                platform.delivery.queueCleanup(acceptedBinding(captured, receipt))
+            }
+        } catch (error: Exception) {
+            if (!current(owner, request)) discardPreviewKey(captured)
+            throw error
+        }
     }
 
     private fun acceptedBinding(captured: Intent, receipt: PushRegistration): AcceptedPushBinding {
@@ -367,12 +528,16 @@ class PushController(
         require(receipt.userPublicId == command.expectedUserPublicId && receipt.bindingId == command.bindingId &&
             receipt.installationId == command.installationId && receipt.configurationId == command.configurationId &&
             receipt.packageName == packageName && receipt.status == "active" && receipt.protocol == "fcm_fid" && receipt.platform == "android")
-        return AcceptedPushBinding(captured.owner.identity.backend, captured.owner.identity.scopeDigest(), captured.configuration, receipt, command.firebaseInstallationId)
+        return AcceptedPushBinding(
+            captured.owner.identity.backend, captured.owner.identity.scopeDigest(), captured.configuration, receipt,
+            command.firebaseInstallationId, previewSubscribed = captured.previewSubscribed,
+        )
     }
 
     private suspend fun accept(captured: Intent, receipt: PushRegistration) {
         val accepted = acceptedBinding(captured, receipt)
         if (!platform.permissionGranted()) {
+            discardPreviewKey(captured)
             platform.delivery.invalidate()
             platform.delivery.queueCleanup(accepted)
             platform.delivery.resolved(captured.command.bindingId)
@@ -380,10 +545,16 @@ class PushController(
             mutable.value = state.value.copy(status = PushStatus.PERMISSION_REQUIRED)
             return
         }
-        platform.delivery.accept(accepted)
+        try {
+            platform.delivery.accept(accepted)
+        } catch (error: Exception) {
+            discardPreviewKey(captured)
+            throw error
+        }
         platform.delivery.resolved(captured.command.bindingId)
         intent = null
-        mutable.value = state.value.copy(status = PushStatus.ACCEPTED, inventory = listOf(receipt))
+        mutable.value = state.value.copy(status = PushStatus.ACCEPTED, inventory = listOf(receipt), previewChangeFailed = false)
+        updatePreviewState(accepted)
         refreshPreferences(captured.owner, revision, accepted)
     }
 
@@ -433,7 +604,8 @@ class PushController(
             val inventory = owner.client.pushInventory()
             pending.forEach { dispatched ->
                 inventory.firstOrNull { it.bindingId == dispatched.command.bindingId }?.let { receipt ->
-                    val captured = Intent(owner, dispatched.configuration, dispatched.command)
+                    val captured = Intent(owner, dispatched.configuration, dispatched.command, dispatched.previousBindingId, dispatched.previewSubscribed)
+                    discardPreviewKey(captured)
                     platform.delivery.queueCleanup(acceptedBinding(captured, receipt))
                     platform.delivery.resolved(dispatched.command.bindingId)
                 }

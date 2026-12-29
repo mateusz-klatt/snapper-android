@@ -13,9 +13,17 @@ import kotlinx.coroutines.flow.asStateFlow
 data class AcceptedPushBinding(
     val backend: String, val scopeDigest: String, val configuration: PushConfiguration,
     val registration: PushRegistration, val firebaseInstallationId: String,
+    val previewSubscribed: Boolean = false,
 )
 @Serializable
-data class PendingPushBinding(val backend: String, val scopeDigest: String, val configuration: PushConfiguration, val command: PushRegistrationCommand)
+data class PendingPushBinding(
+    val backend: String,
+    val scopeDigest: String,
+    val configuration: PushConfiguration,
+    val command: PushRegistrationCommand,
+    val previousBindingId: String? = null,
+    val previewSubscribed: Boolean = false,
+)
 @Serializable
 data class PushHint(val configurationId: String, val bindingId: String, val registrationId: String, val alertId: String, val expiresAt: Long) {
     companion object {
@@ -41,6 +49,7 @@ interface PushStore {
 interface PushNotice {
     fun allowed(): Boolean
     fun show(hint: PushHint)
+    fun showPreview(hint: PushHint, preview: PushPreview) = show(hint)
     fun cancelAll()
 }
 interface PushDeliveryGuard {
@@ -55,7 +64,13 @@ class MemoryPushDeliveryGuard : PushDeliveryGuard {
     override fun enable() { disabled = false }
 }
 /** One process-wide monitor serializes rendering with durable invalidation. Never accesses sessions. */
-class PushDelivery(private val store: PushStore, private val notice: PushNotice, private val guard: PushDeliveryGuard = MemoryPushDeliveryGuard(), private val now: () -> Long = System::currentTimeMillis) {
+class PushDelivery(
+    private val store: PushStore,
+    private val notice: PushNotice,
+    private val guard: PushDeliveryGuard = MemoryPushDeliveryGuard(),
+    private val previewKeys: PushPreviewKeys = NoPushPreviewKeys,
+    private val now: () -> Long = System::currentTimeMillis,
+) {
     private val mutableBinding = MutableStateFlow(if (guard.blocked()) null else runCatching { store.accepted }.getOrElse {
         runCatching { guard.block() }
         null
@@ -63,17 +78,29 @@ class PushDelivery(private val store: PushStore, private val notice: PushNotice,
     val bindings = mutableBinding.asStateFlow()
     fun unexpectedProtocol() { invalidate() }
     @Synchronized fun accept(binding: AcceptedPushBinding) {
+        val previousId = mutableBinding.value?.registration?.bindingId
         try {
             store.accepted = binding
             store.clearSeen()
             guard.enable()
             mutableBinding.value = binding
+            if (previousId != null && previousId != binding.registration.bindingId) {
+                runCatching { previewKeys.drop(previousId) }
+                runCatching { notice.cancelAll() }
+            }
         } catch (failure: Exception) {
             invalidate()
             throw failure
         }
     }
     @Synchronized fun binding(): AcceptedPushBinding? = mutableBinding.value
+    @Synchronized fun dropPreviewKey(bindingId: String) {
+        val active = mutableBinding.value?.registration?.bindingId == bindingId
+        val removed = runCatching { previewKeys.drop(bindingId) }.isSuccess
+        if (active) {
+            if (removed) runCatching { notice.cancelAll() } else invalidate()
+        }
+    }
     /** Rewrite a proven legacy owner without changing the receipt, SDK lease, or seen hints. */
     @Synchronized fun migrateScopeDigest(previous: AcceptedPushBinding, digest: String) {
         if (mutableBinding.value != previous) return
@@ -90,6 +117,7 @@ class PushDelivery(private val store: PushStore, private val notice: PushNotice,
         mutableBinding.value = null
         runCatching { guard.block() }
         runCatching { notice.cancelAll() }
+        if (old != null) runCatching { previewKeys.drop(old.registration.bindingId) }
         runCatching {
             if (old != null) store.pendingCleanup = (store.pendingCleanup + old)
                 .distinctBy { it.backend to it.registration.publicId }.takeLast(32)
@@ -133,11 +161,16 @@ class PushDelivery(private val store: PushStore, private val notice: PushNotice,
     private fun receiveAccepted(data: Map<String, String>, sender: String?) {
         val accepted = mutableBinding.value ?: return
         if (sender != accepted.configuration.messagingSenderId || !notice.allowed()) return
-        val hint = PushHint.parse(data, now()) ?: return
+        val encryptedPreview = data["preview"].takeIf { data["schema_version"] == "2" }
+        val hintData = if (encryptedPreview == null) data else data - "preview" + ("schema_version" to "1")
+        val hint = PushHint.parse(hintData, now()) ?: return
         if (!matches(hint)) return
         val key = "${hint.registrationId}:${hint.alertId}"
         if (store.seen(key)) return
         store.remember(key)
-        notice.show(hint)
+        val preview = encryptedPreview?.takeIf { accepted.previewSubscribed }
+            ?.let { PushPreviewCodec.open(data, it, previewKeys) }
+        if (!matches(hint)) return
+        if (preview == null) notice.show(hint) else notice.showPreview(hint, preview)
     }
 }

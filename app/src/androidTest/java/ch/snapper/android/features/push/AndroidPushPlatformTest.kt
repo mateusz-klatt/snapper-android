@@ -96,6 +96,35 @@ class AndroidPushPlatformTest {
         assertEquals(Notification.VISIBILITY_PUBLIC, notice.visibility)
         assertNull(notice.extras.getString("account")); assertNull(notice.extras.getString("body"))
     }
+    @Test fun privateNoticeHasLocalizedTextAndGenericPublicVersion() {
+        val hint = PushHint("configuration", "binding", "registration", "alert", System.currentTimeMillis() + 60_000L)
+        val notice = AndroidPushNotice(context).notification(hint, PushPreview("Localized title", "Localized details"))
+        assertEquals(Notification.VISIBILITY_PRIVATE, notice.visibility)
+        assertEquals("Localized title", notice.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        assertEquals("Localized details", notice.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        val publicVersion = requireNotNull(notice.publicVersion)
+        assertEquals(Notification.VISIBILITY_PUBLIC, publicVersion.visibility)
+        assertEquals("Snapper updates", publicVersion.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        assertEquals("Open Snapper to view updates", publicVersion.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        assertEquals(notice.contentIntent, publicVersion.contentIntent)
+        assertTrue(notice.timeoutAfter in 1L..60_000L)
+    }
+
+    @Test fun previewBindingKeyIsPersistedAcrossInstancesAndCannotMoveToAnotherBinding() = storage { isolated, _ ->
+        val binding = UUID.randomUUID().toString()
+        val other = UUID.randomUUID().toString()
+        val key = AndroidPushPreviewKeys(isolated).create(binding)
+        assertNotNull(key)
+        assertNotEquals(key, AndroidPushPreviewKeys(isolated).create(other))
+        val cold = AndroidPushPreviewKeys(isolated)
+        assertEquals(key, cold.create(binding))
+        File(isolated.noBackupFilesDir, "push-preview-$binding").copyTo(
+            File(isolated.noBackupFilesDir, "push-preview-$other"), overwrite = true,
+        )
+        assertNull(cold.read(other))
+        cold.drop(binding)
+        assertNull(cold.read(binding))
+    }
     @Test fun corruptAtomicJournalBlocksColdInitializationWithoutReadingAnySession() = storage { isolated, _ ->
         File(isolated.noBackupFilesDir, "push-public-binding.json").writeText("{broken")
         val runtime = Runtime(); val guard = MemoryPushDeliveryGuard()
