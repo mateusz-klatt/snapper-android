@@ -60,7 +60,11 @@ private fun AccountPositions(account: VenueAccountDto) {
         Metric(R.string.average_price, position.entryPrice.display())
         val markText = position.markPrice?.let { price ->
             if (position.markSource == "futures_ticker") {
-                "${price.display()} (${stringResource(R.string.market)})"
+                val badge = listOfNotNull(
+                    stringResource(R.string.market),
+                    position.markAsOf?.displayTimestamp(),
+                ).joinToString(" · ")
+                "${price.display()} ($badge)"
             } else {
                 price.display()
             }

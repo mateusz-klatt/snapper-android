@@ -135,10 +135,10 @@ class VenueAccountsTest {
             "balance_status":"observed","position_status":"observed","valuation_status":"native_only",
             "balances":[],"open_positions":[
                 {"symbol":"ETH-USD-PERP","side":"sell","size":0.001,"entry_price":1536.1,
-                 "mark_price":null,"mark_source":null,"unrealized_pnl":-0.0012,"unrealized_funding":null,
+                 "mark_price":null,"mark_source":null,"mark_as_of":null,"unrealized_pnl":-0.0012,"unrealized_funding":null,
                  "timestamp":"2026-12-30T01:17:00Z"},
                 {"symbol":"BTC-USD-PERP","side":"buy","size":0.002,"entry_price":60000,
-                 "mark_price":60500,"mark_source":"futures_ticker","unrealized_pnl":1,"unrealized_funding":0,
+                 "mark_price":60500,"mark_source":"futures_ticker","mark_as_of":"2026-12-30T01:16:15Z","unrealized_pnl":1,"unrealized_funding":0,
                  "timestamp":"2026-12-30T01:17:00Z"}
             ],
             "reconciliation":{"effective_status":"incomplete","is_authoritative":false}}"""
@@ -147,9 +147,11 @@ class VenueAccountsTest {
         assertEquals(2, positions.size)
         assertNull(positions[0].markPrice)
         assertNull(positions[0].markSource)
+        assertNull(positions[0].markAsOf)
         assertNull(positions[0].unrealizedFunding)
         assertEquals(BigDecimal("60500"), positions[1].markPrice)
         assertEquals("futures_ticker", positions[1].markSource)
+        assertEquals("2026-12-30T01:16:15Z", positions[1].markAsOf)
     }
 
     @Test fun paperPreservesBackendFailureStatusesAndRejectsObservedAuthority() {
