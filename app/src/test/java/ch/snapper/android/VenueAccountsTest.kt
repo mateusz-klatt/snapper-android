@@ -129,6 +129,29 @@ class VenueAccountsTest {
         assertEquals("venue_decimal", balance.numericProvenance)
     }
 
+    @Test fun backendFixturePreservesNullablePositionMarkAndFundingWithSource() {
+        val payload = """{"public_id":"a","wallet_public_id":"w","exchange":"kraken_futures","mode":"live",
+            "sync_status":"observed","effective_status":"observed","is_authoritative":true,
+            "balance_status":"observed","position_status":"observed","valuation_status":"native_only",
+            "balances":[],"open_positions":[
+                {"symbol":"ETH-USD-PERP","side":"sell","size":0.001,"entry_price":1536.1,
+                 "mark_price":null,"mark_source":null,"unrealized_pnl":-0.0012,"unrealized_funding":null,
+                 "timestamp":"2026-12-30T01:17:00Z"},
+                {"symbol":"BTC-USD-PERP","side":"buy","size":0.002,"entry_price":60000,
+                 "mark_price":60500,"mark_source":"futures_ticker","unrealized_pnl":1,"unrealized_funding":0,
+                 "timestamp":"2026-12-30T01:17:00Z"}
+            ],
+            "reconciliation":{"effective_status":"incomplete","is_authoritative":false}}"""
+        val decoded = Json.decodeFromString<VenueAccountDto>(payload)
+        val positions = requireNotNull(decoded.openPositions)
+        assertEquals(2, positions.size)
+        assertNull(positions[0].markPrice)
+        assertNull(positions[0].markSource)
+        assertNull(positions[0].unrealizedFunding)
+        assertEquals(BigDecimal("60500"), positions[1].markPrice)
+        assertEquals("futures_ticker", positions[1].markSource)
+    }
+
     @Test fun paperPreservesBackendFailureStatusesAndRejectsObservedAuthority() {
         listOf("corrupt", "error", "clock_error", "stale", "unsupported", "not_applicable", "unknown").forEach { status ->
             val account = row().copy(mode = "paper", effectiveStatus = status)
