@@ -777,7 +777,7 @@ class SessionRepository private constructor(
 
     override suspend fun venueAccounts(walletPublicId: String?): List<VenueAccountDto> = featureRead("read:account_state") {
         requireSelectedWallet(walletPublicId)
-        api.venueAccounts(walletPublicId).payload
+        api.venueAccounts(walletPublicId, includeOptionalPositionMarks = true).payload
     }
 
     override suspend fun pnlSeries(query: PnlSeriesQuery): PnlSeriesDto = featureRead(READ_POSITIONS_PERMISSION) {

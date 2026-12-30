@@ -66,6 +66,7 @@ class PortfolioFeatureRepositoryTest {
         val request = server.takeRequest()
         assertEquals("/api/portfolio/accounts", request.requestUrl?.encodedPath)
         assertEquals("w1", request.requestUrl?.queryParameter("wallet_public_id"))
+        assertEquals("true", request.requestUrl?.queryParameter("include_optional_position_marks"))
     }
 
     @Test fun revokedSignalsPermissionStopsBeforeFeatureGet() = runBlocking {
