@@ -395,6 +395,8 @@
     <string name="push_title">Actualités Snapper</string>
     <string name="push_generic">Ouvrez Snapper pour consulter les actualités</string>
     <string name="push_privacy">Les notifications affichent uniquement une invitation générique. Ouvrez l’application et connectez-vous pour voir les détails autorisés. L’activation des notifications push envoie un identifiant d’installation à Google et à votre backend configuré.</string>
+    <string name="push_preview_title">Aperçu des alertes</string>
+    <string name="push_preview_privacy">Lorsque cette option est activée, les notifications sur cet appareil affichent le titre et les détails de l’alerte. Les paramètres de l’écran de verrouillage d’Android déterminent si les détails sont visibles lorsque l’appareil est verrouillé. L’activation des notifications push envoie un identifiant d’installation à Google et à votre backend configuré.</string>
     <string name="push_enable">Activer les notifications</string>
     <string name="push_disable">Désactiver les notifications</string>
     <string name="push_check">Vérifier l’état de l’inscription</string>

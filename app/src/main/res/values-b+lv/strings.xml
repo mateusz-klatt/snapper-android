@@ -395,6 +395,8 @@
     <string name="push_title">Snapper jaunumi</string>
     <string name="push_generic">Atveriet Snapper, lai skatītu jaunumus</string>
     <string name="push_privacy">Paziņojumos ir redzams tikai vispārīgs uzaicinājums. Atveriet lietotni un pierakstieties, lai skatītu jums atļauto informāciju. Iespējojot pašpiegādes paziņojumus, instalācijas identifikators tiek nosūtīts Google un jūsu konfigurētajam serverim.</string>
+    <string name="push_preview_title">Brīdinājumu priekšskatījumi</string>
+    <string name="push_preview_privacy">Kad šī opcija ir ieslēgta, paziņojumos šajā ierīcē tiek rādīts brīdinājuma virsraksts un informācija. Android bloķēšanas ekrāna iestatījumi nosaka, vai informācija ir redzama, kad ierīce ir bloķēta. Iespējojot pašpiegādes paziņojumus, instalācijas identifikators tiek nosūtīts Google un jūsu konfigurētajam serverim.</string>
     <string name="push_enable">Iespējot paziņojumus</string>
     <string name="push_disable">Atspējot paziņojumus</string>
     <string name="push_check">Pārbaudīt reģistrācijas statusu</string>

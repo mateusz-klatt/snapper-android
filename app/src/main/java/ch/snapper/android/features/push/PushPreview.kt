@@ -3,7 +3,7 @@ package ch.snapper.android.features.push
 import java.util.Base64
 import javax.crypto.Cipher
 import javax.crypto.spec.GCMParameterSpec
-import javax.crypto.spec.SecretKeySpec
+import javax.crypto.SecretKey
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 
@@ -12,13 +12,15 @@ class PushPreview(val title: String, val body: String)
 
 interface PushPreviewKeys {
     fun create(bindingId: String): String?
-    fun read(bindingId: String): ByteArray?
+    fun load(bindingId: String): SecretKey?
+    fun retain(bindingIds: Set<String>)
     fun drop(bindingId: String)
 }
 
 internal object NoPushPreviewKeys : PushPreviewKeys {
     override fun create(bindingId: String): String? = null
-    override fun read(bindingId: String): ByteArray? = null
+    override fun load(bindingId: String): SecretKey? = null
+    override fun retain(bindingIds: Set<String>) = Unit
     override fun drop(bindingId: String) = Unit
 }
 
@@ -33,18 +35,14 @@ internal object PushPreviewCodec {
     fun open(data: Map<String, String>, encoded: String, keys: PushPreviewKeys): PushPreview? = runCatching {
         if (encoded.length !in 39..4096 || !base64Url.matches(encoded)) return null
         val sealed = Base64.getUrlDecoder().decode(encoded)
+        if (Base64.getUrlEncoder().withoutPadding().encodeToString(sealed) != encoded) return null
         if (sealed.size <= NONCE_BYTES + TAG_BITS / Byte.SIZE_BITS) return null
-        val key = keys.read(data.getValue("binding_id")) ?: return null
-        val plain = try {
-            if (key.size != 32) return null
-            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
-            cipher.init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), GCMParameterSpec(TAG_BITS, sealed, 0, NONCE_BYTES))
-            val aad = aadFields.joinToString("\n") { data.getValue(it) }.encodeToByteArray()
-            cipher.updateAAD(aad)
-            cipher.doFinal(sealed, NONCE_BYTES, sealed.size - NONCE_BYTES)
-        } finally {
-            key.fill(0)
-        }
+        val key = keys.load(data.getValue("binding_id")) ?: return null
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.DECRYPT_MODE, key, GCMParameterSpec(TAG_BITS, sealed, 0, NONCE_BYTES))
+        val aad = aadFields.joinToString("\n") { data.getValue(it) }.encodeToByteArray()
+        cipher.updateAAD(aad)
+        val plain = cipher.doFinal(sealed, NONCE_BYTES, sealed.size - NONCE_BYTES)
         try {
             Json.decodeFromString<PushPreview>(plain.decodeToString(throwOnInvalidSequence = true))
         } finally {

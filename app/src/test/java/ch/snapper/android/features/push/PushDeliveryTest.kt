@@ -4,6 +4,11 @@ import ch.snapper.android.data.PushRegistration
 import org.junit.Assert.*
 import org.junit.Test
 import java.time.Instant
+import java.util.Base64
+import javax.crypto.Cipher
+import javax.crypto.SecretKey
+import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.SecretKeySpec
 
 class PushDeliveryTest {
     private val bindingId = "00000000-0000-4000-8000-000000000005"
@@ -18,11 +23,30 @@ class PushDeliveryTest {
         "preview" to "AAECAwQFBgcICQoLPCCicrGJpzm3Y83n1IodA-qzp06CHj4QUR2K8nwHZZAtMsyTy7gwolb0DS475UkCzmtAyA-EgafGR49H2a5g6tf5ae1Iu6KO",
     )
 
-    private class PreviewKeys(private val bindingId: String, private val available: Boolean = true) : PushPreviewKeys {
+    private class PreviewKeys(
+        private val bindingId: String,
+        private val available: Boolean = true,
+        private val key: SecretKey = fixtureKey,
+    ) : PushPreviewKeys {
         var dropped = false
         override fun create(bindingId: String): String? = error("Delivery must not provision keys")
-        override fun read(bindingId: String): ByteArray? = if (available && !dropped && bindingId == this.bindingId) ByteArray(32) { it.toByte() } else null
+        override fun load(bindingId: String): SecretKey? = key.takeIf { available && !dropped && bindingId == this.bindingId }
+        override fun retain(bindingIds: Set<String>) { if (bindingId !in bindingIds) drop(bindingId) }
         override fun drop(bindingId: String) { if (bindingId == this.bindingId) dropped = true }
+    }
+
+    private fun seal(wire: Map<String, String>, plaintext: ByteArray): String {
+        val nonce = ByteArray(12) { it.toByte() }
+        val aad = listOf("type", "schema_version", "configuration_id", "binding_id", "registration_public_id", "alert_public_id", "expires_at")
+            .joinToString("\n", transform = wire::getValue)
+        val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+        cipher.init(Cipher.ENCRYPT_MODE, fixtureKey, GCMParameterSpec(128, nonce))
+        cipher.updateAAD(aad.encodeToByteArray())
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(nonce + cipher.doFinal(plaintext))
+    }
+
+    private companion object {
+        val fixtureKey = SecretKeySpec(ByteArray(32) { it.toByte() }, "AES")
     }
 
     private class PreviewNotices : PushNotice {
@@ -50,18 +74,34 @@ class PushDeliveryTest {
 
     @Test fun badAuthenticationUnsupportedSizeMissingKeyAndNoOptInKeepGenericDelivery() {
         val payload = previewPayload()
-        data class Case(val wire: Map<String, String>, val subscribed: Boolean = true, val key: Boolean = true)
+        data class Case(
+            val wire: Map<String, String>, val subscribed: Boolean = true, val key: Boolean = true,
+            val secret: SecretKey = fixtureKey,
+        )
+        val sealed = Base64.getUrlDecoder().decode(payload.getValue("preview"))
+        fun withPreview(bytes: ByteArray) = payload + ("preview" to Base64.getUrlEncoder().withoutPadding().encodeToString(bytes))
+        val modified = sealed.clone().apply { this[lastIndex] = (last().toInt() xor 1).toByte() }
         val cases = listOf(
             Case(payload + ("alert_public_id" to "00000000-0000-4000-8000-000000000006")),
-            Case(payload + ("expires_at" to "1970-01-01T00:00:03Z")),
+            Case(payload + ("expires_at" to "1970-01-01T00:00:02.000Z")),
             Case(payload + ("preview" to "z".repeat(4097))),
+            Case(payload + ("preview" to "")),
+            Case(payload + ("preview" to payload.getValue("preview") + "=")),
+            Case(payload - "preview"),
+            Case(payload + ("schema_version" to "3") + ("future_field" to "ignored")),
+            Case(payload + ("unrecognized" to "ignored")),
+            Case(withPreview(modified)),
+            Case(withPreview(sealed.dropLast(1).toByteArray())),
+            Case(payload + ("preview" to seal(payload, """{"title_loc_key":"unknown","body_loc_key":"unknown"}""".encodeToByteArray()))),
+            Case(payload + ("preview" to seal(payload, byteArrayOf(0xc0.toByte())))),
             Case(payload, key = false),
+            Case(payload, secret = SecretKeySpec(ByteArray(32), "AES")),
             Case(payload, subscribed = false),
         )
         cases.forEach { case ->
             val store = MemoryPushStore().apply { accepted = accepted().copy(previewSubscribed = case.subscribed) }
             val notices = PreviewNotices()
-            val delivery = PushDelivery(store, notices, previewKeys = PreviewKeys(bindingId, case.key)) { 1000 }
+            val delivery = PushDelivery(store, notices, previewKeys = PreviewKeys(bindingId, case.key, case.secret)) { 1000 }
             delivery.receive(case.wire, "123")
             assertEquals(case.wire["alert_public_id"], notices.generic.single().alertId)
             assertTrue(notices.privatePreviews.isEmpty())
@@ -84,30 +124,60 @@ class PushDeliveryTest {
         assertTrue(notices.privatePreviews.isEmpty())
     }
 
-    @Test fun optOutWithAnUndeletableKeyInvalidatesTheBinding() {
+    @Test fun coldProcessHonorsOptOutEvenWhenKeyDeletionFailed() {
         val store = MemoryPushStore().apply { accepted = accepted().copy(previewSubscribed = true) }
         val keys = object : PushPreviewKeys by PreviewKeys(bindingId) {
             override fun drop(bindingId: String) = error("Storage unavailable")
+            override fun retain(bindingIds: Set<String>) = error("Storage unavailable")
         }
         val notices = PreviewNotices()
         val guard = MemoryPushDeliveryGuard()
         val delivery = PushDelivery(store, notices, guard, keys) { 1000 }
         delivery.dropPreviewKey(bindingId)
-        delivery.receive(previewPayload(), "123")
-        assertNull(delivery.binding())
-        assertNull(store.accepted)
-        assertTrue(guard.blocked())
+        PushDelivery(store, notices, guard, keys) { 1000 }.receive(previewPayload(), "123")
+        assertTrue(requireNotNull(store.accepted).previewSuppressed)
+        assertFalse(guard.blocked())
+        assertEquals(ALERT_ID, notices.generic.single().alertId)
         assertEquals(1, notices.cancelled)
         assertTrue(notices.privatePreviews.isEmpty())
+    }
+
+    @Test fun keystoreAndPreviewRenderingFailuresStillShowTheGenericHint() {
+        val keys = object : PushPreviewKeys by PreviewKeys(bindingId) {
+            override fun load(bindingId: String): SecretKey? = error("Unavailable key")
+        }
+        val notices = PreviewNotices()
+        val brokenRenderer = object : PushNotice by notices {
+            override fun showPreview(hint: PushHint, preview: PushPreview) = error("Unable to render preview")
+        }
+        listOf(keys to notices, PreviewKeys(bindingId) to brokenRenderer).forEach { (keyStore, notice) ->
+            val store = MemoryPushStore().apply { accepted = accepted().copy(previewSubscribed = true) }
+            val delivery = PushDelivery(store, notice, previewKeys = keyStore) { 1000 }
+            delivery.receive(previewPayload(), "123")
+            assertNotNull(delivery.binding())
+            assertEquals(PushHint.parse(payload(), 1000), notices.generic.last())
+        }
+        assertEquals(2, notices.generic.size)
+        assertTrue(notices.privatePreviews.isEmpty())
+    }
+
+    @Test fun aNewInstallRejectsOldPushesAndRetiresKeysEvenIfAliasesSurvived() {
+        val keys = PreviewKeys(bindingId)
+        val notice = PreviewNotices()
+        val delivery = PushDelivery(MemoryPushStore(), notice, previewKeys = keys) { 1000 }
+        delivery.receive(previewPayload(), "123")
+        assertTrue(keys.dropped)
+        assertTrue(notice.generic.isEmpty())
+        assertTrue(notice.privatePreviews.isEmpty())
     }
 
     @Test fun aHintThatExpiresDuringKeyAccessDoesNotPostPrivateOrGenericText() {
         val store = MemoryPushStore().apply { accepted = accepted().copy(previewSubscribed = true) }
         var clock = 1000L
         val keys = object : PushPreviewKeys by PreviewKeys(bindingId) {
-            override fun read(bindingId: String): ByteArray {
+            override fun load(bindingId: String): SecretKey {
                 clock = 2000L
-                return ByteArray(32) { it.toByte() }
+                return fixtureKey
             }
         }
         val notices = PreviewNotices()
@@ -188,7 +258,7 @@ class PushDeliveryTest {
     @Test fun malformedExpiredWrongProjectAndExtraContentAreRejected() {
         val store = MemoryPushStore(); val notice = FakeNotice(); val delivery = PushDelivery(store, notice) { 1000 }
         delivery.accept(accepted())
-        val rejected = listOf(payload() + ("schema_version" to "2"), payload() + ("expires_at" to "bad"),
+        val rejected = listOf(payload() + ("expires_at" to "bad"),
             payload() + ("expires_at" to Instant.ofEpochMilli(1000).toString()),
             payload() + ("expires_at" to Instant.ofEpochMilli(90_000_000).toString()), payload() + ("alert_public_id" to "not-an-id"),
             payload() + ("body" to "Never render this private content"), payload() - "type", payload() + ("binding_id" to ALERT_ID))

@@ -136,12 +136,12 @@ class PushSettingsContentTest : ComposeUiTest() {
         compose.onNodeWithTag("push.preview").assertDoesNotExist()
         compose.onNodeWithTag("push.privacy").assertTextEquals(context.getString(ch.snapper.android.R.string.push_privacy))
         compose.runOnIdle { state.value = state.value.copy(previewSupported = true) }
-        compose.onNodeWithTag("push.preview").performClick()
+        compose.onNodeWithTag("push.preview").assertIsOff().performClick()
         compose.runOnIdle {
             assertEquals(listOf(true), choices)
             state.value = state.value.copy(previewEnabled = true, previewSupported = false)
         }
-        compose.onNodeWithTag("push.preview").performClick()
+        compose.onNodeWithTag("push.preview").assertIsOn().performClick()
         compose.runOnIdle { assertEquals(listOf(true, false), choices) }
     }
 

@@ -58,7 +58,18 @@ private fun AccountPositions(account: VenueAccountDto) {
         Text("${position.symbol} · ${tradeSideLabel(position.side)}")
         Metric(R.string.size, position.size.display())
         Metric(R.string.average_price, position.entryPrice.display())
-        Metric(R.string.mark_price, position.markPrice.display())
+        val markText = position.markPrice?.let { price ->
+            if (position.markSource == "futures_ticker") {
+                val badge = listOfNotNull(
+                    stringResource(R.string.market),
+                    position.markAsOf?.displayTimestamp(),
+                ).joinToString(" · ")
+                "${price.display()} ($badge)"
+            } else {
+                price.display()
+            }
+        } ?: stringResource(R.string.positions_timeline_incompleteness_reasons_mark_unavailable)
+        Metric(R.string.mark_price, markText)
         FinancialMetric(R.string.pnl, position.unrealizedPnl)
         FinancialMetric(R.string.venue_accounts_funding, position.unrealizedFunding)
     }

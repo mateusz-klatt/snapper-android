@@ -153,14 +153,10 @@ class AndroidPushPlatform internal constructor(
     private val previewKeys: PushPreviewKeys = NoPushPreviewKeys,
 ) : PushPlatform {
     constructor(context: Context) : this(AndroidPushStore(context), AndroidPushNotice(context),
-        AndroidPushDeliveryGuard(context), ReleasedFirebaseRuntime(context), AndroidPushPreviewKeys(context))
+        AndroidPushDeliveryGuard(context), ReleasedFirebaseRuntime(context), AndroidPushPreviewKeys())
     override val delivery = PushDelivery(store, notice, guard, previewKeys)
     override fun createPreviewKey(bindingId: String): String? = previewKeys.create(bindingId)
-    override fun hasPreviewKey(bindingId: String): Boolean {
-        val key = previewKeys.read(bindingId) ?: return false
-        key.fill(0)
-        return true
-    }
+    override fun hasPreviewKey(bindingId: String): Boolean = previewKeys.load(bindingId) != null
     override fun dropPreviewKey(bindingId: String) = delivery.dropPreviewKey(bindingId)
     override val installationId: String get() = store.installationId
     private var configured: PushConfiguration? = null

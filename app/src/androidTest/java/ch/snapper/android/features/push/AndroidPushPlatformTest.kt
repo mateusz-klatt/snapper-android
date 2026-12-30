@@ -21,7 +21,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import com.google.firebase.FirebaseApp
 import java.io.File
+import java.util.Base64
 import java.util.UUID
+import javax.crypto.Cipher
+import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.SecretKeySpec
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
@@ -110,21 +114,40 @@ class AndroidPushPlatformTest {
         assertTrue(notice.timeoutAfter in 1L..60_000L)
     }
 
-    @Test fun previewBindingKeyIsPersistedAcrossInstancesAndCannotMoveToAnotherBinding() = storage { isolated, _ ->
+    @Test fun previewBindingKeyStaysInKeystoreAcrossInstancesAndCanBeDeleted() {
         val binding = UUID.randomUUID().toString()
         val other = UUID.randomUUID().toString()
-        val key = AndroidPushPreviewKeys(isolated).create(binding)
-        assertNotNull(key)
-        assertNotEquals(key, AndroidPushPreviewKeys(isolated).create(other))
-        val cold = AndroidPushPreviewKeys(isolated)
-        assertEquals(key, cold.create(binding))
-        File(isolated.noBackupFilesDir, "push-preview-$binding").copyTo(
-            File(isolated.noBackupFilesDir, "push-preview-$other"), overwrite = true,
-        )
-        assertNull(cold.read(other))
-        cold.drop(binding)
-        assertNull(cold.read(binding))
+        val keys = AndroidPushPreviewKeys()
+        try {
+            val encoded = keys.create(binding)
+            assertNotEquals(encoded, keys.create(other))
+            val provisioned = Base64.getUrlDecoder().decode(encoded)
+            val nonce = ByteArray(12)
+            val gcm = GCMParameterSpec(128, nonce)
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(provisioned, "AES"), gcm)
+            val plain = "Localized title".encodeToByteArray()
+            val encrypted = cipher.doFinal(plain)
+            provisioned.fill(0)
+
+            val cold = AndroidPushPreviewKeys()
+            val handle = requireNotNull(cold.load(binding))
+            assertNull(handle.encoded)
+            val decrypt = Cipher.getInstance("AES/GCM/NoPadding")
+            decrypt.init(Cipher.DECRYPT_MODE, handle, gcm)
+            assertArrayEquals(plain, decrypt.doFinal(encrypted))
+            val different = Cipher.getInstance("AES/GCM/NoPadding")
+            different.init(Cipher.DECRYPT_MODE, requireNotNull(cold.load(other)), gcm)
+            assertTrue(runCatching { different.doFinal(encrypted) }.isFailure)
+            cold.drop(binding)
+            assertNull(cold.load(binding))
+            assertNotNull(cold.load(other))
+        } finally {
+            keys.drop(binding)
+            keys.drop(other)
+        }
     }
+
     @Test fun corruptAtomicJournalBlocksColdInitializationWithoutReadingAnySession() = storage { isolated, _ ->
         File(isolated.noBackupFilesDir, "push-public-binding.json").writeText("{broken")
         val runtime = Runtime(); val guard = MemoryPushDeliveryGuard()

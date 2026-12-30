@@ -5,6 +5,8 @@ import java.security.MessageDigest
 import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
@@ -116,7 +118,7 @@ class PushController(
         }
     }
     val actions = PushActions(
-        ::refresh, ::enable, ::disable, ::reconcile,
+        ::refresh, ::enable, { disable() }, ::reconcile,
         alertRouted = ::alertRouted,
         savePreference = ::savePreference,
         removePreference = ::removePreference,
@@ -162,7 +164,12 @@ class PushController(
 
     fun synchronizeDeliveryOwner() {
         val owner = binding()
-        if (owner == null) invalidate() else verifyDeliveryOwner(owner)
+        if (owner == null) {
+            invalidate()
+        } else {
+            verifyDeliveryOwner(owner)
+            if (!busy && platform.delivery.binding() == null) retryPreviewCleanup(owner)
+        }
     }
 
     private fun verifyDeliveryOwner(owner: PushBinding) {
@@ -231,11 +238,16 @@ class PushController(
         if (!current(owner, request)) return
         val active = platform.delivery.binding()
         if (active != null && recoverPreviewReplacement(owner, active, inventory)) return
+        val confirmed = active?.registration?.bindingId
+        if (confirmed != null && platform.delivery.pendingRegistrations().any { it.command.bindingId == confirmed }) {
+            platform.delivery.resolved(confirmed)
+        }
         if (active != null && inventory.none { it == active.registration }) platform.delivery.invalidate()
         mutable.value = state.value.copy(inventory = inventory, status = if (platform.delivery.binding() != null) PushStatus.ACCEPTED else PushStatus.READY)
         val accepted = platform.delivery.binding()
         updatePreviewState(accepted)
         if (accepted == null) {
+            retryPreviewCleanup(owner)
             mutable.value = state.value.copy(preferences = emptyList(), preferenceDeviceId = null)
             return
         }
@@ -271,7 +283,8 @@ class PushController(
 
     private fun updatePreviewState(accepted: AcceptedPushBinding?) {
         val subscribed = accepted?.previewSubscribed == true
-        val enabled = subscribed && runCatching { platform.hasPreviewKey(requireNotNull(accepted).registration.bindingId) }.getOrDefault(false)
+        val enabled = accepted != null && subscribed && !accepted.previewSuppressed &&
+            runCatching { platform.hasPreviewKey(accepted.registration.bindingId) }.getOrDefault(false)
         mutable.value = state.value.copy(previewEnabled = enabled, previewRetirementPending = subscribed && !enabled)
     }
 
@@ -374,7 +387,7 @@ class PushController(
         listOf(config.configurationId, config.projectId, config.applicationId, config.apiKey, config.messagingSenderId).all { it.isNotBlank() && it.length <= 256 }
 
     fun enable() {
-        if (busy || cleanupsInFlight > 0 || intent != null) return
+        if (busy || cleanupsInFlight > 0 || previewCleanup?.isActive == true || intent != null) return
         if (platform.delivery.binding()?.previewSubscribed == true) return
         val owner = binding() ?: return
         val config = state.value.configuration ?: return
@@ -402,32 +415,28 @@ class PushController(
         mutable.value = state.value.copy(status = PushStatus.REGISTERING, previewChangeFailed = false)
         scope.launch {
             try {
-                if (previous != null) {
-                    if (!currentDevice(owner, request, previous)) return@launch
-                    if (!preparePreviewChange(owner, request, previous, preview)) return@launch
+                var prior = previous
+                if (prior != null) {
+                    if (!currentDevice(owner, request, prior)) return@launch
+                    if (preview) {
+                        if (!confirmPreviewCapability(owner, request, prior)) return@launch
+                    } else {
+                        platform.dropPreviewKey(prior.registration.bindingId)
+                        prior = platform.delivery.binding()
+                        updatePreviewState(prior)
+                        if (prior == null) throw PushRejectedException()
+                    }
                 }
-                register(owner, request, config, previous, preview)
+                register(owner, request, config, prior, preview)
             } catch (error: Exception) {
                 registrationFailed(owner, request, error, previous)
             } finally { finishRequest() }
         }
     }
 
-    private suspend fun preparePreviewChange(
-        owner: PushBinding, request: Long, previous: AcceptedPushBinding, preview: Boolean,
+    private suspend fun confirmPreviewCapability(
+        owner: PushBinding, request: Long, previous: AcceptedPushBinding,
     ): Boolean {
-        if (!preview) {
-            try {
-                platform.dropPreviewKey(previous.registration.bindingId)
-                check(!platform.hasPreviewKey(previous.registration.bindingId))
-            } catch (error: Exception) {
-                platform.delivery.invalidate()
-                throw error
-            } finally {
-                if (current(owner, request)) updatePreviewState(platform.delivery.binding())
-            }
-            return true
-        }
         val info = owner.client.pushConfiguration()
         if (!currentDevice(owner, request, previous)) return false
         if (info.previewSupported && info.configuration == previous.configuration && info.availability == "configured") return true
@@ -443,7 +452,8 @@ class PushController(
             else -> if (intent != null) PushStatus.UNCERTAIN else PushStatus.REJECTED
         }
         val active = platform.delivery.binding()
-        val keptPrior = previous != null && previous == active && status == PushStatus.REJECTED
+        val keptPrior = previous != null && previous.registration.bindingId == active?.registration?.bindingId &&
+            status == PushStatus.REJECTED
         updatePreviewState(active)
         mutable.value = state.value.copy(
             status = if (keptPrior) PushStatus.ACCEPTED else status,
@@ -463,7 +473,7 @@ class PushController(
     }
 
     private fun discardPreviewKey(captured: Intent) {
-        if (captured.previewSubscribed) runCatching { platform.dropPreviewKey(captured.command.bindingId) }
+        if (captured.previewSubscribed) platform.dropPreviewKey(captured.command.bindingId)
     }
 
     private suspend fun register(
@@ -575,30 +585,60 @@ class PushController(
         }
     }
 
-    fun disable() {
+    fun disable(): Job {
         val owner = binding()
         val lease = platform.lease
+        val backendAttempt = CompletableDeferred<Unit>()
         invalidate()
         val request = revision
         cleanupsInFlight++
         mutable.value = state.value.copy(status = PushStatus.CLEANUP_PENDING)
         scope.launch {
             try {
-                val backendCleaned = runCatching { if (owner != null) cleanupBackend(owner) }.isSuccess
+                val backendCleaned = try {
+                    runCatching { if (owner != null) cleanupBackend(owner) }.isSuccess
+                } finally {
+                    backendAttempt.complete(Unit)
+                }
                 val sdkCleaned = sdkMutex.withLock { runCatching { platform.unregister(lease) }.isSuccess }
                 if (request == revision) {
                     val pending = runCatching { platform.delivery.pendingCleanup().isNotEmpty() || platform.delivery.pendingRegistrations().isNotEmpty() }.getOrDefault(true)
                     mutable.value = state.value.copy(status = if (!sdkCleaned || !backendCleaned || pending) PushStatus.CLEANUP_PENDING else PushStatus.OFF)
                 }
             } finally { cleanupsInFlight-- }
+        }.invokeOnCompletion { backendAttempt.complete(Unit) }
+        return backendAttempt
+    }
+
+    private var previewCleanup: Job? = null
+
+    private fun retryPreviewCleanup(owner: PushBinding) {
+        if (previewCleanup?.isActive == true || !hasRetiredPreview(owner.identity)) return
+        previewCleanup = scope.launch {
+            try {
+                cleanupBackend(owner, previewsOnly = true)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                // Retry from the durable cleanup journal on the next authenticated refresh.
+            }
         }
     }
 
-    private suspend fun cleanupBackend(owner: PushBinding) {
+    private fun hasRetiredPreview(identity: PushIdentity): Boolean = runCatching {
+        platform.delivery.pendingCleanup().any {
+            it.previewSubscribed && it.backend == identity.backend && it.registration.userPublicId == identity.actor.publicId
+        } || platform.delivery.pendingRegistrations().any {
+            it.previewSubscribed && it.backend == identity.backend && it.command.expectedUserPublicId == identity.actor.publicId
+        }
+    }.getOrDefault(false)
+
+    private suspend fun cleanupBackend(owner: PushBinding, previewsOnly: Boolean = false) {
         val identity = owner.identity
         val digests = setOf(identity.scopeDigest(), identity.legacyScopeDigest())
         val pending = platform.delivery.pendingRegistrations().filter {
-            it.backend == identity.backend && it.scopeDigest in digests && it.command.expectedUserPublicId == identity.actor.publicId
+            it.backend == identity.backend && it.command.expectedUserPublicId == identity.actor.publicId &&
+                (it.previewSubscribed || !previewsOnly && it.scopeDigest in digests)
         }
         if (pending.isNotEmpty()) {
             val inventory = owner.client.pushInventory()
@@ -613,7 +653,8 @@ class PushController(
         }
 
         val cleanup = platform.delivery.pendingCleanup().filter {
-            it.backend == identity.backend && it.scopeDigest in digests && it.registration.userPublicId == identity.actor.publicId
+            it.backend == identity.backend && it.registration.userPublicId == identity.actor.publicId &&
+                (it.previewSubscribed || !previewsOnly && it.scopeDigest in digests)
         }
         cleanup.forEach { old ->
             try {

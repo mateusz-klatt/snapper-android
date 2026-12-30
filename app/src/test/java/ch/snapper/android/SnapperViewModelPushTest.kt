@@ -288,6 +288,43 @@ class SnapperViewModelPushTest {
         } finally { gate.complete(Unit); store.clear(); Dispatchers.resetMain() }
     }
 
+    @Test fun logoutClearsPreviewImmediatelyAndAttemptsRevocationBeforeClosingTheSession() = runTest {
+        Dispatchers.setMain(StandardTestDispatcher(testScheduler))
+        val store = ViewModelStore()
+        val gate = CompletableDeferred<Unit>()
+        try {
+            val client = PushSession()
+            val platform = FakePlatform()
+            val model = SnapperViewModel(PushSettings(), { client }, ORIGIN, false, platform)
+            store.put("vm", model)
+            advanceUntilIdle()
+            accept(platform, client.profile)
+            val binding = requireNotNull(platform.delivery.binding()).copy(previewSubscribed = true)
+            platform.delivery.accept(binding)
+            platform.createPreviewKey(binding.registration.bindingId)
+            client.push.rows = listOf(binding.registration)
+            client.push.revokeGate = gate
+
+            model.logout()
+            runCurrent()
+
+            assertNull(model.state.value.user)
+            assertNotNull(client.user.value)
+            assertNull(platform.store.accepted)
+            assertTrue(platform.previewBindings.isEmpty())
+
+            gate.complete(Unit)
+            advanceUntilIdle()
+
+            assertTrue(client.push.rows.isEmpty())
+            assertNull(client.user.value)
+        } finally {
+            gate.complete(Unit)
+            store.clear()
+            Dispatchers.resetMain()
+        }
+    }
+
     @Test fun wrongBackendBindingAndMissingReadPermissionNeverReadPrivateDetail() = runTest {
         Dispatchers.setMain(StandardTestDispatcher(testScheduler)); val store = ViewModelStore()
         try {

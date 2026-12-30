@@ -27,9 +27,11 @@ data class VenueBalanceDto(
 data class VenuePositionDto(
     val symbol: String, val side: String, val size: BigDecimal,
     @SerialName("entry_price") val entryPrice: BigDecimal,
-    @SerialName("mark_price") val markPrice: BigDecimal,
+    @SerialName("mark_price") val markPrice: BigDecimal? = null,
+    @SerialName("mark_source") val markSource: String? = null,
+    @SerialName("mark_as_of") val markAsOf: String? = null,
     @SerialName("unrealized_pnl") val unrealizedPnl: BigDecimal,
-    @SerialName("unrealized_funding") val unrealizedFunding: BigDecimal,
+    @SerialName("unrealized_funding") val unrealizedFunding: BigDecimal? = null,
     val timestamp: String,
 )
 

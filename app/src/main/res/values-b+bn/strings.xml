@@ -395,6 +395,8 @@
     <string name="push_title">Snapper আপডেট</string>
     <string name="push_generic">আপডেট দেখতে Snapper খুলুন</string>
     <string name="push_privacy">বিজ্ঞপ্তিতে শুধু একটি সাধারণ আমন্ত্রণ দেখানো হয়। অনুমোদিত বিস্তারিত দেখতে অ্যাপ খুলে সাইন ইন করুন। পুশ বিজ্ঞপ্তি চালু করলে একটি ইনস্টলেশন শনাক্তকারী Google এবং আপনার কনফিগার করা ব্যাকএন্ডে পাঠানো হয়।</string>
+    <string name="push_preview_title">সতর্কতার পূর্বরূপ</string>
+    <string name="push_preview_privacy">চালু করলে এই ডিভাইসের বিজ্ঞপ্তিতে সতর্কতার শিরোনাম ও বিবরণ দেখা যায়। ডিভাইস লক থাকা অবস্থায় বিবরণ দেখা যাবে কি না, তা অ্যান্ড্রয়েডের লক স্ক্রিন সেটিংস নির্ধারণ করে। পুশ বিজ্ঞপ্তি চালু করলে একটি ইনস্টলেশন শনাক্তকারী Google এবং আপনার কনফিগার করা ব্যাকএন্ডে পাঠানো হয়।</string>
     <string name="push_enable">বিজ্ঞপ্তি চালু করুন</string>
     <string name="push_disable">বিজ্ঞপ্তি বন্ধ করুন</string>
     <string name="push_check">নিবন্ধনের অবস্থা দেখুন</string>

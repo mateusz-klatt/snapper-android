@@ -395,6 +395,8 @@
     <string name="push_title">Cập nhật Snapper</string>
     <string name="push_generic">Mở Snapper để xem cập nhật</string>
     <string name="push_privacy">Thông báo chỉ hiển thị lời mời chung. Mở ứng dụng và đăng nhập để xem chi tiết được phép truy cập. Bật thông báo đẩy sẽ gửi mã định danh bản cài đặt đến Google và backend đã cấu hình.</string>
+    <string name="push_preview_title">Bản xem trước cảnh báo</string>
+    <string name="push_preview_privacy">Khi bật, thông báo trên thiết bị này sẽ hiển thị tiêu đề và chi tiết của cảnh báo. Cài đặt màn hình khóa của Android quyết định chi tiết có hiển thị khi thiết bị bị khóa hay không. Bật thông báo đẩy sẽ gửi mã định danh bản cài đặt đến Google và backend đã cấu hình.</string>
     <string name="push_enable">Bật thông báo</string>
     <string name="push_disable">Tắt thông báo</string>
     <string name="push_check">Kiểm tra trạng thái đăng ký</string>

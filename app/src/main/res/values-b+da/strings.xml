@@ -395,6 +395,8 @@
     <string name="push_title">Snapper-opdateringer</string>
     <string name="push_generic">Åbn Snapper for at se opdateringer</string>
     <string name="push_privacy">Notifikationer viser kun en generel invitation. Åbn appen, og log ind for at se de oplysninger, du har adgang til. Aktivering af push sender et installations-id til Google og din konfigurerede backend.</string>
+    <string name="push_preview_title">Forhåndsvisning af advarsler</string>
+    <string name="push_preview_privacy">Når funktionen er slået til, viser notifikationer på denne enhed advarslens titel og detaljer. Androids låseskærmsindstillinger styrer, om detaljerne vises, når enheden er låst. Aktivering af push sender et installations-id til Google og din konfigurerede backend.</string>
     <string name="push_enable">Aktivér notifikationer</string>
     <string name="push_disable">Deaktivér notifikationer</string>
     <string name="push_check">Kontrollér registreringsstatus</string>

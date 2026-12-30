@@ -395,6 +395,8 @@
     <string name="push_title">Pembaruan Snapper</string>
     <string name="push_generic">Buka Snapper untuk melihat pembaruan</string>
     <string name="push_privacy">Notifikasi hanya menampilkan ajakan umum. Buka aplikasi dan masuk untuk melihat detail yang diizinkan. Mengaktifkan push mengirim pengenal instalasi ke Google dan backend yang Anda konfigurasi.</string>
+    <string name="push_preview_title">Pratinjau peringatan</string>
+    <string name="push_preview_privacy">Jika diaktifkan, notifikasi di perangkat ini menampilkan judul dan detail peringatan. Setelan layar kunci Android menentukan apakah detail ditampilkan saat perangkat terkunci. Mengaktifkan push mengirim pengenal instalasi ke Google dan backend yang Anda konfigurasi.</string>
     <string name="push_enable">Aktifkan notifikasi</string>
     <string name="push_disable">Nonaktifkan notifikasi</string>
     <string name="push_check">Periksa status pendaftaran</string>

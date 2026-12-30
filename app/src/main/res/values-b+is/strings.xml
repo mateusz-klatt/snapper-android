@@ -395,6 +395,8 @@
     <string name="push_title">Snapper-uppfærslur</string>
     <string name="push_generic">Opnaðu Snapper til að sjá uppfærslur</string>
     <string name="push_privacy">Tilkynningar sýna aðeins almennt boð. Opnaðu appið og skráðu þig inn til að sjá upplýsingar sem þú hefur heimild fyrir. Virkjun ýtitilkynninga sendir auðkenni uppsetningar til Google og stillta bakendans þíns.</string>
+    <string name="push_preview_title">Forskoðun viðvarana</string>
+    <string name="push_preview_privacy">Þegar kveikt er á þessu sýna tilkynningar í tækinu heiti og upplýsingar viðvörunarinnar. Stillingar lásskjás Android ráða því hvort upplýsingarnar birtast þegar tækið er læst. Virkjun ýtitilkynninga sendir auðkenni uppsetningar til Google og stillta bakendans þíns.</string>
     <string name="push_enable">Virkja tilkynningar</string>
     <string name="push_disable">Óvirkja tilkynningar</string>
     <string name="push_check">Athuga skráningarstöðu</string>

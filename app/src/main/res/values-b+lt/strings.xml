@@ -395,6 +395,8 @@
     <string name="push_title">Snapper naujienos</string>
     <string name="push_generic">Atidarykite Snapper, kad peržiūrėtumėte naujienas</string>
     <string name="push_privacy">Pranešimuose rodomas tik bendras kvietimas. Atidarykite programą ir prisijunkite, kad peržiūrėtumėte jums prieinamą informaciją. Įjungus tiesioginius pranešimus, diegimo identifikatorius siunčiamas Google ir jūsų sukonfigūruotam serveriui.</string>
+    <string name="push_preview_title">Įspėjimų peržiūros</string>
+    <string name="push_preview_privacy">Įjungus šią parinktį, šio įrenginio pranešimuose rodoma įspėjimo antraštė ir informacija. Android užrakinimo ekrano nustatymai lemia, ar informacija rodoma, kai įrenginys užrakintas. Įjungus tiesioginius pranešimus, diegimo identifikatorius siunčiamas Google ir jūsų sukonfigūruotam serveriui.</string>
     <string name="push_enable">Įjungti pranešimus</string>
     <string name="push_disable">Išjungti pranešimus</string>
     <string name="push_check">Patikrinti registracijos būseną</string>

@@ -395,6 +395,8 @@
     <string name="push_title">به‌روزرسانی‌های Snapper</string>
     <string name="push_generic">برای مشاهدهٔ به‌روزرسانی‌ها Snapper را باز کنید</string>
     <string name="push_privacy">اعلان‌ها فقط دعوتی عمومی نشان می‌دهند. برای مشاهدهٔ جزئیات مجاز، برنامه را باز کنید و وارد شوید. فعال کردن اعلان فشاری، شناسهٔ نصب را به Google و بک‌اند پیکربندی‌شدهٔ شما ارسال می‌کند.</string>
+    <string name="push_preview_title">پیش‌نمایش هشدارها</string>
+    <string name="push_preview_privacy">با فعال کردن این گزینه، اعلان‌های این دستگاه عنوان و جزئیات هشدار را نشان می‌دهند. تنظیمات صفحهٔ قفل اندروید تعیین می‌کند که جزئیات هنگام قفل بودن دستگاه نمایش داده شوند یا نه. فعال کردن اعلان فشاری، شناسهٔ نصب را به Google و بک‌اند پیکربندی‌شدهٔ شما ارسال می‌کند.</string>
     <string name="push_enable">فعال کردن اعلان‌ها</string>
     <string name="push_disable">غیرفعال کردن اعلان‌ها</string>
     <string name="push_check">بررسی وضعیت ثبت</string>

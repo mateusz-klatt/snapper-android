@@ -395,6 +395,8 @@
     <string name="push_title">Përditësime nga Snapper</string>
     <string name="push_generic">Hap Snapper për të parë përditësimet</string>
     <string name="push_privacy">Njoftimet shfaqin vetëm një ftesë të përgjithshme. Hap aplikacionin dhe identifikohu për të parë detajet e autorizuara. Aktivizimi i njoftimeve push dërgon një identifikues të instalimit te Google dhe te backend-i i konfiguruar.</string>
+    <string name="push_preview_title">Parapamje të sinjalizimeve</string>
+    <string name="push_preview_privacy">Kur aktivizohet, njoftimet në këtë pajisje shfaqin titullin dhe hollësitë e sinjalizimit. Cilësimet e ekranit të kyçjes së Android përcaktojnë nëse hollësitë shfaqen kur pajisja është e kyçur. Aktivizimi i njoftimeve push dërgon një identifikues të instalimit te Google dhe te backend-i i konfiguruar.</string>
     <string name="push_enable">Aktivizo njoftimet</string>
     <string name="push_disable">Çaktivizo njoftimet</string>
     <string name="push_check">Kontrollo gjendjen e regjistrimit</string>

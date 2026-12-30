@@ -395,6 +395,8 @@
     <string name="push_title">Nuashonruithe Snapper</string>
     <string name="push_generic">Oscail Snapper chun nuashonruithe a fheiceáil</string>
     <string name="push_privacy">Ní thaispeánann fógraí ach cuireadh ginearálta. Oscail an aip agus sínigh isteach chun na sonraí ceadaithe a fheiceáil. Nuair a chumasaítear fógraí brú, seoltar aitheantóir suiteála chuig Google agus chuig do backend cumraithe.</string>
+    <string name="push_preview_title">Réamhamhairc foláireamh</string>
+    <string name="push_preview_privacy">Nuair atá an rogha seo cumasaithe, taispeánann fógraí ar an ngléas seo teideal agus sonraí an fholáirimh. Socraíonn socruithe scáileán glasála Android an dtaispeántar na sonraí agus an gléas faoi ghlas. Nuair a chumasaítear fógraí brú, seoltar aitheantóir suiteála chuig Google agus chuig do backend cumraithe.</string>
     <string name="push_enable">Cumasaigh fógraí</string>
     <string name="push_disable">Díchumasaigh fógraí</string>
     <string name="push_check">Seiceáil stádas clárúcháin</string>

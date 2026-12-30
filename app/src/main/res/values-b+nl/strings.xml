@@ -395,6 +395,8 @@
     <string name="push_title">Snapper-updates</string>
     <string name="push_generic">Open Snapper om updates te bekijken</string>
     <string name="push_privacy">Meldingen tonen alleen een algemene uitnodiging. Open de app en meld je aan om de toegestane details te bekijken. Als je push inschakelt, wordt een installatie-ID naar Google en je ingestelde backend verzonden.</string>
+    <string name="push_preview_title">Voorbeelden van waarschuwingen</string>
+    <string name="push_preview_privacy">Als je dit inschakelt, tonen meldingen op dit apparaat de titel en details van de waarschuwing. De instellingen van het Android-vergrendelscherm bepalen of de details zichtbaar zijn wanneer het apparaat is vergrendeld. Als je push inschakelt, wordt een installatie-ID naar Google en je ingestelde backend verzonden.</string>
     <string name="push_enable">Meldingen inschakelen</string>
     <string name="push_disable">Meldingen uitschakelen</string>
     <string name="push_check">Registratiestatus controleren</string>

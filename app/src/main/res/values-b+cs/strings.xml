@@ -395,6 +395,8 @@
     <string name="push_title">Aktualizace Snapper</string>
     <string name="push_generic">Otevřete Snapper a zobrazte aktualizace</string>
     <string name="push_privacy">Oznámení zobrazují pouze obecnou výzvu. Otevřete aplikaci a přihlaste se, abyste viděli podrobnosti, ke kterým máte oprávnění. Povolením push oznámení odešlete identifikátor instalace společnosti Google a nakonfigurovanému backendu.</string>
+    <string name="push_preview_title">Náhledy upozornění</string>
+    <string name="push_preview_privacy">Po zapnutí se v oznámeních na tomto zařízení zobrazuje název a podrobnosti upozornění. Zobrazení podrobností na zamčeném zařízení řídí nastavení zamykací obrazovky Androidu. Povolením push oznámení odešlete identifikátor instalace společnosti Google a nakonfigurovanému backendu.</string>
     <string name="push_enable">Povolit oznámení</string>
     <string name="push_disable">Zakázat oznámení</string>
     <string name="push_check">Zkontrolovat stav registrace</string>

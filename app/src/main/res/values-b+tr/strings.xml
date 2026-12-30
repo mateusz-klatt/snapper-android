@@ -395,6 +395,8 @@
     <string name="push_title">Snapper güncellemeleri</string>
     <string name="push_generic">Güncellemeleri görmek için Snapper uygulamasını açın</string>
     <string name="push_privacy">Bildirimler yalnızca genel bir davet gösterir. Erişim izniniz olan ayrıntıları görmek için uygulamayı açıp giriş yapın. Anlık bildirimleri etkinleştirmek, Google ve yapılandırdığınız sunucuya bir kurulum tanımlayıcısı gönderir.</string>
+    <string name="push_preview_title">Uyarı önizlemeleri</string>
+    <string name="push_preview_privacy">Bu seçenek açıkken bu cihazdaki bildirimler uyarının başlığını ve ayrıntılarını gösterir. Cihaz kilitliyken ayrıntıların gösterilip gösterilmeyeceğini Android kilit ekranı ayarları belirler. Anlık bildirimleri etkinleştirmek, Google ve yapılandırdığınız sunucuya bir kurulum tanımlayıcısı gönderir.</string>
     <string name="push_enable">Bildirimleri etkinleştir</string>
     <string name="push_disable">Bildirimleri devre dışı bırak</string>
     <string name="push_check">Kayıt durumunu kontrol et</string>

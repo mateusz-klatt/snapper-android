@@ -37,20 +37,24 @@ internal class FakeNotice : PushNotice {
 internal class FakePlatform(val store: MemoryPushStore = MemoryPushStore()) : PushPlatform {
     val notice = FakeNotice()
     override val installationId = INSTALL_ID
-    override val delivery = PushDelivery(store, notice) { 1000 }
+    val previewBindings = mutableSetOf<String>()
+    private val keys = object : PushPreviewKeys by NoPushPreviewKeys {
+        override fun retain(bindingIds: Set<String>) { previewBindings.retainAll(bindingIds) }
+        override fun drop(bindingId: String) { previewBindings -= bindingId }
+    }
+    override val delivery = PushDelivery(store, notice, previewKeys = keys) { 1000 }
     override var lease = 0L
     var registrations = 0
     var unregisters = 0
     var gate: CompletableDeferred<Unit>? = null
     var restart = false
     var fid = "fid-value"
-    val previewBindings = mutableSetOf<String>()
     override fun createPreviewKey(bindingId: String): String {
         previewBindings += bindingId
         return testPreviewKey
     }
     override fun hasPreviewKey(bindingId: String) = bindingId in previewBindings
-    override fun dropPreviewKey(bindingId: String) { previewBindings -= bindingId }
+    override fun dropPreviewKey(bindingId: String) = delivery.dropPreviewKey(bindingId)
     override fun permissionGranted() = notice.permission
     override suspend fun register(configuration: PushConfiguration): String {
         registrations++; lease++
@@ -230,6 +234,51 @@ class PushControllerTest {
         controller.actions.setPreview(false); runCurrent()
         assertFalse(controller.state.value.previewRetirementPending)
         assertFalse(requireNotNull(platform.delivery.binding()).previewSubscribed)
+    }
+
+    @Test
+    fun invalidationClearsActiveAndPendingKeysBeforeAnyAuthenticatedCleanup() = runTest {
+        val client = FakePushClient().apply { previewSupported = true }
+        val platform = FakePlatform()
+        val controller = PushController(backgroundScope, { PushBinding(previewOwner, client) }, platform, "test.app", "1")
+        controller.refresh(); runCurrent(); controller.enable(); runCurrent()
+        controller.actions.setPreview(true); runCurrent()
+        val active = requireNotNull(platform.delivery.binding())
+        platform.previewBindings += "abandoned-key"
+        client.revokeGate = CompletableDeferred()
+
+        val cleanup = controller.disable()
+        assertTrue(platform.previewBindings.isEmpty())
+        assertNull(platform.delivery.binding())
+        assertEquals(listOf(active), platform.store.pendingCleanup)
+        runCurrent()
+        assertFalse(cleanup.isCompleted)
+        client.revokeGate?.complete(Unit)
+        runCurrent()
+        assertTrue(cleanup.isCompleted)
+        assertTrue(platform.store.pendingCleanup.isEmpty())
+    }
+
+    @Test
+    fun lossOfReadPermissionRetiresLocalKeyAndRetriesOwnedRevocationUnderNewScope() = runTest {
+        val client = FakePushClient().apply { previewSupported = true }
+        val platform = FakePlatform()
+        var owner = PushBinding(previewOwner, client)
+        val controller = PushController(backgroundScope, { owner }, platform, "test.app", "1")
+        controller.refresh(); runCurrent(); controller.enable(); runCurrent()
+        controller.actions.setPreview(true); runCurrent()
+        val active = requireNotNull(platform.delivery.binding())
+        val changed = previewOwner.copy(actor = previewOwner.actor.copy(
+            effectivePermissions = setOf("manage:self_account"),
+        ))
+        owner = PushBinding(changed, client)
+        controller.synchronizeDeliveryOwner()
+        assertNull(platform.delivery.binding())
+        assertFalse(platform.hasPreviewKey(active.registration.bindingId))
+        assertEquals(listOf(active), platform.store.pendingCleanup)
+        runCurrent()
+        assertTrue(platform.store.pendingCleanup.isEmpty())
+        assertTrue(client.rows.isEmpty())
     }
 
     @Test

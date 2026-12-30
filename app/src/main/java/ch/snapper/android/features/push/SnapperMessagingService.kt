@@ -5,7 +5,7 @@ import ch.snapper.android.SnapperApplication
 import com.google.firebase.messaging.FirebaseMessagingService
 import com.google.firebase.messaging.RemoteMessage
 
-/** Generic hints only. This service has no reference to a repository, cookies, or authenticated APIs. */
+/** Delivers accepted data-only hints without reading session credentials. */
 class SnapperMessagingService : FirebaseMessagingService() {
     // The released SDK dispatches notification payloads before onMessageReceived. Reject them at
     // its public service entrypoint so neither background display nor image fetching can occur.

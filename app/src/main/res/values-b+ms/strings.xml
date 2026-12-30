@@ -395,6 +395,8 @@
     <string name="push_title">Kemas kini Snapper</string>
     <string name="push_generic">Buka Snapper untuk melihat kemas kini</string>
     <string name="push_privacy">Pemberitahuan hanya menunjukkan jemputan umum. Buka aplikasi dan log masuk untuk melihat butiran yang dibenarkan. Mendayakan pemberitahuan tolak menghantar pengecam pemasangan kepada Google dan backend yang dikonfigurasi.</string>
+    <string name="push_preview_title">Pratonton makluman</string>
+    <string name="push_preview_privacy">Apabila didayakan, pemberitahuan pada peranti ini menunjukkan tajuk dan butiran makluman. Tetapan skrin kunci Android menentukan sama ada butiran dipaparkan semasa peranti dikunci. Mendayakan pemberitahuan tolak menghantar pengecam pemasangan kepada Google dan backend yang dikonfigurasi.</string>
     <string name="push_enable">Dayakan pemberitahuan</string>
     <string name="push_disable">Nyahdayakan pemberitahuan</string>
     <string name="push_check">Semak status pendaftaran</string>
