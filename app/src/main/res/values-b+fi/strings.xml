@@ -395,6 +395,8 @@
     <string name="push_title">Snapper-päivitykset</string>
     <string name="push_generic">Avaa Snapper nähdäksesi päivitykset</string>
     <string name="push_privacy">Ilmoituksissa näkyy vain yleinen kutsu. Avaa sovellus ja kirjaudu sisään nähdäksesi tiedot, joihin sinulla on oikeus. Push-ilmoitusten käyttöönotto lähettää asennustunnisteen Googlelle ja määritetylle taustapalvelullesi.</string>
+    <string name="push_preview_title">Hälytysten esikatselu</string>
+    <string name="push_preview_privacy">Kun asetus on käytössä, tämän laitteen ilmoituksissa näkyvät hälytyksen otsikko ja tiedot. Androidin lukitusnäytön asetukset määrittävät, näkyvätkö tiedot laitteen ollessa lukittuna. Push-ilmoitusten käyttöönotto lähettää asennustunnisteen Googlelle ja määritetylle taustapalvelullesi.</string>
     <string name="push_enable">Ota ilmoitukset käyttöön</string>
     <string name="push_disable">Poista ilmoitukset käytöstä</string>
     <string name="push_check">Tarkista rekisteröinnin tila</string>

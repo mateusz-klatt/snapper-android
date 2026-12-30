@@ -395,6 +395,8 @@
     <string name="push_title">تحديثات Snapper</string>
     <string name="push_generic">افتح Snapper لعرض التحديثات</string>
     <string name="push_privacy">تعرض الإشعارات دعوة عامة فقط. افتح التطبيق وسجّل الدخول لعرض التفاصيل المسموح بها. يؤدي تفعيل الإشعارات الفورية إلى إرسال معرّف التثبيت إلى Google والخادم الخلفي الذي أعددته.</string>
+    <string name="push_preview_title">معاينات التنبيهات</string>
+    <string name="push_preview_privacy">عند التفعيل، تعرض الإشعارات على هذا الجهاز عنوان التنبيه وتفاصيله. تتحكم إعدادات شاشة القفل في أندرويد في ظهور التفاصيل أثناء قفل الجهاز. يؤدي تفعيل الإشعارات الفورية إلى إرسال معرّف التثبيت إلى Google والخادم الخلفي الذي أعددته.</string>
     <string name="push_enable">تفعيل الإشعارات</string>
     <string name="push_disable">تعطيل الإشعارات</string>
     <string name="push_check">التحقّق من حالة التسجيل</string>

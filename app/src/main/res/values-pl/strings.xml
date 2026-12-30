@@ -395,6 +395,8 @@
     <string name="push_title">Aktualizacje Snapper</string>
     <string name="push_generic">Otwórz Snapper, aby zobaczyć aktualizacje</string>
     <string name="push_privacy">Powiadomienia zawierają tylko ogólne zaproszenie. Otwórz aplikację i zaloguj się, aby zobaczyć dostępne dla Ciebie szczegóły. Włączenie powiadomień push wysyła identyfikator instalacji do Google i skonfigurowanego serwera.</string>
+    <string name="push_preview_title">Podgląd alertów</string>
+    <string name="push_preview_privacy">Po włączeniu powiadomienia na tym urządzeniu pokazują tytuł i szczegóły alertu. O wyświetlaniu szczegółów na zablokowanym urządzeniu decydują ustawienia ekranu blokady Androida. Włączenie powiadomień push wysyła identyfikator instalacji do Google i skonfigurowanego serwera.</string>
     <string name="push_enable">Włącz powiadomienia</string>
     <string name="push_disable">Wyłącz powiadomienia</string>
     <string name="push_check">Sprawdź status rejestracji</string>

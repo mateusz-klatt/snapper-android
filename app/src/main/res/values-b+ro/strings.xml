@@ -395,6 +395,8 @@
     <string name="push_title">Actualizări Snapper</string>
     <string name="push_generic">Deschide Snapper pentru a vedea actualizările</string>
     <string name="push_privacy">Notificările afișează doar o invitație generică. Deschide aplicația și conectează-te pentru a vedea detaliile autorizate. Activarea notificărilor push trimite un identificator al instalării către Google și backendul configurat.</string>
+    <string name="push_preview_title">Previzualizări ale alertelor</string>
+    <string name="push_preview_privacy">Când opțiunea este activată, notificările de pe acest dispozitiv afișează titlul și detaliile alertei. Setările ecranului de blocare Android stabilesc dacă detaliile sunt vizibile când dispozitivul este blocat. Activarea notificărilor push trimite un identificator al instalării către Google și backendul configurat.</string>
     <string name="push_enable">Activează notificările</string>
     <string name="push_disable">Dezactivează notificările</string>
     <string name="push_check">Verifică starea înregistrării</string>

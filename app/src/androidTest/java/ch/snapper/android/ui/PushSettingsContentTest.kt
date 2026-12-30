@@ -127,6 +127,24 @@ class PushSettingsContentTest : ComposeUiTest() {
         compose.onNodeWithTag("push.disable").performClick()
         compose.runOnIdle { assertEquals(1, checks); assertEquals(1, disables); assertEquals(0, enables) }
     }
+
+    @Test fun previewsRequireAnExplicitChoiceAndCanBeTurnedOff() {
+        val context = InstrumentationRegistry.getInstrumentation().targetContext
+        val state = mutableStateOf(PushState(PushStatus.ACCEPTED))
+        val choices = mutableListOf<Boolean>()
+        compose.setContent { PushSettingsContent(state.value, PushActions(setPreview = { choices += it })) }
+        compose.onNodeWithTag("push.preview").assertDoesNotExist()
+        compose.onNodeWithTag("push.privacy").assertTextEquals(context.getString(ch.snapper.android.R.string.push_privacy))
+        compose.runOnIdle { state.value = state.value.copy(previewSupported = true) }
+        compose.onNodeWithTag("push.preview").assertIsOff().performClick()
+        compose.runOnIdle {
+            assertEquals(listOf(true), choices)
+            state.value = state.value.copy(previewEnabled = true, previewSupported = false)
+        }
+        compose.onNodeWithTag("push.preview").assertIsOn().performClick()
+        compose.runOnIdle { assertEquals(listOf(true, false), choices) }
+    }
+
     @Test fun authorizedTapPushesOffPageAlertDetailOnTheAlertsStackOnce() {
         val context = InstrumentationRegistry.getInstrumentation().targetContext
         val body = "Fresh authorized alert details"

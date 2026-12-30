@@ -21,7 +21,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import com.google.firebase.FirebaseApp
 import java.io.File
+import java.util.Base64
 import java.util.UUID
+import javax.crypto.Cipher
+import javax.crypto.spec.GCMParameterSpec
+import javax.crypto.spec.SecretKeySpec
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.*
 import org.junit.Test
@@ -96,6 +100,54 @@ class AndroidPushPlatformTest {
         assertEquals(Notification.VISIBILITY_PUBLIC, notice.visibility)
         assertNull(notice.extras.getString("account")); assertNull(notice.extras.getString("body"))
     }
+    @Test fun privateNoticeHasLocalizedTextAndGenericPublicVersion() {
+        val hint = PushHint("configuration", "binding", "registration", "alert", System.currentTimeMillis() + 60_000L)
+        val notice = AndroidPushNotice(context).notification(hint, PushPreview("Localized title", "Localized details"))
+        assertEquals(Notification.VISIBILITY_PRIVATE, notice.visibility)
+        assertEquals("Localized title", notice.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        assertEquals("Localized details", notice.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        val publicVersion = requireNotNull(notice.publicVersion)
+        assertEquals(Notification.VISIBILITY_PUBLIC, publicVersion.visibility)
+        assertEquals("Snapper updates", publicVersion.extras.getCharSequence(Notification.EXTRA_TITLE).toString())
+        assertEquals("Open Snapper to view updates", publicVersion.extras.getCharSequence(Notification.EXTRA_TEXT).toString())
+        assertEquals(notice.contentIntent, publicVersion.contentIntent)
+        assertTrue(notice.timeoutAfter in 1L..60_000L)
+    }
+
+    @Test fun previewBindingKeyStaysInKeystoreAcrossInstancesAndCanBeDeleted() {
+        val binding = UUID.randomUUID().toString()
+        val other = UUID.randomUUID().toString()
+        val keys = AndroidPushPreviewKeys()
+        try {
+            val encoded = keys.create(binding)
+            assertNotEquals(encoded, keys.create(other))
+            val provisioned = Base64.getUrlDecoder().decode(encoded)
+            val nonce = ByteArray(12)
+            val gcm = GCMParameterSpec(128, nonce)
+            val cipher = Cipher.getInstance("AES/GCM/NoPadding")
+            cipher.init(Cipher.ENCRYPT_MODE, SecretKeySpec(provisioned, "AES"), gcm)
+            val plain = "Localized title".encodeToByteArray()
+            val encrypted = cipher.doFinal(plain)
+            provisioned.fill(0)
+
+            val cold = AndroidPushPreviewKeys()
+            val handle = requireNotNull(cold.load(binding))
+            assertNull(handle.encoded)
+            val decrypt = Cipher.getInstance("AES/GCM/NoPadding")
+            decrypt.init(Cipher.DECRYPT_MODE, handle, gcm)
+            assertArrayEquals(plain, decrypt.doFinal(encrypted))
+            val different = Cipher.getInstance("AES/GCM/NoPadding")
+            different.init(Cipher.DECRYPT_MODE, requireNotNull(cold.load(other)), gcm)
+            assertTrue(runCatching { different.doFinal(encrypted) }.isFailure)
+            cold.drop(binding)
+            assertNull(cold.load(binding))
+            assertNotNull(cold.load(other))
+        } finally {
+            keys.drop(binding)
+            keys.drop(other)
+        }
+    }
+
     @Test fun corruptAtomicJournalBlocksColdInitializationWithoutReadingAnySession() = storage { isolated, _ ->
         File(isolated.noBackupFilesDir, "push-public-binding.json").writeText("{broken")
         val runtime = Runtime(); val guard = MemoryPushDeliveryGuard()

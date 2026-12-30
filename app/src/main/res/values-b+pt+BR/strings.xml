@@ -395,6 +395,8 @@
     <string name="push_title">Atualizações do Snapper</string>
     <string name="push_generic">Abra o Snapper para ver as atualizações</string>
     <string name="push_privacy">As notificações mostram apenas um convite genérico. Abra o aplicativo e entre para ver os detalhes autorizados. Ativar notificações push envia um identificador de instalação ao Google e ao backend configurado.</string>
+    <string name="push_preview_title">Prévias de alertas</string>
+    <string name="push_preview_privacy">Quando esta opção está ativada, as notificações neste dispositivo mostram o título e os detalhes do alerta. As configurações da tela de bloqueio do Android determinam se os detalhes aparecem quando o dispositivo está bloqueado. Ativar notificações push envia um identificador de instalação ao Google e ao backend configurado.</string>
     <string name="push_enable">Ativar notificações</string>
     <string name="push_disable">Desativar notificações</string>
     <string name="push_check">Verificar status do registro</string>

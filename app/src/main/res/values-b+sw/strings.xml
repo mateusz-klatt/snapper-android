@@ -395,6 +395,8 @@
     <string name="push_title">Masasisho ya Snapper</string>
     <string name="push_generic">Fungua Snapper ili kuona masasisho</string>
     <string name="push_privacy">Arifa zinaonyesha mwaliko wa jumla pekee. Fungua programu na uingie ili kuona maelezo unayoruhusiwa. Kuwasha arifa zinazotumwa kunatuma kitambulisho cha usakinishaji kwa Google na seva uliyosanidi.</string>
+    <string name="push_preview_title">Muhtasari wa tahadhari</string>
+    <string name="push_preview_privacy">Ukiwasha kipengele hiki, arifa kwenye kifaa hiki zitaonyesha kichwa na maelezo ya tahadhari. Mipangilio ya skrini iliyofungwa ya Android huamua kama maelezo yataonekana kifaa kikiwa kimefungwa. Kuwasha arifa zinazotumwa kunatuma kitambulisho cha usakinishaji kwa Google na seva uliyosanidi.</string>
     <string name="push_enable">Washa arifa</string>
     <string name="push_disable">Zima arifa</string>
     <string name="push_check">Kagua hali ya usajili</string>

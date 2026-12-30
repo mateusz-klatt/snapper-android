@@ -61,6 +61,13 @@ class SupportedLanguagesTest {
             )
             option.tag to matches.single()
         }
+        matchedByTag.forEach { (tag, folder) ->
+            val strings = resDir.resolve("$folder/strings.xml").readText(Charsets.UTF_8)
+            for (resource in listOf("push_preview_title", "push_preview_privacy")) {
+                assertTrue("$tag missing $resource", Regex("""<string name="$resource">[^<]+</string>""").containsMatchIn(strings))
+            }
+            if (tag == "pl") assertTrue(strings.contains("Po włączeniu powiadomienia na tym urządzeniu"))
+        }
         val expectedFolders = matchedByTag.values.toSet()
         assertEquals(SupportedLanguages.options.size, expectedFolders.size)
         val actualLocaleFolders = resDir.listFiles().orEmpty()

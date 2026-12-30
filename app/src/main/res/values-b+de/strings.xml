@@ -395,6 +395,8 @@
     <string name="push_title">Snapper-Meldungen</string>
     <string name="push_generic">Öffne Snapper, um Meldungen anzusehen</string>
     <string name="push_privacy">Benachrichtigungen zeigen nur einen allgemeinen Hinweis. Öffne die App und melde dich an, um die für dich freigegebenen Details zu sehen. Beim Aktivieren von Push wird eine Installationskennung an Google und dein konfiguriertes Backend gesendet.</string>
+    <string name="push_preview_title">Warnungsvorschau</string>
+    <string name="push_preview_privacy">Wenn diese Option aktiviert ist, zeigen Benachrichtigungen auf diesem Gerät Titel und Details der Warnung an. Die Android-Sperrbildschirmeinstellungen bestimmen, ob die Details bei gesperrtem Gerät angezeigt werden. Beim Aktivieren von Push wird eine Installationskennung an Google und dein konfiguriertes Backend gesendet.</string>
     <string name="push_enable">Benachrichtigungen aktivieren</string>
     <string name="push_disable">Benachrichtigungen deaktivieren</string>
     <string name="push_check">Registrierungsstatus prüfen</string>

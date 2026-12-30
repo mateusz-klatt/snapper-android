@@ -395,6 +395,8 @@
     <string name="push_title">Snapper 업데이트</string>
     <string name="push_generic">Snapper를 열어 업데이트 확인</string>
     <string name="push_privacy">알림에는 일반적인 안내만 표시됩니다. 앱을 열고 로그인하여 접근 권한이 있는 세부 정보를 확인하세요. 푸시 알림을 활성화하면 설치 식별자가 Google과 설정된 백엔드로 전송됩니다.</string>
+    <string name="push_preview_title">알림 미리보기</string>
+    <string name="push_preview_privacy">이 기능을 켜면 이 기기의 알림에 제목과 세부 정보가 표시됩니다. 기기가 잠겨 있을 때 세부 정보가 표시되는지는 Android 잠금 화면 설정에 따릅니다. 푸시 알림을 활성화하면 설치 식별자가 Google과 설정된 백엔드로 전송됩니다.</string>
     <string name="push_enable">알림 활성화</string>
     <string name="push_disable">알림 비활성화</string>
     <string name="push_check">등록 상태 확인</string>

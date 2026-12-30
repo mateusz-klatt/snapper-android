@@ -395,6 +395,8 @@
     <string name="push_title">Ažuriranja za Snapper</string>
     <string name="push_generic">Otvorite Snapper da vidite ažuriranja</string>
     <string name="push_privacy">Obavijesti prikazuju samo opći poziv. Otvorite aplikaciju i prijavite se da vidite detalje kojima imate pristup. Omogućavanje push obavijesti šalje identifikator instalacije Googleu i vašem konfiguriranom backendu.</string>
+    <string name="push_preview_title">Pregledi upozorenja</string>
+    <string name="push_preview_privacy">Kada uključite ovu opciju, obavijesti na ovom uređaju prikazuju naslov i detalje upozorenja. Postavke zaključanog ekrana Androida određuju hoće li se detalji prikazati dok je uređaj zaključan. Omogućavanje push obavijesti šalje identifikator instalacije Googleu i vašem konfiguriranom backendu.</string>
     <string name="push_enable">Omogući obavijesti</string>
     <string name="push_disable">Onemogući obavijesti</string>
     <string name="push_check">Provjeri status registracije</string>

@@ -395,6 +395,8 @@
     <string name="push_title">Snapper-frissítések</string>
     <string name="push_generic">Nyissa meg a Snapper alkalmazást a frissítések megtekintéséhez</string>
     <string name="push_privacy">Az értesítések csak általános felhívást tartalmaznak. Nyissa meg az alkalmazást, és jelentkezzen be az engedélyezett részletek megtekintéséhez. A push értesítések engedélyezése elküldi a telepítés azonosítóját a Google és a beállított backend részére.</string>
+    <string name="push_preview_title">Riasztások előnézete</string>
+    <string name="push_preview_privacy">Ha bekapcsolja, az eszköz értesítései megjelenítik a riasztás címét és részleteit. Az Android zárolási képernyőjének beállításai határozzák meg, hogy a részletek zárolt eszközön is láthatók-e. A push értesítések engedélyezése elküldi a telepítés azonosítóját a Google és a beállított backend részére.</string>
     <string name="push_enable">Értesítések engedélyezése</string>
     <string name="push_disable">Értesítések letiltása</string>
     <string name="push_check">Regisztráció állapotának ellenőrzése</string>

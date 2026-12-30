@@ -395,6 +395,8 @@
     <string name="push_title">Snapper अपडेट</string>
     <string name="push_generic">अपडेट देखने के लिए Snapper खोलें</string>
     <string name="push_privacy">सूचनाओं में केवल सामान्य आमंत्रण दिखता है। अनुमति प्राप्त विवरण देखने के लिए ऐप खोलें और साइन इन करें। पुश सक्षम करने पर इंस्टॉलेशन पहचानकर्ता Google और आपके कॉन्फ़िगर किए गए बैकएंड को भेजा जाता है।</string>
+    <string name="push_preview_title">अलर्ट का पूर्वावलोकन</string>
+    <string name="push_preview_privacy">इसे चालू करने पर इस डिवाइस की सूचनाओं में अलर्ट का शीर्षक और विवरण दिखते हैं। डिवाइस लॉक होने पर विवरण दिखेंगे या नहीं, यह Android की लॉक स्क्रीन सेटिंग तय करती है। पुश सक्षम करने पर इंस्टॉलेशन पहचानकर्ता Google और आपके कॉन्फ़िगर किए गए बैकएंड को भेजा जाता है।</string>
     <string name="push_enable">सूचनाएँ सक्षम करें</string>
     <string name="push_disable">सूचनाएँ अक्षम करें</string>
     <string name="push_check">पंजीकरण की स्थिति जाँचें</string>

@@ -395,6 +395,8 @@
     <string name="push_title">Snapper 动态</string>
     <string name="push_generic">打开 Snapper 查看动态</string>
     <string name="push_privacy">通知仅显示通用提示。请打开应用并登录以查看有权访问的详情。启用推送会向 Google 和你配置的后端发送安装标识符。</string>
+    <string name="push_preview_title">警报预览</string>
+    <string name="push_preview_privacy">启用后，此设备上的通知会显示警报标题和详情。Android 锁屏设置决定设备锁定时是否显示详情。启用推送会向 Google 和你配置的后端发送安装标识符。</string>
     <string name="push_enable">启用通知</string>
     <string name="push_disable">禁用通知</string>
     <string name="push_check">检查注册状态</string>

@@ -160,14 +160,19 @@ class SnapperViewModel(
         pendingPushHint = null
     }
 
-    private fun resetPushScope(retireRegistration: Boolean) {
+    private fun resetPushScope(retireRegistration: Boolean): Job? {
         pendingPushHint = null
-        push?.let { controller ->
-            if (retireRegistration) controller.disable() else controller.suspendScope()
+        val cleanup = push?.let { controller ->
+            val attempt = if (retireRegistration) controller.disable() else {
+                controller.suspendScope()
+                null
+            }
             mutableState.update { it.copy(push = controller.state.value) }
+            attempt
         }
         pushSession = null
         cachedPushBinding = null
+        return cleanup
     }
 
     private fun languageBinding(): AccountLanguageBinding? {
@@ -711,8 +716,8 @@ class SnapperViewModel(
 
     fun logout() {
         if (orderBusy()) return
-        clearVisibleSession()
-        runOperation { retireSession() }
+        val pushCleanup = clearVisibleSession()
+        runOperation { retireSession(pushCleanup) }
     }
 
     fun saveBackend(rawOrigin: String) {
@@ -724,17 +729,17 @@ class SnapperViewModel(
             return
         }
         if (canonical == state.value.backendUrl) return
-        clearVisibleSession()
+        val pushCleanup = clearVisibleSession()
         runOperation { request ->
-            retireSession()
+            retireSession(pushCleanup)
             settings.setBackendUrl(canonical)
             if (request == revision) mutableState.update { it.copy(backendUrl = canonical) }
         }
     }
 
-    private fun clearVisibleSession() {
+    private fun clearVisibleSession(): Job? {
         allowWalletAutoSelect = true
-        resetPushScope(retireRegistration = true)
+        val pushCleanup = resetPushScope(retireRegistration = true)
         invalidateLanguage()
         invalidateHomePending()
         features.invalidate()
@@ -752,12 +757,14 @@ class SnapperViewModel(
                 restorePending = false, sessionGeneration = sessionEpoch, savedSessionUnlockRequest = null)
         }
         updateHomeTicker()
+        return pushCleanup
     }
 
-    private suspend fun retireSession() {
+    private suspend fun retireSession(pushCleanup: Job?) {
         val old = session
         session = null
         try {
+            withTimeoutOrNull(1_500) { pushCleanup?.join() }
             withTimeoutOrNull(3_000) { old?.logout() }
         } catch (error: CancellationException) {
             throw error

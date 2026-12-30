@@ -395,6 +395,8 @@
     <string name="push_title">อัปเดตจาก Snapper</string>
     <string name="push_generic">เปิด Snapper เพื่อดูอัปเดต</string>
     <string name="push_privacy">การแจ้งเตือนจะแสดงเพียงข้อความเชิญทั่วไป เปิดแอปและเข้าสู่ระบบเพื่อดูรายละเอียดที่ได้รับอนุญาต การเปิดใช้พุชจะส่งตัวระบุการติดตั้งไปยัง Google และแบ็กเอนด์ที่กำหนดค่าไว้</string>
+    <string name="push_preview_title">ตัวอย่างการแจ้งเตือน</string>
+    <string name="push_preview_privacy">เมื่อเปิดใช้ การแจ้งเตือนบนอุปกรณ์นี้จะแสดงชื่อและรายละเอียด การตั้งค่าหน้าจอล็อกของ Android จะควบคุมว่าจะแสดงรายละเอียดหรือไม่ขณะอุปกรณ์ล็อกอยู่ การเปิดใช้พุชจะส่งตัวระบุการติดตั้งไปยัง Google และแบ็กเอนด์ที่กำหนดค่าไว้</string>
     <string name="push_enable">เปิดใช้การแจ้งเตือน</string>
     <string name="push_disable">ปิดใช้การแจ้งเตือน</string>
     <string name="push_check">ตรวจสอบสถานะการลงทะเบียน</string>

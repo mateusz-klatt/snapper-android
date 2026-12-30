@@ -395,6 +395,8 @@
     <string name="push_title">Mga update ng Snapper</string>
     <string name="push_generic">Buksan ang Snapper para makita ang mga update</string>
     <string name="push_privacy">Pangkalahatang paanyaya lang ang ipinapakita ng mga notification. Buksan ang app at mag-login para makita ang mga detalyeng may pahintulot kang tingnan. Kapag pinagana ang push, ipinapadala ang identifier ng installation sa Google at sa naka-configure mong server.</string>
+    <string name="push_preview_title">Mga preview ng alert</string>
+    <string name="push_preview_privacy">Kapag naka-on, ipinapakita ng mga notification sa device na ito ang pamagat at mga detalye ng alert. Sa mga setting ng lock screen ng Android nakadepende kung makikita ang mga detalye habang naka-lock ang device. Kapag pinagana ang push, ipinapadala ang identifier ng installation sa Google at sa naka-configure mong server.</string>
     <string name="push_enable">Paganahin ang mga notification</string>
     <string name="push_disable">Huwag paganahin ang mga notification</string>
     <string name="push_check">Tingnan ang katayuan ng pagpaparehistro</string>

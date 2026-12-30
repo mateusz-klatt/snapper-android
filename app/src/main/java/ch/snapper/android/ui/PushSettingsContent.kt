@@ -9,14 +9,21 @@ import android.os.Build
 import android.provider.Settings
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import ch.snapper.android.R
 import ch.snapper.android.features.push.*
 
@@ -32,7 +39,11 @@ internal fun PushSettingsContent(
     Column(Modifier.testTag("push.settings")) {
         Text(stringResource(R.string.push_title))
         Text(stringResource(statusResource(state.status)), Modifier.testTag("push.status"))
-        Text(stringResource(R.string.push_privacy))
+        val hasPreviewOption = state.previewSupported || state.previewEnabled || state.previewRetirementPending
+        Text(
+            stringResource(if (hasPreviewOption) R.string.push_preview_privacy else R.string.push_privacy),
+            Modifier.testTag("push.privacy"),
+        )
         TextButton(onClick = actions.refresh, enabled = state.status !in setOf(PushStatus.LOADING, PushStatus.REGISTERING, PushStatus.UNCERTAIN)) { Text(stringResource(R.string.refresh)) }
         TextButton(onClick = {
             if (Build.VERSION.SDK_INT >= 33) permission.launch(Manifest.permission.POST_NOTIFICATIONS) else actions.enable()
@@ -45,10 +56,30 @@ internal fun PushSettingsContent(
             }, modifier = Modifier.testTag("push.openSystemSettings")) { Text(stringResource(R.string.push_open_system_settings)) }
         }
         if (state.status == PushStatus.UNCERTAIN) TextButton(onClick = actions.reconcile, modifier = Modifier.testTag("push.reconcile")) { Text(stringResource(R.string.push_check)) }
+        if (hasPreviewOption && state.status == PushStatus.ACCEPTED) PreviewSetting(state, actions)
         TextButton(onClick = actions.disable, modifier = Modifier.testTag("push.disable")) { Text(stringResource(R.string.push_disable)) }
         if (state.status == PushStatus.ACCEPTED) DevicePushRulesContent(state, actions, catalog)
     }
 }
+
+@Composable
+private fun PreviewSetting(state: PushState, actions: PushActions) {
+    val title = stringResource(R.string.push_preview_title)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(title, Modifier.weight(1f))
+        Switch(
+            checked = state.previewEnabled,
+            onCheckedChange = actions.setPreview,
+            enabled = !state.previewRetirementPending,
+            modifier = Modifier.testTag("push.preview").semantics { contentDescription = title },
+        )
+    }
+    if (state.previewChangeFailed) Text(stringResource(R.string.push_rejected))
+    if (state.previewRetirementPending) {
+        TextButton(onClick = { actions.setPreview(false) }) { Text(stringResource(R.string.retry)) }
+    }
+}
+
 private fun statusResource(status: PushStatus): Int = when (status) {
     PushStatus.CLEANUP_PENDING -> R.string.push_cleanup
     PushStatus.OFF -> R.string.push_off

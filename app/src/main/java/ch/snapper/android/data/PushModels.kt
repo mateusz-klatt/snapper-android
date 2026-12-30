@@ -2,6 +2,12 @@ package ch.snapper.android.data
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.Transient
+
+internal const val ANDROID_PREVIEW_HEADER = "X-Snapper-Android-Preview"
+internal const val ANDROID_PREVIEW_KEY_HEADER = "X-Snapper-Android-Preview-Key"
+private val canonicalAndroidPreviewKey = Regex("[A-Za-z0-9_-]{42}[AEIMQUYcgkosw048]")
+internal fun String.isCanonicalAndroidPreviewKey(): Boolean = canonicalAndroidPreviewKey.matches(this)
 
 @Serializable
 data class PushConfiguration(
@@ -14,7 +20,14 @@ data class PushConfiguration(
     @SerialName("messaging_sender_id") val messagingSenderId: String,
 )
 @Serializable
-data class PushConfigurationInfo(val availability: String, val configuration: PushConfiguration? = null)
+data class PushConfigurationInfo(
+    val availability: String,
+    val configuration: PushConfiguration? = null,
+    @Transient val previewSupported: Boolean = false,
+)
+internal fun PushConfigurationInfo.withPreviewCapability(secureOrigin: Boolean, versions: List<String>): PushConfigurationInfo =
+    copy(previewSupported = secureOrigin && availability == "configured" && configuration != null && versions == listOf("2"))
+
 @Serializable
 data class PushRegistrationState(val revision: String, @SerialName("current_binding_id") val currentBindingId: String? = null)
 @Serializable
@@ -78,6 +91,8 @@ interface PushClient {
     suspend fun pushConfiguration(): PushConfigurationInfo
     suspend fun pushRegistrationState(configurationId: String, installationId: String): PushRegistrationState
     suspend fun registerPush(command: PushRegistrationCommand): PushRegistration
+    suspend fun registerPushWithPreview(command: PushRegistrationCommand, previewKey: String): PushRegistration =
+        throw PushScopeChangedException()
     suspend fun pushInventory(): List<PushRegistration>
     suspend fun pushPreferences(registrationId: String): List<PushPreference>
     suspend fun upsertDevicePushRule(registrationId: String, rule: DevicePushRule): PushPreference =

@@ -395,6 +395,8 @@
     <string name="push_title">Snapper の更新</string>
     <string name="push_generic">Snapper を開いて更新を確認</string>
     <string name="push_privacy">通知には一般的な案内のみが表示されます。権限のある詳細を見るには、アプリを開いてサインインしてください。プッシュ通知を有効にすると、インストール識別子が Google と設定済みのバックエンドに送信されます。</string>
+    <string name="push_preview_title">アラートのプレビュー</string>
+    <string name="push_preview_privacy">有効にすると、この端末の通知にアラートのタイトルと詳細が表示されます。端末のロック中に詳細を表示するかどうかは、Android のロック画面の設定で決まります。プッシュ通知を有効にすると、インストール識別子が Google と設定済みのバックエンドに送信されます。</string>
     <string name="push_enable">通知を有効にする</string>
     <string name="push_disable">通知を無効にする</string>
     <string name="push_check">登録状況を確認</string>
