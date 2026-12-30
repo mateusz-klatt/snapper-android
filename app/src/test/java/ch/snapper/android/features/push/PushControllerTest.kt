@@ -49,9 +49,10 @@ internal class FakePlatform(val store: MemoryPushStore = MemoryPushStore()) : Pu
     var gate: CompletableDeferred<Unit>? = null
     var restart = false
     var fid = "fid-value"
-    override fun createPreviewKey(bindingId: String): String {
+    var provisionedPreviewKey: String? = testPreviewKey
+    override fun createPreviewKey(bindingId: String): String? {
         previewBindings += bindingId
-        return testPreviewKey
+        return provisionedPreviewKey
     }
     override fun hasPreviewKey(bindingId: String) = bindingId in previewBindings
     override fun dropPreviewKey(bindingId: String) = delivery.dropPreviewKey(bindingId)
@@ -211,6 +212,72 @@ class PushControllerTest {
         assertTrue(platform.previewBindings.isEmpty())
         assertTrue(platform.store.pendingRegistrations.isEmpty())
         assertTrue(controller.state.value.previewChangeFailed)
+    }
+
+    @Test
+    fun capabilityWithdrawnBeforeOptInKeepsTheGenericRegistration() = runTest {
+        val client = FakePushClient().apply { previewSupported = true }
+        val platform = FakePlatform()
+        val controller = PushController(backgroundScope, { PushBinding(previewOwner, client) }, platform, "test.app", "1")
+        controller.refresh(); runCurrent(); controller.enable(); runCurrent()
+        val generic = requireNotNull(platform.delivery.binding())
+        client.previewSupported = false
+
+        controller.actions.setPreview(true)
+        runCurrent()
+
+        assertEquals(generic, platform.delivery.binding())
+        assertFalse(controller.state.value.previewSupported)
+        assertFalse(controller.state.value.previewEnabled)
+        assertTrue(controller.state.value.previewChangeFailed)
+        assertEquals(1, client.posts)
+        assertTrue(platform.previewBindings.isEmpty())
+    }
+
+    @Test
+    fun unavailableOrInvalidProvisioningKeyCannotReplaceTheGenericBinding() = runTest {
+        listOf(null, "unusable").forEach { invalidKey ->
+            val client = FakePushClient().apply { previewSupported = true }
+            val platform = FakePlatform().apply { provisionedPreviewKey = invalidKey }
+            val controller = PushController(backgroundScope, { PushBinding(previewOwner, client) }, platform, "test.app", "1")
+            controller.refresh(); runCurrent(); controller.enable(); runCurrent()
+            val generic = requireNotNull(platform.delivery.binding())
+
+            controller.actions.setPreview(true)
+            runCurrent()
+
+            assertEquals(generic, platform.delivery.binding())
+            assertTrue(controller.state.value.previewChangeFailed)
+            assertFalse(controller.state.value.previewEnabled)
+            assertEquals(1, client.posts)
+            assertTrue(client.previewHeaders.isEmpty())
+            assertTrue(platform.previewBindings.isEmpty())
+            assertTrue(platform.store.pendingRegistrations.isEmpty())
+        }
+    }
+
+    @Test
+    fun notificationPermissionLostWhilePreparingOptInPreventsKeyProvisioning() = runTest {
+        val client = FakePushClient().apply { previewSupported = true }
+        val platform = FakePlatform()
+        val controller = PushController(backgroundScope, { PushBinding(previewOwner, client) }, platform, "test.app", "1")
+        controller.refresh(); runCurrent(); controller.enable(); runCurrent()
+        val generic = requireNotNull(platform.delivery.binding())
+        val preparing = CompletableDeferred<Unit>()
+        client.prepareGate = preparing
+
+        controller.actions.setPreview(true)
+        runCurrent()
+        assertEquals(PushStatus.REGISTERING, controller.state.value.status)
+        platform.notice.permission = false
+        preparing.complete(Unit)
+        runCurrent()
+
+        assertEquals(PushStatus.PERMISSION_REQUIRED, controller.state.value.status)
+        assertEquals(generic, platform.delivery.binding())
+        assertEquals(1, client.posts)
+        assertTrue(client.previewHeaders.isEmpty())
+        assertTrue(platform.previewBindings.isEmpty())
     }
 
     @Test
