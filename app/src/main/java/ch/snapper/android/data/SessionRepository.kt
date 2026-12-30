@@ -1,6 +1,5 @@
 package ch.snapper.android.data
 
-import ch.snapper.android.BuildConfig
 import ch.snapper.android.features.access.Capabilities
 import ch.snapper.android.features.access.Permission
 import ch.snapper.android.features.access.Surface
@@ -984,13 +983,6 @@ class SessionRepository private constructor(
         private fun create(url: HttpUrl, cookieStorage: CookieStorage): SessionRepository {
             val cookies = SessionCookies(url, cookieStorage)
             val client = OkHttpClient.Builder().addInterceptor(cookies)
-                .addInterceptor { chain ->
-                    chain.proceed(
-                        chain.request().newBuilder()
-                            .header("User-Agent", "SnapperAndroid/${BuildConfig.VERSION_CODE} (${BuildConfig.VERSION_NAME})")
-                            .build()
-                    )
-                }
                 .followRedirects(false).followSslRedirects(false)
                 .callTimeout(15, TimeUnit.SECONDS).build()
             val json = Json { ignoreUnknownKeys = true; explicitNulls = false }

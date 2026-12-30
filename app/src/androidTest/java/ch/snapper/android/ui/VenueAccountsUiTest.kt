@@ -110,21 +110,35 @@ class VenueAccountsUiTest : ComposeUiTest() {
                 ),
             ),
         )
-        val state = VenueAccountsState(accounts = listOf(account), lastSuccessfulFetch = now, now = now)
+        val state = mutableStateOf(VenueAccountsState(accounts = listOf(account), lastSuccessfulFetch = now, now = now))
         compose.setContent {
             MaterialTheme {
                 CompositionLocalProvider(
                     LocalNumberLocale provides Locale.US,
                     LocalDisplayTimeZone provides ZoneOffset.UTC,
                 ) {
-                    LazyColumn { venueAccountsScreen(state, {}) }
+                    LazyColumn { venueAccountsScreen(state.value, {}) }
                 }
             }
         }
         compose.onNodeWithText("ETH-USD-PERP · ${copyText(R.string.order_sell)}").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText(copyText(R.string.positions_timeline_incompleteness_reasons_mark_unavailable)).performScrollTo().assertIsDisplayed()
         val expectedAsOf = DisplayDates.format(markAsOf, Locale.US, ZoneOffset.UTC)
-        compose.onNodeWithText("60,500 (${copyText(R.string.market)} · $expectedAsOf)").performScrollTo().assertIsDisplayed()
+        val market = copyText(R.string.market)
+        val timestampedMark = "60,500 ($market · $expectedAsOf)"
+        compose.onNodeWithText(timestampedMark).performScrollTo().assertIsDisplayed()
+
+        val (eth, btc) = requireNotNull(account.openPositions)
+        val refreshed = account.copy(
+            openPositions = listOf(
+                eth.copy(markPrice = BigDecimal("1537.3"), markSource = "venue", markAsOf = now.toString()),
+                btc.copy(markAsOf = null),
+            ),
+        )
+        compose.runOnIdle { state.value = state.value.copy(accounts = listOf(refreshed)) }
+        compose.onNodeWithText("1,537.3").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("60,500 ($market)").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText(timestampedMark).assertDoesNotExist()
     }
 
 }
